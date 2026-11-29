@@ -16,11 +16,14 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill) |
 | [Context and image MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft |
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill) |
+| [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent |
 
 ## Later user-saved library additions
+
+**29 November 2026 — Mirroir MCP:** [Optional device-control candidate](mcp/device-control.md), initial legitimacy check passed; Mac required, sensitive screen and action permissions require review.
 
 **15 November 2026 — Improve, rea-video, Teardown and EGM:** [shadcn/improve](skills/engineering.md#shadcnimprove--codebase-audit-and-executable-plans) and [JuneYaooo/rea-video](tools/documents-and-video.md#rea-video--juneyaooo) were newly saved as *optional research candidates*. [elvarofficial/teardown](skills/user-saved-capabilities.md#elvarofficialteardown) and [Google Elephant-Goldfish Model (EGM)](plugins/development.md#elephant-goldfish-model-egm--googleelephant-goldfish-model) were **already saved**, so no duplicate entries were created. The new sources were checked at pinned revisions; installation dependencies, overlap, and security/permission considerations are in their respective entries. **No skills/tools installed, scanned, activated or added to the three mandatory core skills.**
 
@@ -55,6 +58,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 [See all 26 decisions](not-selected.md). Main reasons: overlapping global behavior (Ponytail/Karpathy/Caveman), extra orchestration frameworks alongside Superpowers and Claudex, duplicate gateways, Claude-specific provisioning, or a narrow job absent from this setup. These are not plagiarism findings. A derivative project can be useful when it adds substantive capability.
 
 ## How this connects to setup
+
+**Standing user rule (29 November 2026):** Before adding any requested repository, skill, plugin, MCP or tool to this library, check its legitimacy first. Verify canonical upstream identity and source, purpose and implementation evidence, licensing, maintenance and available tests/issues, platform fit, relevant security/privacy risks and costs. Compare existing entries to avoid duplicates. Record checked revision, evidence and limitations; popularity alone is not validation. Save only if credible as a research candidate, disclose unresolved concerns, and do not silently catalog suspicious or unverifiable tools as approved. A library entry never grants installation or execution permission; exact-source scanning and approval remain separate.
 
 - These files save GitHub links and research, not upstream payloads. Parent collections appear once; the notes name selected children.
 - **Searchability:** `python3 scripts/knowledge.py search "react design system" --limit 30` indexes entries with linked GitHub repository headings (`##` or `###`) across category and research Markdown files, including saved entries absent from `reviews.json`. Search also covers the Reel library, inventory, prior decisions and historical reviews. Open the returned `details` path and verify upstream before recommending. Catalog entries without a linked section heading may not be returned. An indexed candidate is not installed or approved.
