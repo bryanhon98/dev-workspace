@@ -18,12 +18,15 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill) |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
-| [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent |
+| [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox — Android desk dashboard, optional |
+| [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
 
 ## Later user-saved library additions
 
 **29 November 2026 — remove-your-data:** [Optional privacy research candidate](skills/privacy.md); US-focused, Malaysian coverage unverified. No installation or data removal authorized.
+
+**26 November 2026 — PhoneBox:** [PhoneBox](tools/desktop-monitoring.md) saved for a potential spare Android phone dashboard. Research only; no installation or permissions enabled.
 
 **15 November 2026 — Improve, rea-video, Teardown and EGM:** [shadcn/improve](skills/engineering.md#shadcnimprove--codebase-audit-and-executable-plans) and [JuneYaooo/rea-video](tools/documents-and-video.md#rea-video--juneyaooo) were newly saved as *optional research candidates*. [elvarofficial/teardown](skills/user-saved-capabilities.md#elvarofficialteardown) and [Google Elephant-Goldfish Model (EGM)](plugins/development.md#elephant-goldfish-model-egm--googleelephant-goldfish-model) were **already saved**, so no duplicate entries were created. The new sources were checked at pinned revisions; installation dependencies, overlap, and security/permission considerations are in their respective entries. **No skills/tools installed, scanned, activated or added to the three mandatory core skills.**
 
