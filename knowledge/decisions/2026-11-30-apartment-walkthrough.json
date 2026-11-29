@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-30-apartment-walkthrough",
+  "recorded_at": "2026-11-30",
+  "task": "Compare skills and repositories for a realistic browser apartment walkthrough; reconcile the local advisor setup first.",
+  "constraints": {
+    "scope": "Research and setup reconciliation; no apartment implementation or new candidate activation.",
+    "privacy": "Apartment images, plans, site identifiers and private checkpoint remain outside this backup."
+  },
+  "device_alias": "windows-local",
+  "candidates": [
+    {"repo": "CloudAI-X/threejs-skills", "revision": "0e181866f095b5f06d005133876e926515390d95", "decision": "Propose interaction, lighting and performance skills only."},
+    {"repo": "arjun988/blender-skills", "revision": "904f095d8f36a6e72adaebb08d07f884a074743d", "decision": "Optional archviz guidance if Blender modelling is needed."},
+    {"repo": "pascalorg/editor", "revision": "d1a23f1d2fff6fd1c6ef26c474daf319c82894b5", "decision": "Defer; advertised Next walkthrough is not in the open-source release."},
+    {"repo": "ahujasid/mcp-for-blender", "revision": "3b8cb5d047408a1cc0d5430deea6d2d85ec67073", "decision": "Defer additional integration until justified."},
+    {"repo": "elithril/blender-kiln", "revision": "63c229f7c2179c0e0557e1557914c16e20c55b4c", "decision": "Asset-production alternative; full skill review and Codex compatibility remain open."},
+    {"repo": "furnishup/blueprint3d", "revision": "cac8b62c1a3839e929334bdc125bf8a74866be9e", "decision": "Defer old application base; metadata inspection only."}
+  ],
+  "decision": {
+    "status": "Proposed combination awaits user confirmation; no new candidate installed.",
+    "direction": "Recover existing viewer source, reconcile dimensions, validate one furnished room with walking and collision before extending the apartment.",
+    "setup": "Fast-forwarded checkout to 3ee2fa4d5b2a6aa32585334645ec4fa4cdf29c64; restored and verified global rules. Existing skill_security configuration already matched required settings. Seven mapped installed skill payloads matched saved sources. Tool Advisor differed. Core scans completed but MEDIUM findings and a reference coverage caveat require native approval unavailable in this session; activation remains pending. Plugins and unmapped skills were not blanket-updated."
+  },
+  "evidence": {
+    "refs": ["github-repos/research/2026-11-30-apartment-walkthrough.md"],
+    "method": "Local policy, inventory and payload comparison; saved catalog and indexed research search; skills.sh and community discovery directories; official GitHub source and exact revision checks. Detailed review depth and limitations are in the research entry.",
+    "unperformed": ["Candidate security scans or installation", "Walkthrough implementation", "Runtime benchmarks", "Independent reviewer"]
+  },
+  "feedback": ["User explicitly prefers a realistic walkthrough built for them and explored in a browser."],
+  "revisit_when": ["User confirms the concrete combination", "Existing project source becomes available", "Measured geometry and target device performance are established"],
+  "supersedes": []
+}
