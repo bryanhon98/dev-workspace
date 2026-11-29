@@ -20,8 +20,14 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent |
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox — Android desk dashboard, optional |
+| [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
+| [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
 
 ## Later user-saved library additions
+
+**29 November 2026 — remove-your-data:** [Optional privacy research candidate](skills/privacy.md); US-focused, Malaysian coverage unverified. No installation or data removal authorized.
+
+**29 November 2026 — Mirroir MCP:** [Optional device-control candidate](mcp/device-control.md), initial legitimacy check passed; Mac required, sensitive screen and action permissions require review.
 
 **26 November 2026 — PhoneBox:** [PhoneBox](tools/desktop-monitoring.md) saved for a potential spare Android phone dashboard. Research only; no installation or permissions enabled.
 
@@ -58,6 +64,10 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 [See all 26 decisions](not-selected.md). Main reasons: overlapping global behavior (Ponytail/Karpathy/Caveman), extra orchestration frameworks alongside Superpowers and Claudex, duplicate gateways, Claude-specific provisioning, or a narrow job absent from this setup. These are not plagiarism findings. A derivative project can be useful when it adds substantive capability.
 
 ## How this connects to setup
+
+**Standing user rule (29 November 2026):** Before adding any requested repository, skill, plugin, MCP or tool to this library, check its legitimacy first. Verify canonical upstream identity and source, purpose and implementation evidence, licensing, maintenance and available tests/issues, platform fit, relevant security/privacy risks and costs. Compare existing entries to avoid duplicates. Record checked revision, evidence and limitations; popularity alone is not validation. Save only if credible as a research candidate, disclose unresolved concerns, and do not silently catalog suspicious or unverifiable tools as approved. A library entry never grants installation or execution permission; exact-source scanning and approval remain separate.
+
+**Completion rule:** For approved library additions, reconcile with current main, verify CI and merge without further user approval once checks pass; verify the entries on main. Do not bypass failed checks, and disclose any blocker. Use native auto-merge only when required checks are enforced.
 
 - These files save GitHub links and research, not upstream payloads. Parent collections appear once; the notes name selected children.
 - **Searchability:** `python3 scripts/knowledge.py search "react design system" --limit 30` indexes entries with linked GitHub repository headings (`##` or `###`) across category and research Markdown files, including saved entries absent from `reviews.json`. Search also covers the Reel library, inventory, prior decisions and historical reviews. Open the returned `details` path and verify upstream before recommending. Catalog entries without a linked section heading may not be returned. An indexed candidate is not installed or approved.
