@@ -1475,6 +1475,78 @@
         }
       },
       "note": "Application, not an agent skill. No SkillSpector certification or full executable audit. Existing research record: research/phonebox-20261126 branch, github-repos/tools/desktop-monitoring.md."
+    },
+    {
+      "name": "threejs-interaction",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-interaction",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Browser 3D camera controls and object interaction",
+      "payload_path": "skills/external/cloudai-x/threejs-interaction",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Examples target r186; verify target-version compatibility. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-01T00:18:39.883837+08:00",
+          "status": "installed-files-verified",
+          "verification": "All installed files match staged upstream package byte-for-byte. Static findings and reference gaps disclosed; reviewed installation used. No runtime benchmark claimed."
+        }
+      }
+    },
+    {
+      "name": "threejs-lighting",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-lighting",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Three.js interior lighting and shadows",
+      "payload_path": "skills/external/cloudai-x/threejs-lighting",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Examples target r186; verify target-version compatibility. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-01T00:18:39.883837+08:00",
+          "status": "installed-files-verified",
+          "verification": "All installed files match staged upstream package byte-for-byte. Static findings and reference gaps disclosed; reviewed installation used. No runtime benchmark claimed."
+        }
+      }
+    },
+    {
+      "name": "threejs-performance",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Measure and improve browser 3D rendering performance",
+      "payload_path": "skills/external/cloudai-x/threejs-performance",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Examples target r186; verify target-version compatibility. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-01T00:18:39.883837+08:00",
+          "status": "installed-files-verified",
+          "verification": "All installed files match staged upstream package byte-for-byte. Static findings and reference gaps disclosed; reviewed installation used. No runtime benchmark claimed."
+        }
+      }
     }
   ]
 }
