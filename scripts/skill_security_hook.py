@@ -33,6 +33,19 @@ CLONE = re.compile(
     r'(https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:[.]git)?/?)'
     r'(?:\s+([A-Za-z0-9_.\\/-]+))?\s*$', re.I)
 
+
+def _bounded_file_read(command):
+    """Recognize one literal file read, never a general shell expression.
+
+    A path may contain words such as 'install' without being an executable.
+    Keep this intentionally narrow: no expansion, wildcard, redirection,
+    pipeline, command separator, call operator, or extra arguments.
+    """
+    path = r'(?:[A-Za-z0-9_./:-]+|\'[A-Za-z0-9_./: -]+\'|"[A-Za-z0-9_./: -]+")'
+    return bool(re.fullmatch(
+        r'(?:Get-Content(?: +-LiteralPath)?|cat|type) +' + path +
+        r'(?: +-TotalCount +[0-9]+)?', command.strip(), re.I))
+
 def _clone_command(url, destination, cwd=None):
     script = str(Path(__file__).resolve().with_name('secure_operations.py'))
     parts = [sys.executable, script, 'clone', '--url', url]
@@ -122,7 +135,8 @@ def decide(payload):
         # The MCP server is an installation entrypoint, not a shell command.
         # Host-native permission checks happen only on an MCP tool call.
         # MCP registration itself remains allowed.
-        inspection = bool(re.fullmatch(
+        bounded_read = _bounded_file_read(normalized)
+        inspection = bounded_read or bool(re.fullmatch(
             r'(?:Get-Content|cat|type)\s+[A-Za-z0-9_./-]+(?:\s+-TotalCount\s+\d+)?'
             r'|git\s+show\s+[A-Za-z0-9_:./-]+'
             r'|python\s+-m\s+unittest\s+discover\s+-s\s+tests'
@@ -137,7 +151,7 @@ def decide(payload):
             return ('Direct skill/plugin manager install or update blocked; use '
                     'secure_operations.py install --source <staged-dir> --name <skill-name> '
                     '(add --update for an existing controlled skill)'), None
-        if ACTIVE.search(normalized) and MUTATE.search(normalized):
+        if ACTIVE.search(normalized) and MUTATE.search(normalized) and not bounded_read:
             return 'Direct activation in agent skill/plugin directories is blocked', None
         if tool in ('Bash', 'PowerShell') and re.search(r'\bgit\s+clone\b', normalized, re.I):
             match = CLONE.fullmatch(command.strip())

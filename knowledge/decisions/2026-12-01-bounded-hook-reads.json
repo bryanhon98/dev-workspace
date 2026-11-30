@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-bounded-hook-reads",
+  "recorded_at": "2026-12-01",
+  "task": "Prepare and independently review a narrow security-hook false-positive correction.",
+  "observed_problem": "A single Get-Content read of the official Sites install-dependencies.mjs helper was rejected as direct activation. The same helper execution remains blocked and is not approved by this change.",
+  "root_cause": "ACTIVE and MUTATE search the whole command, so install within a filename is treated as a mutation when a plugin path is also present.",
+  "scope": "Shared bounded source inspection only, applicable to plugin and skill inspection across projects.",
+  "change": "Recognize a complete single literal Get-Content/cat/type read with restricted path characters and optional LiteralPath/TotalCount. Exempt only that read from the activation predicate and permit literal native-MCP source inspection. No execution allowance.",
+  "alternatives_rejected": ["Removing install from mutation detection", "Unrestricted Get-Content exemption", "Executing an uninspected helper", "Using another installer to bypass the denial"],
+  "verification": {
+    "author": "hook_fix",
+    "author_tests": "5 added tests passed. Full suite: 168 tests, 3 skipped, 3 Windows symlink privilege errors, no assertion failures. Diff whitespace check passed.",
+    "independent_reviewer": "hook_review_resumed, fresh context",
+    "review_context": "Original failure, actual diff, new tests, surrounding implementation and WORKFLOW-CHANGE-REVIEW policy.",
+    "independent_tests": "23 hook tests and 13 native approval MCP tests passed.",
+    "verdict": "No blocking objections to candidate; not authorization to activate or publish.",
+    "limitations": "Syntax-bound read, not output-size bound. Classification tests do not establish shell alias/function isolation or live native prompt enforcement. Separate quoted unittest-path false positive remains outside scope. No benchmarked quality/time/token improvement."
+  },
+  "decision": "Prepared and reviewed; pending explicit user activation approval. Active hook unchanged.",
+  "rollback": "Revert the candidate commit to restore prior classification; no configuration migration.",
+  "feedback": ["User explicitly approved preparing and independently reviewing this narrow fix."],
+  "revisit_when": ["User approves activation", "After helper source inspection, assess execution separately"],
+  "supersedes": []
+}
