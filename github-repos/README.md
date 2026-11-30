@@ -16,6 +16,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill) |
 | [Context and image MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft |
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill) |
+| [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent |
@@ -24,6 +25,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
 
 ## Later user-saved library additions
+
+**30 November 2026 — RTK:** [Rust Token Killer](tools/token-efficiency.md) saved as optional infrastructure research; security-hook compatibility and measured savings required before integration.
 
 **29 November 2026 — remove-your-data:** [Optional privacy research candidate](skills/privacy.md); US-focused, Malaysian coverage unverified. No installation or data removal authorized.
 
