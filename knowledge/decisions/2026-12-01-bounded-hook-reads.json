@@ -16,7 +16,7 @@
     "verdict": "No blocking objections to candidate; not authorization to activate or publish.",
     "limitations": "Syntax-bound read, not output-size bound. Classification tests do not establish shell alias/function isolation or live native prompt enforcement. Separate quoted unittest-path false positive remains outside scope. No benchmarked quality/time/token improvement."
   },
-  "decision": "Prepared and reviewed; pending explicit user activation approval. Active hook unchanged.",
+  "decision": "User explicitly approved activation. Applied reviewed patch to main; 10 targeted read/patch tests passed and the previously denied real Get-Content helper read succeeded. Execution remains blocked and is outside this approval.",
   "rollback": "Revert the candidate commit to restore prior classification; no configuration migration.",
   "feedback": ["User explicitly approved preparing and independently reviewing this narrow fix."],
   "revisit_when": ["User approves activation", "After helper source inspection, assess execution separately"],
