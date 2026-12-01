@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-01-sites-helper-execution",
+  "recorded_at": "2026-12-01",
+  "task": "Review the Sites dependency helper filename false positive without bypassing active guards.",
+  "root_cause": "Whole-command mutation matching treats install in a trusted helper filename as a direct active-directory installation.",
+  "scope": "Exact no-argument curated Sites 1.1.7 helper, six pinned module hashes, canonical nonlinked local Site project, restricted environment and command syntax. Not a project/dependency sandbox.",
+  "evidence": ["docs/SITES-DEPENDENCY-HELPER-REVIEW.md", "tests/test_sites_dependency_hook.py"],
+  "review": {
+    "reviewer": "hook_review_resumed",
+    "initial_objection": "Bash raw backslash parsing could execute a different path than the normalized verified file.",
+    "resolution": "Reject raw backslashes for Bash before considering the exception; regression added and original probe repeated by reviewer.",
+    "final_verdict": "Approved candidate, no remaining blocking objections. No authorization to activate.",
+    "tests": "10 targeted tests pass after correction. Full suite before correction: 177 tests, 3 skipped, 3 Windows symlink-privilege errors, no assertion failures."
+  },
+  "decision": "Prepared and independently reviewed; pending explicit user activation approval. No installer executed; live hook retains execution block.",
+  "costs_and_limits": "A small pinned helper allowlist requires re-review after plugin updates. File hashes do not certify project scripts, downloaded packages, PATH or child-process safety. No new credentials or services; project installation permissions remain separate.",
+  "rollback": "Revert only this candidate's hook changes; keep earlier approved literal-read fix.",
+  "supersedes": []
+}
