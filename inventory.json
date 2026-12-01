@@ -295,7 +295,7 @@
       "github_url": "https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling",
       "version": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "scope": "user",
-      "audit_status": "packaged-requires-fresh-scan",
+      "audit_status": "installed-with-reviewed-concerns",
       "restorable": true,
       "restore_method": "explicit-advisor-bundle",
       "bundle": "skills/external/matt-pocock/grilling",
@@ -303,7 +303,7 @@
       "required_tools": [
         "skillspector"
       ],
-      "setup_requirements": "Use --setup-workspace: configure SkillSpector and hooks before scanning/installing the complete Advisor baseline; only SAFE/LOW complete scans activate skills. CAUTION/MEDIUM and higher findings block; file hashes are verified. Fresh host discovery required on each device. New upstream bytes or changed findings require staging and triage before activation.",
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
         "SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
@@ -311,12 +311,13 @@
       },
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-11-04T02:30:05.025+08:00",
-          "status": "installed-files-scanned-and-discovered",
+          "timestamp": "2026-12-01T12:54:23.399751+08:00",
+          "status": "installed-files-and-core-receipt-verified",
           "version": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
           "live_workflow_execution_verified": false
         }
-      }
+      },
+      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
     },
     {
       "name": "improve-codebase-architecture",
@@ -343,7 +344,7 @@
       "github_url": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
       "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
       "scope": "user",
-      "audit_status": "packaged-requires-fresh-scan",
+      "audit_status": "installed-with-reviewed-concerns",
       "restorable": true,
       "restore_method": "explicit-advisor-bundle",
       "bundle": "skills/external/find-skills",
@@ -353,7 +354,7 @@
         "Node.js/npm for optional CLI search",
         "web access to skills.sh"
       ],
-      "setup_requirements": "Use --setup-workspace: configure SkillSpector and hooks before scanning/installing the complete Advisor baseline; only SAFE/LOW complete scans activate skills. CAUTION/MEDIUM and higher findings block; file hashes are verified. Fresh host discovery required on each device. New upstream bytes or changed findings require staging and triage before activation.",
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "LICENSE": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
         "SKILL.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
@@ -361,12 +362,13 @@
       "previous_source": "https://github.com/vercel-labs/skills/tree/13e4063a1cf913f5606d57d42ab83a86f5001e04/skills/find-skills",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-11-04T02:30:05.025+08:00",
-          "status": "installed-files-scanned-and-discovered",
+          "timestamp": "2026-12-01T12:54:23.399751+08:00",
+          "status": "installed-files-and-core-receipt-verified",
           "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
           "live_workflow_execution_verified": false
         }
-      }
+      },
+      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
     },
     {
       "name": "archviz",
@@ -906,7 +908,7 @@
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/tool-advisor",
       "version": "1.0.0",
       "scope": "user",
-      "audit_status": "reviewed-installed-windows",
+      "audit_status": "installed-with-reviewed-concerns",
       "restorable": true,
       "restore_method": "explicit-advisor-bundle",
       "bundle": "skills/custom/tool-advisor",
@@ -919,24 +921,24 @@
         "accessible research checkout and web/GitHub discovery",
         "host worker tools for optional parallel execution"
       ],
-      "setup_requirements": "Use the managed core bundle and fresh SkillSpector scan. LOW/SAFE without higher findings can activate; MEDIUM requires a real human native or terminal decision. HIGH/CRITICAL, failed, incomplete or changed payloads block activation. Restart session after updates.",
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
-        "SKILL.md": "7927d443faf46559f589c9a7f782a26d3b26a4bdc7e510fbeb1b0945bd366f8e",
+        "SKILL.md": "9c512390f443b8fb725971da41758ef0deeb7aea7e555377e2651c28bf9f4d1d",
         "agents/openai.yaml": "06b3c88c0468e8fd2b8d422beac942b271eb164bb62ae123407eb7209788b38c",
-        "references/discovery.md": "77cccf5c6ef27fbfacf768d06c7daa3b543062fc876bff1b91aa18a45c7bc687",
-        "references/execution.md": "ed3c55fa83d0ec97d95ed7bb96d26cf097ed2962765c64b360baf7002e6904be",
+        "references/discovery.md": "666b2ef137273bcaf8ede1fc7448778e84d02902e6ac0cf7bb2286e342f45fb5",
+        "references/execution.md": "137ba4b469bc06ed61561f4d9f00925822d875dcd8f2c4b8d4337ff252a17f09",
         "references/ledger.md": "eb37ca5efa9125e2801a60205f687d25031101afea21c0d596ce86c8efab8f7d",
         "scripts/ledger.py": "a0f017f4d0be64d949cc175e956725f0c891735144cff0d8b2fb8fbbd8cc62e9"
       },
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-11-04T02:30:05.025+08:00",
-          "status": "installed-files-scanned-and-discovered",
+          "timestamp": "2026-12-01T12:54:23.399751+08:00",
+          "status": "installed-files-and-core-receipt-verified",
           "version": "1.0.0",
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-11-12: revised discovery checkpoint installed through the managed core bundle after fresh review. Source and installed entrypoint hashes matched then; check-advisor reported ready=true. Four fresh-context scenarios evaluated; new-session live invocation not observed. 2026-11-16: PR #14 reconciled with scan-first review rules in source only; the combined payload is not a verified installation. Historical hashes/device observations do not attest to the new source. Fresh complete scanning and existing approval rules remain required before activation."
+      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
     },
     {
       "name": "brainstorming",
