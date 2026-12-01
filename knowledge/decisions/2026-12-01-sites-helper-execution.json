@@ -12,7 +12,7 @@
     "final_verdict": "Approved candidate, no remaining blocking objections. No authorization to activate.",
     "tests": "10 targeted tests pass after correction. Full suite before correction: 177 tests, 3 skipped, 3 Windows symlink-privilege errors, no assertion failures."
   },
-  "decision": "Prepared and independently reviewed; pending explicit user activation approval. No installer executed; live hook retains execution block.",
+  "decision": "User explicitly approved activation and project dependency installation. Applied reviewed candidate to main. Ten targeted tests pass. Live forward-slash helper command passes the guard; backslash command remains blocked because this Codex host labels the shell tool Bash. Helper reached the project installer. Recovered Linux-only project installer needed a Windows-compatible project change; no further hook exception was added.",
   "costs_and_limits": "A small pinned helper allowlist requires re-review after plugin updates. File hashes do not certify project scripts, downloaded packages, PATH or child-process safety. No new credentials or services; project installation permissions remain separate.",
   "rollback": "Revert only this candidate's hook changes; keep earlier approved literal-read fix.",
   "supersedes": []

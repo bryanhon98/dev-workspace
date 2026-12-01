@@ -1,6 +1,8 @@
 # Proposed Sites dependency-helper exception
 
-Status: candidate only; independent review and explicit activation approval required.
+Status: independently reviewed and explicitly approved for activation on 2026-12-01.
+The live forward-slash helper invocation passed the guard. Use forward slashes
+on Codex hosts that label shell calls Bash, including this Windows host.
 
 ## Observed fault and scope
 
