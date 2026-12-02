@@ -26,6 +26,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 
 ## Later user-saved library additions
 
+**2 December 2026 — pstack:** [in-your-own-words](skills/user-saved-capabilities.md#pstack--in-your-own-words) saved as an optional explicit requirement-confirmation skill. Individual skill only; no installation or Tool Advisor change.
+
 **30 November 2026 — RTK:** [Rust Token Killer](tools/token-efficiency.md) saved as optional infrastructure research; security-hook compatibility and measured savings required before integration.
 
 **29 November 2026 — remove-your-data:** [Optional privacy research candidate](skills/privacy.md); US-focused, Malaysian coverage unverified. No installation or data removal authorized.
