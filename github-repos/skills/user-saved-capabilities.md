@@ -35,3 +35,15 @@ Interactive 3D mechanical simulators, cutaways, exploded views and recorded expl
 Specialist for interactive machine simulations, cutaways and recorded explainers. Bundled Three.js runtime/build/capture/sound; Node20+, Playwright Chromium, optional ffmpeg/Python. Not a turnkey cloth/book-scroll specialist. Fixed1600x900 overlay and prescribed pale studio style may need explicit adaptation for responsive product sites.
 
 Last checked revision: `a91262ac1109051e014662d42ecb0b7bc1f113b1`. [README](https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/README.md) · [Skill instructions](https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/SKILL.md)
+
+## [pstack — in-your-own-words](https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/in-your-own-words)
+
+**Status (2026-12-02):** User-saved optional skill for explicit understanding confirmation; not installed or selected as a mandatory core skill. Canonical upstream: Cursor's official plugins repository, pstack by Lauren Tan (manifest version 0.15.50). Reviewed pinned revision `398a4386fc824cb5e5aa538b156fccc93c73857a`, complete seven-line SKILL.md, plugin manifest and pstack MIT license. Repository active; no skill-specific runtime test or outcome benchmark verified. Last skill-file change observed 2026-10-13 at `dbf49813a39c1a5389c5e28cb8e4c1c2379e2454`.
+
+**Purpose:** Restate what the agent understands about the user's goals and problem. This is a prompt-only skill, not an interview, executable, memory system or token compressor. Original frontmatter sets `disable-model-invocation: true` for explicit invocation in Cursor; equivalent behavior in Codex/Claude Code requires host-specific verification. No dependencies, network calls, scripts or paid API specified by the individual skill; ordinary model usage still applies. MIT license verified within pstack directory.
+
+**Fit:** Complements Grilling's requirement discovery but overlaps the existing Tool Advisor requirement-understanding confirmation. Consider explicitly invoking the original skill on a consequential task when useful; do not add another mandatory stage or truncate detailed requirements merely to restate the goal. Keep authoritative evidence and approved requirements intact.
+
+**Scope/security:** Save only this individual skill, not the entire pstack collection, its agents, hooks or standalone ports. No installer execution, runtime changes or installation approval. Any future activation must use the existing staged security scan and approval flow. No evidence that the skill improves token usage or task success on this setup.
+
+[Original skill](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/in-your-own-words/SKILL.md) · [Plugin manifest](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/.cursor-plugin/plugin.json) · [License](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE).
