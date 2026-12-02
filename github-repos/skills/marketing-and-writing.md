@@ -16,6 +16,8 @@ Native Codex packaging exists. Start with a small subset of the 50 skills. Optio
 
 ## [Humanizer](https://github.com/blader/humanizer)
 
+Observed 2026-12-02: official HEAD `a32f24407364c74c812b43c15926d638bee1e072` (commit dated 2026-11-19), still version 4.0.0 with unreleased editing improvements. Personal customization `bryan.1` uses final-only output, audience-aware technical clarity and existing-form constraints. Useful for assessments, replies and prose edits; overlaps general plain-language instructions. Prose use needs no credentials or external service; optional validation uses Python. Installation was verified separately; future-host behavior and detector performance are unverified. [Custom source](https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer).
+
 Use explicitly to edit an important draft for repetitive phrasing and unnatural patterns, preferably with a voice sample.
 
 Optional editing tool, never global communication rules. Its source preserves claims, which does not fact-check an inaccurate draft. External evaluation found modest style gains and extra usage, not a guarantee of authorship detection or better writing in every case.
