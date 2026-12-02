@@ -1,5 +1,10 @@
 # Changelog
 
+## Personal customization bryan.2
+
+- Corrected inferred preferences: restored upstream output modes, removed automatic term explanations and duplicate sentence-opening guidance.
+- Limited personal wording guidance to English prose. Teaching explanations belong separately in chat only on request.
+
 ## Personal customization bryan.1
 
 - Based on upstream commit `a32f24407364c74c812b43c15926d638bee1e072` (4.0.0 plus unreleased changes).

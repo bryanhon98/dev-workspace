@@ -69,9 +69,9 @@ This installs Humanizer for every agent the Skills CLI supports, including Gemin
 
 ## Personal customization
 
-This copy uses upstream 4.0.0 at `a32f24407364c74c812b43c15926d638bee1e072`, with local revision `bryan.1`. It is not an upstream release. The upstream MIT license is retained.
+This copy uses upstream 4.0.0 at `a32f24407364c74c812b43c15926d638bee1e072`, with local revision `bryan.2`. It is not an upstream release. The MIT license is retained.
 
-The customization keeps technical terms and meaningful caveats, explains decisions in connected sentences, and adjusts detail to the reader. It avoids both unnecessary teaching and compressed checklists. Existing form fields, questions and page limits remain the output boundary. Drafts and editing commentary are hidden unless requested. ASD-STE100-inspired clarity is a style preference, not certified compliance.
+The customization uses clearer English while keeping technical terms and meaning. It does not add teaching explanations to documents, code or comments; requested explanations stay in chat. The original output modes and pattern rules are unchanged. Requested form and page constraints remain in place.
 
 ## Usage
 
@@ -122,7 +122,7 @@ A language model writes whatever is most likely to come next, so by default it m
 
 Humanizer marks every tell it finds, strongest first. It drafts a rewrite, merging, splitting, or reordering sentences and paragraphs as needed, then checks the draft against the patterns and the original claims before writing the final version. Where the text is generic, it adds a specific detail it knows to be true, and it keeps every claim the original made.
 
-In this personal customization, pasted text returns only the final rewrite unless a comparison or explanation is requested. Point it at a file and it edits only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks; technical and reference prose stays neutral and plain. Informal human text, such as chat messages, rants, and angry reviews, is left alone unless two unrelated tells appear together, and Humanizer keeps the writer's anger at full strength.
+When you paste text, Humanizer shows its work: the first rewrite, a short list of tells that survived it, and the final version. Point it at a file and it edits only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks; technical and reference prose stays neutral and plain. Informal human text, such as chat messages, rants, and angry reviews, is left alone unless two unrelated tells appear together, and Humanizer keeps the writer's anger at full strength.
 
 ## The 26 patterns
 

@@ -8,7 +8,7 @@ description: |
 license: MIT
 metadata:
   version: "4.0.0"
-  customization: "bryan.1"
+  customization: "bryan.2"
   upstream_revision: "a32f24407364c74c812b43c15926d638bee1e072"
 ---
 
@@ -48,13 +48,13 @@ Without a sample, match the kind of text. Blog posts, essays, and personal writi
 
 Informal text (chat messages, comments, rants, angry reviews) is often human already. Lowercase, abbreviations like "lmk", fragments, and emphatic stops ("Worst. Service. Ever.") are its register, so leave them. A lone tell is not enough here, except §22 chatbot residue; two unrelated tells make the whole text a rewrite target. Keep the writer's anger at full strength: "disgusting" stays "disgusting" and "tried restarting it" stays "tried restarting it". With no tell, return the text unchanged.
 
-### Reader and detail (personal customization)
+### English wording (personal customization)
 
-Keep precise technical terms and meaningful caveats. Explain who does what and why in connected sentences; avoid both unnecessary teaching and compressed checklists. Respect the requested questions, textboxes, length and page limits. For technical answers, constrained forms, or requests for simpler wording, read [reader and detail guidance](references/reader-and-detail.md). It covers audience, ASD-STE100-inspired clarity, and preserving meaning when shortening. Do not invent experience or promise AI-detector results.
+Use natural, clear English while retaining important technical terms and the original meaning. This preference concerns prose, not code changes. For simpler wording or constrained documents, read [personal wording preferences](references/reader-and-detail.md). The original output modes and pattern rules remain unchanged.
 
 ### What to return
 
-**Pasted text (default).** Return only the final rewrite. Keep the drafting and pattern checks internal. Show a comparison or explain edits only when asked.
+**Pasted text (default).** Return the first rewrite, a short list of tells that survived it, and the final rewrite.
 
 **File mode.** When the user names a file, read the whole current file from disk first, even if you wrote it in this session. Read long files in chunks until every section has been covered. Run the full process, write only the final text to the file, and change prose only: keep code blocks, inline code, commands, paths, YAML metadata, data, and link targets unchanged. Then report how many sections you reviewed and name any you could not cover.
 
