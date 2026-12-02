@@ -1426,7 +1426,7 @@
       "kind": "skill",
       "source": "https://github.com/blader/humanizer",
       "github_url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
-      "version": "4.0.0+bryan.2",
+      "version": "4.0.0+bryan.3",
       "revision": "a32f24407364c74c812b43c15926d638bee1e072",
       "scope": "user",
       "purpose": "Edit English prose naturally, retaining technical terms, meaning and the requested format; preserve upstream output modes.",
@@ -1437,7 +1437,7 @@
       "restore_method": "fresh-scan-reviewed-install",
       "required_tools": [],
       "setup_requirements": "No credentials or external service required for prose editing. Optional package validator uses Python 3; built-in skill-creator validation requires PyYAML. Restart/start a new host session to discover updated instructions.",
-      "note": "Customized from upstream 4.0.0 plus unreleased changes at the recorded revision. All 16 installed files match the staged payload after reviewed MCP installation. Structural and coordinator behavior checks passed; independent behavior benchmark and new-session discovery unverified. Native prompt display is not independently attested by the tool result.",
+      "note": "Customized from upstream 4.0.0 plus unreleased changes at the recorded revision. All 15 installed files match the staged payload after reviewed MCP installation. Customization contains only two prose preferences; document layout constraints are task-specific. Structural and coordinator behavior checks passed; independent behavior benchmark and new-session discovery unverified. Native prompt display is not independently attested by the tool result.",
       "custom_source_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer",
       "upstream_backup_path": "skills/external/humanizer"
     },

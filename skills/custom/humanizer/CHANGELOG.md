@@ -1,5 +1,9 @@
 # Changelog
 
+## Personal customization bryan.3
+
+- Reduced customization to two prose preferences in SKILL.md. Removed the separate reference and permanent document-layout rules.
+
 ## Personal customization bryan.2
 
 - Corrected inferred preferences: restored upstream output modes, removed automatic term explanations and duplicate sentence-opening guidance.

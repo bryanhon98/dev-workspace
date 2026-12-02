@@ -16,6 +16,8 @@ Native Codex packaging exists. Start with a small subset of the 50 skills. Optio
 
 ## [Humanizer](https://github.com/blader/humanizer)
 
+Current customization, 2026-12-03: `bryan.3` keeps only two inline prose preferences: ASD-STE100-inspired clarity while retaining technical terms/details, and teaching explanations separately in chat only when asked. Removed permanent document-layout rules and the separate preference reference. Upstream revision remains unchanged. This supersedes the broader customization described below.
+
 Observed 2026-12-02: official HEAD `a32f24407364c74c812b43c15926d638bee1e072` (commit dated 2026-11-19), still version 4.0.0 with unreleased editing improvements. Correction observed 2026-12-03: personal customization `bryan.2` restores upstream output modes, retains technical terms in English prose, and permits separate teaching explanations only when requested. Existing-form constraints remain. The earlier final-only preference was an assistant inference, not a user requirement. Useful for assessments, replies and prose edits; overlaps general plain-language instructions. Prose use needs no credentials or external service; optional validation uses Python. Installation was verified separately; future-host behavior and detector performance are unverified. [Custom source](https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer).
 
 Use explicitly to edit an important draft for repetitive phrasing and unnatural patterns, preferably with a voice sample.

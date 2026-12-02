@@ -8,7 +8,7 @@ description: |
 license: MIT
 metadata:
   version: "4.0.0"
-  customization: "bryan.2"
+  customization: "bryan.3"
   upstream_revision: "a32f24407364c74c812b43c15926d638bee1e072"
 ---
 
@@ -48,9 +48,10 @@ Without a sample, match the kind of text. Blog posts, essays, and personal writi
 
 Informal text (chat messages, comments, rants, angry reviews) is often human already. Lowercase, abbreviations like "lmk", fragments, and emphatic stops ("Worst. Service. Ever.") are its register, so leave them. A lone tell is not enough here, except §22 chatbot residue; two unrelated tells make the whole text a rewrite target. Keep the writer's anger at full strength: "disgusting" stays "disgusting" and "tried restarting it" stays "tried restarting it". With no tell, return the text unchanged.
 
-### English wording (personal customization)
+### Personal wording preferences
 
-Use natural, clear English while retaining important technical terms and the original meaning. This preference concerns prose, not code changes. For simpler wording or constrained documents, read [personal wording preferences](references/reader-and-detail.md). The original output modes and pattern rules remain unchanged.
+- Use ASD-STE100-inspired clarity in English prose while retaining important technical terms and details.
+- Add teaching explanations separately in chat only when the user asks.
 
 ### What to return
 

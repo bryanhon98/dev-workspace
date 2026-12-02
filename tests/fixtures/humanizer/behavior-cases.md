@@ -1,4 +1,4 @@
-# Humanizer bryan.2 behavior checks
+# Humanizer bryan.3 behavior checks
 
 These are coordinator self-tests of the staged instructions, not an independent agent benchmark or a guarantee about future model output. Inputs are synthetic. The original pasted-text output mode is restored: first rewrite, short list of remaining tells, final rewrite. Applied outputs below are final-rewrite excerpts, not complete mode transcripts.
 
@@ -66,11 +66,11 @@ Self-review: Humanizer's description does not authorize or provide a migration w
 
 ## Validation limitations
 
-The built-in skill-creator validator passed after installing PyYAML into a temporary validation-only directory. Static package checks confirmed 26 patterns, version/manifest consistency, the linked local reference and unchanged license. No staged upstream code was executed. Upstream npx/Claude CLI checks were not run: they can fetch or execute external tools and are not needed to inspect this prose customization. The security review covers the complete 16-file customized payload separately.
+The built-in skill-creator validator passed after installing PyYAML into a temporary validation-only directory. Static package checks confirmed 26 patterns, version/manifest consistency, the two inline preferences and unchanged license. No staged upstream code was executed. Upstream npx/Claude CLI checks were not run: they can fetch or execute external tools and are not needed to inspect this prose customization. The security review covers the complete 15-file customized payload separately.
 
 ## Preference correction checks (2026-12-03)
 
-Static comparison confirms the output-mode and pattern sections match pinned upstream exactly. The custom reference no longer adds sentence-opening guidance.
+Static comparison confirms the output-mode and pattern sections match pinned upstream exactly. No custom sentence-opening guidance is added.
 
 Synthetic document input: "We utilize optimistic locking to prevent lost updates."
 Final-rewrite excerpt: "We use optimistic locking to prevent lost updates."
@@ -81,3 +81,9 @@ Illustrative response: "Each record has a version. An update succeeds only if th
 Coordinator check: explanation is provided because explicitly requested in chat; it is not inserted into a document or code comment. Pass.
 
 These are coordinator instruction checks and illustrative self-tests, not a fresh-session model benchmark.
+
+## Two-preference simplification (2026-12-03)
+
+User approved retaining only ASD-STE100-inspired clarity with important technical terms/details, and separate teaching explanations in chat only on request. These are inline in SKILL.md. The separate reference and permanent document-layout rules are removed. Earlier constrained-form examples remain task-specific requests, not global skill constraints.
+
+Coordinator check: the existing optimistic-locking document example keeps its technical term without adding a lesson. The explicit chat explanation remains permitted. An unconstrained document request has no custom fixed-page restriction. Original output-mode and pattern sections match upstream exactly. Built-in skill-creator validation passed. These checks are not an independent behavior benchmark.

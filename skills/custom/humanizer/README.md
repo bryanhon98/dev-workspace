@@ -69,9 +69,9 @@ This installs Humanizer for every agent the Skills CLI supports, including Gemin
 
 ## Personal customization
 
-This copy uses upstream 4.0.0 at `a32f24407364c74c812b43c15926d638bee1e072`, with local revision `bryan.2`. It is not an upstream release. The MIT license is retained.
+This copy uses upstream 4.0.0 at `a32f24407364c74c812b43c15926d638bee1e072`, with local revision `bryan.3`. It is not an upstream release. The MIT license is retained.
 
-The customization uses clearer English while keeping technical terms and meaning. It does not add teaching explanations to documents, code or comments; requested explanations stay in chat. The original output modes and pattern rules are unchanged. Requested form and page constraints remain in place.
+The customization adds two preferences: use ASD-STE100-inspired clarity in English prose while retaining important technical terms and details; add teaching explanations separately in chat only when asked. The original output modes and pattern rules are unchanged. Document layout constraints belong to the individual task.
 
 ## Usage
 
