@@ -32,15 +32,7 @@ function engine($: any, on: any, data: object, answer: string | null, seen: { md
     seen.asked = (seen.asked ?? 0) + 1
     const q = e.questions[0]
     for (const surface of ['desktop', 'terminal'] as const) {
-      // The dialog keeps one short line; the full card is the band above the prompt.
-      const dialog = await $.ui.mount({
-        plugin: 'skill-approval-card',
-        component: 'AskUserQuestion',
-        surface,
-        props: { tool: 'AskUserQuestion', questions: e.questions },
-      } as any)
-      expect(await dialog.find({ type: 'Text', text: /card above the prompt/ })).toBeDefined()
-      await dialog.unmount()
+      // The dialog is left as Claude Code draws it; the card is the band above the prompt.
       const band = await $.ui.mount({
         plugin: 'skill-approval-card',
         component: 'AbovePrompt',

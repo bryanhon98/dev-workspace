@@ -243,24 +243,6 @@ export const register: Register = on => {
     const others = rows.filter(r => r.plugin !== 'skill-approval-card')
     return next({ ...e, props: { ...e.props, rows: [...mine, ...others] } })
   })
-
-  // The question dialog keeps one short line pointing at the card above.
-  on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
-    const card = await read($, pending)
-    const q = (e.props.questions?.[0] ?? {}) as { question?: string; header?: string }
-    if (card === null || q.header !== HEADER || q.question !== questionFor(card)) return next(e)
-    const { Box, Text } = $.ui.resolve(e)
-    return (
-      <Box flexDirection="column">
-        <Text wrap="truncate-end">
-          <Text color={ACCENT}>{'◆ '}</Text>
-          <Text bold color="black" backgroundColor={VERDICT_COLOR[card.verdict]}>{VERDICT_PILL[card.verdict]}</Text>
-          <Text dimColor>{` ${plainHeadline(card)} Details in the card above the prompt.`}</Text>
-        </Text>
-        {await next(e)}
-      </Box>
-    )
-  })
 }
 
 // The context-bar style card: rounded box, "◆ skill install" with the verdict
