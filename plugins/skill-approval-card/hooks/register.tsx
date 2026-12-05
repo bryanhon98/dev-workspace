@@ -233,6 +233,17 @@ export const register: Register = on => {
     return stackOnTop(rest, cardTree(Box, Text, card, e.surface === 'terminal'))
   })
 
+  // While an approval is open, move this card's row to the top of the band,
+  // so other mods' rows (the context/usage bar) sit below it.
+  on('ui.render', { component: 'AbovePromptList' }, async ($, e, next) => {
+    if ((await read($, pending)) === null) return next(e)
+    const rows = e.props.rows
+    const mine = rows.filter(r => r.plugin === 'skill-approval-card')
+    if (mine.length === 0) return next(e)
+    const others = rows.filter(r => r.plugin !== 'skill-approval-card')
+    return next({ ...e, props: { ...e.props, rows: [...mine, ...others] } })
+  })
+
   // The question dialog keeps one short line pointing at the card above.
   on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
     const card = await read($, pending)
