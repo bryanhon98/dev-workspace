@@ -133,25 +133,17 @@ function questionFor(card: Card): string {
   return `Install ${names}?`
 }
 
-const cellText = (s: string) => s.replace(/\|/g, '/').replace(/\s+/g, ' ')
-
-function markdownOf(card: Card): string {
-  const showClaude = card.rows.some(r => r.claude)
-  const head = ['Skill', 'Risk', 'Flagged', 'What it means'].concat(showClaude ? ["Claude's take"] : [])
-  const lines = [
-    `**${card.headline}**`,
-    '',
-    `| ${head.join(' | ')} |`,
-    `| ${head.map(() => '---').join(' | ')} |`,
-    ...card.rows.map(r => {
-      const cells = [r.skill, r.risk, r.flagged, r.meaning].concat(showClaude ? [r.claude ?? ''] : [])
-      return `| ${cells.map(cellText).join(' | ')} |`
-    }),
-    '',
-    `**${card.recommendation}**`,
-  ]
-  return lines.join('\n')
-}
+// Look borrowed from the context-bar mod: a rounded box, an accent "◆ title"
+// on the left, a colored pill on the right, then one entry per skill.
+const ACCENT = '#d97757'
+const VERDICT_COLOR: Record<Verdict, string> = { go: 'green', 'your-call': 'yellow', no: 'red' }
+const VERDICT_PILL: Record<Verdict, string> = { go: ' GO ', 'your-call': ' YOUR CALL ', no: " DON'T INSTALL " }
+const riskColor = (risk: string) =>
+  risk === 'Low' ? 'green' : risk === 'Medium' ? 'yellow' : risk === 'High' || risk === 'Critical' ? 'red' : 'gray'
+// The pill already shows the verdict, so the headline drops its leading emoji.
+const plainHeadline = (card: Card) => card.headline.replace(/^[^A-Za-z]+/, '')
+const flaggedText = (r: CardRow) => (r.flagged === 'Nothing' ? 'nothing flagged' : `${r.flagged} flagged`)
+const TERMINAL_ROWS = 6 // keep the terminal band short
 
 export const register: Register = on => {
   const reviews = new Map<string, Review>()
@@ -231,31 +223,78 @@ export const register: Register = on => {
     return { decision: 'deny', reason: 'The approval card was closed or failed, so the install was refused.' }
   })
 
-  // Draw the plain-language table above Claude's own question dialog, only
-  // for this mod's open ask.
+  // The full card is a band above the prompt, stacked on top of other mods'
+  // bands such as the context bar. It shows only while an approval is open.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    const rest = await next(e)
+    const card = await read($, pending)
+    if (card === null) return rest
+    const { Box, Text } = $.ui.resolve(e)
+    return stackOnTop(rest, cardTree(Box, Text, card, e.surface === 'terminal'))
+  })
+
+  // The question dialog keeps one short line pointing at the card above.
   on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
     const card = await read($, pending)
     const q = (e.props.questions?.[0] ?? {}) as { question?: string; header?: string }
     if (card === null || q.header !== HEADER || q.question !== questionFor(card)) return next(e)
     const { Box, Text } = $.ui.resolve(e)
-    const color = card.verdict === 'go' ? 'green' : card.verdict === 'no' ? 'red' : 'yellow'
-    if (e.surface === 'terminal') {
-      return (
-        <Box flexDirection="column">
-          <Text bold color={color} wrap="truncate-end">{card.headline}</Text>
-          {card.rows.slice(0, 8).map(r => (
-            <Text key={r.skill} wrap="truncate-end">{`${r.skill} · ${r.risk} · ${r.flagged} flagged · ${r.meaning}`}</Text>
-          ))}
-          {await next(e)}
-        </Box>
-      )
-    }
-    const { Markdown } = $.ui.resolve(e) as unknown as { Markdown: (p: { text: string }) => any }
     return (
       <Box flexDirection="column">
-        <Markdown text={markdownOf(card)} />
+        <Text wrap="truncate-end">
+          <Text color={ACCENT}>{'◆ '}</Text>
+          <Text bold color="black" backgroundColor={VERDICT_COLOR[card.verdict]}>{VERDICT_PILL[card.verdict]}</Text>
+          <Text dimColor>{` ${plainHeadline(card)} Details in the card above the prompt.`}</Text>
+        </Text>
         {await next(e)}
       </Box>
     )
   })
+}
+
+// The context-bar style card: rounded box, "◆ skill install" with the verdict
+// pill on the right, one entry per skill, then the recommendation.
+function cardTree(Box: any, Text: any, card: Card, terminal: boolean) {
+  const color = VERDICT_COLOR[card.verdict]
+  const total = card.rows.reduce((n, r) => n + (r.flagged === 'Nothing' ? 0 : Number(r.flagged) || 0), 0)
+  const shown = terminal ? card.rows.slice(0, TERMINAL_ROWS) : card.rows
+  const more = card.rows.length - shown.length
+  return (
+    <Box flexDirection="column" borderStyle="round" borderColor="inactive" paddingX={1}>
+      <Box flexDirection="row" justifyContent="space-between">
+        <Text wrap="truncate-end">
+          <Text color={ACCENT}>{'◆ '}</Text>
+          <Text bold>skill install</Text>
+        </Text>
+        <Text wrap="truncate-start">
+          <Text dimColor>{`${card.rows.length} skill${card.rows.length === 1 ? '' : 's'} · ${total} flagged `}</Text>
+          <Text bold color="black" backgroundColor={color}>{VERDICT_PILL[card.verdict]}</Text>
+        </Text>
+      </Box>
+      <Text bold color={color} wrap="wrap">{plainHeadline(card)}</Text>
+      {shown.map(r => (
+        <Box key={r.skill} flexDirection="column">
+          <Text wrap="truncate-end">
+            <Text color={riskColor(r.risk)}>{'■ '}</Text>
+            <Text bold>{r.skill}</Text>
+            <Text dimColor>{'   '}</Text>
+            <Text color={riskColor(r.risk)}>{r.risk}</Text>
+            <Text dimColor>{` · ${flaggedText(r)}`}</Text>
+          </Text>
+          <Text dimColor wrap="wrap">{`  ${r.meaning}`}</Text>
+          {r.claude && <Text dimColor italic wrap="wrap">{`  Claude's take: ${r.claude}`}</Text>}
+        </Box>
+      ))}
+      {more > 0 && <Text dimColor>{`+ ${more} more`}</Text>}
+      <Text bold wrap="wrap">{card.recommendation}</Text>
+    </Box>
+  )
+}
+
+// Band stacking that other band mods understand: one column keyed "bands",
+// each band in a Box keyed "band:<name>". This card always goes first (top).
+function stackOnTop(rest: any, mine: any) {
+  const own = { type: 'Box', props: { key: 'band:skill-approval-card', flexDirection: 'column' }, children: [mine] }
+  const others = !rest ? [] : rest.type === 'Box' && rest.props?.key === 'bands' ? rest.children ?? [] : [rest]
+  return { type: 'Box', props: { key: 'bands', flexDirection: 'column' }, children: [own, ...others] }
 }

@@ -1,6 +1,6 @@
 {
   "name": "skill-approval-card",
-  "version": "0.1.0",
-  "description": "Plain-language Allow/Deny card above the prompt for dev-workspace skill installs.",
+  "version": "0.2.0",
+  "description": "Context-bar style approval card above the prompt for dev-workspace skill installs.",
   "types": "./types/index.d.ts"
 }

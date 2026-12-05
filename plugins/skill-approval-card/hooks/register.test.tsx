@@ -32,18 +32,32 @@ function engine($: any, on: any, data: object, answer: string | null, seen: { md
     seen.asked = (seen.asked ?? 0) + 1
     const q = e.questions[0]
     for (const surface of ['desktop', 'terminal'] as const) {
-      const ui = await $.ui.mount({
+      // The dialog keeps one short line; the full card is the band above the prompt.
+      const dialog = await $.ui.mount({
         plugin: 'skill-approval-card',
         component: 'AskUserQuestion',
         surface,
         props: { tool: 'AskUserQuestion', questions: e.questions },
       } as any)
-      const node = surface === 'desktop'
-        ? await ui.find({ type: 'Markdown' })
-        : await ui.find({ type: 'Text', text: /flagged/ })
-      if (surface === 'desktop') seen.md = node?.text
-      else expect(node).toBeDefined()
-      await ui.unmount()
+      expect(await dialog.find({ type: 'Text', text: /card above the prompt/ })).toBeDefined()
+      await dialog.unmount()
+      const band = await $.ui.mount({
+        plugin: 'skill-approval-card',
+        component: 'AbovePrompt',
+        surface,
+        props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+      } as any)
+      expect(await band.find({ type: 'Text', text: /flagged/ })).toBeDefined()
+      expect(await band.find({ type: 'Text', text: /skill install/ })).toBeDefined()
+      if (surface === 'desktop') {
+        // Collect the card's lines that the tests read, as one string.
+        const parts = []
+        for (const text of [/Go: low risk|Don't install|Your call/, /no fixed version/, /^find-skills$/, /^Recommendation/]) {
+          parts.push((await band.find({ type: 'Text', text }))?.text ?? '')
+        }
+        seen.md = parts.join(' / ')
+      }
+      await band.unmount()
     }
     if (answer === null) return { deny: 'dismissed' }
     return { result: { questions: e.questions, answers: { [q.question]: answer } } }
@@ -58,7 +72,7 @@ test('Allow all in the dialog allows the matching install once', async ($, on) =
   expect(first.decision).toBe('allow')
   expect(seen.md).toContain('Go: low risk. 13 things flagged')
   expect(seen.md).toContain('no fixed version')
-  expect(seen.md).toContain('| find-skills |')
+  expect(seen.md).toContain('find-skills')
   expect(seen.md).toContain('Recommendation: install')
   // The same review cannot be reused for a second install.
   const again = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r1', summary: 'summary-r1' } })
@@ -113,6 +127,17 @@ test("another question dialog is left alone", async ($, on) => {
     surface: 'desktop',
     props: { tool: 'AskUserQuestion', questions: [{ question: 'Pick one?', header: 'Install', options: [], multiSelect: false }] },
   } as any)
-  expect(await ui.find({ type: 'Markdown' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /skill install/ })).toBeUndefined()
   await ui.unmount()
+})
+
+test('the band is empty when no approval is open', async ($, on) => {
+  const band = await $.ui.mount({
+    plugin: 'skill-approval-card',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: false },
+  } as any)
+  expect(await band.find({ type: 'Text', text: /skill install/ })).toBeUndefined()
+  await band.unmount()
 })
