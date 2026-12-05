@@ -1648,9 +1648,9 @@
       "status": "installed",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-06T02:29:18.827430+08:00",
-          "status": "installed-enabled",
-          "verification": "Bryan added the dev-workspace marketplace and installed the plugin himself at user scope; the host plugin list shows it enabled. Card not yet seen live in a new session."
+          "timestamp": "2026-12-06T03:18:16.743345+08:00",
+          "status": "installed-live-verified",
+          "verification": "Updated to 0.2.2 by Bryan; live test showed the card as a band above the usage bar, no extra dialog line, and Deny blocked the install."
         }
       }
     },
