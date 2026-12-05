@@ -121,6 +121,7 @@ PLAIN = {
     'LP3': "Can change files but doesn't declare it up front",
     'EA2': 'Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
     'RP1': 'Mentions a download command with no fixed version',
+    'AS1': 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
     'SCAN_REVIEW': "One part couldn't be fully checked (often a link outside the skill)",
 }
 RISK_WORD = {'LOW': 'Low', 'MEDIUM': 'Medium', 'HIGH': 'High', 'CRITICAL': 'Critical'}
@@ -143,6 +144,14 @@ def _verdict(component):
             risk.get('coverage_percent', 100) == 100 and not fatal_gap):
         return 'go'
     return 'your-call'
+
+
+def _point(group):
+    """One finding as the card shows it: risk level, plain meaning, how often."""
+    severity = RISK_WORD.get(str(group.get('severity', '')).upper())
+    text = PLAIN.get(group['id']) or group.get('reason') or group['id']
+    count = int(group.get('count', 1))
+    return ((severity + ' · ') if severity else '') + text + (' (' + str(count) + ' places)' if count > 1 else '')
 
 
 def _review_text(kind, host, components):
@@ -170,17 +179,19 @@ def _review_text(kind, host, components):
             count = len(component['evidence']['issues'])
         flagged += count
         highest = str(risk.get('max_issue_severity') or risk.get('severity') or 'LOW').upper()
-        meanings = ([PLAIN.get(g['id']) or g.get('reason') or g['id'] for g in groups]
+        meanings = ([_point(g) for g in groups]
                     if groups else (['Minor notes only'] if count else ['No findings']))
         rows.append((name, RISK_WORD.get(highest, highest.title()),
                      str(count) if count else 'Nothing', meanings))
         if rank != 'go':
             notes.append('Scanner result for ' + name + ': ' + str(risk.get('severity', 'UNKNOWN')) +
                          ' / ' + str(risk.get('recommendation', 'UNKNOWN')))
+        gaps = {}
         for gap in risk.get('coverage_gaps', []):
             where = ': ' + str(gap['path']) if gap.get('path') else ''
-            notes.append('Not fully checked in ' + name + where +
-                         ' (' + str(gap.get('reason_code', 'unknown')) + ')')
+            key = 'Not fully checked in ' + name + where + ' (' + str(gap.get('reason_code', 'unknown')) + ')'
+            gaps[key] = gaps.get(key, 0) + 1
+        notes.extend(key + (' (' + str(n) + ' places)' if n > 1 else '') for key, n in gaps.items())
         if risk.get('is_complete') is False or risk.get('coverage_percent', 100) != 100:
             notes.append('Scan of ' + name + ' covered ' + str(risk.get('coverage_percent')) + '%')
     if verdict == 'go':
@@ -195,16 +206,15 @@ def _review_text(kind, host, components):
         headline = '⚠️ Your call: something here needs a look before you decide.'
         advice = 'Recommendation: read the flagged items first, and install only if you trust the source.'
 
-    width = max([len('Skill')] + [len(r[0]) for r in rows]) + 2
-    lines = ['Install ' + ', '.join(names) + '? (' + host + ', ' + kind + ')', headline, '',
-             'Skill'.ljust(width) + 'Risk'.ljust(9) + 'Flagged'.ljust(9) + 'What it means']
+    # Same layout as the Claude card: one block per skill, one point per finding.
+    lines = ['Install ' + ', '.join(names) + '? (' + host + ', ' + kind + ')', headline]
     for name, risk_word, count, meanings in rows:
-        lines.append(name.ljust(width) + risk_word.ljust(9) + count.ljust(9) + meanings[0])
-        for meaning in meanings[1:]:
-            lines.append(' ' * (width + 18) + meaning)
+        flagged_text = {'Nothing': 'nothing flagged', '-': 'not checked'}.get(count, count + ' flagged')
+        lines += ['', '■ ' + name + '   ' + risk_word + ' · ' + flagged_text]
+        lines += ['  • ' + meaning for meaning in meanings]
     if notes:
         lines.append('')
-        lines.extend(notes)
+        lines.extend('• ' + note for note in notes)
     features = [(c['name'], c['features']) for c in components if c.get('features')]
     if features:
         lines.append('')

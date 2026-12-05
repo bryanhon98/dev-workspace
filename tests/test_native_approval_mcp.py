@@ -67,8 +67,7 @@ class NativeApprovalMcpTests(unittest.TestCase):
             text = preview['summary']
             self.assertIn('Install example?', text)
             self.assertIn('Mentions a download command with no fixed version', text)
-            row = next(line for line in text.splitlines() if line.startswith('example '))
-            self.assertIn(' 12 ', row)
+            self.assertRegex(text, r'(?m)^■ example   \w+ · 12 flagged$')
             self.assertIn('Recommendation:', text)
             self.assertIn('does not certify safety', text)
             call = self.args(review_id=preview['review_id'], summary=preview['summary'])
@@ -90,21 +89,26 @@ class NativeApprovalMcpTests(unittest.TestCase):
         return item
 
     def test_plain_review_matches_the_claude_card(self):
+        gap = {'path': 'SKILL.md', 'reason_code': 'reference_missing', 'fatal': False}
         low = {'severity': 'LOW', 'recommendation': 'SAFE', 'max_issue_severity': 'MEDIUM',
-               'coverage_percent': 100, 'is_complete': True,
-               'coverage_gaps': [{'path': 'SKILL.md', 'reason_code': 'reference_missing', 'fatal': False}]}
+               'coverage_percent': 100, 'is_complete': True, 'coverage_gaps': [gap, gap, gap]}
         text = self.mcp._review_text('core', 'codex', [
             self.component('tool-advisor', low, [
-                {'id': 'LP3', 'count': 1, 'reason': 'x'},
-                {'id': 'EA2', 'count': 1, 'reason': 'x'}]),
+                {'id': 'LP3', 'severity': 'MEDIUM', 'count': 1, 'reason': 'x'},
+                {'id': 'EA2', 'severity': 'MEDIUM', 'count': 1, 'reason': 'x'}]),
             self.component('find-skills', dict(low, coverage_gaps=[]),
-                           [{'id': 'RP1', 'count': 12, 'reason': 'x'}])])
+                           [{'id': 'RP1', 'severity': 'MEDIUM', 'count': 12, 'reason': 'x'}])])
         lines = text.splitlines()
         self.assertEqual(lines[0], 'Install tool-advisor, find-skills? (codex, core)')
         self.assertEqual(lines[1], '✅ Go: low risk. 14 things flagged, none high-risk.')
-        self.assertTrue(lines[3].startswith('Skill') and lines[3].endswith('What it means'))
-        self.assertIn("Can change files but doesn't declare it up front", text)
-        self.assertIn('Not fully checked in tool-advisor: SKILL.md (reference_missing)', text)
+        # One block per skill and one point per finding, as on the Claude card.
+        self.assertEqual(lines[3:6], [
+            '■ tool-advisor   Medium · 2 flagged',
+            "  • Medium · Can change files but doesn't declare it up front",
+            '  • Medium · Has wording like "don\'t ask the user" (usually: don\'t ask twice)'])
+        self.assertIn('  • Medium · Mentions a download command with no fixed version (12 places)', lines)
+        # Repeated gaps are one point with a count.
+        self.assertIn('• Not fully checked in tool-advisor: SKILL.md (reference_missing) (3 places)', lines)
         self.assertIn('Recommendation: install.', text)
         self.assertIn('Allowing installs all 2 skills together, or none', text)
 
@@ -285,7 +289,8 @@ class NativeApprovalMcpTests(unittest.TestCase):
         self.assertTrue(preview['requires_approval'])
         self.assertIn('invalid JSON', preview['summary'])
         self.assertIn('CRITICAL', preview['summary'])
-        self.assertRegex(preview['summary'], r'(?m)^find-skills +Low +Nothing +No findings$')
+        self.assertIn('■ find-skills   Low · nothing flagged\n  • No findings', preview['summary'])
+        self.assertIn('■ tool-advisor   Unknown · not checked', preview['summary'])
 
     def test_missing_scanner_produces_unassessed_review(self):
         with mock.patch.object(self.mcp.security, 'scanner_executable',
