@@ -170,7 +170,8 @@ export const register: Register = on => {
   })
 
   on('tool.run', { tool: 'mcp__skill-approval-card__explain_review' }, async ($, e) => {
-    const input = (e.input ?? {}) as { review_id?: string; notes?: Record<string, unknown> }
+    // A registered tool's arguments sit on the event itself, beside `tool`.
+    const input = e as unknown as { review_id?: string; notes?: Record<string, unknown> }
     const id = String(input.review_id ?? '')
     if (!reviews.has(id)) return { deny: 'Unknown review_id: run review_skill first.' }
     const clean: Record<string, string> = {}

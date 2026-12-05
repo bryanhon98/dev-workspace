@@ -44,7 +44,7 @@ function engine($: any, on: any, data: object, answer: string | null, seen: { md
       if (surface === 'desktop') {
         // Collect the card's lines that the tests read, as one string.
         const parts = []
-        for (const text of [/Go: low risk|Don't install|Your call/, /no fixed version/, /^find-skills$/, /^Recommendation/]) {
+        for (const text of [/Go: low risk|Don't install|Your call/, /no fixed version/, /^find-skills$/, /^Recommendation/, /Claude's take/]) {
           parts.push((await band.find({ type: 'Text', text }))?.text ?? '')
         }
         seen.md = parts.join(' / ')
@@ -132,4 +132,27 @@ test('the band is empty when no approval is open', async ($, on) => {
   } as any)
   expect(await band.find({ type: 'Text', text: /skill install/ })).toBeUndefined()
   await band.unmount()
+})
+
+test("Claude's note is accepted for a captured review and shown on the card", async ($, on) => {
+  const seen: { md?: string } = {}
+  engine($, on, review('r9'), 'Deny', seen)
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  const noted = await $.tool.call({
+    tool: 'mcp__skill-approval-card__explain_review',
+    review_id: 'r9',
+    notes: { 'find-skills': 'pin the download version' },
+  } as any)
+  expect(JSON.stringify(noted)).toContain('Notes attached')
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r9', summary: 'summary-r9' } })
+  expect(seen.md).toContain("Claude's take: pin the download version")
+})
+
+test("a note for an unknown review is refused", async ($, on) => {
+  const noted = await $.tool.call({
+    tool: 'mcp__skill-approval-card__explain_review',
+    review_id: 'nope',
+    notes: { x: 'y' },
+  } as any)
+  expect(JSON.stringify(noted)).toContain('Unknown review_id')
 })
