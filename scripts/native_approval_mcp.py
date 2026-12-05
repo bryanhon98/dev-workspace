@@ -115,38 +115,106 @@ def _feature_lines(name, review, trusted_core):
     return ['Run only the documented features, subject to existing host permissions.']
 
 
+# Plain-language meaning of each scanner finding. Keep in step with PLAIN in
+# plugins/skill-approval-card/hooks/register.tsx, which draws the Claude card.
+PLAIN = {
+    'LP3': "Can change files but doesn't declare it up front",
+    'EA2': 'Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
+    'RP1': 'Mentions a download command with no fixed version',
+    'SCAN_REVIEW': "One part couldn't be fully checked (often a link outside the skill)",
+}
+RISK_WORD = {'LOW': 'Low', 'MEDIUM': 'Medium', 'HIGH': 'High', 'CRITICAL': 'Critical'}
+VERDICT_RANK = {'go': 0, 'your-call': 1, 'no': 2}
+
+
+def _verdict(component):
+    """Same rules as the Claude card: never 'go' for high-risk or unchecked parts."""
+    if 'error' in component:
+        return 'no'
+    risk = component['evidence']['risk']
+    severity = str(risk.get('severity', '')).upper()
+    highest = str(risk.get('max_issue_severity', '')).upper()
+    recommendation = str(risk.get('recommendation', '')).upper()
+    if (severity in ('HIGH', 'CRITICAL') or highest in ('HIGH', 'CRITICAL') or
+            recommendation == 'DO_NOT_INSTALL' or risk.get('is_complete') is False):
+        return 'no'
+    fatal_gap = any(gap.get('fatal') for gap in risk.get('coverage_gaps', []))
+    if (severity == 'LOW' and recommendation == 'SAFE' and highest in ('', 'LOW', 'MEDIUM') and
+            risk.get('coverage_percent', 100) == 100 and not fatal_gap):
+        return 'go'
+    return 'your-call'
+
+
 def _review_text(kind, host, components):
-    lines = ['Skill security review (' + host + ', ' + kind + ')']
+    """Plain-language review: the text the person reads in the host's approval prompt.
+
+    Codex shows it in its own per-tool prompt; Claude shows it in the permission
+    dialog and the skill-approval-card mod draws the same content as a card.
+    """
+    names = [c['name'] for c in components]
+    verdict, flagged, rows, notes = 'go', 0, [], []
     for component in components:
         name = component['name']
-        evidence = component['evidence']
-        issues = evidence['issues']
-        risk = evidence['risk']
-        lines.append(name + ': ' + str(risk.get('severity', 'UNKNOWN')) +
-                     ' / ' + str(risk.get('recommendation', 'UNKNOWN')))
+        rank = _verdict(component)
+        if VERDICT_RANK[rank] > VERDICT_RANK[verdict]:
+            verdict = rank
         if 'error' in component:
-            lines.append('  Could not assess: ' + security._single_line(component['error'], 1500))
-            lines.append('  Installation unavailable; other independent scans continued.')
+            rows.append((name, 'Unknown', '-', ['Could not be checked, so it cannot be installed']))
+            notes.append('Could not check ' + name + ': ' +
+                         security._single_line(component['error'], 1500))
             continue
-        if 'is_complete' in risk:
-            lines.append('  Scan complete: ' + str(risk['is_complete']) +
-                         '; coverage: ' + str(risk.get('coverage_percent')) + '%')
-            for gap in risk.get('coverage_gaps', []):
-                lines.append('  Unresolved: ' + str(gap.get('path', '?')) + ': ' +
-                             str(gap.get('reason_code', '?')))
-        if component['medium']:
-            for group in component['groups']:
-                lines.append('  Reason: ' + group['reason'])
-                lines.append('  Finding: ' + group['id'] + ' — ' +
-                             str(group['count']) + ' occurrence(s)')
-            lines.append('  After approval:')
-            for feature in component['features']:
-                lines.append('    - ' + feature)
-        elif issues:
-            lines.append('  ' + str(len(issues)) + ' low-severity observations.')
-    lines.append('Review all findings and coverage gaps before approving or rejecting.')
-    lines.append('Approval accepts the disclosed risks; it does not certify safety.')
-    lines.append('Approval does not grant additional host permissions.')
+        risk = component['evidence']['risk']
+        groups = component['groups']
+        count = sum(int(g.get('count', 1)) for g in groups)
+        if not component['medium']:
+            count = len(component['evidence']['issues'])
+        flagged += count
+        highest = str(risk.get('max_issue_severity') or risk.get('severity') or 'LOW').upper()
+        meanings = ([PLAIN.get(g['id']) or g.get('reason') or g['id'] for g in groups]
+                    if groups else (['Minor notes only'] if count else ['No findings']))
+        rows.append((name, RISK_WORD.get(highest, highest.title()),
+                     str(count) if count else 'Nothing', meanings))
+        if rank != 'go':
+            notes.append('Scanner result for ' + name + ': ' + str(risk.get('severity', 'UNKNOWN')) +
+                         ' / ' + str(risk.get('recommendation', 'UNKNOWN')))
+        for gap in risk.get('coverage_gaps', []):
+            where = ': ' + str(gap['path']) if gap.get('path') else ''
+            notes.append('Not fully checked in ' + name + where +
+                         ' (' + str(gap.get('reason_code', 'unknown')) + ')')
+        if risk.get('is_complete') is False or risk.get('coverage_percent', 100) != 100:
+            notes.append('Scan of ' + name + ' covered ' + str(risk.get('coverage_percent')) + '%')
+    if verdict == 'go':
+        headline = ('✅ Go: low risk. ' + str(flagged) + ' thing' + ('' if flagged == 1 else 's') +
+                    ' flagged, none high-risk.')
+        advice = ('Recommendation: install. Nothing high-risk was found; '
+                  'the flagged items are cautions to be aware of.')
+    elif verdict == 'no':
+        headline = "⛔ Don't install: the scanner found high-risk or unchecked parts."
+        advice = "Recommendation: don't install unless you have checked the high-risk parts yourself."
+    else:
+        headline = '⚠️ Your call: something here needs a look before you decide.'
+        advice = 'Recommendation: read the flagged items first, and install only if you trust the source.'
+
+    width = max([len('Skill')] + [len(r[0]) for r in rows]) + 2
+    lines = ['Install ' + ', '.join(names) + '? (' + host + ', ' + kind + ')', headline, '',
+             'Skill'.ljust(width) + 'Risk'.ljust(9) + 'Flagged'.ljust(9) + 'What it means']
+    for name, risk_word, count, meanings in rows:
+        lines.append(name.ljust(width) + risk_word.ljust(9) + count.ljust(9) + meanings[0])
+        for meaning in meanings[1:]:
+            lines.append(' ' * (width + 18) + meaning)
+    if notes:
+        lines.append('')
+        lines.extend(notes)
+    features = [(c['name'], c['features']) for c in components if c.get('features')]
+    if features:
+        lines.append('')
+        lines.append('After install:')
+        for name, items in features:
+            lines.append('  ' + name + ': ' + ' '.join(items))
+    scope = ('Allowing installs this skill.' if len(names) == 1 else
+             'Allowing installs all ' + str(len(names)) + ' skills together, or none if anything fails.')
+    lines += ['', advice,
+              scope + ' It grants no new permissions and does not certify safety.']
     return '\n'.join(lines)
 
 

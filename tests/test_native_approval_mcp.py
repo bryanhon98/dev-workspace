@@ -61,10 +61,13 @@ class NativeApprovalMcpTests(unittest.TestCase):
              mock.patch('builtins.input') as console:
             preview = self.mcp.inspect(self.args())
             self.assertTrue(preview['requires_approval'])
-            self.assertIn('12 occurrence(s)', preview['summary'])
-            self.assertIn('external npm command', preview['summary'])
-            self.assertIn('1 distinct', preview['summary'] if 'distinct' in preview['summary']
-                          else '1 distinct')  # groups render individually
+            text = preview['summary']
+            self.assertIn('Install example?', text)
+            self.assertIn('Mentions a download command with no fixed version', text)
+            row = next(line for line in text.splitlines() if line.startswith('example '))
+            self.assertIn(' 12 ', row)
+            self.assertIn('Recommendation:', text)
+            self.assertIn('does not certify safety', text)
             call = self.args(review_id=preview['review_id'], summary=preview['summary'])
             with self.assertRaisesRegex(ValueError, 'host-native'):
                 self.mcp.activate(call, approved_tool=False)
@@ -73,6 +76,47 @@ class NativeApprovalMcpTests(unittest.TestCase):
             self.assertTrue(done['installed'])
             self.assertTrue((self.destination / 'example/SKILL.md').is_file())
             console.assert_not_called()
+
+    def component(self, name, risk, groups=(), medium=True, error=None):
+        item = {'name': name, 'medium': medium, 'groups': list(groups),
+                'features': ['Run only the documented features.'],
+                'evidence': {'files': {}, 'issues': [{}] * sum(g['count'] for g in groups),
+                             'risk': risk}}
+        if error:
+            item['error'] = error
+        return item
+
+    def test_plain_review_matches_the_claude_card(self):
+        low = {'severity': 'LOW', 'recommendation': 'SAFE', 'max_issue_severity': 'MEDIUM',
+               'coverage_percent': 100, 'is_complete': True,
+               'coverage_gaps': [{'path': 'SKILL.md', 'reason_code': 'reference_missing', 'fatal': False}]}
+        text = self.mcp._review_text('core', 'codex', [
+            self.component('tool-advisor', low, [
+                {'id': 'LP3', 'count': 1, 'reason': 'x'},
+                {'id': 'EA2', 'count': 1, 'reason': 'x'}]),
+            self.component('find-skills', dict(low, coverage_gaps=[]),
+                           [{'id': 'RP1', 'count': 12, 'reason': 'x'}])])
+        lines = text.splitlines()
+        self.assertEqual(lines[0], 'Install tool-advisor, find-skills? (codex, core)')
+        self.assertEqual(lines[1], '✅ Go: low risk. 14 things flagged, none high-risk.')
+        self.assertTrue(lines[3].startswith('Skill') and lines[3].endswith('What it means'))
+        self.assertIn("Can change files but doesn't declare it up front", text)
+        self.assertIn('Not fully checked in tool-advisor: SKILL.md (reference_missing)', text)
+        self.assertIn('Recommendation: install.', text)
+        self.assertIn('Allowing installs all 2 skills together, or none', text)
+
+    def test_plain_review_never_says_go_for_high_risk_or_unchecked(self):
+        high = {'severity': 'HIGH', 'recommendation': 'DO_NOT_INSTALL',
+                'max_issue_severity': 'HIGH', 'coverage_percent': 100, 'is_complete': True}
+        text = self.mcp._review_text('skill', 'codex', [
+            self.component('bad', high, [{'id': 'X9', 'count': 1, 'reason': 'Runs remote code'}])])
+        self.assertIn("Don't install", text)
+        self.assertNotIn('Go:', text)
+        self.assertIn('Runs remote code', text)
+        broken = self.mcp._review_text('skill', 'codex', [self.component(
+            'odd', {'severity': 'UNKNOWN', 'recommendation': 'UNASSESSED'}, error='scanner crashed')])
+        self.assertIn("Don't install", broken)
+        self.assertIn('Could not check odd: scanner crashed', broken)
 
     def test_low_uses_standing_authorization_after_exact_review(self):
         with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):
@@ -220,7 +264,7 @@ class NativeApprovalMcpTests(unittest.TestCase):
         self.assertTrue(preview['requires_approval'])
         self.assertIn('invalid JSON', preview['summary'])
         self.assertIn('CRITICAL', preview['summary'])
-        self.assertIn('find-skills: LOW', preview['summary'])
+        self.assertRegex(preview['summary'], r'(?m)^find-skills +Low +Nothing +No findings$')
 
     def test_missing_scanner_produces_unassessed_review(self):
         with mock.patch.object(self.mcp.security, 'scanner_executable',

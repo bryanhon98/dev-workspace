@@ -91,6 +91,33 @@ In Codex, `approve` means *never prompt*; `prompt` means *ask each time*.
 Never enable persistent permission for `install_reviewed`. Restart Codex
 and verify a rejected approval does not install anything.
 
+### What the person reads
+
+`review_skill` returns `summary` as a plain-language review, the same
+content on both hosts:
+
+```text
+Install tool-advisor, grilling, find-skills? (codex, core)
+✅ Go: low risk. 16 things flagged, none high-risk.
+
+Skill         Risk     Flagged  What it means
+tool-advisor  Medium   3        Can change files but doesn't declare it up front
+                                ...
+Recommendation: install. Nothing high-risk was found; ...
+Allowing installs all 3 skills together, or none if anything fails. ...
+```
+
+Anything other than "Go" also lists the scanner's exact result
+(`Scanner result for X: CRITICAL / DO_NOT_INSTALL`), coverage gaps and
+skills that could not be checked. Codex shows this text in its own
+`install_reviewed` prompt. On Claude, the `skill-approval-card` mod
+(`plugins/skill-approval-card`) draws the same table above Claude's
+question dialog. The finding wording lives in `PLAIN` in both
+`scripts/native_approval_mcp.py` and the mod; keep them in step.
+
+A Codex `PermissionRequest` hook (for example a phone-approval app) can
+answer this prompt for you. Whatever answers it approves the install.
+
 ### Claude Code (PowerShell)
 
 ```powershell
