@@ -1,6 +1,7 @@
 ---
 name: tool-advisor
 description: Use when a user describes a substantial project, needs a skill or agent combination, wants their setup compared with alternatives, or resumes work coordinated through this advisor. Applies to software, research, design, media, business and automation tasks.
+disable-model-invocation: true
 ---
 
 # Tool Advisor

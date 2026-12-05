@@ -127,7 +127,7 @@ After setup and a fresh Codex session, say:
 
 > Use tool-advisor. I want to [describe the outcome]. Clarify the scope and show me the suitable skill combination before starting.
 
-Substantial project requests should enter the flow automatically **when the host loads the managed instructions**. Inside this repo, [AGENTS.md](AGENTS.md) also directs the assistant into the flow. The explicit prompt is a fallback. Merely sharing the GitHub link does not activate it in every app or on another device.
+In Claude Code, Tool Advisor is **on demand**: start it with `/tool-advisor` (its skill sets `disable-model-invocation: true`, so Claude does not enter it by itself). In Codex, substantial project requests can still enter the flow automatically **when the host loads the managed instructions**. Inside this repo, [AGENTS.md](AGENTS.md) also directs the assistant into the flow. The explicit prompt is a fallback. Merely sharing the GitHub link does not activate it in every app or on another device.
 
 For example:
 
