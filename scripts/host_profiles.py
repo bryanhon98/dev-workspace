@@ -35,10 +35,28 @@ SKILLS_DIR = {
     'claude': '.claude/skills',
 }
 
-# The repo file that becomes the managed global instructions.
+# The shared repo file that becomes the managed global instructions. Both
+# hosts get the same rules; only these placeholder values differ.
 RULES_SOURCE = {
-    'codex': 'global/AGENTS.md',
-    'claude': 'global/CLAUDE.md',
+    'codex': 'global/RULES.md',
+    'claude': 'global/RULES.md',
+}
+
+RULES_VALUES = {
+    'codex': {
+        'host': 'Codex',
+        'host_short': 'Codex',
+        'skills_dir': '~/.agents/skills/<name>/',
+        'creator': '$skill-creator',
+        'advisor': '$tool-advisor',
+    },
+    'claude': {
+        'host': 'Claude Code',
+        'host_short': 'Claude',
+        'skills_dir': '~/.claude/skills/<name>/',
+        'creator': '/skill-creator',
+        'advisor': '/tool-advisor',
+    },
 }
 
 # Environment variable that overrides the host home directory.
@@ -58,7 +76,7 @@ WORDING = {
     'codex': {
         'session_note': 'Start a new Codex session to load the global rules.',
         'session_note_install': 'Start a new Codex session, then ask to use tool-advisor for your task.',
-        'rules_source': 'global/AGENTS.md',
+        'rules_source': 'global/RULES.md',
         'skill_creator': "Codex's built-in $skill-creator",
         'skill_creator_claims': "Claude's /skill-creator command is installed in Codex",
         'host_name': 'Codex',
@@ -66,15 +84,15 @@ WORDING = {
         'catalog_prompt': 'Tell Codex: Which skills do you want — selected names, all eligible skills, or none?',
         'restore_note': 'Continue README.md with Codex for selected skills, manual plugin/MCP setup and GitHub logging.',
         'rules_restored': 'the repo\'s setup rules will be restored into the target device\'s global Codex instructions',
-        'rules_installed': 'global/AGENTS.md only into Codex\'s user instructions',
-        'restore_only': 'explicitly restores global/AGENTS.md only into Codex\'s user instructions',
+        'rules_installed': 'global/RULES.md only into Codex\'s user instructions',
+        'restore_only': 'explicitly restores global/RULES.md only into Codex\'s user instructions',
         'discovery': 'Official local Codex discovery uses ~/.agents/skills',
         'native_skill_ref': 'superpowers:<name>',
     },
     'claude': {
-        'session_note': 'Claude reloads CLAUDE.md at the start of each session, so the new rules apply immediately.',
+        'session_note': 'Start a new Claude Code session to load the global rules.',
         'session_note_install': 'Start a new Claude Code session, then ask to use tool-advisor for your task.',
-        'rules_source': 'global/CLAUDE.md',
+        'rules_source': 'global/RULES.md',
         'skill_creator': "Claude Code's built-in /skill-creator",
         'skill_creator_claims': "Codex's $skill-creator command is installed in Claude Code",
         'host_name': 'Claude Code',
@@ -82,8 +100,8 @@ WORDING = {
         'catalog_prompt': 'Tell Claude: Which skills do you want — selected names, all eligible skills, or none?',
         'restore_note': 'Continue README.md with Claude for selected skills, manual plugin/MCP setup and GitHub logging.',
         'rules_restored': 'the repo\'s setup rules will be restored into the target device\'s global Claude Code instructions',
-        'rules_installed': 'global/CLAUDE.md only into Claude Code\'s user instructions',
-        'restore_only': 'explicitly restores global/CLAUDE.md only into Claude Code\'s user instructions',
+        'rules_installed': 'global/RULES.md only into Claude Code\'s user instructions',
+        'restore_only': 'explicitly restores global/RULES.md only into Claude Code\'s user instructions',
         'discovery': 'Official local Claude Code discovery uses ~/.claude/skills',
         'native_skill_ref': 'superpowers:<name>',
     },
@@ -134,6 +152,10 @@ def skills_dir(host):
 
 def rules_source(host):
     return RULES_SOURCE[resolve(host)]
+
+
+def rules_values(host):
+    return RULES_VALUES[resolve(host)]
 
 
 def wording(host):

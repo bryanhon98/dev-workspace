@@ -114,7 +114,7 @@ class GlobalSetupTests(unittest.TestCase):
                          ['tool-advisor', 'grilling', 'find-skills'])
         self.assertNotIn('optional_skills', baseline)
         self.assertIn('using-superpowers', (root / 'advisor-bundle.json').read_text(encoding='utf-8'))
-        for relative in ('AGENTS.md', 'global/AGENTS.md', 'global/CLAUDE.md',
+        for relative in ('AGENTS.md', 'global/RULES.md',
                          'knowledge/BUILD-FLOW.md', 'knowledge/ADVISOR.md',
                          'knowledge/ROUTING.md'):
             with self.subTest(file=relative):
@@ -257,6 +257,24 @@ class GlobalSetupTests(unittest.TestCase):
         target = self.home / 'AGENTS.md'
         target.write_text(target.read_text().replace('## Global SkillSpector security gate (before Tool Advisor)', 'Changed locally:'))
         self.assertEqual(self.run_cli('--check').returncode, 1)
+
+    def test_hosts_share_rules_and_differ_only_in_host_values(self):
+        claude = self.mod.saved_rules('claude')
+        codex = self.mod.saved_rules('codex')
+        for text in (claude, codex):
+            self.assertNotRegex(text, r'\{[a-z_]+\}')
+            self.assertIn('ASD-STE100', text)
+            self.assertIn('Explain unfamiliar technical terms', text)
+            self.assertNotIn('Claude-Mem', text)
+            self.assertNotIn('17-skill', text)
+            self.assertNotIn('session reload', text)
+        values = self.mod.host_profiles.RULES_VALUES
+        swapped = claude
+        for key in sorted(values['claude'], key=lambda k: -len(values['claude'][k])):
+            swapped = swapped.replace(values['claude'][key], values['codex'][key])
+        self.assertEqual(swapped, codex)
+        self.assertIn('Tool Advisor is on demand in Codex', codex)
+        self.assertIn('Tool Advisor is on demand in Claude Code', claude)
 
     def test_reinstalls_after_user_clears_instruction_file(self):
         self.assertEqual(self.run_cli('--install-rules').returncode, 0)

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-06-shared-global-rules",
+  "recorded_at": "2026-12-06",
+  "task": "Make the global rules easier to keep correct: one source for Claude Code and Codex, without stale or unneeded lines.",
+  "decision": "User chose that Codex follows the Claude rules. global/CLAUDE.md and global/AGENTS.md are replaced by global/RULES.md with placeholders (host, host_short, skills_dir, creator, advisor) filled by host_profiles.RULES_VALUES. Removed: the Claude-Mem pilot line (not a global rule), migration history (former 14 auxiliary skills, 17-skill receipt, legacy alias), the Codex-only combination-table bullet, the Codex-only always-on BUILD-FLOW routing (Codex is now on demand like Claude) and the duplicated Codex-only 'Finish staged scanning' section. Kept and now on both hosts: ASD-STE100-inspired plain language plus the 'explain unfamiliar terms, small example' bullet. Fixed stale lines: the non-existent 'claude session reload' command, 'Allow once / Deny' wording, and the summary-argument status note.",
+  "reasoning": "The two files were about 90% identical and had drifted. The user wants explanations in plain human terms, so the plain-language rules stay. Removed content is either enforced in code (install_advisor.py refuses old optional skills and names the archive command), already in knowledge/BUILD-FLOW.md or docs/SECURITY-HOOKS.md, or out of date.",
+  "costs_and_limits": "Rules shrink only from about 2,600-2,800 to about 2,600 words per host; moving procedures into docs was left for a later change. Rule wording changes are not a live behaviour test of either host.",
+  "evidence": [
+    "global/RULES.md",
+    "scripts/host_profiles.py",
+    "scripts/setup.py",
+    "tests/test_setup.py",
+    "docs/plans/global-rules-before-after.md"
+  ]
+}

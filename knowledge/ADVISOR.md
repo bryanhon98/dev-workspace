@@ -66,7 +66,7 @@ Keep raw output local: it contains device paths. Publish only sanitized device a
 
 ## Verify current shortlisted sources
 
-The user now requests scan-first installation without a separate manual source-code/security audit unless explicitly requested. The [current global scan policy](../global/AGENTS.md#global-skillspector-security-gate-before-tool-advisor) governs activation and overrides older blanket review/exception requirements in historical records. Read skill instructions for task fit and actual use; inspect supporting implementation only as needed for dependencies, compatibility, flagged findings or an explicit review request.
+The user now requests scan-first installation without a separate manual source-code/security audit unless explicitly requested. The [current global scan policy](../global/RULES.md#global-skillspector-security-gate-before-tool-advisor) governs activation and overrides older blanket review/exception requirements in historical records. Read skill instructions for task fit and actual use; inspect supporting implementation only as needed for dependencies, compatibility, flagged findings or an explicit review request.
 
 For each serious candidate and installed alternative:
 

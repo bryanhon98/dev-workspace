@@ -127,6 +127,11 @@ def install_rules_or_restore(home, host='codex'):
 
 def saved_rules(host='codex'):
     rules = (ROOT / host_profiles.rules_source(host)).read_text(encoding='utf-8').strip()
+    for key, value in host_profiles.rules_values(host).items():
+        rules = rules.replace('{' + key + '}', value)
+    left = re.findall(r'\{[a-z_]+\}', rules)
+    if left:
+        raise ValueError('Unfilled placeholders in global rules: ' + ', '.join(sorted(set(left))))
     return rules + '\n\n## Local research checkout\n\n' + (
         'This device installed the rules from "' + str(ROOT) + '". '
         'Use this explicit checkout for the advisor library and scripts when working in other projects. '

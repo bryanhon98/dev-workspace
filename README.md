@@ -209,7 +209,7 @@ The three original reel documents are preserved with hashes: **1,083 entity reco
 | [Decisions](knowledge/decisions/) | Dated comparisons, approvals and outcomes |
 | [GitHub catalog](github-repos/README.md) | Previously considered tools and skill collections |
 | [Inventory](inventory.json) | Component sources and recorded readiness |
-| [Global instructions](global/AGENTS.md) | Portable setup and operating rules |
+| [Global instructions](global/RULES.md) | Portable setup and operating rules, shared by Claude Code and Codex |
 | [Required baseline](advisor-baseline.json) | Selected starting workflow skills |
 | [Packaged bundle](advisor-bundle.json) | Exact selected versions and source locations |
 
