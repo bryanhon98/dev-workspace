@@ -410,7 +410,8 @@
       "note": "Reviewed payload saved under skills/external/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration.",
       "exceptions": [
         "rea-6.7.0-20261024-user-approved"
-      ]
+      ],
+      "payload_path": "skills/external/reverse-engineer-anything"
     },
     {
       "name": "rea-agents",
@@ -554,7 +555,7 @@
       "name": "gsap-performance",
       "kind": "skill",
       "source": "https://github.com/greensock/gsap-skills",
-      "github_url": "https://github.com/greensock/gsap-skills",
+      "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "scope": "user",
       "purpose": "gsap performance",
@@ -564,7 +565,8 @@
       "required_tools": [
         "skillspector"
       ],
-      "setup_requirements": "Stage exact source, review dependencies and scan before restoration. Current observed install does not certify security."
+      "setup_requirements": "Stage exact source, review dependencies and scan before restoration. Current observed install does not certify security.",
+      "bundle": "skills/external/pinned/gsap-performance/aed9cfd3277740755f6bfc1155c7aa645403b760"
     },
     {
       "name": "gsap-plugins",
@@ -835,10 +837,11 @@
         "yt-dlp"
       ],
       "setup_requirements": "Re-scan on restore; prior exception applies only to recorded hashes/findings. Cloud-workspace Instagram access blocked. Windows-local link download and frame extraction verified; use recorded launcher for tool paths, local engine and captions-only operation.",
-      "exception_ref": "audits/watch-03ceb42-20261101/exception.json",
+      "exception_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-03ceb42-20261101/exception.json",
       "device_audits": {
-        "windows-local": "audits/watch-windows-local-20261101/review.json"
-      }
+        "windows-local": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-windows-local-20261101/review.json"
+      },
+      "payload_path": "skills/external/watch"
     },
     {
       "name": "reel-knowledge-extractor",
@@ -881,7 +884,7 @@
         "Playwright + Chromium (optional browser verification)"
       ],
       "setup_requirements": "No credentials for local builds. Re-scan before restoration; exception applies only to recorded hashes/findings. Generated repository atlases stay local and are excluded from skill backups.",
-      "exception_ref": "audits/repo-flow-atlas-1.0.0-20261101/exception.json",
+      "exception_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/repo-flow-atlas-1.0.0-20261101/exception.json",
       "sha256": {
         "SKILL.md": "ed94668174b07f65add5a220e7f4d52a901042a47f346a8afed5256b73b86cdf",
         "agents/openai.yaml": "dab0b3c01daef70a20efc4601cc04c0b47433db3a0f1a59308b6c1b879f0e710",
@@ -915,7 +918,7 @@
       "purpose": "Interview through grilling, discover and compare capabilities, confirm the combination, coordinate work and track evidence",
       "required_tools": [
         "skillspector",
-        "Python 3.12\u20133.14 for scanner bootstrap",
+        "Python 3.12–3.14 for scanner bootstrap",
         "grilling",
         "find-skills",
         "accessible research checkout and web/GitHub discovery",
@@ -1401,7 +1404,8 @@
       "setup_requirements": "Start service manually after reboot. Optional metadata tools and model backends are not installed.",
       "audit_status": "reviewed-with-disclosed-incomplete-scan",
       "restorable": false,
-      "note": "Installed on windows-local; skill byte equality and local Markdown cleaning verified. Future restoration needs fresh review."
+      "note": "Installed on windows-local; skill byte equality and local Markdown cleaning verified. Future restoration needs fresh review.",
+      "payload_path": "skills/external/remove-ai-marks"
     },
     {
       "name": "watermarks-remover",
@@ -1479,6 +1483,78 @@
         }
       },
       "note": "Application, not an agent skill. No SkillSpector certification or full executable audit. Existing research record: research/phonebox-20261126 branch, github-repos/tools/desktop-monitoring.md."
+    },
+    {
+      "name": "threejs-animation",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Three.js animation: keyframes, mixers and skeletal clips",
+      "payload_path": "skills/external/cloudai-x/threejs-animation",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-11-05T21:46:40.9351250+08:00",
+          "status": "installed-files-verified",
+          "verification": "Exact installed file hashes matched the freshly scanned staged payload (installations/windows-local.jsonl)."
+        }
+      }
+    },
+    {
+      "name": "threejs-geometry",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-geometry",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Three.js geometry: built-in shapes, buffers and instancing",
+      "payload_path": "skills/external/cloudai-x/threejs-geometry",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-11-05T21:46:40.9351250+08:00",
+          "status": "installed-files-verified",
+          "verification": "Exact installed file hashes matched the freshly scanned staged payload (installations/windows-local.jsonl)."
+        }
+      }
+    },
+    {
+      "name": "threejs-materials",
+      "kind": "skill",
+      "source": "https://github.com/CloudAI-X/threejs-skills",
+      "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-materials",
+      "version": "0e181866f095b5f06d005133876e926515390d95",
+      "scope": "user",
+      "purpose": "Three.js materials: PBR, shader and texture setup",
+      "payload_path": "skills/external/cloudai-x/threejs-materials",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "audit_status": "installed-with-reviewed-concerns",
+      "required_tools": [
+        "Three.js in the target project"
+      ],
+      "setup_requirements": "No mandatory paid service or credentials. Fresh scan and native review required for restoration.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-11-05T21:46:40.9351250+08:00",
+          "status": "installed-files-verified",
+          "verification": "Exact installed file hashes matched the freshly scanned staged payload (installations/windows-local.jsonl)."
+        }
+      }
     },
     {
       "name": "threejs-interaction",

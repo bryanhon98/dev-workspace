@@ -86,7 +86,10 @@ class GlobalSetupTests(unittest.TestCase):
     def test_refuses_symlink_target(self):
         other = self.home / 'other.txt'
         other.write_text('Unrelated\n')
-        (self.home / 'AGENTS.md').symlink_to(other)
+        try:
+            (self.home / 'AGENTS.md').symlink_to(other)
+        except OSError as exc:  # Windows without symlink privilege
+            self.skipTest(f'symlinks unavailable: {exc}')
         with self.assertRaises(ValueError):
             self.mod.install(self.home, 'New rules.\n')
         self.assertEqual(other.read_text(), 'Unrelated\n')
@@ -180,7 +183,7 @@ class GlobalSetupTests(unittest.TestCase):
         skills = self.home / 'skills'
         output = io.StringIO()
         with mock.patch.dict(sys.modules, {'install_advisor': installer}), \
-                mock.patch.object(sys, 'argv', [str(SCRIPT), '--install-advisor-core',
+                mock.patch.object(sys, 'argv', [str(SCRIPT), '--install-advisor',
                     '--codex-home', str(self.home), '--skills-root', str(skills)]), \
                 contextlib.redirect_stdout(output):
             self.assertEqual(self.mod.main(), 0)

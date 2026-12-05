@@ -35,9 +35,9 @@
   },
   "evidence": {
     "refs": [
-      "audits/advisor-ready-20261103/verification.json",
-      "audits/advisor-ready-20261103/native-discovery.json",
-      "audits/advisor-ready-20261103/README.md",
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-ready-20261103/verification.json",
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-ready-20261103/native-discovery.json",
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-ready-20261103/README.md",
       "advisor-bundle.json"
     ],
     "unperformed": [

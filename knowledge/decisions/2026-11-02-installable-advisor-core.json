@@ -216,18 +216,18 @@
       "rule": "LP3",
       "severity": "MEDIUM",
       "reason": "New skill contains file-writing local ledger but no declared tool preapproval.",
-      "approval": "audits/tool-advisor-1.0.0-20261102/exception.json",
+      "approval": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/exception.json",
       "scope": "Only this new skill's exact reviewed final hashes and finding; no general scanner bypass.",
       "status": "approved-for-exact-recorded-hashes-and-finding"
     }
   },
   "evidence": [
     {
-      "local_ref": "audits/tool-advisor-1.0.0-20261102/behavior-trials.json",
+      "local_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/behavior-trials.json",
       "finding": "Five no-guidance samples began implementation; five with-skill samples waited for combination confirmation. Conditions and limits retained."
     },
     {
-      "local_ref": "audits/tool-advisor-1.0.0-20261102/review.json",
+      "local_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/review.json",
       "finding": "Final source/scanner/verification and activation status; no claim that draft review authorizes installation."
     },
     {
@@ -255,11 +255,11 @@
       "finding": "Official local Codex discovery uses ~/.agents/skills; full live discovery still needs verification on the target host."
     },
     {
-      "local_ref": "audits/tool-advisor-1.0.0-20261102/exception.json",
+      "local_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/exception.json",
       "finding": "Explicit user approval of LP3 for the exact six source files and historical report."
     },
     {
-      "local_ref": "audits/tool-advisor-1.0.0-20261102/native-discovery.json",
+      "local_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/native-discovery.json",
       "finding": "Fresh Codex native loader lists all three installed project-scope skills as enabled; no model invocation claimed."
     }
   ],

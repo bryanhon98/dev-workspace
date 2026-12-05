@@ -25,7 +25,7 @@
     "reused_approval": "Baseline selected without asking again; activation gates preserved."
   },
   "evidence": {
-    "audit": "audits/advisor-baseline-20261103/review.json",
+    "audit": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-baseline-20261103/review.json",
     "scanner": "Verified source provenance, version and reviewed entrypoint hashes; static-only reports saved with sanitized paths.",
     "tests": "97 tests passed after regression fixes; new unit tests observed failing before implementation.",
     "review": "Separate worker baseline_setup_review used original Superpowers review instructions. Two findings reproduced/fixed; no second review claimed.",

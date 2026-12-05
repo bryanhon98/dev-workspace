@@ -277,7 +277,10 @@ class AdvisorTests(unittest.TestCase):
     def test_symlink_state_directory_is_refused(self):
         elsewhere = self.project / 'elsewhere'
         elsewhere.mkdir()
-        (self.project / '.tool-advisor').symlink_to(elsewhere, target_is_directory=True)
+        try:
+            (self.project / '.tool-advisor').symlink_to(elsewhere, target_is_directory=True)
+        except OSError as exc:  # Windows without symlink privilege
+            self.skipTest(f'symlinks unavailable: {exc}')
         self.command('init', '--goal', 'Goal', ok=False)
         self.assertEqual(list(elsewhere.iterdir()), [])
 
@@ -286,13 +289,19 @@ class AdvisorTests(unittest.TestCase):
         input_file = self.project / 'brief-real.json'
         input_file.write_text(json.dumps(self.brief))
         link = self.project / 'brief-link.json'
-        link.symlink_to(input_file)
+        try:
+            link.symlink_to(input_file)
+        except OSError as exc:  # Windows without symlink privilege
+            self.skipTest(f'symlinks unavailable: {exc}')
         self.command('brief', '--file', str(link), ok=False)
         state_path = self.project / '.tool-advisor' / 'state.json'
         outside = self.project / 'outside.json'
         state_path.rename(outside)
         before = outside.read_bytes()
-        state_path.symlink_to(outside)
+        try:
+            state_path.symlink_to(outside)
+        except OSError as exc:  # Windows without symlink privilege
+            self.skipTest(f'symlinks unavailable: {exc}')
         self.command('status', ok=False)
         self.command('ready', '--role', 'researcher', '--evidence', 'Ready', ok=False)
         self.assertEqual(outside.read_bytes(), before)

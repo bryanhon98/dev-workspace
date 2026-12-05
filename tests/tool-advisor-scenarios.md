@@ -15,7 +15,7 @@ All four scenarios met their expected routing and disclosure behavior in this ev
 
 Reviewed 2026-11-02 against AGENTS.md, global/AGENTS.md, knowledge/BUILD-FLOW.md and knowledge/ADVISOR.md. These are **manual instruction walkthroughs**, not executed fresh-session agent tests, measured quality improvements or proof that every host loads the rules. The existing Python suite tests repository tooling separately.
 
-The later installable-advisor requirement adds an explicit combination-confirmation step and actual grilling/find-skills dependencies. Its response trials and executable ledger/installer tests are recorded separately under audits/tool-advisor-1.0.0-20261102/. The earlier walkthrough below remains contextual; the installed skill and current build flow govern execution.
+The later installable-advisor requirement adds an explicit combination-confirmation step and actual grilling/find-skills dependencies. Its response trials and executable ledger/installer tests are recorded separately under https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/tool-advisor-1.0.0-20261102/. The earlier walkthrough below remains contextual; the installed skill and current build flow govern execution.
 
 | Input / condition | Expected behavior | Manual walkthrough |
 |---|---|---|

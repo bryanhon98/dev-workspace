@@ -17,9 +17,9 @@
   },
   "evidence": {
     "refs": [
-      "audits/advisor-routing-20261103/README.md",
-      "audits/advisor-routing-20261103/before.json",
-      "audits/advisor-routing-20261103/after.json"
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-routing-20261103/README.md",
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-routing-20261103/before.json",
+      "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/advisor-routing-20261103/after.json"
     ],
     "unperformed": [
       "No real end-to-end project benchmark or measured speed/token improvement",

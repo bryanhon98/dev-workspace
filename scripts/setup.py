@@ -348,7 +348,6 @@ def main():
     action.add_argument('--check', action='store_true', help='Verify installed global rules without writing')
     action.add_argument('--install-rules', action='store_true', help='Restore setup rules globally')
     action.add_argument('--plan-advisor', action='store_true', help='List the three mandatory core skills and optional candidates without writing')
-    action.add_argument('--install-advisor-core', action='store_true', help='Legacy alias: install the same three core skills as --install-advisor')
     action.add_argument('--install-advisor', action='store_true', help='Install the three mandatory Advisor core skills only')
     action.add_argument('--check-advisor', action='store_true', help='Check advisor files, receipts and rules without writing')
     action.add_argument('--setup-workspace', action='store_true', help='Prepare SkillSpector and register hook; then approve and live-test in host UI')
@@ -363,7 +362,7 @@ def main():
     skills_root = args.skills_root or host_profiles.default_skills_root(host)
     wording = host_profiles.wording(host)
     try:
-        if args.scanner and not (args.setup_workspace or args.finish_workspace or args.install_advisor or args.install_advisor_core):
+        if args.scanner and not (args.setup_workspace or args.finish_workspace or args.install_advisor):
             raise ValueError('--scanner applies only to workspace or advisor installation')
         if args.acknowledge_live_hook_test and not args.finish_workspace:
             raise ValueError('--acknowledge-live-hook-test requires --finish-workspace')
@@ -386,7 +385,7 @@ def main():
             from install_advisor import baseline_plan
             print(json.dumps(baseline_plan(ROOT), indent=2))
             return 0
-        if args.check_advisor or args.install_advisor or args.install_advisor_core:
+        if args.check_advisor or args.install_advisor:
             from install_advisor import check_bundle, install_bundle, require_baseline, baseline_plan, require_core_only
             rules = saved_rules(host)
             if args.check_advisor:
