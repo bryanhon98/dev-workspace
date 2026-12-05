@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-06",
+  "decision": "Split global/RULES.md into a short always-on core plus three on-demand skills",
+  "user_preference": "Bryan proposed moving rules that are not always needed into skills; he approved the split and the repo cleanup.",
+  "before": "global/RULES.md about 19 KB, loaded into every session on both hosts",
+  "after": {
+    "global/RULES.md": "about 6 KB: communication defaults, five always-apply rules, a skill map with a checkout fallback path, SkillSpector summary, Tool Advisor routing",
+    "skills": ["skills/custom/workspace-setup", "skills/custom/skill-install-review", "skills/custom/workspace-sync"]
+  },
+  "reasoning": "Workflow rules with a clear trigger (setup, install review, sync) fit on-demand skills. Rules with no trigger phrase (no secrets, sync after changes, scanner-only installs) stay always-on, and the hook still enforces install blocking.",
+  "risks": [
+    "A skill may not load if its description does not match; RULES.md tells the model to read the checkout copy instead.",
+    "Codex skill loading is not verified on this device; Codex reads the checkout copy through the same fallback."
+  ],
+  "related_cleanup": "Removed audits/ and duplicate skill copies; tests/test_repo_hygiene.py prevents repeats."
+}

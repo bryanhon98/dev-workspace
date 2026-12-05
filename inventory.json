@@ -1645,6 +1645,81 @@
       ],
       "setup_requirements": "Manual: /plugin install skill-approval-card --marketplace bryanhon98/dev-workspace (user scope). Not installed persistently yet; live-tested as a session dev mod on 2026-12-06.",
       "note": "Display and decision only. Blocking of direct installs stays in scripts/skill_security_hook.py."
+    },
+    {
+      "name": "workspace-setup",
+      "kind": "skill",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
+      "version": "1.0.0",
+      "scope": "user",
+      "purpose": "Device setup flow: catalog, skill choices, tool-advisor core, skill_security MCP",
+      "audit_status": "installed-with-reviewed-concerns",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "bundle": "skills/custom/workspace-setup",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Instruction-only. Moved out of global/RULES.md on 2026-12-06; scan before activation.",
+      "status": "installed",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-06T02:19:15.842578+08:00",
+          "status": "installed-files-verified",
+          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+        }
+      }
+    },
+    {
+      "name": "skill-install-review",
+      "kind": "skill",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
+      "version": "1.0.0",
+      "scope": "user",
+      "purpose": "SkillSpector-gated choose/install/update/create workflow for skills and plugins",
+      "audit_status": "installed-with-reviewed-concerns",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "bundle": "skills/custom/skill-install-review",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Instruction-only. Moved out of global/RULES.md on 2026-12-06; scan before activation.",
+      "status": "installed",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-06T02:19:15.842578+08:00",
+          "status": "installed-files-verified",
+          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+        }
+      }
+    },
+    {
+      "name": "workspace-sync",
+      "kind": "skill",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
+      "version": "1.0.0",
+      "scope": "user",
+      "purpose": "GitHub backup, inventory and installation-log upkeep, catalog of mentioned projects",
+      "audit_status": "installed-with-reviewed-concerns",
+      "restorable": true,
+      "restore_method": "fresh-scan-and-native-review",
+      "bundle": "skills/custom/workspace-sync",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Instruction-only. Moved out of global/RULES.md on 2026-12-06; scan before activation.",
+      "status": "installed",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-06T02:19:15.842578+08:00",
+          "status": "installed-files-verified",
+          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+        }
+      }
     }
   ]
 }
