@@ -44,6 +44,7 @@ const PLAIN: Record<string, string> = {
   LP3: "Can change files but doesn't declare it up front",
   EA2: "Has wording like \"don't ask the user\" (usually: don't ask twice)",
   RP1: 'Mentions a download command with no fixed version',
+  AS1: 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
   SCAN_REVIEW: "One part couldn't be fully checked (often a link outside the skill)",
 }
 
@@ -110,8 +111,14 @@ function buildCard(review: Review, notes: Record<string, string>): Card {
       skill: c.name,
       risk: RISK_WORD[max] ?? max,
       flagged: count === 0 ? 'Nothing' : String(count),
-      meaning: groups.length === 0 ? 'No findings'
-        : groups.map(g => (g.id && PLAIN[g.id]) || g.reason || g.id || 'Finding').join('; '),
+      // One point per finding: its risk level, plain meaning, and how often.
+      meaning: groups.length === 0 ? ['No findings']
+        : groups.map(g => {
+            const sev = RISK_WORD[(g.severity ?? '').toUpperCase()]
+            const text = (g.id && PLAIN[g.id]) || g.reason || g.id || 'Finding'
+            const times = (g.count ?? 1) > 1 ? ` (${g.count} places)` : ''
+            return `${sev ? sev + ' · ' : ''}${text}${times}`
+          }),
       claude: notes[c.name],
     }
   })
@@ -275,7 +282,9 @@ function cardTree(Box: any, Text: any, card: Card, terminal: boolean) {
             <Text color={riskColor(r.risk)}>{r.risk}</Text>
             <Text dimColor>{` · ${flaggedText(r)}`}</Text>
           </Text>
-          <Text dimColor wrap="wrap">{`  ${r.meaning}`}</Text>
+          {(Array.isArray(r.meaning) ? r.meaning : [r.meaning]).map((point, i) => (
+            <Text key={`p${i}`} dimColor wrap="wrap">{`  • ${point}`}</Text>
+          ))}
           {r.claude && <Text dimColor italic wrap="wrap">{`  Claude's take: ${r.claude}`}</Text>}
         </Box>
       ))}

@@ -25,7 +25,7 @@ function review(id: string, severity = 'LOW', max = 'MEDIUM') {
 
 // Stands for the engine: runs the review, asks a person for the install,
 // and answers the question dialog with `answer` (or dismisses it).
-function engine($: any, on: any, data: object, answer: string | null, seen: { md?: string; asked?: number }) {
+function engine($: any, on: any, data: object, answer: string | null, seen: { md?: string; asked?: number; points?: string[] }) {
   on('tool.call', { tool: REVIEW_TOOL }, () => ({ result: [{ type: 'text', text: JSON.stringify(data) }] }))
   on('tool.check', (_: any, e: any) => ({ decision: e.tool === INSTALL_TOOL ? 'ask' : 'allow' }))
   on('tool.call', { tool: 'AskUserQuestion' }, async (_: any, e: any) => {
@@ -48,6 +48,9 @@ function engine($: any, on: any, data: object, answer: string | null, seen: { md
           parts.push((await band.find({ type: 'Text', text }))?.text ?? '')
         }
         seen.md = parts.join(' / ')
+        seen.points = (await band.findAll({ type: 'Text' }))
+          .map((t: any) => String(t.text ?? '').trim())
+          .filter((t: string) => t.startsWith('•'))
       }
       await band.unmount()
     }
@@ -146,6 +149,23 @@ test("Claude's note is accepted for a captured review and shown on the card", as
   expect(JSON.stringify(noted)).toContain('Notes attached')
   await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r9', summary: 'summary-r9' } })
   expect(seen.md).toContain("Claude's take: pin the download version")
+})
+
+test('each finding is its own point with its risk level', async ($, on) => {
+  const data = review('r10', 'MEDIUM', 'HIGH') as any
+  data.components[0].groups = [
+    { id: 'AS1', severity: 'HIGH', reason: 'long scanner text that gets cut off', count: 2 },
+    { id: 'SCAN_REVIEW', severity: 'MEDIUM', reason: 'x', count: 1 },
+  ]
+  const seen: { points?: string[] } = {}
+  engine($, on, data, 'Deny', seen)
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r10', summary: 'summary-r10' } })
+  expect(seen.points).toEqual([
+    '• High · Reads Claude/Codex settings folders, which can hold keys and personal settings (2 places)',
+    "• Medium · One part couldn't be fully checked (often a link outside the skill)",
+    '• Medium · Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
+  ])
 })
 
 test("a note for an unknown review is refused", async ($, on) => {

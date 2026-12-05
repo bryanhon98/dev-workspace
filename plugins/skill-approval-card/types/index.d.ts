@@ -4,7 +4,8 @@ export type CardRow = {
   skill: string
   risk: string
   flagged: string
-  meaning: string
+  /** One plain-language point per scanner finding. */
+  meaning: string[]
   claude?: string
 }
 
