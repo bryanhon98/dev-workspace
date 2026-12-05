@@ -9,10 +9,10 @@ Set up a device from `bryanhon98/dev-workspace` (local checkout path: see "Local
 
 ## "Setup my Claude/Codex using this repo"
 
-1. Read the current `inventory.json`. Show every saved skill, plugin and MCP with a short purpose, source, readiness and any authentication or manual-setup steps. Separate "listed" from "reviewed, restorable copy". Say when a category is empty.
+1. Read the current `inventory.json` (or `python scripts/setup.py --host claude|codex`, which filters for you). Show the saved skills, plugins and MCPs for this host only: an entry with a `hosts` list is for those hosts alone. Claude Code mods (`hosts: ["claude"]`, in `plugins/`) are never listed, offered or installed on Codex. On Codex, the skill install approval is Codex's own native prompt showing the review summary, not a mod card. For each entry shown, give a short purpose, source, readiness and any authentication or manual-setup steps. Separate "listed" from "reviewed, restorable copy". Say when a category is empty.
 2. Ask which skills he wants: specific names, all eligible skills, or none. Wait for the answer. Choices he stated earlier remain valid.
 3. Explain that the repo's setup rules will be restored into the device's global instructions (`python scripts/setup.py --host claude|codex --install-rules`).
-4. List plugins and MCPs with installation links and login/setup steps for him to do himself. Do not install or authenticate them automatically, even when he selects all skills. Verify his finished manual installs before logging them.
+4. List this host's plugins and MCPs with installation links and login/setup steps for him to do himself. On Claude Code, his own mods install from this repo's marketplace (README "My Claude Code mods"); later updates of `<name>@dev-workspace` Claude may run. Do not install or authenticate them automatically, even when he selects all skills. Verify his finished manual installs before logging them.
 5. Install chosen skills in user-global scope unless he asks for project-only scope (Claude Code: `~/.claude/skills/<name>/`; Codex: `~/.agents/skills/<name>/`). Check the client's supported paths and reconcile duplicate or locally modified copies. List each skill's dependencies or credentials. Installation goes through the `skill-install-review` skill.
 6. If the chat cannot reach the intended laptop, say so. Do not substitute a cloud installation.
 

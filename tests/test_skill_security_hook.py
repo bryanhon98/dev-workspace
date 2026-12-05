@@ -67,7 +67,10 @@ class SecurityHookTests(unittest.TestCase):
         for cmd in ['claude plugin marketplace update dev-workspace',
                     'claude plugin update goal-bar@dev-workspace',
                     'claude plugin update --scope user remember-this@dev-workspace',
-                    'claude plugin update a@dev-workspace; claude plugin update b@dev-workspace']:
+                    'claude plugin update a@dev-workspace; claude plugin update b@dev-workspace',
+                    'claude plugin update a@dev-workspace 2>&1 | tail -2',
+                    'claude plugin update a@dev-workspace 2> nul',
+                    'claude plugin update a@dev-workspace >log.txt']:
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.guard.classify(self.event('PowerShell', command=cmd)))
 

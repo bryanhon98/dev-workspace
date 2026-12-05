@@ -35,6 +35,10 @@ def _foreign_plugin_update(command):
                 skip = False
             elif token in ('--scope', '-s'):
                 skip = True
+            elif re.fullmatch(r'\d*(?:>>?|<)', token):  # "> file", "2> nul": target follows
+                skip = True
+            elif re.match(r'\d*(?:>>?|<)', token):  # 2>&1, >file, 2>nul
+                pass
             elif not token.startswith('-'):
                 names.append(token.strip('"\''))
         if not names or not all(OWN_PLUGIN.fullmatch(n) for n in names):

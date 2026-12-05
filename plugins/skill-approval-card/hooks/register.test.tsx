@@ -148,6 +148,22 @@ test("Claude's note is accepted for a captured review and shown on the card", as
   expect(seen.md).toContain("Claude's take: pin the download version")
 })
 
+test('the install row shows only the skill and verdict, and everything when expanded', async ($, on) => {
+  let seen: any
+  on('ui.render', ($: any, e: any) => { seen = e.props.input; const { Text } = $.ui.resolve(e); return <Text>row</Text> })
+  const input = {
+    target: 'skill', host: 'claude', name: 'card-test', source: 'C:/tmp/card-test', review_id: 'abc',
+    summary: 'Install card-test? (claude, skill)\n✅ Go: low risk. 0 things flagged, none high-risk.\n\nSkill  Risk',
+  }
+  const props = { tool: INSTALL_TOOL, input, tool_use_id: 't1', isRunning: false, isErrored: false, isInterrupted: false }
+  const row = await $.ui.mount({ plugin: 'skill-approval-card', component: 'ToolUse', surface: 'desktop', props } as any)
+  expect(seen).toEqual({ skill: 'card-test', verdict: 'Go: low risk. 0 things flagged, none high-risk.' })
+  await row.unmount()
+  const full = await $.ui.mount({ plugin: 'skill-approval-card', component: 'ToolUse', surface: 'desktop', props: { ...props, isExpanded: true } } as any)
+  expect(seen).toEqual(input)
+  await full.unmount()
+})
+
 test("a note for an unknown review is refused", async ($, on) => {
   const noted = await $.tool.call({
     tool: 'mcp__skill-approval-card__explain_review',

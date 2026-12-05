@@ -141,7 +141,8 @@ def saved_rules(host='codex'):
 def show_catalog(host='codex'):
     wording = host_profiles.wording(host)
     catalog = json.loads((ROOT / 'inventory.json').read_text(encoding='utf-8'))
-    components = catalog['components']
+    # An entry with a `hosts` list (Claude Code mods) is shown on those hosts only.
+    components = [item for item in catalog['components'] if host in item.get('hosts', [host])]
     for title, kind in [('Prerequisite tools — required before skill installation', 'tool'),
                         ('Skills', 'skill'), ('Manual setup: plugins', 'plugin'),
                         ('Manual setup: MCPs', 'mcp')]:

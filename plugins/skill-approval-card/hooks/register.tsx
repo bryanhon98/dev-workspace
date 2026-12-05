@@ -244,6 +244,20 @@ export const register: Register = on => {
     const others = rows.filter(r => r.plugin !== 'skill-approval-card')
     return next({ ...e, props: { ...e.props, rows: [...mine, ...others] } })
   })
+
+  // The card already explains the install, so its transcript row shows only the
+  // skill and the verdict. The real call is unchanged; ctrl+o shows every argument.
+  on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
+    if (e.props.tool !== INSTALL_TOOL || e.props.isExpanded) return next(e)
+    const input = (e.props.input ?? {}) as { name?: unknown; summary?: unknown }
+    const lines = typeof input.summary === 'string' ? input.summary.split(/\r?\n/) : []
+    const verdict = lines
+      .map(l => l.replace(/^[^A-Za-z]+/, '').trim())
+      .find(l => /^(Go|Your call|Don't install)\b/i.test(l)) ?? ''
+    const short: Record<string, string> = { skill: typeof input.name === 'string' ? input.name : 'skills' }
+    if (verdict) short.verdict = verdict
+    return next({ ...e, props: { ...e.props, input: short } })
+  })
 }
 
 // The context-bar style card: rounded box, "◆ skill install" with the verdict

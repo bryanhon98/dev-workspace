@@ -245,6 +245,28 @@ class GlobalSetupTests(unittest.TestCase):
             self.mod.show_catalog()
         self.assertIn('No MCP entries saved', output.getvalue())
 
+    def test_claude_mods_are_listed_on_claude_only(self):
+        (self.home / 'inventory.json').write_text(json.dumps({'components': [
+            {'name': 'goal-bar', 'kind': 'plugin', 'hosts': ['claude']},
+            {'name': 'shared-plugin', 'kind': 'plugin'}]}))
+        self.mod.ROOT = self.home
+        shown = {}
+        for host in ('claude', 'codex'):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.mod.show_catalog(host)
+            shown[host] = output.getvalue()
+        self.assertIn('goal-bar', shown['claude'])
+        self.assertNotIn('goal-bar', shown['codex'])
+        self.assertIn('shared-plugin', shown['codex'])
+
+    def test_real_inventory_marks_every_repo_mod_claude_only(self):
+        inventory = json.loads((SCRIPT.parent.parent / 'inventory.json').read_text(encoding='utf-8'))
+        mods = {p.name for p in (SCRIPT.parent.parent / 'plugins').iterdir() if p.is_dir()}
+        for item in inventory['components']:
+            if item['name'] in mods:
+                self.assertEqual(item.get('hosts'), ['claude'], item['name'])
+
     def test_explicit_rule_install_excludes_personalisation(self):
         result = self.run_cli('--install-rules')
         self.assertEqual(result.returncode, 0, result.stderr)
