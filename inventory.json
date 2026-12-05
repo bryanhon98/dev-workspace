@@ -1551,6 +1551,24 @@
           "verification": "All installed files match staged upstream package byte-for-byte. Static findings and reference gaps disclosed; reviewed installation used. No runtime benchmark claimed."
         }
       }
+    },
+    {
+      "name": "skill-approval-card",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-tested",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: plain-language review table and recommendation above Claude's own Install question for skill_security install_reviewed",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)",
+        "skill_security MCP"
+      ],
+      "setup_requirements": "Manual: /plugin install skill-approval-card --marketplace bryanhon98/dev-workspace (user scope). Not installed persistently yet; live-tested as a session dev mod on 2026-12-06.",
+      "note": "Display and decision only. Blocking of direct installs stays in scripts/skill_security_hook.py."
     }
   ]
 }

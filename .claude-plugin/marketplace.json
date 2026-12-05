@@ -1,0 +1,11 @@
+{
+  "name": "dev-workspace",
+  "owner": { "name": "bryanhon98" },
+  "plugins": [
+    {
+      "name": "skill-approval-card",
+      "source": "./plugins/skill-approval-card",
+      "description": "Plain-language review table above Claude's question dialog for dev-workspace skill installs."
+    }
+  ]
+}

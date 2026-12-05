@@ -183,7 +183,7 @@ One security implementation lives in
 [`scripts/secure_operations.py`](scripts/secure_operations.py): staged source
 scanning, verdict validation, unchanged-byte verification and controlled
 installation. The hook blocks recognized direct skill/plugin installation
-commands and routes supported simple GitHub clones through staged inspection.
+commands and writes into active skill/plugin folders.
 It is **not** an OS-wide security boundary; external terminals and some agent
 execution paths are outside its reach. SkillSpector's static scan is not a
 general-purpose malware audit of arbitrary application repositories.

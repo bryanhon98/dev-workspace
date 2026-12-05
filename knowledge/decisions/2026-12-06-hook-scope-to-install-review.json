@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-06-hook-scope-to-install-review",
+  "recorded_at": "2026-12-06",
+  "task": "Reduce the security hook to the rules needed for the goal: review skills and plugins before install or update.",
+  "decision": "User chose to remove rules outside that goal, Codex included. Removed: clone rewrite and staged clone scanning; the Sites 1.1.7 dependency-helper exception. Kept: package-manager install block, file-tool and shell writes into active skill/plugin folders, Codex apply_patch destination check, and the block on shell launches of the security MCP server.",
+  "reasoning": "Clone scanning reviewed whole repositories, not installs; a cloned skill still cannot become active without the controlled install. apply_patch stays because it is how Codex writes files, so it is the Codex form of the active-folder write block.",
+  "costs_and_limits": "Codex Sites plugin dependency installs that mention an active plugin folder with a mutating word are now blocked; re-add a reviewed exception only if that is needed again.",
+  "claude_ui": "On Claude, the skill-approval-card mod shows the plain-language review above Claude's own question dialog; the hook remains the blocker for bypass routes.",
+  "evidence": [
+    "scripts/skill_security_hook.py",
+    "tests/test_skill_security_hook.py"
+  ],
+  "supersedes": [
+    "2026-12-01-sites-helper-execution"
+  ]
+}

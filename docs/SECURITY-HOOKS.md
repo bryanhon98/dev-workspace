@@ -140,7 +140,7 @@ establish host trust, real interception or coverage of every execution path.
 
 - `setup.py`: one setup entry point and hook registration; calls scanner bootstrap and Advisor last.
 - `host_profiles.py`: Codex/Claude-specific paths.
-- `skill_security_hook.py`: intercepts supported agent tool commands; rewrites simple HTTPS GitHub `git clone` to a controlled operation, blocks unsupported direct skill/plugin installation and edits to active capability directories.
+- `skill_security_hook.py`: blocks direct skill/plugin manager installs, writes into active capability directories (shell, file tools and Codex `apply_patch`), and shell launches of the security MCP server.
 - `secure_operations.py`: **only SkillSpector scan implementation**; stages/verifies files, installs individual managed skills, updates them with rollback, and inspects staged GitHub clones.
 - `install_advisor.py`: three-core-skill baseline manager, using the scanner from `secure_operations.py`; retains the existing snapshot/rollback system. It can explicitly archive previously managed optional skills without deleting local copies.
 - `advisor.py`, `knowledge.py`: unrelated project coordination and knowledge lookup.
@@ -181,19 +181,7 @@ For skills, the scanner uses `--no-llm --format json --fail-on-incomplete --min-
 
 ## GitHub cloning
 
-For a simple supported agent tool call:
-
-```powershell
-git clone https://github.com/owner/repo.git destination
-```
-
-The hook changes the **tool input**, not the repository itself, into a call to:
-
-```powershell
-python scripts/secure_operations.py clone --url https://github.com/owner/repo.git --destination destination
-```
-
-The worker clones to a temporary directory, identifies agent skills, invokes SkillSpector for each staged skill, and releases the checkout only when applicable checks pass. If no `SKILL.md` is found, the worker *attempts* a general-repo SkillSpector scan and reports limited/not-applicable coverage. This **does not certify arbitrary source code as harmless**. Complex Git commands, non-GitHub URLs and compound shell syntax are blocked with guidance rather than silently executed. User-run external terminal clones are not intercepted.
+The hook no longer rewrites or scans ordinary clones (removed 2026-12-06: it scanned whole repositories, which is beyond the goal of reviewing skills and plugins before they are installed or updated). A clone into an active skill/plugin folder is still blocked. To review a skill from a cloned repository, stage it and install it through `secure_operations.py install`, or run `python scripts/secure_operations.py clone --url <https-github-url> --destination <dir>` yourself.
 
 For scanner errors, ambiguous HIGH findings, incomplete coverage and read-only source review, follow the [fail-closed triage procedure](SECURITY-TRIAGE.md). It improves diagnostic evidence; it does **not** authorize an installation bypass or replace the exact-file scan.
 
@@ -201,7 +189,7 @@ For scanner errors, ambiguous HIGH findings, incomplete coverage and read-only s
 
 1. Start a **new** Codex/Claude session and inspect hook registration.
 2. Confirm `npx skills add fake-example` is blocked before execution.
-3. Confirm a harmless simple HTTPS GitHub clone is redirected to staging.
+3. Confirm a write into `~/.claude/skills` (or `~/.agents/skills`) is blocked before execution.
 4. Confirm a benign staged skill installs after a real SkillSpector scan.
 5. Confirm CAUTION/MEDIUM requires local terminal consent and rejects by default; HIGH and structured incomplete results reach human review; scanner crashes or changed files prevent affected activation.
 6. Confirm an existing modified skill remains untouched after attempted update.

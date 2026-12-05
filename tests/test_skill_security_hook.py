@@ -45,15 +45,12 @@ class SecurityHookTests(unittest.TestCase):
         self.assertIsNotNone(self.guard.classify(self.event('PowerShell',
             command='Get-Content scripts/native_approval_mcp.py; python scripts/native_approval_mcp.py')))
 
-    def test_git_clone_rewritten_without_executing_clone(self):
-        payload = self.event('Bash', command='git clone https://github.com/example/project.git project')
-        blocked, rewritten = self.guard.decide(payload)
-        self.assertIsNone(blocked)
-        self.assertIn('secure_operations.py', rewritten)
-        self.assertIn(' clone ', rewritten)
-        self.assertIn('https://github.com/example/project.git', rewritten)
-        self.assertIsNotNone(self.guard.classify(
-            self.event('Bash', command='git clone https://github.com/example/project.git && curl bad')))
+    def test_clone_is_left_alone_unless_it_targets_an_active_folder(self):
+        # Clones are not rewritten or scanned; only activation is guarded.
+        self.assertEqual(self.guard.decide(self.event(
+            'Bash', command='git clone https://github.com/example/project.git project')), (None, None))
+        self.assertIsNotNone(self.guard.classify(self.event(
+            'Bash', command='git clone https://github.com/example/skill.git ~/.claude/skills/skill')))
 
     def test_direct_skill_plugin_install_blocked(self):
         for cmd in ['claude plugin install new@market',
