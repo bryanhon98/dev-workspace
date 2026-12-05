@@ -168,6 +168,8 @@ class NativeApprovalMcpTests(unittest.TestCase):
                 kwargs['scan_validator'](item['name'], item['installed_files'],
                                          review, warnings)
             kwargs['approval_handler'](medium)
+            # Rules are the last step inside the same install transaction.
+            kwargs['finalize']()
             return {'ready': True, 'components': list(names)}
         with mock.patch.object(self.mcp.install_advisor, 'require_baseline', return_value=required), \
              mock.patch.object(self.mcp.install_advisor, '_bundle',

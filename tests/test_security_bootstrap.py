@@ -54,8 +54,9 @@ class WorkspaceBootstrapTests(unittest.TestCase):
             advisor = mock.Mock()
             advisor.require_baseline.side_effect = lambda root: (
                 events.append('baseline') or {'required_skills': ['tool-advisor', 'grilling', 'find-skills']})
+            # Rules run as install_bundle's finalize step, inside its rollback.
             advisor.install_bundle.side_effect = lambda *args, **kwargs: (
-                events.append('advisor') or {'ready': True})
+                events.append('advisor') or kwargs['finalize']() or {'ready': True})
             with mock.patch.dict('sys.modules',
                                  {'secure_operations': scanner, 'install_advisor': advisor}), \
                  mock.patch.object(setup, 'configure_security_hook',

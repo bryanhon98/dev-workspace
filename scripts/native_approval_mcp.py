@@ -267,8 +267,8 @@ def activate(arguments, approved_tool):
         outcome = install_advisor.install_bundle(
             ROOT, host_profiles.default_skills_root(host), home,
             selected_names=core, host=host, approval_handler=handle_medium,
-            scan_validator=validator)
-        workspace.install(home, workspace.saved_rules(host), host)
+            scan_validator=validator,
+            finalize=lambda: workspace.install_rules_or_restore(home, host))
     return {'installed': True, 'result': outcome,
             'host_permission': ('required by host for install_reviewed'
                                 if approved_tool else 'not required; LOW/SAFE'),

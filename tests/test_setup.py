@@ -30,6 +30,20 @@ class GlobalSetupTests(unittest.TestCase):
         self.assertEqual(len(backups), 1)
         self.assertEqual(backups[0].read_bytes(), original)
 
+    def test_claude_install_verifies_claude_file(self):
+        # Regression: verification used Codex's AGENTS.md for every host.
+        self.assertTrue(self.mod.install(self.home, 'Claude rules.\n', 'claude'))
+        self.assertTrue(self.mod.check(self.home, 'Claude rules.\n', 'claude'))
+        self.assertFalse((self.home / 'AGENTS.md').exists())
+
+    def test_rules_failure_restores_previous_file(self):
+        target = self.home / 'CLAUDE.md'
+        target.write_bytes(b'My own notes.\n')
+        with mock.patch.object(self.mod, 'check', return_value=False):
+            with self.assertRaises(ValueError):
+                self.mod.install_rules_or_restore(self.home, 'claude')
+        self.assertEqual(target.read_bytes(), b'My own notes.\n')
+
     def test_repeated_install_is_idempotent_and_update_is_scoped(self):
         target = self.home / 'AGENTS.md'
         target.write_text('Unrelated instructions.\n')

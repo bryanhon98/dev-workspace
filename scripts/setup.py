@@ -95,7 +95,7 @@ def install(home, rules, host='codex'):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-    if not check(home, rules):
+    if not check(home, rules, host):
         raise ValueError('Verification failed; inspect the local backup')
     return True
 
@@ -105,6 +105,24 @@ def check(home, rules, host='codex'):
     data = target.read_bytes() if target.exists() else b''
     span = managed_span(data, host)
     return bool(span and data[span[0]:span[1]] == block(rules, host))
+
+
+def install_rules_or_restore(home, host='codex'):
+    """Install managed rules; on any failure put the previous file back.
+
+    Used as the last step inside the core skill activation so one approval
+    installs skills and rules together, or neither.
+    """
+    target = target_for(Path(home), host)
+    before = target.read_bytes() if target.exists() else None
+    try:
+        return install(home, saved_rules(host), host)
+    except Exception:
+        if before is None:
+            target.unlink(missing_ok=True)
+        else:
+            target.write_bytes(before)
+        raise
 
 
 def saved_rules(host='codex'):
@@ -302,8 +320,8 @@ def setup_workspace(host, home, skills_root, scanner=None,
     core = require_baseline(ROOT)['required_skills']
     result = install_bundle(ROOT, skills_root, home,
                             scanner=Path(scanner_info['path']),
-                            selected_names=core, host=host)
-    install(home, saved_rules(host), host)
+                            selected_names=core, host=host,
+                            finalize=lambda: install_rules_or_restore(home, host))
     return {'prepared': True, 'ready': result.get('ready', False),
             'scanner': scanner_info, 'security_hook': hook, 'advisor': result,
             'live_host_test_acknowledged': True,

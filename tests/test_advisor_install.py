@@ -89,6 +89,22 @@ class AdvisorInstallTests(unittest.TestCase):
         self.assertNotIn('audit_ref', receipt['components'][0])
         self.assertNotIn('scan_records', result)
 
+    def test_finalize_failure_rolls_back_whole_install(self):
+        # One approval installs skills and global rules together, or neither.
+        def fail():
+            raise ValueError('rules step failed')
+        with self.assertRaisesRegex(ValueError, 'rules step failed'):
+            self.mod.install_bundle(self.repo, self.skills, self.home, finalize=fail)
+        self.assertFalse((self.skills / 'tool-advisor').exists())
+        self.assertFalse((self.home / 'dev-workspace-advisor/receipt.json').exists())
+        self.assertFalse((self.home / 'dev-workspace-advisor/snapshots/tool-advisor').exists())
+
+    def test_finalize_runs_after_skills_are_active(self):
+        seen = []
+        self.mod.install_bundle(self.repo, self.skills, self.home,
+                                finalize=lambda: seen.append((self.skills / 'tool-advisor/SKILL.md').exists()))
+        self.assertEqual(seen, [True])
+
     def test_reinstall_rescans_but_preserves_unchanged_files(self):
         self.install()
         path = self.skills / 'tool-advisor/SKILL.md'

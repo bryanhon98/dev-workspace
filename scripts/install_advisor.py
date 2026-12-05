@@ -232,7 +232,8 @@ def _save_json(path, obj):
 
 
 def install_bundle(repo_root, skills_root, home, scanner=None, selected_names=None,
-                   host='codex', approval_handler=None, scan_validator=None):
+                   host='codex', approval_handler=None, scan_validator=None,
+                   finalize=None):
     root, skills, home = map(_path, (repo_root, skills_root, home))
     manifest, components, _ = _bundle(root, selected_names)
     state = _path(home / host_profiles.state_subdir(host))
@@ -351,6 +352,10 @@ def install_bundle(repo_root, skills_root, home, scanner=None, selected_names=No
                     shutil.copytree(skills / name, saved)
                     snapshots_written.append(name)
                 _save_json(receipt_file, receipt)
+                # Last step of the same transaction (e.g. global rules): if it
+                # fails, the skills, snapshots and receipt below are rolled back.
+                if finalize is not None:
+                    finalize()
             except Exception:
                 if old_receipt_bytes is None:
                     receipt_file.unlink(missing_ok=True)
