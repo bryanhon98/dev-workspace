@@ -20,6 +20,28 @@ ACTIVE = re.compile(
     r'(?:\.claude/skills|\.claude/plugins|\.agents/skills|\.codex/plugins)'
     r'(?:/|[/\s"\x27]|$)', re.I,
 )
+# Updates are allowed only for Bryan's own marketplace; first installs stay manual.
+PLUGIN_UPDATE = re.compile(r'\bclaude\s+plugins?\s+(?:update|upgrade)\b([^;&|\r\n]*)', re.I)
+OWN_PLUGIN = re.compile(r'[a-z0-9][a-z0-9-]*@dev-workspace', re.I)
+
+
+def _foreign_plugin_update(command):
+    """True when a plugin update names anything other than name@dev-workspace."""
+    for match in PLUGIN_UPDATE.finditer(command):
+        tokens = match.group(1).split()
+        names, skip = [], False
+        for token in tokens:
+            if skip:
+                skip = False
+            elif token in ('--scope', '-s'):
+                skip = True
+            elif not token.startswith('-'):
+                names.append(token.strip('"\''))
+        if not names or not all(OWN_PLUGIN.fullmatch(n) for n in names):
+            return True
+    return False
+
+
 MUTATE = re.compile(
     r'\b(?:git\s+(?:clone|pull|checkout|reset)|'
     r'copy-item|move-item|new-item|set-content|add-content|'
@@ -135,6 +157,9 @@ def decide(payload):
             return ('Direct skill/plugin manager install or update blocked; use '
                     'secure_operations.py install --source <staged-dir> --name <skill-name> '
                     '(add --update for an existing controlled skill)'), None
+        if _foreign_plugin_update(normalized):
+            return ('Plugin updates are allowed only as claude plugin update '
+                    '<name>@dev-workspace; ask Bryan to update other plugins himself'), None
         if ACTIVE.search(normalized) and MUTATE.search(normalized) and not bounded_read:
             return 'Direct activation in agent skill/plugin directories is blocked', None
     patch = str(args.get('patch') or '')

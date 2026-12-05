@@ -63,6 +63,24 @@ class SecurityHookTests(unittest.TestCase):
             with self.subTest(cmd=cmd):
                 self.assertIsNotNone(self.guard.classify(self.event('Bash', command=cmd)))
 
+    def test_own_marketplace_plugin_update_allowed(self):
+        for cmd in ['claude plugin marketplace update dev-workspace',
+                    'claude plugin update goal-bar@dev-workspace',
+                    'claude plugin update --scope user remember-this@dev-workspace',
+                    'claude plugin update a@dev-workspace; claude plugin update b@dev-workspace']:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(self.guard.classify(self.event('PowerShell', command=cmd)))
+
+    def test_foreign_or_bare_plugin_update_blocked(self):
+        for cmd in ['claude plugin update other@market',
+                    'claude plugin update goal-bar',
+                    'claude plugin update',
+                    'claude plugin update a@dev-workspace && claude plugin update evil@market',
+                    'claude plugin update a@dev-workspace evil@market',
+                    'claude plugin install goal-bar@dev-workspace']:
+            with self.subTest(cmd=cmd):
+                self.assertIsNotNone(self.guard.classify(self.event('PowerShell', command=cmd)))
+
     def test_native_mcp_direct_invocation_is_blocked_but_registration_allowed(self):
         self.assertIsNotNone(self.guard.classify(self.event(
             'PowerShell', command='python scripts/native_approval_mcp.py')))

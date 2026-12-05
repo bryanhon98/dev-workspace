@@ -1,0 +1,1 @@
+{ "name": "explain-commands", "version": "0.1.0", "description": "Adds a plain-English line (what it does, Safe/Careful/Risky, what it touches) to every permission prompt. Toggle with /explain-commands." }

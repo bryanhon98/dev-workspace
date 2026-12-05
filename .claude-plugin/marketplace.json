@@ -1,11 +1,43 @@
 {
   "name": "dev-workspace",
-  "owner": { "name": "bryanhon98" },
+  "owner": {
+    "name": "bryanhon98"
+  },
   "plugins": [
     {
       "name": "skill-approval-card",
       "source": "./plugins/skill-approval-card",
-      "description": "Plain-language review table above Claude's question dialog for dev-workspace skill installs."
+      "description": "Context-bar style approval card above the prompt for dev-workspace skill installs."
+    },
+    {
+      "name": "goal-bar",
+      "source": "./plugins/goal-bar",
+      "description": "Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar."
+    },
+    {
+      "name": "usage-detail",
+      "source": "./plugins/usage-detail",
+      "description": "Usage band showing context tokens used / total and the exact reset time of the 5h and 7d limits."
+    },
+    {
+      "name": "explain-commands",
+      "source": "./plugins/explain-commands",
+      "description": "Adds a plain-English line (what it does, Safe/Careful/Risky, what it touches) to every permission prompt. Toggle with /explain-commands."
+    },
+    {
+      "name": "help-me-decide",
+      "source": "./plugins/help-me-decide",
+      "description": "When Claude ends a reply by asking you to choose, opens a side pane with one card per option (what it leads to, pros, cons, Claude's pick and why). Press a card to choose. Toggle with /help-me-decide."
+    },
+    {
+      "name": "stop-looping",
+      "source": "./plugins/stop-looping",
+      "description": "Stops Claude from trying the same failing thing a third time, and shows what it's stuck on plus two other ways to fix it. Toggle with /stop-looping."
+    },
+    {
+      "name": "remember-this",
+      "source": "./plugins/remember-this",
+      "description": "Catches corrections, preferences and important facts you tell Claude, and saves them to CLAUDE.md or your second brain once you press Save."
     }
   ]
 }

@@ -1,0 +1,1 @@
+{ "name": "stop-looping", "version": "0.1.0", "description": "Stops Claude from trying the same failing thing a third time, and shows what it's stuck on plus two other ways to fix it. Toggle with /stop-looping.", "types": "./types/index.d.ts" }

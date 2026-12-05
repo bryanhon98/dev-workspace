@@ -1643,7 +1643,7 @@
         "Claude Code with mods (plugin hooks modules)",
         "skill_security MCP"
       ],
-      "setup_requirements": "Manual: /plugin install skill-approval-card --marketplace bryanhon98/dev-workspace (user scope). Not installed persistently yet; live-tested as a session dev mod on 2026-12-06.",
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace.",
       "note": "Display and decision only. Blocking of direct installs stays in scripts/skill_security_hook.py.",
       "status": "installed",
       "device_observations": {
@@ -1728,6 +1728,112 @@
           "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
         }
       }
+    },
+    {
+      "name": "goal-bar",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/goal-bar",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/goal-bar",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-tested",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install goal-bar@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update goal-bar@dev-workspace.",
+      "status": "saved",
+      "note": "Overlaps usage-detail: both draw usage meters above the prompt. Pick one or accept two usage rows."
+    },
+    {
+      "name": "usage-detail",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/usage-detail",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/usage-detail",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-validated",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: Usage band showing context tokens used / total and the exact reset time of the 5h and 7d limits.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install usage-detail@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update usage-detail@dev-workspace.",
+      "status": "saved",
+      "note": "Overlaps goal-bar: both draw usage meters above the prompt."
+    },
+    {
+      "name": "explain-commands",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/explain-commands",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/explain-commands",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-validated",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: Adds a plain-English line (what it does, Safe/Careful/Risky, what it touches) to every permission prompt. Toggle with /explain-commands.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install explain-commands@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update explain-commands@dev-workspace.",
+      "status": "saved",
+      "note": "Draws on the terminal permission prompt (the engine \"Ask\" component); the desktop app shows nothing extra."
+    },
+    {
+      "name": "help-me-decide",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/help-me-decide",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/help-me-decide",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-validated",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: When Claude ends a reply by asking you to choose, opens a side pane with one card per option (what it leads to, pros, cons, Claude's pick and why). Press a card to choose. Toggle with /help-me-decide.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install help-me-decide@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update help-me-decide@dev-workspace.",
+      "status": "saved"
+    },
+    {
+      "name": "stop-looping",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/stop-looping",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/stop-looping",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-validated",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: Stops Claude from trying the same failing thing a third time, and shows what it's stuck on plus two other ways to fix it. Toggle with /stop-looping.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install stop-looping@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update stop-looping@dev-workspace.",
+      "status": "saved"
+    },
+    {
+      "name": "remember-this",
+      "kind": "plugin",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/remember-this",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/remember-this",
+      "version": "0.1.0",
+      "scope": "user",
+      "audit_status": "custom-validated",
+      "restorable": true,
+      "restore_method": "claude-plugin-marketplace",
+      "purpose": "Claude-only mod: Catches corrections, preferences and important facts you tell Claude, and saves them to CLAUDE.md or your second brain once you press Save.",
+      "required_tools": [
+        "Claude Code with mods (plugin hooks modules)"
+      ],
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install remember-this@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update remember-this@dev-workspace.",
+      "status": "saved",
+      "note": "Writes to ~/.claude/CLAUDE.md and a notes folder you pick, only after you press Save. Uses Haiku to read your messages."
     }
   ]
 }

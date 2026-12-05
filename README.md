@@ -121,6 +121,16 @@ Installation uses the target host's global skills directory and a **small local 
 
 For a broader device setup, say **“Setup my Codex using this repo”** or **“Setup my Claude using this repo.”** Both use the same security policy. Plugins and MCPs may still require separate user authorization and setup.
 
+### My Claude Code mods
+
+`plugins/` holds my own Claude Code mods, published through this repo's marketplace (`.claude-plugin/marketplace.json`): `skill-approval-card`, `goal-bar`, `usage-detail`, `explain-commands`, `help-me-decide`, `stop-looping` and `remember-this`. Setup lists them; the first install stays manual:
+
+```powershell
+claude plugin marketplace add bryanhon98/dev-workspace
+```
+
+Then `claude plugin install <name>@dev-workspace` for each mod you want, and restart Claude. After that, Claude may update them for you (`claude plugin marketplace update dev-workspace`, `claude plugin update <name>@dev-workspace`); the security hook allows updates for this marketplace only. `goal-bar` and `usage-detail` both draw usage meters, so most people pick one.
+
 ## Start or resume a project
 
 After setup and a fresh Codex session, say:

@@ -1,0 +1,1 @@
+{ "name": "help-me-decide", "version": "0.1.0", "description": "When Claude ends a reply by asking you to choose, opens a side pane with one card per option (what it leads to, pros, cons, Claude's pick and why). Press a card to choose. Toggle with /help-me-decide.", "types": "./types/index.d.ts" }

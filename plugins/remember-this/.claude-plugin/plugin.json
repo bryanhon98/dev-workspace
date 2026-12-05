@@ -1,0 +1,6 @@
+{
+  "name": "remember-this",
+  "version": "0.1.0",
+  "description": "Catches corrections, preferences and important facts you tell Claude, and saves them to CLAUDE.md or your second brain once you press Save.",
+  "types": "./types/index.d.ts"
+}

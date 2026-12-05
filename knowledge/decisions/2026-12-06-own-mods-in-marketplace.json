@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-06",
+  "decision": "Publish Bryan's own Claude Code mods through the dev-workspace marketplace, and let Claude update (not first-install) them",
+  "user_preference": "Bryan asked to add goal-bar, usage-detail, explain-commands, help-me-decide, stop-looping and remember-this to the repo, and chose 'Let Claude update my own mods'.",
+  "changes": {
+    "plugins/": "six mods copied from local dev-mod folders; engine-generated .claude-plugin/types bundles left out",
+    "global/RULES.md": "plugin rule gains a narrow exception for claude plugin marketplace update dev-workspace and claude plugin update <name>@dev-workspace",
+    "scripts/skill_security_hook.py": "claude plugin update now passes only when every target is <name>@dev-workspace; installs stay blocked"
+  },
+  "reasoning": "Bryan wrote these mods and the repo holds the reviewed source, so updating them carries less risk than a third-party plugin. A first install still needs Bryan, so a new plugin cannot enter his setup without him.",
+  "risks": [
+    "A compromised push to the repo would reach his machine at the next update; the repo is his own and force-push is never used.",
+    "explain-commands targets the terminal 'Ask' component; Claude CLI 2.1.327 type checks do not know it yet.",
+    "goal-bar and usage-detail both draw usage meters."
+  ]
+}

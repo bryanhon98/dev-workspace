@@ -1,0 +1,1 @@
+{ "name": "goal-bar", "version": "0.1.0", "description": "Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar.", "types": "./types/index.d.ts" }

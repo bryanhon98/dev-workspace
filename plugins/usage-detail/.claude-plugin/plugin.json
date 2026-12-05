@@ -1,0 +1,1 @@
+{ "name": "usage-detail", "version": "0.1.0", "description": "Usage band showing context tokens used / total and the exact reset time of the 5h and 7d limits.", "types": "./types/index.d.ts" }

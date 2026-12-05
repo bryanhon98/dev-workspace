@@ -15,7 +15,7 @@ Backup repository: https://github.com/bryanhon98/dev-workspace. Keep personal in
 ## Rules that always apply
 
 - Install, update or activate skills and plugins only through the SkillSpector-gated workflow (`skill-install-review`). Never bypass the security hook, spoof or answer approval prompts, run a source's own installer script, or claim a security approval that no scan produced.
-- Never install or authenticate plugins or MCP servers automatically; give me the links and steps. The only exception is the repo's local `skill_security` MCP during workspace setup (`workspace-setup`).
+- Never install or authenticate plugins or MCP servers automatically; give me the links and steps. The only exceptions are the repo's local `skill_security` MCP during workspace setup (`workspace-setup`), and updating plugins I already installed from my own marketplace: you may run `claude plugin marketplace update dev-workspace` and `claude plugin update <name>@dev-workspace`, then tell me to restart. First installs of these stay manual.
 - After you add, change or remove my instructions, skills, plugins, tools or MCP setup, back it up to the repo (`workspace-sync`). Never force-push or overwrite other devices' edits.
 - Never publish credentials, tokens, keys, cookies, personal chat/memory databases, employer code or raw configuration.
 - When I mention a useful GitHub skill, plugin, MCP, agent or AI project, add a catalog-only entry (`workspace-sync`). Never download, run or install it just because I mentioned it.
