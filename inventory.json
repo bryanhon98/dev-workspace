@@ -1644,7 +1644,15 @@
         "skill_security MCP"
       ],
       "setup_requirements": "Manual: /plugin install skill-approval-card --marketplace bryanhon98/dev-workspace (user scope). Not installed persistently yet; live-tested as a session dev mod on 2026-12-06.",
-      "note": "Display and decision only. Blocking of direct installs stays in scripts/skill_security_hook.py."
+      "note": "Display and decision only. Blocking of direct installs stays in scripts/skill_security_hook.py.",
+      "status": "installed",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-06T02:29:18.827430+08:00",
+          "status": "installed-enabled",
+          "verification": "Bryan added the dev-workspace marketplace and installed the plugin himself at user scope; the host plugin list shows it enabled. Card not yet seen live in a new session."
+        }
+      }
     },
     {
       "name": "workspace-setup",
