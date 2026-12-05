@@ -27,9 +27,12 @@ class NativeApprovalMcpTests(unittest.TestCase):
             encoding='utf-8')
         self.destination = self.base / 'skills'
         self.scanner = {'path': '/trusted/skillspector', 'version': 'test'}
+        self.home = self.base / 'home'
         for obj, member, value in [
             (self.mcp.security, 'scanner_executable', self.scanner),
             (self.mcp.host_profiles, 'default_skills_root', self.destination),
+            # Never touch the real ~/.codex or ~/.claude instruction files.
+            (self.mcp.host_profiles, 'home_dir', self.home),
         ]:
             patch = mock.patch.object(obj, member, return_value=value)
             patch.start()
@@ -126,6 +129,24 @@ class NativeApprovalMcpTests(unittest.TestCase):
             done = self.mcp.activate(call, approved_tool=False)
             self.assertTrue(done['installed'])
             self.assertTrue((self.destination / 'example/SKILL.md').is_file())
+            # A single-skill install also brings the global rules up to date.
+            self.assertEqual(done['result']['rules'], 'updated')
+            agents = (self.home / 'AGENTS.md').read_text(encoding='utf-8')
+            self.assertIn('<!-- personal-codex-setup:start -->', agents)
+
+    def test_skill_install_reports_rules_it_could_not_update(self):
+        self.home.mkdir()
+        (self.home / 'AGENTS.md').write_text(
+            '<!-- personal-codex-setup:start -->\nhand edit\n<!-- personal-codex-setup:end -->\n',
+            encoding='utf-8')
+        with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):
+            preview = self.mcp.inspect(self.args())
+            done = self.mcp.activate(
+                self.args(review_id=preview['review_id'], summary=preview['summary']),
+                approved_tool=False)
+        self.assertTrue(done['installed'])
+        self.assertTrue(done['result']['rules'].startswith('not updated:'))
+        self.assertIn('hand edit', (self.home / 'AGENTS.md').read_text(encoding='utf-8'))
 
     def test_changed_source_after_preview_is_rejected(self):
         with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):

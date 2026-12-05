@@ -320,13 +320,21 @@ def activate(arguments, approved_tool):
         return review.warnings
 
     validator = _review_validator(current['snapshot'])
+    import setup as workspace
+    home = host_profiles.home_dir(host)
     if kind == 'skill':
         outcome = security.install_skill(
             source, host_profiles.default_skills_root(host), name, update=update,
             approval_handler=handle_medium, scan_validator=validator)
+        # Every install or update from this repo also brings the global
+        # instructions up to date. The skill is already verified and active,
+        # so a rules problem is reported instead of undoing it.
+        try:
+            changed = workspace.install_rules_or_restore(home, host)
+            outcome['rules'] = 'updated' if changed else 'current'
+        except (OSError, ValueError) as exc:
+            outcome['rules'] = 'not updated: ' + str(exc)
     else:
-        import setup as workspace
-        home = host_profiles.home_dir(host)
         hook = workspace.configure_security_hook(home, host, ROOT, install=False)
         if not hook.get('ready'):
             raise ValueError('Security hook not ready. Complete --setup-workspace and host hook approval first.')
