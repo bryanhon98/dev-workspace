@@ -29,7 +29,7 @@ When a discovery or comparison is needed, follow `knowledge/ADVISOR.md` and use 
 
 ### Tools
 
-- With the `skill_security` MCP: `review_skill` first; `install_safe` only for eligible LOW/SAFE; `install_reviewed` for accepted concerns with the exact `review_id` from `review_skill`. Leave out `summary` so the native prompt stays short (the review_id binds the reviewed files and findings); pass it only on hosts without the approval card, and then unchanged. Show the full review in chat first.
+- With the `skill_security` MCP: `review_skill` first; `install_safe` only for eligible LOW/SAFE; `install_reviewed` for accepted concerns. Pass only the exact `review_id` from `review_skill`, so the native prompt is one line; the server remembers what was reviewed and re-scans before activation. Pass `summary` (unchanged) only on hosts without the approval card. If the server says the review_id is unknown (it restarted), run `review_skill` again. Show the full review in chat first.
 - Before any install call, prove the security hook is live: run a harmless shell command that only prints the text `claude plugin install probe@example-market` (for example `Write-Output` or `echo`). The hook must block it. If the command runs, the hook is not active: stop all installs and ask Bryan to restart Claude. Editing `settings.json` while Claude runs has switched the hook off until restart before (2026-12-06).
 - Without it: `python scripts/secure_operations.py install --host claude|codex --name NAME --source STAGED_DIR` (`--update` only for a previously managed, unmodified install).
 - Never invoke the approval server script from a shell, spoof approval, or weaken MCP/host policy. A successful tool call does not prove a human approved.
