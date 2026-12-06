@@ -4,6 +4,10 @@ export type CardRow = {
   skill: string
   risk: string
   flagged: string
+  /** What the skill does: the description from its own SKILL.md, read by the review server. */
+  about?: string
+  /** Claude's own short summary of what the skill does, labeled as Claude's. */
+  claudeAbout?: string
   /** One plain-language point per scanner finding. */
   meaning: string[]
   claude?: string

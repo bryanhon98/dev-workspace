@@ -18,15 +18,33 @@ import type { Card, CardRow, Verdict } from '../types'
 // - Anything unexpected (no matching review, changed summary, an error) is a deny.
 // - Claude's notes are labeled as Claude's opinion and can never turn a
 //   high-risk scanner result into "Go".
+// - "What it does" is Claude's plain-English summary (from explain_review),
+//   labeled as Claude's. Only when Claude sent none, the card shows the
+//   description from the skill's own SKILL.md instead, which the review
+//   server reads from the reviewed files.
 
 const REVIEW_TOOL = 'mcp__skill_security__review_skill'
 const INSTALL_TOOL = 'mcp__skill_security__install_reviewed'
 const NOTE_LIMIT = 160
-// Cut a note at a whole word, with "…" when it was longer.
-const shortNote = (s: string) =>
-  s.length <= NOTE_LIMIT ? s : s.slice(0, NOTE_LIMIT).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '') + '…'
+// Claude is asked for 300 characters at most; this leaves room before a cut.
+const CLAUDE_ABOUT_LIMIT = 400
+const ABOUT_LIMIT = 300
+// Keep in step with ABOUT_LABEL in scripts/native_approval_mcp.py.
+const ABOUT_LABEL = 'What it does (from its SKILL.md): '
+const CLAUDE_ABOUT_LABEL = "What it does (Claude's summary): "
+// Cut text at a whole word, with "…" when it was longer.
+const cut = (s: string, limit: number) =>
+  s.length <= limit ? s : s.slice(0, limit).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '') + '…'
+const shortNote = (s: string) => cut(s, NOTE_LIMIT)
+// One line, no control codes.
+const oneLine = (s: string) =>
+  s.replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '').replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim()
+const textOf = (v: unknown, limit: number) =>
+  typeof v === 'string' && oneLine(v) ? cut(oneLine(v), limit) : undefined
 
 const pending = atom({ plugin: 'skill-approval-card', key: 'pending' } as const, null)
+
+type Notes = { takes: Record<string, string>; summaries: Record<string, string> }
 
 type Issue = { id?: string; severity?: string }
 type Group = { id?: string; severity?: string; reason?: string; count?: number }
@@ -38,7 +56,13 @@ type Risk = {
   is_complete?: boolean
   coverage_gaps?: Array<{ fatal?: boolean }>
 }
-type Component = { name: string; evidence?: { issues?: Issue[]; risk?: Risk }; groups?: Group[]; features?: string[] }
+type Component = {
+  name: string
+  about?: string
+  evidence?: { issues?: Issue[]; risk?: Risk }
+  groups?: Group[]
+  features?: string[]
+}
 type Review = { review_id: string; summary: string; install_eligible?: boolean; components: Component[] }
 
 // What each scanner finding means, in plain words.
@@ -103,7 +127,7 @@ function verdictOf(c: Component): Verdict {
   return 'your-call'
 }
 
-function buildCard(review: Review, notes: Record<string, string>): Card {
+function buildCard(review: Review, notes: Notes): Card {
   let verdict: Verdict = review.install_eligible === false ? 'no' : 'go'
   let flaggedTotal = 0
   const rows: CardRow[] = review.components.map(c => {
@@ -117,6 +141,8 @@ function buildCard(review: Review, notes: Record<string, string>): Card {
       skill: c.name,
       risk: RISK_WORD[max] ?? max,
       flagged: count === 0 ? 'Nothing' : String(count),
+      about: textOf(c.about, ABOUT_LIMIT),
+      claudeAbout: notes.summaries[c.name],
       // One point per finding: its risk level, plain meaning, and how often.
       meaning: groups.length === 0 ? ['No findings']
         : groups.map(g => {
@@ -125,7 +151,7 @@ function buildCard(review: Review, notes: Record<string, string>): Card {
             const times = (g.count ?? 1) > 1 ? ` (${g.count} places)` : ''
             return `${sev ? sev + ' · ' : ''}${text}${times}`
           }),
-      claude: notes[c.name],
+      claude: notes.takes[c.name],
     }
   })
   const headline = verdict === 'go'
@@ -155,21 +181,25 @@ const TERMINAL_ROWS = 6 // keep the terminal band short
 
 export const register: Register = on => {
   const reviews = new Map<string, Review>()
-  const notes = new Map<string, Record<string, string>>()
+  const notes = new Map<string, Notes>()
 
   on('session.start', async ($, e, next) => {
     await $.tool.register({
       name: 'explain_review',
       description:
-        'Attach a one-line plain-language take per skill to a skill_security review before calling install_reviewed. ' +
-        'Shown on the approval card labeled as Claude\'s opinion. It cannot change the scanner verdict.',
+        'Attach Claude\'s words per skill to a skill_security review before calling install_reviewed. ' +
+        '`summaries`: what each skill does, in 1-2 plain-English sentences (up to 300 characters), ' +
+        'written after reading its SKILL.md. `notes`: a one-line take on the findings. ' +
+        'Both are shown on the approval card labeled as Claude\'s. ' +
+        'Neither can change the scanner verdict.',
       inputSchema: {
         type: 'object',
         properties: {
           review_id: { type: 'string' },
+          summaries: { type: 'object', additionalProperties: { type: 'string' } },
           notes: { type: 'object', additionalProperties: { type: 'string' } },
         },
-        required: ['review_id', 'notes'],
+        required: ['review_id'],
       },
       isDeferred: false,
     })
@@ -178,12 +208,23 @@ export const register: Register = on => {
 
   on('tool.run', { tool: 'mcp__skill-approval-card__explain_review' }, async ($, e) => {
     // A registered tool's arguments sit on the event itself, beside `tool`.
-    const input = e as unknown as { review_id?: string; notes?: Record<string, unknown> }
+    const input = e as unknown as {
+      review_id?: string
+      notes?: Record<string, unknown>
+      summaries?: Record<string, unknown>
+    }
     const id = String(input.review_id ?? '')
     if (!reviews.has(id)) return { deny: 'Unknown review_id: run review_skill first.' }
-    const clean: Record<string, string> = {}
-    for (const [k, v] of Object.entries(input.notes ?? {})) clean[k] = shortNote(String(v))
-    notes.set(id, clean)
+    const kept: Notes = notes.get(id) ?? { takes: {}, summaries: {} }
+    for (const [k, v] of Object.entries(input.notes ?? {})) {
+      const text = textOf(String(v), Infinity)
+      if (text) kept.takes[k] = shortNote(text)
+    }
+    for (const [k, v] of Object.entries(input.summaries ?? {})) {
+      const text = textOf(v, CLAUDE_ABOUT_LIMIT)
+      if (text) kept.summaries[k] = text
+    }
+    notes.set(id, kept)
     return { result: 'Notes attached to the approval card.' }
   })
 
@@ -207,7 +248,7 @@ export const register: Register = on => {
     }
     // Used once: a second install needs a fresh review.
     reviews.delete(review.review_id)
-    const card = buildCard(review, notes.get(review.review_id) ?? {})
+    const card = buildCard(review, notes.get(review.review_id) ?? { takes: {}, summaries: {} })
     notes.delete(review.review_id)
     // Show the card while Claude's own prompt asks the person.
     await update($, pending, () => card)
@@ -260,7 +301,8 @@ export const register: Register = on => {
 }
 
 // The context-bar style card: rounded box, "◆ skill install" with the verdict
-// pill on the right, one entry per skill, then the recommendation.
+// pill on the right, one entry per skill (what it does, then its findings),
+// then the recommendation.
 function cardTree(Box: any, Text: any, card: Card, terminal: boolean) {
   const color = VERDICT_COLOR[card.verdict]
   const total = card.rows.reduce((n, r) => n + (r.flagged === 'Nothing' ? 0 : Number(r.flagged) || 0), 0)
@@ -288,6 +330,9 @@ function cardTree(Box: any, Text: any, card: Card, terminal: boolean) {
             <Text color={riskColor(r.risk)}>{r.risk}</Text>
             <Text dimColor>{` · ${flaggedText(r)}`}</Text>
           </Text>
+          {r.claudeAbout
+            ? <Text wrap="wrap">{`  ${CLAUDE_ABOUT_LABEL}${r.claudeAbout}`}</Text>
+            : r.about && <Text wrap="wrap">{`  ${ABOUT_LABEL}${r.about}`}</Text>}
           {(Array.isArray(r.meaning) ? r.meaning : [r.meaning]).map((point, i) => (
             <Text key={`p${i}`} dimColor wrap="wrap">{`  • ${point}`}</Text>
           ))}

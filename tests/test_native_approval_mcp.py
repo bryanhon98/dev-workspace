@@ -204,6 +204,57 @@ class NativeApprovalMcpTests(unittest.TestCase):
                                             'ledger_exceptions': gaps}}
         return self.mcp.security.ScanRejected('Incomplete scan', report)
 
+    def about(self, frontmatter):
+        return self.mcp._about({'SKILL.md': frontmatter.encode('utf-8')})
+
+    def test_what_it_does_comes_from_the_skills_own_description(self):
+        self.assertEqual(self.about('---\nname: x\ndescription: Formats tables.\n---\nBody\n'),
+                         'Formats tables.')
+        # Quotes, CRLF, a BOM and folded block text are read the same way.
+        self.assertEqual(self.about('﻿---\r\nname: x\r\ndescription: "Say \\"hi\\"."\r\n---\r\n'),
+                         'Say "hi".')
+        self.assertEqual(self.about("---\ndescription: 'It''s fine.'\n---\n"), "It's fine.")
+        self.assertEqual(self.about('---\ndescription: >-\n  Line one\n  line two.\nname: x\n---\n'),
+                         'Line one line two.')
+        # The whole description on one line, no control codes; only a very long
+        # one is cut, at a whole word (the card can expand it).
+        self.assertEqual(self.about('---\ndescription: One. Two. Three.\n---\n'), 'One. Two. Three.')
+        noisy = self.about('---\ndescription: Red\x1b[31m text\x07 here\n---\n')
+        self.assertEqual(noisy, 'Red text here')
+        medium = 'word ' * 100  # 500 characters: kept whole for the card
+        self.assertEqual(self.about('---\ndescription: ' + medium + '\n---\n'), medium.strip())
+        huge = self.about('---\ndescription: ' + 'word ' * 300 + '\n---\n')
+        self.assertLessEqual(len(huge), 1000)
+        self.assertTrue(huge.endswith('…'))
+        # The review text (Codex prompt) shows at most 400 characters of it.
+        component = self.component('x', {'severity': 'LOW', 'recommendation': 'SAFE',
+                                          'coverage_percent': 100, 'is_complete': True})
+        component['about'] = medium.strip()
+        line = [x for x in self.mcp._review_text('skill', 'codex', [component]).splitlines()
+                if x.startswith('  What it does')][0]
+        self.assertLessEqual(len(line), len('  What it does (from its SKILL.md): ') + 400)
+        self.assertTrue(line.endswith('…'))
+        for missing in ('No frontmatter\n', '---\nname: x\n---\n', ''):
+            self.assertEqual(self.about(missing), 'Not stated: its SKILL.md has no description.')
+
+    def test_review_shows_what_the_skill_does_from_the_reviewed_files(self):
+        (self.source / 'SKILL.md').write_text(
+            '---\nname: example\ndescription: Turns notes into tidy tables. '
+            'Use when asked to tidy notes.\n---\nBody\n', encoding='utf-8')
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            wire = self.call('review_skill', self.args())
+            lines = wire['summary'].splitlines()
+            at = [i for i, line in enumerate(lines) if line.startswith('■ example ')][0]
+            self.assertEqual(lines[at + 1], '  What it does (from its SKILL.md): Turns notes into '
+                                            'tidy tables. Use when asked to tidy notes.')
+            # The card reads the same text from the real tool result.
+            self.assertEqual(wire['components'][0]['about'],
+                             'Turns notes into tidy tables. Use when asked to tidy notes.')
+            # Codex passes the summary back: the install-time text must match.
+            done = self.call('install_reviewed', {'review_id': wire['review_id'],
+                                                  'summary': wire['summary']})
+            self.assertTrue(done['installed'])
+
     def test_compact_review_keeps_card_fields_and_stays_small(self):
         with mock.patch.object(self.mcp.security, 'scan_skill',
                                side_effect=self.big_incomplete_concern()):
@@ -215,7 +266,7 @@ class NativeApprovalMcpTests(unittest.TestCase):
         self.assertLess(len(json.dumps(wire)), 10000)
         component = wire['components'][0]
         # Every field the approval card reads must survive.
-        for key in ('name', 'groups', 'features', 'medium'):
+        for key in ('name', 'about', 'groups', 'features', 'medium'):
             self.assertIn(key, component)
         risk = component['evidence']['risk']
         for key in ('severity', 'recommendation', 'max_issue_severity',
@@ -447,7 +498,9 @@ class NativeApprovalMcpTests(unittest.TestCase):
         self.assertTrue(preview['requires_approval'])
         self.assertIn('invalid JSON', preview['summary'])
         self.assertIn('CRITICAL', preview['summary'])
-        self.assertIn('■ find-skills   Low · nothing flagged\n  • No findings', preview['summary'])
+        self.assertIn('■ find-skills   Low · nothing flagged\n'
+                      '  What it does (from its SKILL.md): Not stated: its SKILL.md has no description.\n'
+                      '  • No findings', preview['summary'])
         self.assertIn('■ tool-advisor   Unknown · not checked', preview['summary'])
 
     def test_missing_scanner_produces_unassessed_review(self):

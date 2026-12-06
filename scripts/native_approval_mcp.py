@@ -125,6 +125,47 @@ def _feature_lines(name, review, trusted_core):
     return ['Run only the documented features, subject to existing host permissions.']
 
 
+# "What it does": the description in the skill's own SKILL.md frontmatter.
+# It is read from the reviewed bytes (already bound by review_id), never from
+# the caller, so an agent cannot reword it. It is still the author's own claim,
+# so it is labeled as such. Keep the label in step with register.tsx.
+# The card gets the whole description (up to ABOUT_LIMIT) and can expand it;
+# the review text, which Codex shows in its prompt, gets ABOUT_TEXT_LIMIT.
+ABOUT_LABEL = 'What it does (from its SKILL.md): '
+ABOUT_LIMIT = 1000
+ABOUT_TEXT_LIMIT = 400
+ABOUT_MISSING = 'Not stated: its SKILL.md has no description.'
+
+
+def _about(files):
+    raw = files.get('SKILL.md', b'') if isinstance(files, dict) else b''
+    text = raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else str(raw)
+    lines = text.lstrip('﻿').replace('\r\n', '\n').replace('\r', '\n').split('\n')
+    if not lines or lines[0].strip() != '---':
+        return ABOUT_MISSING
+    value = ''
+    for index in range(1, len(lines)):
+        if lines[index].strip() in ('---', '...'):
+            break
+        match = re.match(r'description\s*:(.*)$', lines[index])
+        if not match:
+            continue
+        first = match.group(1).strip()
+        parts = [] if re.fullmatch(r'[>|][+-]?\d*', first) else [first]
+        for more in lines[index + 1:]:
+            if more.strip() in ('---', '...') or (more and not more[0].isspace()):
+                break
+            parts.append(more.strip())
+        value = ' '.join(p for p in parts if p)
+        break
+    if len(value) > 1 and value[0] in '"\'' and value[-1] == value[0]:
+        quote, value = value[0], value[1:-1]
+        value = value.replace("''", "'") if quote == "'" else value.replace('\\"', '"')
+    value = re.sub(r'\x1b\[[0-9;?]*[ -/]*[@-~]', '', value)
+    value = re.sub(r'\s+', ' ', security._single_line(value, 100000)).strip()
+    return security._readable(value, ABOUT_LIMIT) or ABOUT_MISSING
+
+
 # Plain-language meaning of each scanner finding. Keep in step with PLAIN in
 # plugins/skill-approval-card/hooks/register.tsx, which draws the Claude card.
 PLAIN = {
@@ -181,8 +222,9 @@ def _review_text(kind, host, components):
         rank = _verdict(component)
         if VERDICT_RANK[rank] > VERDICT_RANK[verdict]:
             verdict = rank
+        about = component.get('about')
         if 'error' in component:
-            rows.append((name, 'Unknown', '-', ['Could not be checked, so it cannot be installed']))
+            rows.append((name, 'Unknown', '-', ['Could not be checked, so it cannot be installed'], about))
             notes.append('Could not check ' + name + ': ' +
                          security._single_line(component['error'], 1500))
             continue
@@ -196,7 +238,7 @@ def _review_text(kind, host, components):
         meanings = ([_point(g) for g in groups]
                     if groups else (['Minor notes only'] if count else ['No findings']))
         rows.append((name, RISK_WORD.get(highest, highest.title()),
-                     str(count) if count else 'Nothing', meanings))
+                     str(count) if count else 'Nothing', meanings, about))
         if rank != 'go':
             notes.append('Scanner result for ' + name + ': ' + str(risk.get('severity', 'UNKNOWN')) +
                          ' / ' + str(risk.get('recommendation', 'UNKNOWN')))
@@ -222,9 +264,11 @@ def _review_text(kind, host, components):
 
     # Same layout as the Claude card: one block per skill, one point per finding.
     lines = ['Install ' + ', '.join(names) + '? (' + host + ', ' + kind + ')', headline]
-    for name, risk_word, count, meanings in rows:
+    for name, risk_word, count, meanings, about in rows:
         flagged_text = {'Nothing': 'nothing flagged', '-': 'not checked'}.get(count, count + ' flagged')
         lines += ['', '■ ' + name + '   ' + risk_word + ' · ' + flagged_text]
+        if about:
+            lines.append('  ' + ABOUT_LABEL + security._readable(about, ABOUT_TEXT_LIMIT))
         lines += ['  • ' + meaning for meaning in meanings]
     if notes:
         lines.append('')
@@ -271,14 +315,15 @@ def inspect(arguments):
         except (ValueError, OSError) as exc:
             # Finish independent inspections. An unassessed payload is never
             # represented as LOW and cannot be activated by either tool.
-            components.append({'name': skill, 'error': str(exc),
+            components.append({'name': skill, 'error': str(exc), 'about': _about(files),
                                'medium': True, 'groups': [], 'features': [],
                                'evidence': {'files': security._digests(files),
                                             'issues': [], 'risk': {'severity': 'UNKNOWN',
                                                                   'recommendation': 'UNASSESSED'}}})
             continue
         components.append({
-            'name': skill, 'evidence': evidence, 'medium': review is not None,
+            'name': skill, 'about': _about(files), 'evidence': evidence,
+            'medium': review is not None,
             'groups': security._review_groups(review.issues) if review else [],
             'features': _feature_lines(skill, review, trusted),
         })
@@ -335,7 +380,8 @@ def _activate_skill(kind, host, source, name, update, proposed, summary, approve
         evidence = {'files': security._digests(files),
                     'issues': _issues(review, warnings),
                     'risk': review.risk if review is not None else dict(LOW_GATE_RISK)}
-        component = {'name': skill, 'evidence': evidence, 'medium': review is not None,
+        component = {'name': skill, 'about': _about(files), 'evidence': evidence,
+                     'medium': review is not None,
                      'groups': security._review_groups(review.issues) if review else [],
                      'features': _feature_lines(skill, review, False)}
         identity = {'target': kind, 'host': host, 'source': str(source), 'name': name,

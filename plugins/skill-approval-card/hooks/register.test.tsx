@@ -11,6 +11,7 @@ function review(id: string, severity = 'LOW', max = 'MEDIUM') {
     components: [
       {
         name: 'find-skills',
+        about: 'Helps find and install agent skills. Use when asked how to do something.',
         evidence: { risk: { severity, recommendation: 'SAFE', max_issue_severity: max, coverage_percent: 100, is_complete: true, coverage_gaps: [] } },
         groups: [{ id: 'RP1', severity: 'MEDIUM', reason: 'unpinned', count: 12 }],
       },
@@ -200,6 +201,94 @@ test('each finding is its own point with its risk level', async ($, on) => {
     "• Medium · One part couldn't be fully checked (often a link outside the skill)",
     '• Medium · Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
   ])
+})
+
+test('each skill shows what it does, from the real review, before its findings', async ($, on) => {
+  engine(on, review('r13'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r13' } })
+  const ui = await $.ui.mount({
+    plugin: 'skill-approval-card',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+  } as any)
+  const texts = (await ui.findAll({ type: 'Text' })).map((t: any) => String(t.text ?? '').trim())
+  await ui.unmount()
+  const about = texts.indexOf('What it does (from its SKILL.md): Helps find and install agent skills. Use when asked how to do something.')
+  expect(about).toBeGreaterThan(texts.indexOf('find-skills'))
+  expect(about).toBeLessThan(texts.findIndex((t: string) => t.includes('no fixed version')))
+  // A skill with no description shows no empty line.
+  expect(texts.filter((t: string) => t.startsWith('What it does')).length).toBe(1)
+})
+
+test('a long or noisy description is one short line', async ($, on) => {
+  const data = review('r14') as any
+  data.components[0].about = 'Red\u001b[31m text\u0007 ' + 'word '.repeat(80)
+  engine(on, data, {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r14' } })
+  const ui = await $.ui.mount({
+    plugin: 'skill-approval-card',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+  } as any)
+  const line = String((await ui.find({ type: 'Text', text: /What it does/ }))?.text ?? '').trim()
+  await ui.unmount()
+  expect(line.startsWith('What it does (from its SKILL.md): Red text word')).toBe(true)
+  expect(line.endsWith('…')).toBe(true)
+  expect(line.length).toBeLessThan(340)
+  expect(/[\u0000-\u001f]/.test(line)).toBe(false)
+})
+
+test("Claude's plain summary is the only 'What it does' line when sent", async ($, on) => {
+  engine(on, review('r15'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  const long = 'Finds skills for you and installs them after a check. '.repeat(10)
+  const noted = await $.tool.call({
+    tool: 'mcp__skill-approval-card__explain_review',
+    review_id: 'r15',
+    summaries: { 'find-skills': long },
+  } as any)
+  expect(JSON.stringify(noted)).toContain('Notes attached')
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r15' } })
+  const ui = await $.ui.mount({
+    plugin: 'skill-approval-card',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+  } as any)
+  const texts = (await ui.findAll({ type: 'Text' })).map((t: any) => String(t.text ?? '').trim())
+  await ui.unmount()
+  const mine = texts.findIndex((t: string) => t.startsWith("What it does (Claude's summary): Finds skills"))
+  expect(mine).toBeGreaterThan(texts.indexOf('find-skills'))
+  expect(mine).toBeLessThan(texts.findIndex((t: string) => t.includes('no fixed version')))
+  // The skill's own description is not shown beside Claude's summary.
+  expect(texts.some((t: string) => t.includes('Helps find and install'))).toBe(false)
+  // A summary over 400 characters is cut at a whole word.
+  expect(texts[mine].endsWith('…')).toBe(true)
+  expect(texts[mine].length).toBeLessThan(440)
+  // A summary of 300 characters or less is shown whole.
+  expect(texts.filter((t: string) => t.startsWith('What it does')).length).toBe(1)
+})
+
+test("a summary of up to 300 characters fits whole", async ($, on) => {
+  engine(on, review('r16'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  const text = ('Finds skills for a task and installs them after a security check. ').repeat(4).trim()
+  expect(text.length).toBeLessThanOrEqual(300)
+  await $.tool.call({ tool: 'mcp__skill-approval-card__explain_review', review_id: 'r16', summaries: { 'find-skills': text } } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r16' } })
+  const ui = await $.ui.mount({
+    plugin: 'skill-approval-card',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+  } as any)
+  const line = String((await ui.find({ type: 'Text', text: /Claude's summary/ }))?.text ?? '').trim()
+  await ui.unmount()
+  expect(line).toBe("What it does (Claude's summary): " + text)
 })
 
 test("a note for an unknown review is refused", async ($, on) => {

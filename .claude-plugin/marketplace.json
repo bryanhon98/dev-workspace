@@ -7,7 +7,7 @@
     {
       "name": "skill-approval-card",
       "source": "./plugins/skill-approval-card",
-      "description": "Context-bar style approval card above the prompt for dev-workspace skill installs."
+      "description": "Context-bar style approval card above the prompt for dev-workspace skill installs: what each skill does (from its own SKILL.md), its findings in plain English, and the verdict."
     },
     {
       "name": "session-bar",

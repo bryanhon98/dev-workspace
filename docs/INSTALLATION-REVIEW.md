@@ -19,8 +19,9 @@ Use these sections in this order. The coordinator writes the contextual assessme
 
 **NAME — installation review**
 
+- What it does: 1-2 plain-English sentences (300 characters at most) you write after reading the staged `SKILL.md`: what it is for and when it is used, labeled as your summary. Send the same text to the approval card (`explain_review`, `summaries`).
 - Version, official source link and exact revision.
-- Purpose, destination/scope, scan coverage and unresolved gaps.
+- Destination/scope, scan coverage and unresolved gaps.
 - Scanner overall rating and highest individual severity.
 - Current status: staged only / not installed.
 
