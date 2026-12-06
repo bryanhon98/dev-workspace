@@ -36,6 +36,9 @@ class SecurityHookTests(unittest.TestCase):
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.guard.classify(self.event('Bash', command=cmd)))
 
+    def test_setup_self_test_accepts_current_activation_only_hook(self):
+        self.assertTrue(self.setup.verify_security_hook(ROOT))
+
     def test_security_source_maintenance_is_not_server_execution(self):
         # Gate files are now protected from agent edits; reading and testing them stays allowed.
         self.assertEqual(self.guard.classify(self.event('apply_patch',

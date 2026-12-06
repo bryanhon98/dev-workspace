@@ -277,26 +277,23 @@ def configure_security_hook(home, host, repo, install=False):
 
 
 def verify_security_hook(repo):
-    """Test hook blocking and command rewrites locally; live host needs a new session."""
+    """Test activation blocking locally; this does not establish live host trust."""
     script = Path(repo) / 'scripts' / 'skill_security_hook.py'
     checks = [
         ({'hook_event_name': 'PreToolUse', 'tool_name': 'Bash',
           'tool_input': {'command': 'npx skills add unsafe-example'}}, 2),
         ({'hook_event_name': 'PreToolUse', 'tool_name': 'Bash',
           'tool_input': {'command': 'git clone https://github.com/example/repo.git sample'}}, 0),
+        ({'hook_event_name': 'PreToolUse', 'tool_name': 'Bash',
+          'tool_input': {'command': 'git clone https://github.com/example/repo.git ~/.agents/skills/sample'}}, 2),
     ]
     for event, code in checks:
         result = subprocess.run([sys.executable, str(script)], input=json.dumps(event),
                                 text=True, capture_output=True, timeout=15)
         if result.returncode != code:
             raise ValueError('Security hook self-test failed: ' + result.stderr[-500:])
-        if code == 0:
-            try:
-                edited = json.loads(result.stdout)['hookSpecificOutput']['updatedInput']['command']
-            except (ValueError, KeyError, TypeError) as exc:
-                raise ValueError('Security hook did not rewrite Git clone safely') from exc
-            if 'secure_operations.py' not in edited or ' clone ' not in edited:
-                raise ValueError('Security hook clone rewrite is not controlled')
+        if code == 0 and result.stdout.strip():
+            raise ValueError('Security hook must leave ordinary Git clones unchanged')
     return True
 
 def setup_workspace(host, home, skills_root, scanner=None,
