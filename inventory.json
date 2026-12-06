@@ -1648,9 +1648,9 @@
       "status": "installed",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-06T03:18:16.743345+08:00",
+          "timestamp": "2026-12-07T01:50:00+08:00",
           "status": "installed-live-verified",
-          "verification": "Updated to 0.2.2 by Bryan; live test showed the card as a band above the usage bar, no extra dialog line, and Deny blocked the install."
+          "verification": "Updated to 0.4.0; live skill-install-review update showed the What it does (Claude's summary) line on the card under Claude's Allow/Deny prompt (Bryan confirmed)."
         }
       },
       "hosts": [
