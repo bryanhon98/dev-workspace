@@ -1873,6 +1873,21 @@
       "setup_requirements": "Stage the upstream revision, run review_skill, and install with install_reviewed after Bryan approves. The skill may try to pip install graphifyy unpinned: pin and scan a version first. `graphify claude install` (edits CLAUDE.md, adds a hook) was not run.",
       "note": "SkillSpector: CRITICAL / DO_NOT_INSTALL, 88.9% coverage (TM1 rm -f cache files, AR2 wording, AE1/SCAN_REVIEW missing references). Bryan reviewed and approved the install.",
       "status": "installed"
+    },
+    {
+      "name": "ponytail",
+      "kind": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
+      "github_url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
+      "version": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "scope": "user",
+      "audit_status": "reviewed-low-safe-auto-installed",
+      "restorable": false,
+      "restore_method": "restage-upstream-revision-and-review",
+      "purpose": "Lazy senior dev mode: smallest complete change, reuse before new code (YAGNI)",
+      "required_tools": [],
+      "setup_requirements": "Skill only (skills/ponytail/SKILL.md, plugin 5.3.3). The upstream plugin also ships 5 companion skills, always-on Node hooks (usage ledger CSV, optional webhook) and a band mod; those were not installed or scanned.",
+      "status": "installed"
     }
   ]
 }
