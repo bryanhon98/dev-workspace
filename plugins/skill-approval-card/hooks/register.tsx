@@ -46,6 +46,10 @@ const PLAIN: Record<string, string> = {
   RP1: 'Mentions a download command with no fixed version',
   AS1: 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
   SCAN_REVIEW: "One part couldn't be fully checked (often a link outside the skill)",
+  TM1: 'Runs commands with risky options, such as rm -f or --force',
+  AE1: "A file it points to couldn't be fully checked",
+  AR2: 'Has wording about leaving out warnings',
+  EA1: 'Can use any tool, with no stated limits',
 }
 
 const RISK_WORD: Record<string, string> = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical' }
