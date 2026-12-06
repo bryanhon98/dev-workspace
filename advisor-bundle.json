@@ -17,8 +17,8 @@
     {
       "name": "grilling",
       "path": "skills/external/matt-pocock/grilling",
-      "version": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "source": "https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling",
+      "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+      "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
       "extra_files": [],
       "exception": null,
       "upstream_repository": "https://github.com/mattpocock/skills",
