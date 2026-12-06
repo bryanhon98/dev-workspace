@@ -407,7 +407,7 @@
         "skillspector"
       ],
       "setup_requirements": "Run SkillSpector before restoration; retain exception only for exact hashes and findings. Install reviewed rea-agents 6.7.0 CLI and configure Codex MCP; reconnect client. Optional engines separate.",
-      "note": "Reviewed payload saved under skills/external/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration.",
+      "note": "Reviewed payload saved under skills/external/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration. windows-local (2026-12-06): installed newer upstream revision 1b983b4 (skill metadata v63) via SkillSpector HIGH review and host approval; skill text only, REA CLI/MCP not installed there. The saved payload in this repo is still 6.7.0.",
       "exceptions": [
         "rea-6.7.0-20261024-user-approved"
       ],
