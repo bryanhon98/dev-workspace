@@ -8,6 +8,27 @@ The agreed interaction is **full review in chat, then one concise native Allow o
 
 **Implementation status (2026-12-06):** `summary` is optional on `install_safe` and `install_reviewed`. The `review_id` is a digest of the files, findings and risk, so it alone binds the approval; a passed summary must still match exactly. The server also remembers each review's request (target, host, source, name, update) in memory, keyed by review_id, so install tools need only `review_id`; a remembered review installs once and is forgotten when the server restarts. A readable `action` input (`install` or `update`) replaces the `update` flag in prompts and gives the same review_id. On Claude, the approval card shows the full review and Claude sends target, host, name, source, review_id and action without the summary: Bryan chose this 6-line prompt (2026-12-06) over the review_id-only form, which stays supported but unused. The prompt title is built by the host from the tool name and cannot name the package. Plan: [INSTALLATION-REVIEW.md](INSTALLATION-REVIEW.md#concise-native-prompt-plan).
 
+## Approval layout (final, chosen by Bryan on 2026-12-06)
+
+Keep this exact layout on every device. Do not shorten or lengthen it without his request.
+
+1. Full review in chat (findings table, assessment, "Approving this means").
+2. Claude's own permission prompt, "Allow Claude to use install reviewed (skill security)?", whose "What Claude sent" box shows exactly six rows:
+
+   ```
+   Target     skill
+   Host       claude
+   Name       <skill-name>
+   Source     <staged folder>
+   Review ID  <64-hex review_id>
+   Action     install | update
+   ```
+
+   No Summary row. Buttons: Add note / Deny / Allow once. This prompt is the only decision.
+3. Below it, the `skill-approval-card` band (0.3.1+): verdict badge, findings one per line in plain English, a short italic "Claude's take" (under about 100 characters, plain verdict such as "Likely false alarms: ..."), and the scanner recommendation. Display only, no buttons.
+
+Needed on a new PC: the repo's `skill_security` MCP registered from this checkout (`scripts/native_approval_mcp.py`, commit `2977c6a` or later), the `skill-approval-card` plugin from this repo's marketplace, and the `skill-install-review` skill from `skills/custom/` (it tells Claude to send those six inputs). On hosts without the card (Codex), Claude also passes the unchanged `summary`.
+
 ## Three tools
 
 - **review_skill**: scans inactive payloads and returns exact-file review identity, findings and coverage. It does not install or record approval.

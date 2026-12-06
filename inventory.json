@@ -1449,8 +1449,8 @@
       "name": "skill_security",
       "kind": "mcp",
       "source": "https://github.com/bryanhon98/dev-workspace",
-      "github_url": "https://github.com/bryanhon98/dev-workspace/blob/45064dc2f7f473dc62eac9e5e33b452a54fd5093/docs/NATIVE-APPROVAL.md",
-      "version": "45064dc2f7f473dc62eac9e5e33b452a54fd5093",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/blob/main/docs/NATIVE-APPROVAL.md",
+      "version": "2977c6a",
       "scope": "user",
       "purpose": "Scan staged skills and enforce exact-file installation review through host tools.",
       "status": "configured-scan-observed",
@@ -1461,7 +1461,7 @@
         "host-native permission support for reviewed installation"
       ],
       "setup_requirements": "Use docs/NATIVE-APPROVAL.md. Reuse registered server, preserve stricter prompts, and personally verify approval/denial. No external credentials required.",
-      "note": "2026-11-19: existing registration and three-core scan observed. Added missing 300-second timeout with local backup; parsed comparison confirms no other configuration changes. Saved approval settings already correct. Current chat cannot enforce required reviewed-installation permission; no skills activated and live timeout reload not verified."
+      "note": "2026-11-19: existing registration and three-core scan observed. Added missing 300-second timeout with local backup; parsed comparison confirms no other configuration changes. Saved approval settings already correct. Current chat cannot enforce required reviewed-installation permission; no skills activated and live timeout reload not verified. 2026-12-06: summary optional, readable action input (install/update), review_id-only form supported; Bryan chose the 6-row prompt (see \"Approval layout\" in docs/NATIVE-APPROVAL.md)."
     },
     {
       "name": "phonebox",
@@ -1643,7 +1643,7 @@
         "Claude Code with mods (plugin hooks modules)",
         "skill_security MCP"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace.",
+      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace. Required for the approval layout on Claude (docs/NATIVE-APPROVAL.md \"Approval layout\").",
       "note": "Display only since 0.3.0: Claude own Allow once prompt is the single decision for Allow and Deny; the security hook still blocks direct installs.",
       "status": "installed",
       "device_observations": {

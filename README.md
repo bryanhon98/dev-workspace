@@ -129,7 +129,7 @@ For a broader device setup, say **“Setup my Codex using this repo”** or **�
 claude plugin marketplace add bryanhon98/dev-workspace
 ```
 
-Then `claude plugin install <name>@dev-workspace` for each mod you want, and restart Claude. After that, Claude may update them for you (`claude plugin marketplace update dev-workspace`, `claude plugin update <name>@dev-workspace`); the security hook allows updates for this marketplace only. `goal-bar` and `usage-detail` both draw usage meters, so most people pick one.
+Then `claude plugin install <name>@dev-workspace` for each mod you want, and restart Claude. After that, Claude may update them for you (`claude plugin marketplace update dev-workspace`, `claude plugin update <name>@dev-workspace`); the security hook allows updates for this marketplace only. `goal-bar` and `usage-detail` both draw usage meters, so most people pick one. Always install `skill-approval-card` on Claude: it is half of the skill install approval layout (see "Approval layout" in [docs/NATIVE-APPROVAL.md](docs/NATIVE-APPROVAL.md)).
 
 ## Start or resume a project
 
