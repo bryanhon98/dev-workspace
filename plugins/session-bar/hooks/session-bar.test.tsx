@@ -19,7 +19,7 @@ const SEED: Record<string, unknown> = {
 }
 
 const BAND = {
-  plugin: 'goal-bar',
+  plugin: 'session-bar',
   component: 'AbovePrompt',
   surface: 'desktop',
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 10, bodyColumns: 100, scroll: { offset: 0, bodyRows: 10 }, view: {} },

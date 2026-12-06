@@ -1,15 +1,15 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-const goal = atom({ plugin: 'goal-bar', key: 'goal' } as const, '')
-const percent = atom({ plugin: 'goal-bar', key: 'percent' } as const, 0)
-const doing = atom({ plugin: 'goal-bar', key: 'doing' } as const, '')
-const waiting = atom({ plugin: 'goal-bar', key: 'waiting' } as const, '')
-const side = atom({ plugin: 'goal-bar', key: 'side' } as const, '')
-const log = atom({ plugin: 'goal-bar', key: 'log' } as const, [] as string[])
+const goal = atom({ plugin: 'session-bar', key: 'goal' } as const, '')
+const percent = atom({ plugin: 'session-bar', key: 'percent' } as const, 0)
+const doing = atom({ plugin: 'session-bar', key: 'doing' } as const, '')
+const waiting = atom({ plugin: 'session-bar', key: 'waiting' } as const, '')
+const side = atom({ plugin: 'session-bar', key: 'side' } as const, '')
+const log = atom({ plugin: 'session-bar', key: 'log' } as const, [] as string[])
 
 type Usage = { tokens: number; window: number; rate: { kind: string; pct: number; resetsAt: string }[] }
-const usage = atom({ plugin: 'goal-bar', key: 'usage' } as const, null as Usage | null)
+const usage = atom({ plugin: 'session-bar', key: 'usage' } as const, null as Usage | null)
 
 const k = (n: number) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'k' : String(n))
 const left = (ms: number) => {
@@ -18,8 +18,8 @@ const left = (ms: number) => {
   const h = Math.floor((m % 1440) / 60)
   return d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m % 60}m` : `${m}m`
 }
-const expanded = atom({ plugin: 'goal-bar', key: 'expanded' } as const, false)
-const tick = atom({ plugin: 'goal-bar', key: 'tick' } as const, 0)
+const expanded = atom({ plugin: 'session-bar', key: 'expanded' } as const, false)
+const tick = atom({ plugin: 'session-bar', key: 'tick' } as const, 0)
 function snap(u: any): Usage {
   return {
     tokens: u.context.tokens ?? 0,
@@ -127,10 +127,10 @@ export const register: Register = on => {
   let lastTool = 0 // the tool.call refresh runs at most every 15 s // the side quest the person said to keep going with
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'goal-bar', description: 'Set or change what "done" looks like for this chat' })
+    await $.command.register({ name: 'session-bar', description: 'Set or change what "done" looks like for this chat' })
     if (e.isInteractive && (await read($, goal)) === '') {
       void $.ui
-        .ask(QUESTION, { options: [SKIP, 'I will set it later with /goal-bar'], header: 'Goal' })
+        .ask(QUESTION, { options: [SKIP, 'I will set it later with /session-bar'], header: 'Goal' })
         .then(async a => {
           if (a !== SKIP && !a.startsWith('I will set it')) await update($, goal, () => cut(a, 300))
         })
@@ -149,7 +149,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'goal-bar' }, async ($, e) => {
+  on('command.run', { command: 'session-bar' }, async ($, e) => {
     const arg = e.args.trim()
     if (arg === 'clear') {
       await update($, goal, () => '')
@@ -327,7 +327,7 @@ export const register: Register = on => {
     if (g === '')
       return (
         <Box flexDirection="column">
-          <Text dimColor>🎯 No goal set. Type /goal-bar to say what "done" looks like.</Text>
+          <Text dimColor>🎯 No goal set. Type /session-bar to say what "done" looks like.</Text>
           {usageRow}
           {rest}
         </Box>

@@ -1733,22 +1733,22 @@
       }
     },
     {
-      "name": "goal-bar",
+      "name": "session-bar",
       "kind": "plugin",
-      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/goal-bar",
-      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/goal-bar",
-      "version": "0.1.0",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/session-bar",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/session-bar",
+      "version": "0.2.0",
       "scope": "user",
       "audit_status": "custom-tested",
       "restorable": true,
       "restore_method": "claude-plugin-marketplace",
-      "purpose": "Claude-only mod: Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar.",
+      "purpose": "Claude-only mod: Session bar above the prompt: your goal and % progress (set with /session-bar), what Claude is doing and what waits on you, plus context use and the 5h/7d limits with time until reset; flags side quests.",
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install goal-bar@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update goal-bar@dev-workspace.",
+      "setup_requirements": "Installed by Claude during Claude setup (workspace-setup) or on request, from the dev-workspace marketplace, then restart. Default set with skill-approval-card.",
       "status": "installed",
-      "note": "Overlaps usage-detail: both draw usage meters above the prompt. Pick one or accept two usage rows.",
+      "note": "Renamed from goal-bar on 2026-12-06 (it shows goal and usage). Replaces usage-detail.",
       "hosts": [
         "claude"
       ]
@@ -1761,15 +1761,15 @@
       "version": "0.1.0",
       "scope": "user",
       "audit_status": "custom-validated",
-      "restorable": true,
+      "restorable": false,
       "restore_method": "claude-plugin-marketplace",
       "purpose": "Claude-only mod: Usage band showing context tokens used / total and the exact reset time of the 5h and 7d limits.",
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
       "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install usage-detail@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update usage-detail@dev-workspace.",
-      "status": "saved",
-      "note": "Overlaps goal-bar: both draw usage meters above the prompt.",
+      "status": "retired",
+      "note": "Removed from the repo on 2026-12-06: session-bar already shows context and 5h/7d usage. Recoverable from git history.",
       "hosts": [
         "claude"
       ]

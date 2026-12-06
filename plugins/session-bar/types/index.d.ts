@@ -1,6 +1,6 @@
 declare module 'claude-code' {
   interface PluginState {
-    'goal-bar': {
+    'session-bar': {
       goal: string
       percent: number
       doing: string

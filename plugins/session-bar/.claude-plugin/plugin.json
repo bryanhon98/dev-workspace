@@ -1,1 +1,1 @@
-{ "name": "goal-bar", "version": "0.1.0", "description": "Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar.", "types": "./types/index.d.ts" }
+{ "name": "session-bar", "version": "0.2.0", "description": "Session bar above the prompt: your goal and % progress (set with /session-bar), what Claude is doing and what waits on you, plus context use and the 5h/7d limits with time until reset; flags side quests.", "types": "./types/index.d.ts" }

@@ -10,14 +10,9 @@
       "description": "Context-bar style approval card above the prompt for dev-workspace skill installs."
     },
     {
-      "name": "goal-bar",
-      "source": "./plugins/goal-bar",
-      "description": "Asks what 'done' looks like, then shows the goal, % progress, what Claude is doing and what waits on you above the prompt; flags side quests. Set it with /goal-bar."
-    },
-    {
-      "name": "usage-detail",
-      "source": "./plugins/usage-detail",
-      "description": "Usage band showing context tokens used / total and the exact reset time of the 5h and 7d limits."
+      "name": "session-bar",
+      "source": "./plugins/session-bar",
+      "description": "Session bar above the prompt: your goal and % progress (set with /session-bar), what Claude is doing and what waits on you, plus context use and the 5h/7d limits with time until reset; flags side quests."
     },
     {
       "name": "explain-commands",

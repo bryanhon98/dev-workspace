@@ -123,13 +123,15 @@ For a broader device setup, say **“Setup my Codex using this repo”** or **�
 
 ### My Claude Code mods
 
-`plugins/` holds my own Claude Code mods, published through this repo's marketplace (`.claude-plugin/marketplace.json`): `skill-approval-card`, `goal-bar`, `usage-detail`, `explain-commands`, `help-me-decide`, `stop-looping` and `remember-this`. Setup lists them; the first install stays manual:
+`plugins/` holds my own Claude Code mods, published through this repo's marketplace (`.claude-plugin/marketplace.json`): `skill-approval-card`, `session-bar`, `explain-commands`, `help-me-decide`, `stop-looping` and `remember-this`. During Claude setup (`workspace-setup`), Claude installs them itself:
 
 ```powershell
 claude plugin marketplace add bryanhon98/dev-workspace
 ```
 
-Then `claude plugin install <name>@dev-workspace` for each mod you want, and restart Claude. After that, Claude may update them for you (`claude plugin marketplace update dev-workspace`, `claude plugin update <name>@dev-workspace`); the security hook allows updates for this marketplace only. `goal-bar` and `usage-detail` both draw usage meters, so most people pick one. Always install `skill-approval-card` on Claude: it is half of the skill install approval layout (see "Approval layout" in [docs/NATIVE-APPROVAL.md](docs/NATIVE-APPROVAL.md)).
+Then `claude plugin install <name>@dev-workspace` for each mod, one command at a time, and restart Claude. Later Claude may update them (`claude plugin marketplace update dev-workspace`, `claude plugin update <name>@dev-workspace`); the security hook allows this marketplace only.
+
+Default set on Claude: `skill-approval-card` (half of the skill install approval layout, see "Approval layout" in [docs/NATIVE-APPROVAL.md](docs/NATIVE-APPROVAL.md)) and `session-bar`, the one bar above the prompt: goal and progress (`/session-bar`), what Claude is doing, context use and the 5h/7d limits with time until reset. `session-bar` was called `goal-bar` before 2026-12-06; the separate `usage-detail` mod was removed because `session-bar` already shows usage.
 
 ## Start or resume a project
 
