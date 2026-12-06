@@ -1644,8 +1644,8 @@
         "skill_security MCP"
       ],
       "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace.",
-      "note": "Disabled 2026-12-06 at Bryans request: installs use only Claudes own Allow once prompt (requiresUserInteraction), which shows the full review summary. Re-enable to get the card band and its Allow all dialog back.",
-      "status": "installed-disabled",
+      "note": "Display and decision only; the security hook still blocks direct installs. Re-enabled 2026-12-06 at 0.2.7 (0.2.6 layout plus plain-English names): installs show the card Allow all and Claude Allow once.",
+      "status": "installed",
       "device_observations": {
         "windows-local": {
           "timestamp": "2026-12-06T03:18:16.743345+08:00",
