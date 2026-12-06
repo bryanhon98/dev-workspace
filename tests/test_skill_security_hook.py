@@ -37,8 +37,10 @@ class SecurityHookTests(unittest.TestCase):
                 self.assertIsNone(self.guard.classify(self.event('Bash', command=cmd)))
 
     def test_security_source_maintenance_is_not_server_execution(self):
-        self.assertIsNone(self.guard.classify(self.event('apply_patch',
-            command='*** Begin Patch\n*** Update File: scripts/native_approval_mcp.py\n@@\n-old\n+new\n*** End Patch')))
+        # Gate files are now protected from agent edits; reading and testing them stays allowed.
+        self.assertEqual(self.guard.classify(self.event('apply_patch',
+            command='*** Begin Patch\n*** Update File: scripts/native_approval_mcp.py\n@@\n-old\n+new\n*** End Patch')),
+            self.guard.GATE_REASON)
         for command in ['Get-Content scripts/native_approval_mcp.py',
                         'python -m unittest discover -s tests -p test_native_approval_mcp.py -q']:
             self.assertIsNone(self.guard.classify(self.event('PowerShell', command=command)))
@@ -70,7 +72,8 @@ class SecurityHookTests(unittest.TestCase):
                     'claude plugin update a@dev-workspace; claude plugin update b@dev-workspace',
                     'claude plugin update a@dev-workspace 2>&1 | tail -2',
                     'claude plugin update a@dev-workspace 2> nul',
-                    'claude plugin update a@dev-workspace >log.txt']:
+                    'claude plugin update a@dev-workspace >log.txt',
+                    'claude plugin install goal-bar@dev-workspace']:
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.guard.classify(self.event('PowerShell', command=cmd)))
 
@@ -80,7 +83,9 @@ class SecurityHookTests(unittest.TestCase):
                     'claude plugin update',
                     'claude plugin update a@dev-workspace && claude plugin update evil@market',
                     'claude plugin update a@dev-workspace evil@market',
-                    'claude plugin install goal-bar@dev-workspace']:
+                    'claude plugin install goal-bar@dev-workspace; claude plugin install evil@market',
+                    'claude plugin install goal-bar@dev-workspace evil@market',
+                    'claude plugin install evil@market']:
             with self.subTest(cmd=cmd):
                 self.assertIsNotNone(self.guard.classify(self.event('PowerShell', command=cmd)))
 

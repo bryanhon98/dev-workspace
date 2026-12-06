@@ -1747,7 +1747,7 @@
         "Claude Code with mods (plugin hooks modules)"
       ],
       "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install goal-bar@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update goal-bar@dev-workspace.",
-      "status": "saved",
+      "status": "installed",
       "note": "Overlaps usage-detail: both draw usage meters above the prompt. Pick one or accept two usage rows.",
       "hosts": [
         "claude"
@@ -1855,6 +1855,24 @@
       "hosts": [
         "claude"
       ]
+    },
+    {
+      "name": "graphify",
+      "kind": "skill",
+      "source": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
+      "github_url": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
+      "version": "0d369afe6710eb9dd22366fcca1ee28024083235",
+      "scope": "user",
+      "audit_status": "reviewed-install-approved-by-bryan",
+      "restorable": false,
+      "restore_method": "restage-upstream-revision-and-review",
+      "purpose": "Turns a codebase or docs into a persistent knowledge graph (graphify-out/) for architecture questions",
+      "required_tools": [
+        "graphifyy Python package (PyPI, needs Python 3.11.5+), not installed and not yet scanned"
+      ],
+      "setup_requirements": "Stage the upstream revision, run review_skill, and install with install_reviewed after Bryan approves. The skill may try to pip install graphifyy unpinned: pin and scan a version first. `graphify claude install` (edits CLAUDE.md, adds a hook) was not run.",
+      "note": "SkillSpector: CRITICAL / DO_NOT_INSTALL, 88.9% coverage (TM1 rm -f cache files, AR2 wording, AE1/SCAN_REVIEW missing references). Bryan reviewed and approved the install.",
+      "status": "installed"
     }
   ]
 }

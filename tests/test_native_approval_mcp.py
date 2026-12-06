@@ -164,20 +164,86 @@ class NativeApprovalMcpTests(unittest.TestCase):
 
     def test_changed_findings_at_activation_rejected(self):
         issue = self.rp1()
-        reports = [issue, issue, issue]
-        # Preview scan: 1; activation preview: 2; activation scan: 3.
-        # Distinct issues returned on final scan must refuse installation.
+        # Preview scan: 1; activation scan: 2 (no separate re-inspection scan).
+        # Distinct issues returned on the install-time scan must refuse installation.
         changed = self.mcp.security.MediumApprovalRequired(
             'example', {'severity': 'LOW', 'recommendation': 'SAFE'},
             [{'id': 'LP3', 'severity': 'MEDIUM', 'finding': 'file_write'}])
         with mock.patch.object(self.mcp.security, 'scan_skill',
-                               side_effect=[issue, issue, changed]):
+                               side_effect=[issue, changed]) as scan:
             preview = self.mcp.inspect(self.args())
-            with self.assertRaisesRegex(ValueError, 'Scan findings or file contents changed'):
+            with self.assertRaisesRegex(ValueError, 'review changed'):
                 self.mcp.activate(
                     self.args(review_id=preview['review_id'], summary=preview['summary']),
                     approved_tool=True)
+        self.assertEqual(scan.call_count, 2)
         self.assertFalse((self.destination / 'example').exists())
+
+    def test_skill_install_scans_once_after_review(self):
+        issue = self.rp1()
+        with mock.patch.object(self.mcp.security, 'scan_skill',
+                               side_effect=[issue, issue]) as scan:
+            preview = self.mcp.inspect(self.args())
+            done = self.mcp.activate(
+                self.args(review_id=preview['review_id'], summary=preview['summary']),
+                approved_tool=True)
+        self.assertTrue(done['installed'])
+        self.assertEqual(scan.call_count, 2)
+
+    def big_incomplete_concern(self):
+        gaps = [{'path': 'SKILL.md', 'reason_code': 'reference_missing', 'fatal': False,
+                 'detail': 'x' * 300} for _ in range(56)]
+        report = {'skill': {'name': 'example'},
+                  'risk_assessment': {'severity': 'CRITICAL', 'recommendation': 'DO_NOT_INSTALL',
+                                      'max_issue_severity': 'HIGH'},
+                  'issues': [{'id': 'TM1', 'severity': 'HIGH', 'finding': 'rm -f out/cache.json',
+                              'explanation': 'Tool parameters are crafted to achieve unintended '
+                                             'or unsafe behavior. ' * 6,
+                              'location': {'file': 'SKILL.md', 'start_line': 431}}] * 4,
+                  'analysis_completeness': {'is_complete': False, 'coverage_percent': 88.9,
+                                            'ledger_exceptions': gaps}}
+        return self.mcp.security.ScanRejected('Incomplete scan', report)
+
+    def test_compact_review_keeps_card_fields_and_stays_small(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill',
+                               side_effect=self.big_incomplete_concern()):
+            full = self.mcp.inspect(self.args())
+        wire = self.mcp._compact_review(full)
+        self.assertEqual(wire['review_id'], full['review_id'])
+        self.assertEqual(wire['summary'], full['summary'])
+        self.assertNotIn('snapshot', wire)
+        self.assertLess(len(json.dumps(wire)), 10000)
+        component = wire['components'][0]
+        # Every field the approval card reads must survive.
+        for key in ('name', 'groups', 'features', 'medium'):
+            self.assertIn(key, component)
+        risk = component['evidence']['risk']
+        for key in ('severity', 'recommendation', 'max_issue_severity',
+                    'coverage_percent', 'is_complete', 'coverage_gaps'):
+            self.assertIn(key, risk)
+        self.assertEqual(component['groups'], full['components'][0]['groups'])
+        self.assertEqual(component['top_findings'][0]['at'], 'SKILL.md:431')
+
+    def test_gap_list_is_not_repeated_inside_findings(self):
+        concern = self.big_incomplete_concern()
+        scan_review = [i for i in concern.issues if i['id'] == 'SCAN_REVIEW'][0]
+        self.assertIn('reference_missing x56', scan_review['explanation'])
+        self.assertLess(len(scan_review['explanation']), 300)
+
+    def test_reasons_never_cut_mid_word(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill',
+                               side_effect=self.big_incomplete_concern()):
+            text = self.mcp.inspect(self.args())['summary']
+        self.assertIn('Runs commands with risky options', text)
+        source = ('An agent with unfettered tool access can perform arbitrary actions including '
+                  'file modification, network requests, and code execution on the machine.')
+        short = self.mcp.security._readable(source, 120)
+        self.assertTrue(short.endswith('…'))
+        kept = short[:-1]
+        self.assertTrue(source.startswith(kept))
+        self.assertIn(source[len(kept)], ' ,;:')  # cut falls between words
+        self.assertLessEqual(len(short), 120)
+        self.assertEqual(self.mcp.security._readable('short text', 120), 'short text')
 
     def test_unusable_report_is_visible_but_cannot_install(self):
         with mock.patch.object(self.mcp.security, 'scan_skill',

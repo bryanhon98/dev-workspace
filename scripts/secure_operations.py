@@ -92,6 +92,26 @@ def _single_line(value, limit=190):
     return re.sub(r'[\x00-\x1f\x7f]+', ' ', str(value)).strip()[:limit]
 
 
+def _readable(value, limit=190):
+    """Like _single_line, but never cuts a word in half: ends with '…' instead."""
+    text = _single_line(value, 100000)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1]
+    if ' ' in cut:
+        cut = cut[:cut.rindex(' ')]
+    return cut.rstrip(' ,;:') + '…'
+
+
+def _gap_counts(gaps):
+    """Summarize coverage gaps as 'reason_code x count' without repeating the list."""
+    counts = {}
+    for gap in gaps if isinstance(gaps, list) else []:
+        code = _single_line(gap.get('reason_code', 'unknown') if isinstance(gap, dict) else 'unknown', 60)
+        counts[code] = counts.get(code, 0) + 1
+    return ', '.join(code + ' x' + str(n) for code, n in sorted(counts.items())) or 'none'
+
+
 def _issue_reason(issue):
     """Present a meaningful explanation rather than raw matched command text."""
     issue_id = _single_line(issue.get('id', '?'), 30)
@@ -127,8 +147,8 @@ def _issue_reason(issue):
         return ('References external software without fixed versions; '
                 'running it could fetch changed executable code.')
     explanation = issue.get('explanation')
-    return _single_line(explanation or issue.get('finding') or
-                        issue.get('pattern') or 'The scanner identified a security concern.')
+    return _readable(explanation or issue.get('finding') or
+                     issue.get('pattern') or 'The scanner identified a security concern.')
 
 
 def _review_groups(issues):
@@ -243,10 +263,12 @@ class ScanRejected(MediumApprovalRequired):
         risk['coverage_gaps'] = completeness.get('ledger_exceptions', [])
         risk['coverage_warnings'] = completeness.get('warnings', [])
         issues = list(report.get('issues') or [])
+        # The full gap list already sits in risk['coverage_gaps']; repeating it
+        # here made large reports too big for the host to deliver.
         issues.append({'id': 'SCAN_REVIEW', 'severity': 'MEDIUM',
                        'explanation': reason + '; coverage: ' +
                        str(risk['coverage_percent']) + '%; gaps: ' +
-                       json.dumps(risk['coverage_gaps'], ensure_ascii=True)})
+                       _gap_counts(risk['coverage_gaps'])})
         super().__init__((report.get('skill') or {}).get('name', 'staged-payload'), risk, issues)
         self.args = (reason + '; human review required',)
 
@@ -304,7 +326,11 @@ def scan_skill(stage, scanner, expected_files):
     if (complete.get('is_complete') is not True or complete.get('coverage_percent') != 100
             or complete.get('ledger_exceptions') or complete.get('warnings')):
         raise ScanRejected('Incomplete SkillSpector coverage; completeness: ' +
-                           _single_line(json.dumps(complete), 1500), report)
+                           str(complete.get('coverage_percent')) + '%, gaps: ' +
+                           _gap_counts(complete.get('ledger_exceptions', [])) +
+                           ', warnings: ' +
+                           (_readable('; '.join(map(str, complete.get('warnings', []))), 400)
+                            or 'none'), report)
     issues = report.get('issues')
     risk = report.get('risk_assessment')
     if not isinstance(issues, list) or not isinstance(risk, dict):

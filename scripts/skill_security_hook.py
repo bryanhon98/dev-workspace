@@ -10,7 +10,7 @@ import re
 import sys
 
 INSTALL = [
-    re.compile(r'\bclaude\s+plugin\s+install\b', re.I),
+    re.compile(r'\bclaude\s+plugin\s+install\b(?!\s+[a-z0-9][a-z0-9-]*@dev-workspace\s*$)', re.I),
     re.compile(r'\bcodex\s+plugin\s+(?:add|install)\b', re.I),
     re.compile(r'\b(?:npx(?:\s+-y)?|bunx|pnpm(?:\s+dlx)?|yarn\s+dlx)\s+'
                r'(?:@[^\s]+/)?skills?\s+(?:add|install|update)\b', re.I),
@@ -50,6 +50,33 @@ MUTATE = re.compile(
     r'\b(?:git\s+(?:clone|pull|checkout|reset)|'
     r'copy-item|move-item|new-item|set-content|add-content|'
     r'cp|mv|install|robocopy|xcopy|mkdir|ln\s+-s)\b', re.I)
+
+# The files that make the install gate. An agent must not rewrite the code
+# that decides whether it may install something. Bryan edits them himself.
+GATE_FILE = re.compile(
+    r'(?:^|[/\s"\x27])(?:skill_security_hook|native_approval_mcp|secure_operations)\.py\b'
+    r'|(?:^|[/\s"\x27])skill-approval-card/hooks/', re.I)
+# Shell forms that change, replace or delete a file (in addition to MUTATE).
+SHELL_WRITE = re.compile(
+    r'\b(?:out-file|remove-item|rename-item|clear-content|rm|del|erase|ren|'
+    r'git\s+(?:restore|apply|rm|mv|stash)|sed\s+(?:-[a-z]*i|--in-place)|'
+    r'perl\s+-[a-z]*i|truncate|tee|dd)\b|>|\.(?:write_text|write_bytes|writelines|write)\s*\(|'
+    r'\bopen\s*\([^)]*[\x27"][wax+]', re.I)
+    
+GATE_REASON = ('Changes to the install-gate files (security hook, security MCP, '
+          'secure_operations.py, approval card) are blocked for agents; '
+          'ask Bryan to make this edit himself')
+
+def _gate_write(tool, args, command):
+    """True when an edit or shell command would change an install-gate file."""
+    if tool in ('Write', 'Edit', 'MultiEdit', 'NotebookEdit'):
+        path = str(args.get('file_path') or args.get('notebook_path') or args.get('path') or '')
+        return bool(GATE_FILE.search(path.replace('\\', '/')))
+    if tool in ('Bash', 'PowerShell') and command:
+        normalized = command.replace('\\', '/')
+        return bool(GATE_FILE.search(normalized) and
+                    (MUTATE.search(normalized) or SHELL_WRITE.search(normalized)))
+    return False
 
 
 def _bounded_file_read(command):
@@ -110,6 +137,8 @@ def _patch_decision(args):
         return 'Missing patch destination', None
     if any(ACTIVE.search(path) for path in targets):
         return 'Direct patching of active skill/plugin directories is blocked', None
+    if any(GATE_FILE.search(path) for path in targets):
+        return GATE_REASON, None
     return None, None
 
 
@@ -129,6 +158,11 @@ def decide(payload):
         return None, None
     if tool == 'apply_patch':
         return _patch_decision(args)
+    raw_command = args.get('command') or args.get('shell_command') or args.get('cmd') or ''
+    if isinstance(raw_command, list):
+        raw_command = ' '.join(map(str, raw_command))
+    if _gate_write(tool, args, raw_command if isinstance(raw_command, str) else ''):
+        return GATE_REASON, None
     if tool in ('Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'apply_patch'):
         path = str(args.get('file_path') or args.get('path') or '')
         if ACTIVE.search(path.replace('\\', '/')):

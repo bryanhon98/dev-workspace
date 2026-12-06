@@ -123,6 +123,10 @@ PLAIN = {
     'RP1': 'Mentions a download command with no fixed version',
     'AS1': 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
     'SCAN_REVIEW': "One part couldn't be fully checked (often a link outside the skill)",
+    'TM1': 'Runs commands with risky options, such as rm -f or --force',
+    'AE1': "A file it points to couldn't be fully checked",
+    'AR2': 'Has wording about leaving out warnings',
+    'EA1': 'Can use any tool, with no stated limits',
 }
 RISK_WORD = {'LOW': 'Low', 'MEDIUM': 'Medium', 'HIGH': 'High', 'CRITICAL': 'Critical'}
 VERDICT_RANK = {'go': 0, 'your-call': 1, 'no': 2}
@@ -303,6 +307,63 @@ def _review_validator(expected):
     return check
 
 
+def _activate_skill(kind, host, source, name, update, proposed, summary, approved_tool):
+    """Install one skill with a single scan: the install-time scan itself must
+    reproduce the approved review_id and summary exactly, or nothing installs.
+
+    This replaces a separate re-inspection scan. The guarantee is unchanged:
+    the bytes that activate are the bytes whose findings were approved.
+    """
+    reached = {'validated': False}
+
+    def validator(skill, files, review, warnings):
+        reached['validated'] = True  # errors from here on are review mismatches
+        if skill != name:
+            raise ValueError('Unexpected skill in activation: ' + skill)
+        evidence = {'files': security._digests(files),
+                    'issues': _issues(review, warnings),
+                    'risk': review.risk if review is not None else dict(LOW_GATE_RISK)}
+        component = {'name': skill, 'evidence': evidence, 'medium': review is not None,
+                     'groups': security._review_groups(review.issues) if review else [],
+                     'features': _feature_lines(skill, review, False)}
+        identity = {'target': kind, 'host': host, 'source': str(source), 'name': name,
+                    'update': update,
+                    'components': [{'name': skill, 'evidence': evidence}]}
+        if (_digest(identity) != proposed or
+                _review_text(kind, host, [component]) != summary):
+            raise ValueError('Security review changed. Re-run review_skill and approve the new findings.')
+        if (review is not None) != approved_tool:
+            if review is not None:
+                raise ValueError('Installation requires host-native install_reviewed permission prompt')
+            raise ValueError('LOW/SAFE should use install_safe; no manual approval needed')
+
+    def handle_medium(review):
+        if not approved_tool:
+            raise ValueError('MEDIUM cannot be installed through install_safe')
+        return review.warnings
+
+    import setup as workspace
+    home = host_profiles.home_dir(host)
+    try:
+        outcome = security.install_skill(
+            source, host_profiles.default_skills_root(host), name, update=update,
+            approval_handler=handle_medium, scan_validator=validator)
+    except (ValueError, OSError) as exc:
+        if reached['validated']:
+            raise
+        raise ValueError('Install refused: the payload could not be assessed or verified: ' +
+                         str(exc)) from exc
+    try:
+        changed = workspace.install_rules_or_restore(home, host)
+        outcome['rules'] = 'updated' if changed else 'current'
+    except (OSError, ValueError) as exc:
+        outcome['rules'] = 'not updated: ' + str(exc)
+    return {'installed': True, 'result': outcome,
+            'host_permission': ('required by host for install_reviewed'
+                                if approved_tool else 'not required; LOW/SAFE'),
+            'note': 'Restart the host session to load new or updated global skills.'}
+
+
 def activate(arguments, approved_tool):
     """Host-gated tool calls only; no caller-supplied 'approved' bool."""
     kind, host, source, name, update = _validated_request(arguments)
@@ -312,6 +373,8 @@ def activate(arguments, approved_tool):
         raise ValueError('Missing review_id from review_skill')
     if not isinstance(summary, str):
         raise ValueError('Missing exact summary from review_skill')
+    if kind == 'skill':
+        return _activate_skill(kind, host, source, name, update, proposed, summary, approved_tool)
     current = inspect(arguments)
     if not current['install_eligible']:
         raise ValueError('One or more payloads could not be assessed; installation is unavailable. Review all component errors.')
@@ -403,12 +466,59 @@ def _tool_call(params):
     tool = params.get('name')
     args = params.get('arguments') or {}
     if tool == 'review_skill':
-        return inspect(args)
+        return _compact_review(inspect(args))
     if tool == 'install_safe':
         return activate(args, approved_tool=False)
     if tool == 'install_reviewed':
         return activate(args, approved_tool=True)
     raise ValueError('Unknown tool: ' + str(tool))
+
+
+def _compact_review(payload):
+    """Shrink a review for the wire only; the verdict text and ID are unchanged.
+
+    The full evidence and snapshot are recomputed from the staged source by
+    activate(), so clients never need them. Large reports (many findings or
+    coverage gaps) otherwise exceed client output limits and never reach the
+    approval card.
+    """
+    if not isinstance(payload, dict) or 'review_id' not in payload or 'snapshot' not in payload:
+        return payload
+    compact = {k: v for k, v in payload.items() if k not in ('components', 'snapshot')}
+    def risk(c):
+        full = c['evidence']['risk']
+        kept = {k: full[k] for k in ('score', 'severity', 'recommendation',
+                                     'max_issue_severity', 'coverage_percent',
+                                     'is_complete') if k in full}
+        # The card only reads whether any coverage gap is fatal, not the list.
+        gaps = full.get('coverage_gaps') or []
+        kept['coverage_gaps'] = [{'fatal': True}] if any(
+            isinstance(g, dict) and g.get('fatal') for g in gaps) else []
+        return kept
+    order = ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW')
+
+    def top_findings(c, limit=10):
+        # Where the most serious findings are, so a reviewer can judge them.
+        ranked = sorted((i for i in c['evidence']['issues'] if i.get('id') != 'SCAN_REVIEW'),
+                        key=lambda i: order.index(i['severity']) if i.get('severity') in order else 4)
+        out = []
+        for issue in ranked[:limit]:
+            location = issue.get('location') if isinstance(issue.get('location'), dict) else {}
+            out.append({'id': issue.get('id'), 'severity': issue.get('severity'),
+                        'at': security._single_line(location.get('file', '?'), 120) + ':' +
+                              security._single_line(location.get('start_line', '?'), 12),
+                        'match': security._readable(issue.get('finding') or
+                                                    issue.get('pattern') or '', 100)})
+        return out
+    compact['components'] = [
+        {**{k: v for k, v in c.items() if k != 'evidence'},
+         'evidence': {'risk': risk(c)},
+         'top_findings': top_findings(c),
+         'issue_count': len(c['evidence']['issues']),
+         'file_count': len(c['evidence']['files'])}
+        for c in payload['components']]
+    compact['note'] = payload['note'] + ' Detailed evidence is recomputed at activation.'
+    return compact
 
 
 def dispatch(message):
