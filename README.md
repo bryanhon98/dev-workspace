@@ -235,7 +235,10 @@ python3 scripts/knowledge.py verify
 python3 scripts/setup.py
 python3 scripts/setup.py --plan-advisor
 python3 scripts/setup.py --check-advisor
+python3 scripts/check_skill_updates.py --host claude
 ```
+
+`check_skill_updates.py` lists installed skills that have a newer version at their source (GitHub folder, npm, or this repo for my own skills). It installs nothing; updates go through the normal review. On Claude a weekly scheduled task runs it and reports to me.
 
 `--install-rules` restores only managed instructions; `--check` checks those instructions. Neither installs skills. Start a new session after changing installed instructions. `CODEX_HOME`, `--codex-home` and `--skills-root` support alternate profiles; a cloud test profile is not your laptop.
 

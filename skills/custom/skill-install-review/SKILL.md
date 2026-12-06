@@ -36,6 +36,10 @@ When a discovery or comparison is needed, follow `knowledge/ADVISOR.md` and use 
 - Reuse chat authorization for unchanged scope, but it never replaces a required host prompt. If the host cannot enforce the prompt, leave that install inactive and explain the unmet requirement once. Offer a terminal fallback only if he chooses it.
 - A cloned repository is not reviewed until one of its skills goes through this workflow. Plugins with unsupported packaging are not auto-approved. Manual installs, plugin managers, disabled hooks and arbitrary subprocesses can bypass interception.
 
+## Checking for updates
+
+`python scripts/check_skill_updates.py --host claude|codex` (read-only) compares each installed skill with its source in `inventory.json`: the GitHub folder since the recorded commit, npm's latest version, or the repo copy for his own skills. A weekly scheduled task ("Weekly skill update check", Mondays) runs it and reports to him; it installs nothing. To apply an update he picks: stage the new upstream revision outside active skill folders, then follow "Scan before activation" with `action` `update`, and record the new revision in `inventory.json`.
+
 ## Creating or improving his skills
 
 Use the host's skill creator (Claude Code `/skill-creator`, Codex `$skill-creator`) when available; if not, say so and follow this workflow directly. Anthropic's official skill-creator is deferred: do not install it unless he asks again.
