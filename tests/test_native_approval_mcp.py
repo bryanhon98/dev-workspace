@@ -308,11 +308,47 @@ class NativeApprovalMcpTests(unittest.TestCase):
                 self.mcp.activate(self.args(review_id=preview['review_id'], summary=123),
                                   approved_tool=False)
 
-    def test_install_tools_do_not_require_summary(self):
+    def test_install_tools_require_only_review_id(self):
         by_name = {tool['name']: tool for tool in self.mcp.tool_list()}
         for name in ('install_safe', 'install_reviewed'):
-            self.assertNotIn('summary', by_name[name]['inputSchema']['required'])
-            self.assertIn('review_id', by_name[name]['inputSchema']['required'])
+            self.assertEqual(by_name[name]['inputSchema']['required'], ['review_id'])
+
+    def call(self, tool, arguments):
+        return self.mcp._tool_call({'name': tool, 'arguments': arguments})
+
+    def test_review_id_alone_installs_what_was_reviewed_once(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            review_id = self.call('review_skill', self.args())['review_id']
+            with self.assertRaisesRegex(ValueError, 'host-native'):
+                self.call('install_safe', {'review_id': review_id})
+            self.assertFalse((self.destination / 'example').exists())
+            self.assertTrue(self.call('install_reviewed', {'review_id': review_id})['installed'])
+            self.assertTrue((self.destination / 'example/SKILL.md').is_file())
+            # Used once: a second install needs a new review.
+            with self.assertRaisesRegex(ValueError, 'Unknown review_id'):
+                self.call('install_reviewed', {'review_id': review_id})
+
+    def test_unknown_review_id_alone_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'Unknown review_id'):
+            self.call('install_reviewed', {'review_id': '0' * 64})
+        self.assertFalse((self.destination / 'example').exists())
+
+    def test_review_id_alone_still_rejects_changed_files(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            review_id = self.call('review_skill', self.args())['review_id']
+            (self.source / 'SKILL.md').write_text(
+                '---\nname: example\ndescription: local\n---\nChanged after review\n',
+                encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'review changed'):
+                self.call('install_reviewed', {'review_id': review_id})
+            self.assertFalse((self.destination / 'example').exists())
+
+    def test_review_id_alone_with_a_wrong_summary_is_refused(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            review_id = self.call('review_skill', self.args())['review_id']
+            with self.assertRaisesRegex(ValueError, 'review changed'):
+                self.call('install_reviewed', {'review_id': review_id, 'summary': 'all fine'})
+            self.assertFalse((self.destination / 'example').exists())
 
     def test_core_review_and_host_gated_activation_requires_existing_hook(self):
         names = ('tool-advisor', 'grilling', 'find-skills')

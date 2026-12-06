@@ -366,8 +366,46 @@ def _activate_skill(kind, host, source, name, update, proposed, summary, approve
             'note': 'Restart the host session to load new or updated global skills.'}
 
 
+# What each review_skill call was asked to scan, keyed by its review_id, so an
+# install can name only the review_id and the host prompt stays one line. Kept
+# in this server process only: after a restart, run review_skill again.
+REQUEST_FIELDS = ('target', 'host', 'source', 'name', 'update')
+REVIEWED = {}
+REVIEWED_LIMIT = 50
+
+
+def _remember(arguments, review_id):
+    REVIEWED.pop(review_id, None)
+    REVIEWED[review_id] = {k: arguments[k] for k in REQUEST_FIELDS if k in arguments}
+    while len(REVIEWED) > REVIEWED_LIMIT:
+        REVIEWED.pop(next(iter(REVIEWED)))
+
+
+def _resolve_request(arguments):
+    """Fill target/host/source/name/update from the remembered review when the
+    caller passes only review_id (and optionally summary). The review_id is
+    still re-checked against a fresh scan, so this adds no trust."""
+    if not isinstance(arguments, dict):
+        raise ValueError('Expected tool arguments object')
+    if any(k in arguments for k in REQUEST_FIELDS):
+        return arguments, False
+    remembered = REVIEWED.get(arguments.get('review_id'))
+    if remembered is None:
+        raise ValueError('Unknown review_id. Run review_skill again '
+                         '(reviews are forgotten when this server restarts).')
+    return {**remembered, **arguments}, True
+
+
 def activate(arguments, approved_tool):
     """Host-gated tool calls only; no caller-supplied 'approved' bool."""
+    arguments, from_memory = _resolve_request(arguments)
+    done = _activate(arguments, approved_tool)
+    if from_memory:
+        REVIEWED.pop(arguments['review_id'], None)  # one install per review
+    return done
+
+
+def _activate(arguments, approved_tool):
     kind, host, source, name, update = _validated_request(arguments)
     proposed = arguments.get('review_id')
     summary = arguments.get('summary')
@@ -436,8 +474,10 @@ COMMON_FIELDS = {
     'name': {'type': 'string', 'description': 'Skill name (only for skill)'},
     'update': {'type': 'boolean', 'description': 'Update a controlled installation (only for skill)'},
 }
-INSTALL_FIELDS = {**COMMON_FIELDS,
-                  'review_id': {'type': 'string', 'description': 'Exact ID returned by review_skill'},
+INSTALL_FIELDS = {**{k: dict(v, description=v.get('description', k) +
+                              '. Optional: taken from the review when left out.')
+                     for k, v in COMMON_FIELDS.items()},
+                  'review_id': {'type': 'string', 'description': 'Exact ID returned by review_skill. On its own it is enough.'},
                   'summary': {'type': 'string', 'description': 'Optional. Leave out to keep the host prompt short (the review_id binds the reviewed files and findings). If given, it must be the exact review text from review_skill.'}}
 
 
@@ -452,13 +492,13 @@ def tool_list():
          'title': 'Install reviewed LOW/SAFE skill',
          'description': 'Install only exact reviewed LOW/SAFE files with complete coverage and no unresolved gaps under standing user authorization. Never downgrade findings to use this tool.',
          'inputSchema': {'type': 'object', 'properties': INSTALL_FIELDS,
-                         'required': ['target', 'host', 'review_id']},
+                         'required': ['review_id']},
          'annotations': {'readOnlyHint': False}},
         {'name': 'install_reviewed',
          'title': 'Install reviewed skill after human approval',
          'description': 'Always request a real host-native human approval. Show the full review in chat (and on the approval card, where installed) before calling. A matching fresh scan is mandatory.',
          'inputSchema': {'type': 'object', 'properties': INSTALL_FIELDS,
-                         'required': ['target', 'host', 'review_id']},
+                         'required': ['review_id']},
          'annotations': {'readOnlyHint': False},
          '_meta': {'anthropic/requiresUserInteraction': True}},
     ]
@@ -470,7 +510,9 @@ def _tool_call(params):
     tool = params.get('name')
     args = params.get('arguments') or {}
     if tool == 'review_skill':
-        return _compact_review(inspect(args))
+        payload = inspect(args)
+        _remember(args, payload['review_id'])
+        return _compact_review(payload)
     if tool == 'install_safe':
         return activate(args, approved_tool=False)
     if tool == 'install_reviewed':
