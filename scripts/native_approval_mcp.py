@@ -309,7 +309,9 @@ def _review_validator(expected):
 
 def _activate_skill(kind, host, source, name, update, proposed, summary, approved_tool):
     """Install one skill with a single scan: the install-time scan itself must
-    reproduce the approved review_id and summary exactly, or nothing installs.
+    reproduce the approved review_id exactly (and the summary, when one is
+    passed), or nothing installs. The review_id is a digest of the files,
+    findings and risk, so it alone binds the approval to the reviewed bytes.
 
     This replaces a separate re-inspection scan. The guarantee is unchanged:
     the bytes that activate are the bytes whose findings were approved.
@@ -330,7 +332,7 @@ def _activate_skill(kind, host, source, name, update, proposed, summary, approve
                     'update': update,
                     'components': [{'name': skill, 'evidence': evidence}]}
         if (_digest(identity) != proposed or
-                _review_text(kind, host, [component]) != summary):
+                (summary is not None and _review_text(kind, host, [component]) != summary)):
             raise ValueError('Security review changed. Re-run review_skill and approve the new findings.')
         if (review is not None) != approved_tool:
             if review is not None:
@@ -371,14 +373,16 @@ def activate(arguments, approved_tool):
     summary = arguments.get('summary')
     if not isinstance(proposed, str) or not re.fullmatch('[0-9a-f]{64}', proposed):
         raise ValueError('Missing review_id from review_skill')
-    if not isinstance(summary, str):
-        raise ValueError('Missing exact summary from review_skill')
+    # The summary is optional: the review_id already binds files, findings
+    # and risk. When given, it must still be the exact review text.
+    if summary is not None and not isinstance(summary, str):
+        raise ValueError('summary must be the exact text from review_skill, or left out')
     if kind == 'skill':
         return _activate_skill(kind, host, source, name, update, proposed, summary, approved_tool)
     current = inspect(arguments)
     if not current['install_eligible']:
         raise ValueError('One or more payloads could not be assessed; installation is unavailable. Review all component errors.')
-    if proposed != current['review_id'] or summary != current['summary']:
+    if proposed != current['review_id'] or (summary is not None and summary != current['summary']):
         raise ValueError('Security review changed. Re-run review_skill and approve the new findings.')
     if current['requires_approval'] != approved_tool:
         if current['requires_approval']:
@@ -434,7 +438,7 @@ COMMON_FIELDS = {
 }
 INSTALL_FIELDS = {**COMMON_FIELDS,
                   'review_id': {'type': 'string', 'description': 'Exact ID returned by review_skill'},
-                  'summary': {'type': 'string', 'description': 'Exact user-visible security review from review_skill'}}
+                  'summary': {'type': 'string', 'description': 'Optional. Leave out to keep the host prompt short (the review_id binds the reviewed files and findings). If given, it must be the exact review text from review_skill.'}}
 
 
 def tool_list():
@@ -448,13 +452,13 @@ def tool_list():
          'title': 'Install reviewed LOW/SAFE skill',
          'description': 'Install only exact reviewed LOW/SAFE files with complete coverage and no unresolved gaps under standing user authorization. Never downgrade findings to use this tool.',
          'inputSchema': {'type': 'object', 'properties': INSTALL_FIELDS,
-                         'required': ['target', 'host', 'review_id', 'summary']},
+                         'required': ['target', 'host', 'review_id']},
          'annotations': {'readOnlyHint': False}},
         {'name': 'install_reviewed',
          'title': 'Install reviewed skill after human approval',
-         'description': 'Always request a real host-native human approval. Read the exact summary before allowing. A matching fresh scan is mandatory.',
+         'description': 'Always request a real host-native human approval. Show the full review in chat (and on the approval card, where installed) before calling. A matching fresh scan is mandatory.',
          'inputSchema': {'type': 'object', 'properties': INSTALL_FIELDS,
-                         'required': ['target', 'host', 'review_id', 'summary']},
+                         'required': ['target', 'host', 'review_id']},
          'annotations': {'readOnlyHint': False},
          '_meta': {'anthropic/requiresUserInteraction': True}},
     ]

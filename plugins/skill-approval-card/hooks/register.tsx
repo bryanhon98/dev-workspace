@@ -12,8 +12,9 @@ import type { Card, CardRow, Verdict } from '../types'
 //   prompt ("Allow once" / "Deny"), which install_reviewed always requires
 //   (requiresUserInteraction). This mod never answers "allow": it passes the
 //   host's "ask" on, and turns an "allow" into an "ask".
-// - An install_reviewed call goes ahead to that prompt once per review_id, and
-//   only when its summary is the one the scanner returned.
+// - An install_reviewed call goes ahead to that prompt once per review_id that
+//   this card captured. Claude leaves the long summary out so the prompt stays
+//   short; if a summary is passed, it must be the one the scanner returned.
 // - Anything unexpected (no matching review, changed summary, an error) is a deny.
 // - Claude's notes are labeled as Claude's opinion and can never turn a
 //   high-risk scanner result into "Go".
@@ -201,7 +202,7 @@ export const register: Register = on => {
     if (core.decision === 'deny') return core
     const input = (e.input ?? {}) as { review_id?: string; summary?: string }
     const review = reviews.get(String(input.review_id ?? ''))
-    if (!review || review.summary !== input.summary) {
+    if (!review || (input.summary !== undefined && review.summary !== input.summary)) {
       return { decision: 'deny', reason: 'No matching security review was shown on the approval card. Run review_skill again.' }
     }
     // Used once: a second install needs a fresh review.

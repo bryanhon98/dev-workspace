@@ -127,6 +127,16 @@ test('an install with no captured review, or a changed summary, is refused', asy
   expect(seen.asked).toBeUndefined()
 })
 
+test('an install without a summary still needs a captured review and shows the card', async ($, on) => {
+  engine(on, review('r12'), {})
+  const none = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r12' } })
+  expect(none.decision).toBe('deny')
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  const r = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r12' } })
+  expect(r.decision).toBe('ask')
+  expect((await band($)).empty).toBe(false)
+})
+
 test('a high-risk scan is never shown as Go', async ($, on) => {
   engine(on, review('r4', 'HIGH', 'HIGH'), {})
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)

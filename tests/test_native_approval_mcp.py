@@ -282,6 +282,38 @@ class NativeApprovalMcpTests(unittest.TestCase):
                     self.args(review_id=preview['review_id'],
                               summary='Nothing dangerous here'), approved_tool=False)
 
+    def test_summary_can_be_left_out_and_installs_unchanged_files(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            preview = self.mcp.inspect(self.args())
+            call = self.args(review_id=preview['review_id'])
+            with self.assertRaisesRegex(ValueError, 'host-native'):
+                self.mcp.activate(call, approved_tool=False)
+            self.assertFalse((self.destination / 'example').exists())
+            self.assertTrue(self.mcp.activate(call, approved_tool=True)['installed'])
+
+    def test_without_summary_changed_files_still_reject_the_old_review(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', side_effect=self.rp1()):
+            preview = self.mcp.inspect(self.args())
+            (self.source / 'SKILL.md').write_text(
+                '---\nname: example\ndescription: local\n---\nChanged after review\n',
+                encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'review changed'):
+                self.mcp.activate(self.args(review_id=preview['review_id']), approved_tool=True)
+            self.assertFalse((self.destination / 'example').exists())
+
+    def test_summary_that_is_not_text_is_refused(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):
+            preview = self.mcp.inspect(self.args())
+            with self.assertRaisesRegex(ValueError, 'summary must be'):
+                self.mcp.activate(self.args(review_id=preview['review_id'], summary=123),
+                                  approved_tool=False)
+
+    def test_install_tools_do_not_require_summary(self):
+        by_name = {tool['name']: tool for tool in self.mcp.tool_list()}
+        for name in ('install_safe', 'install_reviewed'):
+            self.assertNotIn('summary', by_name[name]['inputSchema']['required'])
+            self.assertIn('review_id', by_name[name]['inputSchema']['required'])
+
     def test_core_review_and_host_gated_activation_requires_existing_hook(self):
         names = ('tool-advisor', 'grilling', 'find-skills')
         required = {'required_skills': list(names)}
