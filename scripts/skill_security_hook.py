@@ -24,10 +24,39 @@ ACTIVE = re.compile(
 PLUGIN_UPDATE = re.compile(r'\bclaude\s+plugins?\s+(?:update|upgrade)\b([^;&|\r\n]*)', re.I)
 OWN_PLUGIN = re.compile(r'[a-z0-9][a-z0-9-]*@dev-workspace', re.I)
 
+# Quoted text that is only data: a value after '=' or the argument of an
+# echo-style command. Double-quoted text counts only without $ or backtick,
+# because those expand or run code inside double quotes.
+DATA_LITERAL = re.compile(
+    r'(?:=|\b(?:write-output|write-host|echo)\s+)\s*'
+    r'(\x27(?:[^\x27]|\x27\x27)*\x27|"[^"`$]*")', re.I)
+
+
+# Recognizing messages and data values costs more on huge commands. Above this
+# size nothing is treated as text, so the guard only gets stricter.
+TEXT_LIMIT = 20000
+
+
+def _data_spans(command):
+    if len(command) > TEXT_LIMIT:
+        return []
+    return [m.span(1) for m in DATA_LITERAL.finditer(command)]
+
 
 def _foreign_plugin_update(command):
-    """True when a plugin update names anything other than name@dev-workspace."""
+    """True when a plugin update names anything other than name@dev-workspace.
+
+    Text such as "claude plugin update reported 0.2.7 to 0.3.0" inside a log
+    value is not a command: it is skipped when it sits in a data literal, has
+    two or more words after "update" and names no plugin@marketplace.
+    """
+    spans = _data_spans(command)
     for match in PLUGIN_UPDATE.finditer(command):
+        span = next((s for s in spans if s[0] < match.start() < s[1]), None)
+        if span:
+            words = command[match.end(0) - len(match.group(1)):span[1] - 1].split()
+            if '@' not in ''.join(words) and len(words) >= 2:
+                continue
         tokens = match.group(1).split()
         names, skip = [], False
         for token in tokens:
@@ -46,26 +75,81 @@ def _foreign_plugin_update(command):
     return False
 
 
+# Command words that copy, move or create files. A word that follows a hyphen
+# (the "install" in skill-install-review) is part of a name, not a command.
+# A name that starts with one (install-dependencies.mjs) still counts.
 MUTATE = re.compile(
-    r'\b(?:git\s+(?:clone|pull|checkout|reset)|'
+    r'(?<![\w-])(?:git\s+(?:clone|pull|checkout|reset)|'
     r'copy-item|move-item|new-item|set-content|add-content|'
     r'cp|mv|install|robocopy|xcopy|mkdir|ln\s+-s)\b', re.I)
 
 # The files that make the install gate. An agent must not rewrite the code
 # that decides whether it may install something. Bryan edits them himself.
+GATE_NAMES = r'(?:skill_security_hook|native_approval_mcp|secure_operations)\.py\b|skill-approval-card/hooks/'
 GATE_FILE = re.compile(
     r'(?:^|[/\s"\x27])(?:skill_security_hook|native_approval_mcp|secure_operations)\.py\b'
     r'|(?:^|[/\s"\x27])skill-approval-card/hooks/', re.I)
-# Shell forms that change, replace or delete a file (in addition to MUTATE).
+# Shell and script forms that change, replace or delete a file (in addition
+# to MUTATE). Output redirection is judged by _redirect_writes.
 SHELL_WRITE = re.compile(
     r'\b(?:out-file|remove-item|rename-item|clear-content|rm|del|erase|ren|'
     r'git\s+(?:restore|apply|rm|mv|stash)|sed\s+(?:-[a-z]*i|--in-place)|'
-    r'perl\s+-[a-z]*i|truncate|tee|dd)\b|>|\.(?:write_text|write_bytes|writelines|write)\s*\(|'
-    r'\bopen\s*\([^)]*[\x27"][wax+]', re.I)
-    
+    r'perl\s+-[a-z]*i|truncate|tee|dd)\b|\.(?:write_text|write_bytes|writelines|write)\s*\(|'
+    r'\bopen\s*\([^)]*[\x27"][wax+]|'
+    r'\bshutil\.(?:copy\w*|move)\s*\(|\bos\.(?:remove|unlink|rename|replace)\s*\(|'
+    r'::(?:WriteAll\w*|AppendAll\w*|Copy|Move|Delete|Replace)\s*\(', re.I)
+REDIRECT = re.compile(
+    r'>>?[ \t]*(?:(?P<skip>&|\$null)|(?P<target>[\x27"]?[A-Za-z0-9_./:~-]+[\x27"]?)(?P<end>[\s;|&)]|$))?',
+    re.I)
+
+# A git commit message is text for git, never run by the shell: PowerShell
+# here-strings, single-quoted text, or double-quoted text without $ or backtick.
+COMMIT_MESSAGE = re.compile(
+    r'(\bgit\s+commit\b[^\n;|&]*?\s(?:-[a-z]*m|--message)(?:\s+|=))'
+    r'(@\x27\r?\n.*?\r?\n\x27@|\x27(?:[^\x27]|\x27\x27)*\x27|"[^"`$]*")', re.I | re.S)
+PROSE_GATE = re.compile(r'(?:' + GATE_NAMES + r')[^\s\x27"]*\s+\S', re.I)
+
+
+def _redirect_writes(command):
+    """True when a '>' may write somewhere other than a plain, non-gate path.
+
+    '2>&1', '>$null' and '> C:/Temp/copy.py' are harmless here. A gate file,
+    a variable or any other unclear target counts as a write.
+    """
+    for match in REDIRECT.finditer(command):
+        if match.group('skip'):
+            continue
+        target = match.group('target')
+        if target and not re.search(GATE_NAMES, target, re.I):
+            continue
+        return True
+    return False
+
+
+def _without_text(command):
+    """Drop commit messages and prose values that only mention gate files.
+
+    A data value keeps its place when the gate name stands alone (a path
+    held in a variable) or when the value itself holds a write command.
+    """
+    if len(command) > TEXT_LIMIT:
+        return command
+    command = COMMIT_MESSAGE.sub(lambda m: m.group(1) + 'MSG', command)
+    pieces, last = [], 0
+    for start, end in _data_spans(command):
+        value = command[start:end]
+        if (PROSE_GATE.search(value) and not MUTATE.search(value) and
+                not SHELL_WRITE.search(value) and '>' not in value):
+            pieces.append(command[last:start] + "'TEXT'")
+            last = end
+    pieces.append(command[last:])
+    return ''.join(pieces)
+
+
 GATE_REASON = ('Changes to the install-gate files (security hook, security MCP, '
-          'secure_operations.py, approval card) are blocked for agents; '
-          'ask Bryan to make this edit himself')
+               'secure_operations.py, approval card) are blocked for agents; '
+               'ask Bryan to make this edit himself')
+
 
 def _gate_write(tool, args, command):
     """True when an edit or shell command would change an install-gate file."""
@@ -73,9 +157,34 @@ def _gate_write(tool, args, command):
         path = str(args.get('file_path') or args.get('notebook_path') or args.get('path') or '')
         return bool(GATE_FILE.search(path.replace('\\', '/')))
     if tool in ('Bash', 'PowerShell') and command:
-        normalized = command.replace('\\', '/')
+        normalized = _without_text(command.replace('\\', '/'))
         return bool(GATE_FILE.search(normalized) and
-                    (MUTATE.search(normalized) or SHELL_WRITE.search(normalized)))
+                    (MUTATE.search(normalized) or SHELL_WRITE.search(normalized) or
+                     _redirect_writes(normalized)))
+    return False
+
+
+# Pieces of a shell command. Split everywhere, inside quotes too, so that
+# 'git add x; python server.py' cannot hide the second command.
+SEGMENT = re.compile(r'\$\(|`|\(|\)|\||&|;|\r|\n')
+LAUNCHER = re.compile(
+    r'(?<![\w.-])(?:python[\d.]*w?|py|uv|uvx|pipx|node|bash|sh|zsh|cmd|powershell|pwsh|'
+    r'start-process|invoke-expression|iex|exec|eval|source|import|runpy)(?![\w-])'
+    r'|(?:^|\s)-m\s|(?:^|\s)\.\s', re.I)
+
+
+def _runs_security_server(command):
+    """True when a piece of the command could start the security MCP server.
+
+    Staging, diffing, reading or searching the file is allowed. A piece that
+    names the server and starts with it or holds an interpreter is blocked.
+    """
+    for segment in SEGMENT.split(command):
+        if 'native_approval_mcp' not in segment.lower():
+            continue
+        words = segment.split()
+        if 'native_approval_mcp' in words[0].lower() or LAUNCHER.search(segment):
+            return True
     return False
 
 
@@ -187,7 +296,7 @@ def decide(payload):
             r'(?:\s+-p\s+test_[A-Za-z0-9_]+\.py)?(?:\s+-[qv])?',
             normalized.strip(), re.I))
         if (tool in ('Bash', 'PowerShell') and not inspection and
-                'native_approval_mcp' in normalized.lower() and
+                _runs_security_server(_without_text(normalized)) and
                 not re.search(r'\b(?:codex|claude)\s+mcp\s+add\b', normalized, re.I)):
             return ('The security MCP server must be invoked as an MCP tool, '
                     'not directly from an agent shell command'), None
@@ -218,6 +327,8 @@ def main():
         reason, _ = decide(payload)
     except (ValueError, TypeError):
         reason = 'Malformed security-hook JSON input'
+    except Exception as error:  # an unexpected error must block, never allow
+        reason = f'Security hook error ({type(error).__name__}); blocked to stay safe'
     if reason:
         print(reason, file=sys.stderr)
         return 2
