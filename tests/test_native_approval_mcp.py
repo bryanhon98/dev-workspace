@@ -350,6 +350,30 @@ class NativeApprovalMcpTests(unittest.TestCase):
                 self.call('install_reviewed', {'review_id': review_id, 'summary': 'all fine'})
             self.assertFalse((self.destination / 'example').exists())
 
+    def test_action_is_the_readable_form_of_update(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):
+            by_flag = self.mcp.inspect(self.args(update=True))['review_id']
+            by_action = self.mcp.inspect(self.args(action='update'))['review_id']
+            self.assertEqual(by_flag, by_action)
+            self.assertEqual(self.mcp.inspect(self.args())['review_id'],
+                             self.mcp.inspect(self.args(action='install'))['review_id'])
+
+    def test_action_install_installs_a_new_skill(self):
+        with mock.patch.object(self.mcp.security, 'scan_skill', return_value=[]):
+            preview = self.mcp.inspect(self.args(action='install'))
+            done = self.mcp.activate(self.args(action='install', review_id=preview['review_id']),
+                                     approved_tool=False)
+            self.assertTrue(done['installed'])
+            self.assertTrue((self.destination / 'example/SKILL.md').is_file())
+
+    def test_bad_or_conflicting_action_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'action must be'):
+            self.mcp.inspect(self.args(action='delete'))
+        with self.assertRaisesRegex(ValueError, 'disagree'):
+            self.mcp.inspect(self.args(action='install', update=True))
+        with self.assertRaisesRegex(ValueError, 'Core selection is fixed'):
+            self.mcp.inspect({'target': 'core', 'host': 'codex', 'action': 'update'})
+
     def test_core_review_and_host_gated_activation_requires_existing_hook(self):
         names = ('tool-advisor', 'grilling', 'find-skills')
         required = {'required_skills': list(names)}

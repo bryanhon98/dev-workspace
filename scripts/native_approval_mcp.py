@@ -85,7 +85,8 @@ def _validated_request(arguments):
         raise ValueError('target must be core or skill')
     host_profiles.resolve(host)
     if kind == 'core':
-        if arguments.get('source') or arguments.get('name') or arguments.get('update'):
+        if (arguments.get('source') or arguments.get('name') or arguments.get('update')
+                or arguments.get('action') == 'update'):
             raise ValueError('Core selection is fixed; do not provide source/name/update')
         return kind, host, None, None, False
     source, name = arguments.get('source'), arguments.get('name')
@@ -93,9 +94,18 @@ def _validated_request(arguments):
         raise ValueError('Expected staged source directory')
     if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
         raise ValueError('Invalid skill name')
-    if type(arguments.get('update', False)) is not bool:
+    update = arguments.get('update', False)
+    if type(update) is not bool:
         raise ValueError('update must be boolean')
-    return kind, host, security.safe_path(source), name, arguments.get('update', False)
+    # 'action' is the readable form shown in the host prompt: install or update.
+    action = arguments.get('action')
+    if action is not None:
+        if action not in ('install', 'update'):
+            raise ValueError('action must be install or update')
+        if 'update' in arguments and update != (action == 'update'):
+            raise ValueError('action and update disagree')
+        update = action == 'update'
+    return kind, host, security.safe_path(source), name, update
 
 
 def _feature_lines(name, review, trusted_core):
@@ -369,7 +379,7 @@ def _activate_skill(kind, host, source, name, update, proposed, summary, approve
 # What each review_skill call was asked to scan, keyed by its review_id, so an
 # install can name only the review_id and the host prompt stays one line. Kept
 # in this server process only: after a restart, run review_skill again.
-REQUEST_FIELDS = ('target', 'host', 'source', 'name', 'update')
+REQUEST_FIELDS = ('target', 'host', 'source', 'name', 'update', 'action')
 REVIEWED = {}
 REVIEWED_LIMIT = 50
 
@@ -473,6 +483,8 @@ COMMON_FIELDS = {
     'source': {'type': 'string', 'description': 'Absolute staged directory (only for skill)'},
     'name': {'type': 'string', 'description': 'Skill name (only for skill)'},
     'update': {'type': 'boolean', 'description': 'Update a controlled installation (only for skill)'},
+    'action': {'type': 'string', 'enum': ['install', 'update'],
+               'description': 'install a new skill or update an installed one (only for skill); readable form of update'},
 }
 INSTALL_FIELDS = {**{k: dict(v, description=v.get('description', k) +
                               '. Optional: taken from the review when left out.')
