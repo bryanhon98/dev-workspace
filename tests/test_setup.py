@@ -293,11 +293,15 @@ class GlobalSetupTests(unittest.TestCase):
             self.assertNotIn('Claude-Mem', text)
             self.assertNotIn('17-skill', text)
             self.assertNotIn('session reload', text)
+        # Give Codex the same host words as Claude: the two texts must then be
+        # identical. (Swapping words in the finished text would also change
+        # rules that name Claude on purpose, such as installing Claude mods.)
         values = self.mod.host_profiles.RULES_VALUES
-        swapped = claude
-        for key in sorted(values['claude'], key=lambda k: -len(values['claude'][k])):
-            swapped = swapped.replace(values['claude'][key], values['codex'][key])
-        self.assertEqual(swapped, codex)
+        self.assertEqual(self.mod.host_profiles.rules_source('claude'),
+                         self.mod.host_profiles.rules_source('codex'))
+        with mock.patch.dict(values, {'codex': dict(values['claude'])}):
+            self.assertEqual(self.mod.saved_rules('codex'), claude)
+        self.assertNotEqual(codex, claude)
         self.assertIn('Tool Advisor is on demand in Codex', codex)
         self.assertIn('Tool Advisor is on demand in Claude Code', claude)
 

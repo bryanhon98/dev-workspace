@@ -38,10 +38,18 @@ class KnowledgeTests(unittest.TestCase):
                 self.assertIn('## ' + anchor + '\n', target.read_text())
 
     def test_exact_tool_search_prioritizes_identity_not_mentions(self):
-        result = self.run_cli('search', 'graphify', '--limit', '3')
-        self.assertEqual(result['results'][0]['id'], 'reel:graphify')
-        self.assertEqual(result['results'][0]['evidence_status'], 'unverified-reel-claim')
-        self.assertNotIn('recommended', result['results'][0])
+        result = self.run_cli('search', 'graphify', '--limit', '5')
+        ranked = result['results']
+        # Every entry named exactly "graphify" (the reel note and, once
+        # installed, the inventory entry) ranks above entries that only mention it.
+        exact = [r for r in ranked if r['name'].casefold() == 'graphify']
+        self.assertIn('reel:graphify', [r['id'] for r in exact])
+        self.assertEqual(ranked[:len(exact)], exact)
+        for mention in ranked[len(exact):]:
+            self.assertLess(mention['retrieval_score'], exact[-1]['retrieval_score'])
+        reel = next(r for r in exact if r['id'] == 'reel:graphify')
+        self.assertEqual(reel['evidence_status'], 'unverified-reel-claim')
+        self.assertNotIn('recommended', reel)
 
     def test_search_includes_existing_reviews_and_inventory(self):
         result = self.run_cli('search', 'watch', '--limit', '100')
