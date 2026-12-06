@@ -6,7 +6,7 @@ Follow [the installation review contract](INSTALLATION-REVIEW.md). Finish indepe
 
 The agreed interaction is **full review in chat, then one concise native Allow once / Deny prompt**. Do not also ask the user to type approval in chat. The proposed short prompt names the skill and version and says it will install the unchanged package reviewed above. The complete findings remain visible in chat, and exact-file/scan revalidation remains mandatory.
 
-**Implementation status:** the current installer still requires the full exact summary in its tool arguments. The concise prompt is an approved plan described in [INSTALLATION-REVIEW.md](INSTALLATION-REVIEW.md#concise-native-prompt-plan). It requires separating display text from the integrity-bound evidence before callers shorten that argument. Host-controlled technical argument display may remain; no buttons-only UI is promised.
+**Implementation status (2026-12-06):** `summary` is optional on `install_safe` and `install_reviewed`. The `review_id` is a digest of the files, findings and risk, so it alone binds the approval; a passed summary must still match exactly. On Claude, the approval card shows the full review and Claude leaves the summary out, so the native prompt lists only the short arguments. The prompt title is built by the host from the tool name and cannot name the package. Plan: [INSTALLATION-REVIEW.md](INSTALLATION-REVIEW.md#concise-native-prompt-plan).
 
 ## Three tools
 

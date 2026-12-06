@@ -1633,7 +1633,7 @@
       "kind": "plugin",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "scope": "user",
       "audit_status": "custom-tested",
       "restorable": true,
