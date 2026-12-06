@@ -23,96 +23,117 @@ function review(id: string, severity = 'LOW', max = 'MEDIUM') {
   }
 }
 
-// Stands for the engine: runs the review, asks a person for the install,
-// and answers the question dialog with `answer` (or dismisses it).
-function engine($: any, on: any, data: object, answer: string | null, seen: { md?: string; asked?: number; points?: string[] }) {
+// Stands for the engine: returns the review, and gives install_reviewed the
+// host's own decision (`hostDecision`, normally "ask" because the tool
+// requires a person). Counts any question dialog the mod might open.
+function engine(on: any, data: object, seen: { asked?: number }, hostDecision = 'ask') {
   on('tool.call', { tool: REVIEW_TOOL }, () => ({ result: [{ type: 'text', text: JSON.stringify(data) }] }))
-  on('tool.check', (_: any, e: any) => ({ decision: e.tool === INSTALL_TOOL ? 'ask' : 'allow' }))
-  on('tool.call', { tool: 'AskUserQuestion' }, async (_: any, e: any) => {
+  on('tool.call', { tool: INSTALL_TOOL }, () => ({ result: 'installed' }))
+  on('tool.check', (_: any, e: any) => ({ decision: e.tool === INSTALL_TOOL ? hostDecision : 'allow' }))
+  on('tool.call', { tool: 'AskUserQuestion' }, () => {
     seen.asked = (seen.asked ?? 0) + 1
-    const q = e.questions[0]
-    for (const surface of ['desktop', 'terminal'] as const) {
-      // The dialog is left as Claude Code draws it; the card is the band above the prompt.
-      const band = await $.ui.mount({
-        plugin: 'skill-approval-card',
-        component: 'AbovePrompt',
-        surface,
-        props: { hasSurvey: false, isCollapsed: false, isWorking: true },
-      } as any)
-      expect(await band.find({ type: 'Text', text: /flagged/ })).toBeDefined()
-      expect(await band.find({ type: 'Text', text: /skill install/ })).toBeDefined()
-      if (surface === 'desktop') {
-        // Collect the card's lines that the tests read, as one string.
-        const parts = []
-        for (const text of [/Go: low risk|Don't install|Your call/, /no fixed version/, /^find-skills$/, /^Recommendation/, /Claude's take/]) {
-          parts.push((await band.find({ type: 'Text', text }))?.text ?? '')
-        }
-        seen.md = parts.join(' / ')
-        seen.points = (await band.findAll({ type: 'Text' }))
-          .map((t: any) => String(t.text ?? '').trim())
-          .filter((t: string) => t.startsWith('•'))
-      }
-      await band.unmount()
-    }
-    if (answer === null) return { deny: 'dismissed' }
-    return { result: { questions: e.questions, answers: { [q.question]: answer } } }
+    return { deny: 'the card must not ask its own question' }
   })
 }
 
-test('Allow all in the dialog allows the matching install once', async ($, on) => {
-  const seen: { md?: string } = {}
-  engine($, on, review('r1'), 'Allow all', seen)
+// Reads the card band as the person sees it on each surface.
+async function band($: any) {
+  const out: { md: string; points: string[]; empty: boolean } = { md: '', points: [], empty: true }
+  for (const surface of ['desktop', 'terminal'] as const) {
+    const ui = await $.ui.mount({
+      plugin: 'skill-approval-card',
+      component: 'AbovePrompt',
+      surface,
+      props: { hasSurvey: false, isCollapsed: false, isWorking: true },
+    } as any)
+    const title = await ui.find({ type: 'Text', text: /skill install/ })
+    if (surface === 'desktop') {
+      out.empty = title === undefined
+      const parts = []
+      for (const text of [/Go: low risk|Don't install|Your call/, /no fixed version/, /^find-skills$/, /^Recommendation/, /Claude's take/]) {
+        parts.push((await ui.find({ type: 'Text', text }))?.text ?? '')
+      }
+      out.md = parts.join(' / ')
+      out.points = (await ui.findAll({ type: 'Text' }))
+        .map((t: any) => String(t.text ?? '').trim())
+        .filter((t: string) => t.startsWith('•'))
+    } else if (!out.empty) {
+      expect(await ui.find({ type: 'Text', text: /flagged/ })).toBeDefined()
+    }
+    await ui.unmount()
+  }
+  return out
+}
+
+test("a matching review shows the card and leaves the decision to Claude's prompt", async ($, on) => {
+  const seen: { asked?: number } = {}
+  engine(on, review('r1'), seen)
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   const first = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r1', summary: 'summary-r1' } })
-  expect(first.decision).toBe('allow')
-  expect(seen.md).toContain('Go: low risk. 13 things flagged')
-  expect(seen.md).toContain('no fixed version')
-  expect(seen.md).toContain('find-skills')
-  expect(seen.md).toContain('Recommendation: install')
+  expect(first.decision).toBe('ask')
+  const card = await band($)
+  expect(card.md).toContain('Go: low risk. 13 things flagged')
+  expect(card.md).toContain('no fixed version')
+  expect(card.md).toContain('find-skills')
+  expect(card.md).toContain('Recommendation: install')
+  expect(seen.asked).toBeUndefined()
   // The same review cannot be reused for a second install.
   const again = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r1', summary: 'summary-r1' } })
   expect(again.decision).toBe('deny')
 })
 
-test('Deny in the dialog refuses the install', async ($, on) => {
-  engine($, on, review('r2'), 'Deny', {})
+test('the card never allows by itself, even if the host would', async ($, on) => {
+  engine(on, review('r2'), {}, 'allow')
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   const r = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r2', summary: 'summary-r2' } })
-  expect(r.decision).toBe('deny')
+  expect(r.decision).toBe('ask')
 })
 
-test('free text typed under Other is a deny', async ($, on) => {
-  engine($, on, review('r5'), 'allow all please', {})
+test('a host deny stays a deny and shows no card', async ($, on) => {
+  engine(on, review('r5'), {}, 'deny')
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   const r = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r5', summary: 'summary-r5' } })
   expect(r.decision).toBe('deny')
+  expect((await band($)).empty).toBe(true)
 })
 
-test('a dismissed dialog is a deny', async ($, on) => {
-  engine($, on, review('r6'), null, {})
+test('the card goes away once the install has run', async ($, on) => {
+  engine(on, review('r6'), {})
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
-  const r = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r6', summary: 'summary-r6' } })
-  expect(r.decision).toBe('deny')
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r6', summary: 'summary-r6' } })
+  expect((await band($)).empty).toBe(false)
+  await $.tool.call({ tool: INSTALL_TOOL, target: 'core', host: 'claude' } as any)
+  expect((await band($)).empty).toBe(true)
 })
 
-test('an install with no captured review, or a changed summary, is refused without asking', async ($, on) => {
+test('the card goes away when another tool is checked (for example after a Deny)', async ($, on) => {
+  engine(on, review('r7'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r7', summary: 'summary-r7' } })
+  expect((await band($)).empty).toBe(false)
+  await $.tool.check({ tool: 'Read', input: { file_path: 'x' } })
+  expect((await band($)).empty).toBe(true)
+})
+
+test('an install with no captured review, or a changed summary, is refused', async ($, on) => {
   const seen: { asked?: number } = {}
-  engine($, on, review('r3'), 'Allow all', seen)
+  engine(on, review('r3'), seen)
   const none = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'nope', summary: 'x' } })
   expect(none.decision).toBe('deny')
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   const changed = await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r3', summary: 'friendlier text' } })
   expect(changed.decision).toBe('deny')
+  expect((await band($)).empty).toBe(true)
   expect(seen.asked).toBeUndefined()
 })
 
 test('a high-risk scan is never shown as Go', async ($, on) => {
-  const seen: { md?: string } = {}
-  engine($, on, review('r4', 'HIGH', 'HIGH'), 'Deny', seen)
+  engine(on, review('r4', 'HIGH', 'HIGH'), {})
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r4', summary: 'summary-r4' } })
-  expect(seen.md).toContain("Don't install")
-  expect(seen.md).not.toContain('Go: low risk')
+  const card = await band($)
+  expect(card.md).toContain("Don't install")
+  expect(card.md).not.toContain('Go: low risk')
 })
 
 test("another question dialog is left alone", async ($, on) => {
@@ -127,19 +148,11 @@ test("another question dialog is left alone", async ($, on) => {
 })
 
 test('the band is empty when no approval is open', async ($, on) => {
-  const band = await $.ui.mount({
-    plugin: 'skill-approval-card',
-    component: 'AbovePrompt',
-    surface: 'desktop',
-    props: { hasSurvey: false, isCollapsed: false, isWorking: false },
-  } as any)
-  expect(await band.find({ type: 'Text', text: /skill install/ })).toBeUndefined()
-  await band.unmount()
+  expect((await band($)).empty).toBe(true)
 })
 
 test("Claude's note is accepted for a captured review and shown on the card", async ($, on) => {
-  const seen: { md?: string } = {}
-  engine($, on, review('r9'), 'Deny', seen)
+  engine(on, review('r9'), {})
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   const noted = await $.tool.call({
     tool: 'mcp__skill-approval-card__explain_review',
@@ -148,7 +161,19 @@ test("Claude's note is accepted for a captured review and shown on the card", as
   } as any)
   expect(JSON.stringify(noted)).toContain('Notes attached')
   await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r9', summary: 'summary-r9' } })
-  expect(seen.md).toContain("Claude's take: pin the download version")
+  expect((await band($)).md).toContain("Claude's take: pin the download version")
+})
+
+test('a long note is cut at a whole word with an ellipsis', async ($, on) => {
+  engine(on, review('r11'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  const long = 'Your own workflow skill. ' + 'The only change is a new step that checks the guard first. '.repeat(4)
+  await $.tool.call({ tool: 'mcp__skill-approval-card__explain_review', review_id: 'r11', notes: { 'find-skills': long } } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r11', summary: 'summary-r11' } })
+  const take = (await band($)).md.split(' / ').find(p => p.includes("Claude's take")) ?? ''
+  expect(take.endsWith('…')).toBe(true)
+  expect(take.length).toBeLessThan(200)
+  expect(/\s…$/.test(take)).toBe(false)
 })
 
 test('each finding is its own point with its risk level', async ($, on) => {
@@ -157,11 +182,10 @@ test('each finding is its own point with its risk level', async ($, on) => {
     { id: 'AS1', severity: 'HIGH', reason: 'long scanner text that gets cut off', count: 2 },
     { id: 'SCAN_REVIEW', severity: 'MEDIUM', reason: 'x', count: 1 },
   ]
-  const seen: { points?: string[] } = {}
-  engine($, on, data, 'Deny', seen)
+  engine(on, data, {})
   await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
   await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r10', summary: 'summary-r10' } })
-  expect(seen.points).toEqual([
+  expect((await band($)).points).toEqual([
     '• High · Reads Claude/Codex settings folders, which can hold keys and personal settings (2 places)',
     "• Medium · One part couldn't be fully checked (often a link outside the skill)",
     '• Medium · Has wording like "don\'t ask the user" (usually: don\'t ask twice)',

@@ -1633,7 +1633,7 @@
       "kind": "plugin",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
-      "version": "0.2.7",
+      "version": "0.3.0",
       "scope": "user",
       "audit_status": "custom-tested",
       "restorable": true,
@@ -1644,7 +1644,7 @@
         "skill_security MCP"
       ],
       "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace.",
-      "note": "Display and decision only; the security hook still blocks direct installs. Re-enabled 2026-12-06 at 0.2.7 (0.2.6 layout plus plain-English names): installs show the card Allow all and Claude Allow once.",
+      "note": "Display only since 0.3.0: Claude own Allow once prompt is the single decision for Allow and Deny; the security hook still blocks direct installs.",
       "status": "installed",
       "device_observations": {
         "windows-local": {

@@ -8,21 +8,22 @@ import type { Card, CardRow, Verdict } from '../types'
 // Security model:
 // - The card is built only from the real result of the skill_security
 //   review_skill tool (captured here), never from text the model writes.
-// - The decision is the person's answer in Claude's own question dialog
-//   ($.ui.ask). The mod draws the plain-language table above that dialog.
-//   Only the exact answer "Allow all" allows; anything else is a deny.
-// - An install_reviewed call is allowed once per review_id, and only when its
-//   summary is the one the scanner returned.
-// - Anything unexpected (no matching review, changed summary, a second
-//   request while one is open, a dismissed dialog, an error) is a deny.
+// - The card only shows the review. The decision is Claude's own permission
+//   prompt ("Allow once" / "Deny"), which install_reviewed always requires
+//   (requiresUserInteraction). This mod never answers "allow": it passes the
+//   host's "ask" on, and turns an "allow" into an "ask".
+// - An install_reviewed call goes ahead to that prompt once per review_id, and
+//   only when its summary is the one the scanner returned.
+// - Anything unexpected (no matching review, changed summary, an error) is a deny.
 // - Claude's notes are labeled as Claude's opinion and can never turn a
 //   high-risk scanner result into "Go".
 
 const REVIEW_TOOL = 'mcp__skill_security__review_skill'
 const INSTALL_TOOL = 'mcp__skill_security__install_reviewed'
-const ALLOW = 'Allow all'  // installs every listed skill together, or none
-const DENY = 'Deny'
-const HEADER = 'Install'
+const NOTE_LIMIT = 160
+// Cut a note at a whole word, with "…" when it was longer.
+const shortNote = (s: string) =>
+  s.length <= NOTE_LIMIT ? s : s.slice(0, NOTE_LIMIT).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '') + '…'
 
 const pending = atom({ plugin: 'skill-approval-card', key: 'pending' } as const, null)
 
@@ -139,11 +140,6 @@ function buildCard(review: Review, notes: Record<string, string>): Card {
   return { reviewId: review.review_id, verdict, headline, rows, recommendation }
 }
 
-function questionFor(card: Card): string {
-  const names = card.rows.map(r => r.skill).join(', ')
-  return `Install ${names}?`
-}
-
 // Look borrowed from the context-bar mod: a rounded box, an accent "◆ title"
 // on the left, a colored pill on the right, then one entry per skill.
 const ACCENT = '#d97757'
@@ -159,7 +155,6 @@ const TERMINAL_ROWS = 6 // keep the terminal band short
 export const register: Register = on => {
   const reviews = new Map<string, Review>()
   const notes = new Map<string, Record<string, string>>()
-  let open = false
 
   on('session.start', async ($, e, next) => {
     await $.tool.register({
@@ -186,7 +181,7 @@ export const register: Register = on => {
     const id = String(input.review_id ?? '')
     if (!reviews.has(id)) return { deny: 'Unknown review_id: run review_skill first.' }
     const clean: Record<string, string> = {}
-    for (const [k, v] of Object.entries(input.notes ?? {})) clean[k] = String(v).slice(0, 160)
+    for (const [k, v] of Object.entries(input.notes ?? {})) clean[k] = shortNote(String(v))
     notes.set(id, clean)
     return { result: 'Notes attached to the approval card.' }
   })
@@ -209,30 +204,36 @@ export const register: Register = on => {
     if (!review || review.summary !== input.summary) {
       return { decision: 'deny', reason: 'No matching security review was shown on the approval card. Run review_skill again.' }
     }
-    if (open) {
-      return { decision: 'deny', reason: 'Another approval card is already open.' }
-    }
-    open = true
     // Used once: a second install needs a fresh review.
     reviews.delete(review.review_id)
     const card = buildCard(review, notes.get(review.review_id) ?? {})
     notes.delete(review.review_id)
-    let answer = ''
+    // Show the card while Claude's own prompt asks the person.
+    await update($, pending, () => card)
+    return core.decision === 'ask'
+      ? core
+      : { decision: 'ask', reason: 'Install the reviewed skill? The findings are on the card above.' }
+  }).catch(async ($, e, next) => {
+    await update($, pending, () => null)
+    return { decision: 'deny', reason: 'The approval card failed, so the install was refused.' }
+  })
+
+  // The card stays up only while the person decides: it goes when the install
+  // finishes, when any other tool is checked, or when the person types again.
+  on('tool.call', { tool: INSTALL_TOOL }, async ($, e, next) => {
     try {
-      await update($, pending, () => card)
-      // The wait happens inside $.ui.ask, so the hook's own clock is paused.
-      answer = await $.ui.ask(questionFor(card), { options: [ALLOW, DENY], header: HEADER })
+      return await next(e)
     } finally {
-      open = false
       await update($, pending, () => null)
     }
-    return answer === ALLOW
-      ? { decision: 'allow', reason: 'Allowed by you on the approval card.' }
-      : { decision: 'deny', reason: 'Denied by you on the approval card. Nothing was installed.' }
-  }).catch(async ($, e, next) => {
-    open = false
-    await update($, pending, () => null)
-    return { decision: 'deny', reason: 'The approval card was closed or failed, so the install was refused.' }
+  })
+  on('tool.check', async ($, e, next) => {
+    if (e.tool !== INSTALL_TOOL && (await read($, pending)) !== null) await update($, pending, () => null)
+    return next(e)
+  })
+  on('prompt.submit', async ($, e, next) => {
+    if ((await read($, pending)) !== null) await update($, pending, () => null)
+    return next(e)
   })
 
   // The full card is a band above the prompt, stacked on top of other mods'
