@@ -50,7 +50,7 @@
         "Evaluation self-scores and pass-rate methods need objective fixtures and actual execution before showing improved advisor reliability.",
         "Current device payloads and end-to-end host behavior are unknown."
       ],
-      "roster_ref": "knowledge/research/2026-11-02-ecc-agent-roster.md",
+      "roster_ref": "github-repos/research/2026-11-02-ecc-agent-roster.md",
       "agent_count": 71
     },
     {

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-03-humanizer-customization",
+  "recorded_at": "2026-12-03T00:00:00+00:00",
+  "task": "Customize the Humanizer skill for natural technical English without overexplaining",
+  "constraints": {
+    "explicit": [
+      "Keep useful technical terms and details",
+      "ASD-STE100-inspired clarity, not strict compliance",
+      "Explain things separately in chat only when asked, never inside documents, code or comments",
+      "Document questions, textboxes and page limits belong to each task, not the global skill"
+    ],
+    "scope": "Skill-specific preference; no change to global instructions or approval settings."
+  },
+  "device_alias": "windows-local",
+  "candidates": [
+    {
+      "identity": "blader/humanizer",
+      "source_url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
+      "recorded_revision": "a32f24407364c74c812b43c15926d638bee1e072",
+      "fit": "Upstream version 4.0.0 with 26 patterns; kept as the base."
+    }
+  ],
+  "decision": {
+    "current": "Revision bryan.3: the two preferences live directly in SKILL.md; the separate reference file is removed. Original output modes, all 26 patterns, code and MIT license stay identical to the pinned upstream.",
+    "layout": "Upstream snapshot in skills/external/humanizer; deployable customization in skills/custom/humanizer. Inventory distinguishes the two.",
+    "history": [
+      "2026-12-02 bryan.1: added final-only pasted output and an audience/detail/format reference.",
+      "2026-12-03 bryan.2: Bryan rejected the inferred final-only output, automatic term explanations and duplicate sentence-opening guidance; original output modes restored.",
+      "2026-12-03 bryan.3: customization narrowed to the two preferences above."
+    ],
+    "maintenance": "Keep the custom metadata during upstream updates; compare exact revisions, retest behavior and rescan before activation. Roll back by staging the prior reviewed source from Git history and using the controlled update process."
+  },
+  "evidence": {
+    "refs": [
+      "tests/fixtures/humanizer/behavior-cases.md",
+      "inventory.json (humanizer)"
+    ],
+    "results": "skill-creator validation and static upstream comparison passed; fresh SkillSpector scan covered all files with reported concerns retained; installed files matched the staged package.",
+    "unperformed": [
+      "Fresh-session loading not independently verified",
+      "Future writing quality unverified; coordinator self-tests are not independent trials"
+    ]
+  },
+  "feedback": [
+    {
+      "type": "user-reported",
+      "text": "Rejected final-only output, automatic explanations of unfamiliar terms and duplicate sentence-opening guidance (2026-12-03)."
+    }
+  ],
+  "revisit_when": [
+    "Upstream Humanizer revision changes",
+    "Bryan reports unnatural or overexplained output"
+  ],
+  "supersedes": [
+    "2026-12-02-humanizer-reader-and-detail",
+    "2026-12-03-humanizer-preference-correction",
+    "2026-12-03-humanizer-two-preferences"
+  ]
+}

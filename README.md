@@ -227,6 +227,8 @@ The three original reel documents are preserved with hashes: **1,083 entity reco
 | [Required baseline](advisor-baseline.json) | Selected starting workflow skills |
 | [Packaged bundle](advisor-bundle.json) | Exact selected versions and source locations |
 
+Inventory `audit_status` records the review outcome only; which device has a component installed is in `installations/`. Values: `reviewed-clean` (no accepted findings), `reviewed-with-exceptions` (installed after Bryan accepted disclosed findings), `needs-review` (saved or observed, not yet scanned for this revision), `custom` (Bryan's own), `blocked`, `deferred`. `audit_detail` keeps the older, longer label.
+
 Useful read-only commands:
 
 ```sh

@@ -117,4 +117,4 @@ These are role instructions and tool/model hints, not 71 separate trained models
 | [swift-build-resolver](https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/agents/swift-build-resolver.md) | Swift/Xcode build, compilation, and dependency error resolution specialist. | Metadata only |
 | [swift-reviewer](https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/agents/swift-reviewer.md) | Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. | Metadata only |
 
-Source: ECC, MIT as declared in the reviewed plugin manifest. No third-party executable payload is copied into this repository. See the [dated comparison](../decisions/2026-11-02-matt-ecc-karpathy-build-advisor.json) for evidence and limits.
+Source: ECC, MIT as declared in the reviewed plugin manifest. No third-party executable payload is copied into this repository. See the [dated comparison](../../knowledge/decisions/2026-11-02-matt-ecc-karpathy-build-advisor.json) for evidence and limits.

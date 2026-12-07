@@ -23,7 +23,7 @@ Descriptions cover software workflows, design, animation, video/audio production
 
 The files preserve **compiler summaries of creators' opinions and claims** in report insights, `latest_insight` and `sources[].insight_snippet`. They do not provide a structured export of comment threads, author/reply metadata, or complete verbatim transcripts. An opinion summarized from a reel is not an exact quotation or proof that a tool delivers the claimed result.
 
-Examples include Matt Pocock's interview-to-spec workflow (`reel_DdFQ-K0AJ0b`), claims that Grill Me avoids guessing (`reel_DenUlUKoQHt`), and claims that Karpathy-inspired rules encourage minimal edits (`reel_DeWcHDLjqna`). Popularity and effectiveness claims remain unverified. ECC summaries mention older agent counts, including 68; the [current pinned source review](../research/2026-11-02-ecc-agent-roster.md) counts 71 top-level agent files. Keep that correction beside the original import rather than changing its bytes.
+Examples include Matt Pocock's interview-to-spec workflow (`reel_DdFQ-K0AJ0b`), claims that Grill Me avoids guessing (`reel_DenUlUKoQHt`), and claims that Karpathy-inspired rules encourage minimal edits (`reel_DeWcHDLjqna`). Popularity and effectiveness claims remain unverified. ECC summaries mention older agent counts, including 68; the [current pinned source review](../../github-repos/research/2026-11-02-ecc-agent-roster.md) counts 71 top-level agent files. Keep that correction beside the original import rather than changing its bytes.
 
 ## Verification and future use
 

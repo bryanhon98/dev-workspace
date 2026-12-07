@@ -116,7 +116,7 @@
         "No candidate activation or runtime comparison",
         "Task Observer identity conflation remains a historical discovery caveat"
       ],
-      "research_ref": "knowledge/research/2026-11-02-task-tracking-options.md"
+      "research_ref": "github-repos/research/2026-11-02-task-tracking-options.md"
     }
   ],
   "coverage": [
@@ -239,7 +239,7 @@
       "finding": "Installer tests use controlled reports for acceptance/refusal branches; not substitutes for actual scanner results."
     },
     {
-      "local_ref": "knowledge/research/2026-11-02-task-tracking-options.md",
+      "local_ref": "github-repos/research/2026-11-02-task-tracking-options.md",
       "finding": "Pinned comparison and full-review boundaries for optional trackers."
     },
     {

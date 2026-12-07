@@ -10,7 +10,7 @@ Required record fields:
 - `evidence`: source URLs/local audit refs, assertions supported or contradicted, test inputs/criteria/results and unperformed checks. Avoid private payloads or absolute home paths.
 - `feedback`: user-reported results, direct observations and inferred preferences labelled separately. Empty if no feedback yet.
 - `revisit_when`: concrete triggers (changed task, changed upstream revision, regression, cost change, missing capability).
-- `supersedes`: prior record IDs, if any; retain their original files.
+- `supersedes`: prior record IDs, if any. When a record fully replaces older ones on the same topic, merge them into it and delete the old files (Git history keeps them).
 
 For recommendations spanning several capabilities, also include `coverage`: the necessary jobs, candidates actually examined for each, chosen role owner or an explicit gap, and reasons for deferring credible alternatives. Include discovery queries/source scope and unverified areas. This records what was considered; it does not certify exhaustive discovery or turn every considered skill into a recommendation.
 
