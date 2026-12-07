@@ -133,7 +133,14 @@ def check(host, skills_root=None, fetch=fetch_json):
     entries = {}
     for item in inventory['components']:
         if item.get('kind') == 'skill':
-            entries.setdefault(item['name'], item)
+            # A Codex update must not overwrite Claude's recorded revision.
+            # Only source/version change per host; keep the canonical identity.
+            override = item.get('host_overrides', {}).get(host, {})
+            selected = dict(item)
+            for key in ('version', 'source'):
+                if key in override:
+                    selected[key] = override[key]
+            entries.setdefault(item['name'], selected)
     cache = {}
     results = [check_one(name, entries.get(name), skills_root, fetch, cache)
                for name in installed_skills(skills_root)]

@@ -67,6 +67,8 @@ The council is a bounded decision checkpoint, not another overall coordinator. R
 
 ## Download and setup
 
+For Codex parity with the Claude flow, see [Codex's native flow](docs/CODEX-FLOW.md): rules, hooks, review cards, real permission prompts, weekly checks and session status. Codex updates leave Claude's installed setup and schedule unchanged.
+
 [Download ZIP](https://github.com/bryanhon98/dev-workspace/archive/refs/heads/main.zip), or clone the repository:
 
 ```sh

@@ -306,7 +306,7 @@
       "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+        "SKILL.md": "14aa5e1d1e8c7b39d2e6a035a330b704c509304130a9f512c15b64a1b016c8fd",
         "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
       },
       "device_observations": {
@@ -317,7 +317,17 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
+      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks.",
+      "backup_revision": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+      "backup_source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+      "host_overrides": {
+        "codex": {
+          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+          "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        }
+      }
     },
     {
       "name": "improve-codebase-architecture",
@@ -460,10 +470,20 @@
         "skillspector"
       ],
       "setup_requirements": "Fresh complete static SkillSpector scan before restoration. GSAP runtime is a separate dependency. No paid account required.",
-      "bundle": "skills/external/pinned/animation-performance/715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "bundle": "skills/external/pinned/animation-performance/f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "sha256": {
         "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
-        "SKILL.md": "6c60f45ab416ff3f7d7765a5427beead77fab0d82487fe610d2a298397558d0a"
+        "SKILL.md": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80"
+      },
+      "backup_revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "backup_source": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animation-performance",
+      "host_overrides": {
+        "codex": {
+          "version": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "source": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animation-performance",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        }
       }
     },
     {
@@ -1405,7 +1425,27 @@
       "audit_status": "reviewed-with-disclosed-incomplete-scan",
       "restorable": false,
       "note": "Installed on windows-local; skill byte equality and local Markdown cleaning verified. Future restoration needs fresh review.",
-      "payload_path": "skills/external/remove-ai-marks"
+      "payload_path": "skills/external/remove-ai-marks",
+      "host_overrides": {
+        "codex": {
+          "version": "c88e396a49cc95633d8c88fc94552fbb31237653",
+          "source": "https://github.com/guillaumemeyer/watermarks-remover/tree/c88e396a49cc95633d8c88fc94552fbb31237653/skills/remove-ai-marks",
+          "status": "installed-with-reviewed-incomplete-scan",
+          "observed_at": "2026-12-07T16:17:01.725528+08:00"
+        }
+      },
+      "backup_revision": "c88e396a49cc95633d8c88fc94552fbb31237653",
+      "backup_source": "https://github.com/guillaumemeyer/watermarks-remover/tree/c88e396a49cc95633d8c88fc94552fbb31237653/skills/remove-ai-marks",
+      "sha256": {
+        "LICENSE": "7b238ac3774945dae85fad6e83819b43f7d5f48c181ecb4d005e5e91fe7e0ec1",
+        "SKILL.md": "76e8f89e1f386a6f7c7a2714c12b88cf5a7b37da38c98663bba9bd99f849bf5e",
+        "references/ethics.md": "062afecad799b81a250000ac46ce4a5644ef9adb4d9da35609f6bbe49c8109bc",
+        "references/how-claude-marks.md": "356eadd9f2141847342c83c526d8e1362e4b6673fac6eb036982e0ced580fcab",
+        "references/mark-classes.md": "7068cbed56a197b1a6e4c0cc6429a772fabec97ce26177a06ef9d97f77b10d3c",
+        "references/markdiffusion.md": "16b02ee5b3d130d418c17e3394fa616dca897ab64f839ee1c2e97bbfacb75c5b",
+        "references/removal-matrix.md": "71485e65dd3d6c6e3a1322d8c07fed86695efec307219aca8f681d6cbed60d57",
+        "references/vendor-notes.md": "d28ee4c3aa898fa656aefd3bd99d2e01483b8f094c59e90115d62534a34271e1"
+      }
     },
     {
       "name": "watermarks-remover",
@@ -1443,7 +1483,15 @@
       "setup_requirements": "No credentials or external service required for prose editing. Optional package validator uses Python 3; built-in skill-creator validation requires PyYAML. Restart/start a new host session to discover updated instructions.",
       "note": "Customized from upstream 4.0.0 plus unreleased changes at the recorded revision. All 15 installed files match the staged payload after reviewed MCP installation. Customization contains only two prose preferences; document layout constraints are task-specific. Structural and coordinator behavior checks passed; independent behavior benchmark and new-session discovery unverified. Native prompt display is not independently attested by the tool result.",
       "custom_source_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer",
-      "upstream_backup_path": "skills/external/humanizer"
+      "upstream_backup_path": "skills/external/humanizer",
+      "host_overrides": {
+        "codex": {
+          "version": "4.0.0+bryan.3",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer",
+          "status": "custom-payload-verified",
+          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        }
+      }
     },
     {
       "name": "skill_security",
@@ -1680,6 +1728,17 @@
           "status": "installed-files-verified",
           "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
         }
+      },
+      "host_overrides": {
+        "codex": {
+          "version": "1.0.0+codex.20261207",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        }
+      },
+      "sha256": {
+        "SKILL.md": "8fabdd7a2fc0cffb1451f2bae8676ada253879aec7ac5919c5e2d81deefcbf71"
       }
     },
     {
@@ -1705,6 +1764,17 @@
           "status": "installed-files-verified",
           "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
         }
+      },
+      "host_overrides": {
+        "codex": {
+          "version": "1.0.0+codex.20261207",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        }
+      },
+      "sha256": {
+        "SKILL.md": "438407d23624868f69dc3f29e20d97ea871e0ec9e05d297c4255f3f1ccac5548"
       }
     },
     {

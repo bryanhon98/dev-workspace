@@ -122,6 +122,23 @@ class SkillUpdateCheckTests(unittest.TestCase):
         self.assertEqual(lines[1], '- b: UPDATE AVAILABLE')
         self.assertIn('Nothing was installed', text)
 
+    def test_codex_revision_does_not_change_claude_update_result(self):
+        self.install('demo')
+        entry = self.github()
+        entry['host_overrides'] = {'codex': {'version': NEW,
+            'source': 'https://github.com/someone/repo/tree/' + NEW + '/skills/demo'}}
+        answers = {'/compare/' + OLD + '...HEAD': {'ahead_by': 1,
+            'commits': [{'sha': NEW}], 'files': [{'filename': 'skills/demo/SKILL.md'}]},
+            '/compare/' + NEW + '...HEAD': {'ahead_by': 0, 'commits': [], 'files': []}}
+        with mock.patch.object(self.mod.json, 'loads', return_value={'components': [entry]}):
+            codex = self.mod.check('codex', self.skills, self.fetch(answers))
+            claude = self.mod.check('claude', self.skills, self.fetch(answers))
+        self.assertEqual(codex['updates'], [])
+        self.assertEqual(codex['results'][0]['installed'], NEW)
+        self.assertEqual(claude['updates'], ['demo'])
+        self.assertEqual(claude['results'][0]['installed'], OLD)
+        self.assertEqual(entry['version'], OLD)
+
 
 if __name__ == '__main__':
     unittest.main()
