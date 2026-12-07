@@ -232,7 +232,46 @@
           "version": "14d398f44771be1fc49488ab1b8a348ed76ca172",
           "live_workflow_execution_verified": false
         }
-      }
+      },
+      "payload_path": "skills/external/pinned/council/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+      "host_overrides": {
+        "claude": {
+          "version": "e2563c6b2763a62c70e65a0117cfb225401bed0c",
+          "source": "https://github.com/0xNyk/council-of-high-intelligence/tree/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+          "status": "installed-files-verified",
+          "payload_path": "skills/external/pinned/council/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+          "layout": "Upstream Claude SKILL.md unmodified (no real-workers host override, by Bryan's choice 2026-12-07). Skill folder holds SKILL.md, scripts/detect-providers.sh, configs/ and agents/; the 18 persona files are also copied into Claude's user agents folder as council-*.md, which the upstream SKILL.md requires.",
+          "runtime_notes": "Auto-routing may run detected Codex/Gemini/Cursor/Ollama CLIs (Codex seats use auto_approve=true) and, if NVIDIA_API_KEY or a configured api_key_env is set, send prompts to that provider. Use --no-auto-route or no_auto_route: true in .council.yaml for Claude-only runs.",
+          "sha256": {
+            "agents/council-ada.md": "f28d3c4af5b60b0fb14a484c28672ff513ced562dc17c55ce6348884819e5df2",
+            "agents/council-aristotle.md": "307a57602e3a3a9a3f55b1a56453386037780f1dcfa41ede250844f588cec1d9",
+            "agents/council-aurelius.md": "ac8a1556746740441e08125f8ecad73b22a2999208fb8475bb144446f7762c16",
+            "agents/council-feynman.md": "4e4c4d21725f697d1ea8f5c7a9cfcac3fd98eed15c292a1b339c7e5aeb649b2b",
+            "agents/council-kahneman.md": "b8f193494a75db7058e7b68f5bf13193bf5374b8df2cde246e17fc9ebbc76564",
+            "agents/council-karpathy.md": "5b8d161c93cf6d789ed921d3d007eae99702f5c28bf837f03cb4987c854a8e16",
+            "agents/council-lao-tzu.md": "fc49cf4e67489d9416c101114fa3ec6ef48f610a578ef3d7ef11477dca84430e",
+            "agents/council-machiavelli.md": "0f3083ba0faa52ea5d793a094a256013a56a20fabe5afd8ffb6b1613e2a55635",
+            "agents/council-meadows.md": "924c75c0d32e23b84d6ca84ad507cf74b873c9cd7c7baa30984c0c85c1ea75c6",
+            "agents/council-munger.md": "3f8cbcfab107a9a43c13e3a90b0f3bd62645f687e4a8a0c503bd02010a6a4311",
+            "agents/council-musashi.md": "bd8f2c23ab08761f2ee920fab9ea3dfd2bd7867523f2cac826b2ca4a4203c574",
+            "agents/council-rams.md": "9bebe79ca873f4913554f0607b2d09a4626c01d623709b310f4da44f5e3dd7b6",
+            "agents/council-socrates.md": "4e23edd94d56ab4cbd68fc371ffe571f1294592dad40db0ca44d3d6fcb2654d5",
+            "agents/council-sun-tzu.md": "eb6b3fd7bcac307827fd5209de27ab1b72362c2d944e3d416a4208af81c75216",
+            "agents/council-sutskever.md": "31908dcecdeae685402889ef71054c2d398d486bde77f86acc8750b8f31f07f4",
+            "agents/council-taleb.md": "470b6c3370880ef644b2278e8f91af223716503ef48e22affa9ff1d9a32df5ac",
+            "agents/council-torvalds.md": "645c4eeffcf92691f8ba1f56316787381dea2dc6b841310d3fe239bf162cebfc",
+            "agents/council-watts.md": "57e28fe6d2b607c12029c0667c509d654bb0c25e7a115b5f961105c689b06e8a",
+            "configs/auto-route-defaults.yaml": "64e8c2d239b7926c1cb2ed8b8515ca1714b198e19af5492401c339218817dad3",
+            "configs/provider-model-slots.cursor.example.yaml": "0843d9355f72306880a9d5abf468e83a7e8e60de18e25cee88997dcebbb454ac",
+            "configs/provider-model-slots.example.yaml": "1e3dc71204e8774a0ce2971c86e0f4d323be10727302fc19c369d9f195bd65e8",
+            "configs/provider-model-slots.nim.example.yaml": "89cf3bb247fc0aa92f65fb20748675af1994b4435f16122be238373001cbc3a1",
+            "LICENSE": "678df73993b4b6709cd80aed556263ef5cdcffd5e7d6a7d796c828bf36baa4c7",
+            "scripts/detect-providers.sh": "462219c0dab94f78222dd485b8e2b8e29f4ea403ecca9258f9a0209ad10e6a37",
+            "SKILL.md": "bb11f1218602591e22db8f255df441d9d0ec8ed4c6a2074cefe8f5ff5fd0eb46"
+          }
+        }
+      },
+      "note": "2026-12-07: Claude host uses the separate upstream Claude version (host_overrides.claude, payload_path); bundle remains the Codex payload."
     },
     {
       "name": "codebase-design",
