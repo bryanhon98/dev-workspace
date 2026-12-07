@@ -119,7 +119,7 @@ Reel results show a triage status: `followed-up` (already saved; points to where
 python scripts/check_skill_updates.py --host claude
 ```
 
-Lists installed skills with a newer version at their source. It installs nothing; updates go through the normal review. On Claude a weekly scheduled task runs it.
+Lists installed skills with a newer version at their source. Use `--host codex` for Codex. It installs nothing; updates go through the normal review. Claude and Codex have separate report-only weekly schedules; verify the target device's schedule. See [docs/CODEX-FLOW.md](docs/CODEX-FLOW.md) for Codex's Markdown review and six-field native prompt.
 
 ### Other commands
 

@@ -276,7 +276,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "Repository access",
+      "purpose": "Inspect repositories, triage pull requests and issues, debug CI, and publish changes through the GitHub connector and CLI.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -290,7 +290,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "Visual design guidance",
+      "purpose": "Art direction for ads, campaigns and brand content, with specialist guidance for composition, typography, imagery and visual review.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -304,7 +304,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "Graphic design canvas",
+      "purpose": "Create graphics, slides and presentation decks on the Superdesign canvas, with AI-generated images stored in a persistent Moodboard project.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -318,7 +318,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "3D room and asset creation",
+      "purpose": "Conceive props, generate reference images and Meshy meshes, compose Blender rooms, and ship the resulting assets.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -332,7 +332,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "Hosting and deployment tools",
+      "purpose": "Build and deploy web apps and AI agents on Vercel.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -346,7 +346,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "Animated work pets",
+      "purpose": "Create and manage animated companion pets inside ChatGPT Work mode.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -360,7 +360,7 @@
       "restorable": false,
       "restore_method": "supported-marketplace-and-account-login",
       "note": "Previously listed on the Mac; verify exact version, inspection coverage and availability on the target device. No marketplace cache is backed up.",
-      "purpose": "YouTube analysis and planning",
+      "purpose": "Research video ideas, improve titles and thumbnails, and publish or schedule YouTube uploads and social posts.",
       "setup_requirements": "Manual setup; check client support and any account login."
     },
     {
@@ -2037,15 +2037,20 @@
       },
       "host_overrides": {
         "codex": {
-          "version": "1.0.0+codex.20261207",
+          "version": "1.0.0+codex.20261207.2",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+          "observed_at": "2026-12-07T22:34:38.973735+08:00",
+          "sha256": {
+            "SKILL.md": "a01a40fc9393b67886fd65cd57b213e17d09145f79052dc5fd706cf5eb321d28"
+          }
         }
       },
       "sha256": {
-        "SKILL.md": "8fabdd7a2fc0cffb1451f2bae8676ada253879aec7ac5919c5e2d81deefcbf71"
-      }
+        "SKILL.md": "a01a40fc9393b67886fd65cd57b213e17d09145f79052dc5fd706cf5eb321d28"
+      },
+      "backup_revision": "1.0.0+codex.20261207.2",
+      "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup"
     },
     {
       "name": "skill-install-review",
@@ -2074,15 +2079,20 @@
       },
       "host_overrides": {
         "codex": {
-          "version": "1.0.0+codex.20261207",
+          "version": "1.0.0+codex.20261207.2",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+          "observed_at": "2026-12-07T22:34:38.973735+08:00",
+          "sha256": {
+            "SKILL.md": "30fe5f442a356a7dd2d6c45a5b2c65d4da0a7a1bf424713ae0a4c57de52d84cf"
+          }
         }
       },
       "sha256": {
-        "SKILL.md": "438407d23624868f69dc3f29e20d97ea871e0ec9e05d297c4255f3f1ccac5548"
-      }
+        "SKILL.md": "30fe5f442a356a7dd2d6c45a5b2c65d4da0a7a1bf424713ae0a4c57de52d84cf"
+      },
+      "backup_revision": "1.0.0+codex.20261207.2",
+      "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review"
     },
     {
       "name": "workspace-sync",

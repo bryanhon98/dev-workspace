@@ -27,7 +27,7 @@ Keep this exact layout on every device. Do not shorten or lengthen it without hi
    No Summary row. Buttons: Add note / Deny / Allow once. This prompt is the only decision.
 3. Below it, the `skill-approval-card` band (0.4.0+): verdict badge, then per skill "What it does (Claude's summary)", 1-2 plain-English sentences (added 2026-12-07), findings one per line in plain English, a short italic "Claude's take" (under about 100 characters, plain verdict such as "Likely false alarms: ..."), and the scanner recommendation. Display only, no buttons.
 
-Needed on a new PC: the repo's `skill_security` MCP registered from this checkout (`scripts/native_approval_mcp.py`, commit `2977c6a` or later), the `skill-approval-card` plugin from this repo's marketplace, and the `skill-install-review` skill from `skills/custom/` (it tells Claude to send those six inputs). On hosts without the card (Codex), Claude also passes the unchanged `summary`.
+Needed on a new PC: the repo's `skill_security` MCP registered from this checkout (`scripts/native_approval_mcp.py`, commit `2977c6a` or later), the `skill-approval-card` plugin from this repo's marketplace, and the `skill-install-review` skill from `skills/custom/` (it tells Claude to send those six inputs). Codex also sends the six inputs without `summary`; its review is formatted directly in chat. See [CODEX-FLOW.md](CODEX-FLOW.md) for the host-controlled layout limits and compact card format.
 
 ## Three tools
 
@@ -148,8 +148,8 @@ question dialog. The finding wording lives in `PLAIN` in both
 - **Fallback:** if Claude sent no summary, the card shows the skill's own
   `description` instead, as "What it does (from its SKILL.md)", cut after
   300 characters. The server reads it from the reviewed files, so the
-  `review_id` already binds it. The review text (the Codex prompt, which
-  has no card) always shows this line, up to 400 characters.
+  `review_id` already binds it. The review text includes this line, up to
+  400 characters. Codex shows the full review in chat, not in the native prompt.
 
 Neither changes the verdict. The label `What it does (from its SKILL.md): `
 lives in both files; keep them in step.
@@ -180,7 +180,7 @@ Tell Codex or Claude:
 > Show me grouped findings and the features. If LOW/SAFE, use
 > `install_safe` only when the full LOW eligibility gate passes. For other assessable results,
 > present the full review, then call `install_reviewed` to request native permission with the exact
-> review_id and summary. I will approve or reject in the host's native
+> review_id and the six identifying fields, without summary. I will approve or reject in the host's native
 > permission UI. Never answer permission prompts for me.
 
 To review all three core Advisor skills:
@@ -190,11 +190,11 @@ To review all three core Advisor skills:
 
 For one staged external skill:
 ```json
-{"target":"skill","host":"codex","source":"ABSOLUTE_STAGE_DIR","name":"skill-name","update":false}
+{"target":"skill","host":"codex","source":"ABSOLUTE_STAGE_DIR","name":"skill-name","action":"install"}
 ```
 
-The agent passes the same target, host, source, name, and update arguments
-plus the exact `review_id` and `summary` from `review_skill`. The MCP
+The agent passes the same target, host, source, name, and action arguments
+plus the exact `review_id` from `review_skill`, omitting `summary`. The MCP
 installer rescans all content before activation. Core setup also requires
 an already-approved host security hook and writes managed global rules;
 restart the host after installation.

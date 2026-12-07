@@ -10,8 +10,8 @@ change Claude's settings, mods, hooks, skills, prompt layout or schedule.
 | Shared personal rules in CLAUDE.md | The same managed rules in AGENTS.md; preserve unrelated text |
 | Live installation guard | Codex PreToolUse hook plus an observed harmless blocking probe |
 | Fresh SkillSpector review | The same review_skill server, with host set to codex |
-| Full chat review and display-only approval card | Full chat review and a local review image in chat, before the native prompt |
-| Claude's own Allow once / Deny prompt | Codex's own install_reviewed prompt, with the unchanged summary argument |
+| Full chat review and display-only approval card | Full Markdown review card directly in chat, before the native prompt (not an image) |
+| Claude's own Allow once / Deny prompt | Codex's own install_reviewed prompt with six fields and no summary argument |
 | Card's assistant explanation | Labeled Codex summary and assessment, separate from scanner evidence |
 | Weekly report-only check | A Codex automation running check_skill_updates.py --host codex |
 | Session goal and activity bar | Native Codex goal and running summary when available; use real status, not invented percentages |
@@ -26,35 +26,43 @@ host capability rather than claiming equivalent UI exists.
 
 ## Show the review card
 
-1. Stage and scan the selected exact files through skill-install-review.
-2. Save the actual JSON object from review_skill to a local task folder.
-   Preserve review_id, summary, components and every finding. Do not reconstruct
-   scanner evidence from memory or let an assistant assessment replace it.
-3. Read the staged SKILL.md. Write a separate local JSON file with `summaries`
-   and `notes`, keyed by skill name. Summaries say what each skill does in
-   1–2 sentences; notes give the assistant's evidence-based assessment.
-4. Run the display-only renderer:
+1. Stage and scan the exact selected files through skill-install-review.
+2. Keep the actual review result private. Preserve review_id, summary, every
+   finding, overall rating, highest finding severity and coverage evidence.
+3. Format the review directly in chat using Markdown headings, a compact table
+   and separators. Bryan chose this instead of a PNG/image card. Include the
+   purpose (Codex's summary), source/revision, destination, staged status,
+   findings with counts, coverage gaps, Codex's take, installation consequences
+   and recommendation. Never draw pretend approval buttons.
+4. Call install_reviewed with exactly target, host, name, source, review_id and
+   action. Omit summary: the real review_id binds the evidence, and the server
+   rescans before installation. Do not shorten it to review_id alone.
+5. The host controls field ordering and wrapping. Bryan prefers target first
+   and action last; Codex was observed displaying fields alphabetically even
+   when target was sent first. Do not promise a controllable six-line layout.
 
-   ```powershell
-   python scripts/render_codex_review.py --review <local-review.json> --notes <local-notes.json> --output <local-card.png>
-   ```
+The card is chat content, not a Claude-style card embedded in the permission
+dialog. The native prompt alone supplies Allow/Deny. The optional legacy
+scripts/render_codex_review.py exports PNG/HTML only when requested; it is not
+the default review presentation and does not grant approval.
 
-   PNG uses Pillow if already available. Do not silently install dependencies.
-   HTML output (`--output <local-card.html>`) needs only standard Python.
-   If the image cannot be displayed, retain the full Markdown review; explain
-   that only the visual is unavailable. Inspect the generated image for readable,
-   unclipped content before showing it with a local absolute-path Markdown image.
-5. Show the full installation review in chat, with the card before the native
-   prompt. Preserve source/revision, coverage gaps, capability consequences and
-   recommendation. Then call install_reviewed with the real review_id and
-   unchanged summary. Never put Allow/Deny controls on the card.
+### Compact card order (Claude reference)
 
-The renderer reads local JSON and writes only the requested display file. HTML
-escapes supplied text and has no scripts or network access. PNG expands to fit
-the content. The original scanner summary remains available in HTML. Review
-files and images stay local because they may contain private paths or source
-excerpts. The renderer does not authenticate a review: the server revalidates
-the files and review identity at installation.
+Match the content order in Claude's card: `◆ skill install` and skill/finding
+counts with the verdict; the verdict headline; each skill's name, highest
+finding severity and count; `What it does (Codex's summary)`; one plain-language
+line per finding group with counts; italic `Codex's take`; then the scanner
+recommendation. Keep the overall scanner rating and coverage evidence nearby
+so the highest finding severity is not mistaken for the overall rating.
+Use one card per installation prompt. Copy the evidence, not the example's GO
+badge: the real findings determine the verdict. Never add pretend buttons.
+
+Exact visual parity remains unresolved: Claude's card uses its `claude-code`
+UI band extension; this Codex session exposes no equivalent card injection or
+native permission-field ordering control. Chat Markdown is an approximation,
+not proof of an integrated card. Do not claim that a hook configuration alone
+provides this UI. The requested prompt order is Target, Host, Name, Source,
+Review ID, Action, with no Summary.
 
 ## Weekly check
 
