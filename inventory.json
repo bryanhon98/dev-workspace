@@ -567,6 +567,12 @@
           "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
           "status": "installed-files-verified",
           "observed_at": "2026-12-07T16:15:47.542637+08:00"
+        },
+        "claude": {
+          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+          "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-07T20:05:00+08:00"
         }
       }
     },
