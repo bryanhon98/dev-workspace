@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-07-council-claude-upstream-install",
+  "recorded_at": "2026-12-07T16:40:00+08:00",
+  "task": "Choose and install a council-style multi-agent review skill for Claude Code without leaving the app.",
+  "constraints": {
+    "explicit": [
+      "Bryan wants to stay inside the Claude app (no OpenRouter web app)",
+      "Install the full upstream Claude Code version from GitHub through SkillSpector",
+      "Drop the real-workers host override used for the Codex copy (Bryan: not needed)"
+    ],
+    "scope": "Claude host only; the existing Codex payload and its host override are unchanged."
+  },
+  "device_alias": "windows-local",
+  "candidates": [
+    {
+      "identity": "0xNyk/council-of-high-intelligence (SKILL.md, Claude version)",
+      "source_url": "https://github.com/0xNyk/council-of-high-intelligence/tree/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+      "fit": "Selected. Same-model Claude subagent personas with blind rounds, anonymized cross-examination, anti-conformity rule, confidence-weighted 2/3 vote and a separate Chairman.",
+      "overlap": "Native subagent review and /code-review cover bug-finding; council is for contested decisions with trade-offs."
+    },
+    {
+      "identity": "aarondfrancis/counselors",
+      "source_url": "https://github.com/aarondfrancis/counselors",
+      "fit": "Deferred. Gives genuinely different-model opinions via installed agent CLIs; not catalogued (Bryan: not now)."
+    },
+    {
+      "identity": "karpathy/llm-council",
+      "source_url": "https://github.com/karpathy/llm-council",
+      "fit": "Not selected. Separate web app needing a paid OpenRouter key; author marks it unsupported."
+    }
+  ],
+  "decision": {
+    "selected": "Upstream Claude council at e2563c6, unmodified.",
+    "preference_vs_inference": "Stated by Bryan: stay in app, full upstream Claude version, no real-workers override. Inferred by Claude: personas add less than the protocol; same-model seats share blind spots.",
+    "layout": "Gated skill install of SKILL.md, agents, detect-providers.sh, configs and LICENSE; Bryan manually copied the 18 scanned persona files to the Claude agents folder because the upstream SKILL.md resolves agents there and the gated installer only writes the skill folder.",
+    "known_risks": "Auto-routing may call detected Codex (auto_approve=true), Gemini, Cursor or Ollama CLIs, and configured OpenAI-compatible endpoints. Use --no-auto-route for Claude-only runs. Upstream simulated-seat fallback is active again on Claude."
+  },
+  "evidence": {
+    "refs": [
+      "inventory.json (council.host_overrides.claude)",
+      "installations/windows-local.jsonl"
+    ],
+    "unperformed": [
+      "No live /council run",
+      "No multi-provider routing test"
+    ]
+  }
+}
