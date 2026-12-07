@@ -24,8 +24,8 @@ class AdvisorInstallTests(unittest.TestCase):
         self.manifest = {'schema_version': 3, 'bundle_version': '3.0.0',
                          'scanner': {'source_url': 'https://github.com/NVIDIA/SkillSpector'},
                          'components': []}
+        self.required = ['tool-advisor']
         self.add_component('tool-advisor')
-        self.write('advisor-baseline.json', {'schema_version': 1, 'required_skills': ['tool-advisor']})
         self.calls = 0
         for method, return_value in [
             ('_scanner_executable', {'path': '/trusted/skillspector', 'version': 'SkillSpector v2.12.0'}),
@@ -45,6 +45,18 @@ class AdvisorInstallTests(unittest.TestCase):
         dest.write_text(json.dumps(value, indent=2) if isinstance(value, dict) else value, encoding='utf-8')
         return dest
 
+    def save_inventory(self):
+        # Core advisor data lives in inventory.json under 'advisor'.
+        self.write('inventory.json', {'schema_version': 1, 'components': [], 'advisor': {
+            'schema_version': self.manifest['schema_version'],
+            'bundle_version': self.manifest['bundle_version'],
+            'scanner': self.manifest['scanner'], 'required_skills': self.required,
+            'payloads': self.manifest['components']}})
+
+    def set_required(self, names):
+        self.required = list(names)
+        self.save_inventory()
+
     def add_component(self, name):
         self.write('skills/' + name + '/SKILL.md', '---\nname: ' + name + '\n---\nSafe example\n')
         self.manifest['components'].append({
@@ -52,7 +64,7 @@ class AdvisorInstallTests(unittest.TestCase):
             'source': 'https://github.com/example/dev-workspace/tree/main/skills/' + name,
             'extra_files': []
         })
-        self.write('advisor-bundle.json', self.manifest)
+        self.save_inventory()
 
     def fake_scan(self, stage, scanner, files):
         self.assertFalse(str(stage).startswith(str(self.skills)))
@@ -71,9 +83,11 @@ class AdvisorInstallTests(unittest.TestCase):
         self.assertTrue(result['payloads_prepared'], result['audit_error'])
         self.assertEqual(result['required_skills'], list(self.mod.CORE_NAMES))
         self.assertNotIn('optional_skills', result)
-        baseline = json.loads((ROOT / 'advisor-baseline.json').read_text())
-        self.assertNotIn('optional_skills', baseline)
-        self.assertNotIn('sources', baseline)
+        advisor = json.loads((ROOT / 'inventory.json').read_text(encoding='utf-8'))['advisor']
+        self.assertEqual(advisor['required_skills'], list(self.mod.CORE_NAMES))
+        self.assertNotIn('optional_skills', advisor)
+        self.assertFalse((ROOT / 'advisor-baseline.json').exists())
+        self.assertFalse((ROOT / 'advisor-bundle.json').exists())
 
     def test_clean_install_check_and_no_scan_history(self):
         result = self.install()
@@ -126,9 +140,7 @@ class AdvisorInstallTests(unittest.TestCase):
     def test_retire_optional_skills_archives_only_managed_unmodified_entries(self):
         for name in ('grilling', 'find-skills', 'council'):
             self.add_component(name)
-        self.write('advisor-baseline.json', {
-            'schema_version': 1, 'required_skills': list(self.mod.CORE_NAMES),
-            'optional_skills': ['council']})
+        self.set_required(list(self.mod.CORE_NAMES))
         self.install()
         result = self.mod.retire_optional_skills(self.repo, self.skills, self.home)
         self.assertEqual(result['archived_skills'], ['council'])
@@ -143,9 +155,7 @@ class AdvisorInstallTests(unittest.TestCase):
 
     def test_core_plan_ignores_missing_optional_source(self):
         self.add_component('council')
-        self.write('advisor-baseline.json', {
-            'schema_version': 1, 'required_skills': ['tool-advisor'],
-            'optional_skills': ['council']})
+        self.set_required(['tool-advisor'])
         shutil.rmtree(self.repo / 'skills/council')
         plan = self.mod.baseline_plan(self.repo)
         self.assertTrue(plan['payloads_prepared'], plan['audit_error'])
@@ -154,14 +164,12 @@ class AdvisorInstallTests(unittest.TestCase):
     def test_retirement_allows_outdated_core_before_fresh_reinstall(self):
         for name in ('grilling', 'find-skills', 'council'):
             self.add_component(name)
-        self.write('advisor-baseline.json', {
-            'schema_version': 1, 'required_skills': list(self.mod.CORE_NAMES),
-            'optional_skills': ['council']})
+        self.set_required(list(self.mod.CORE_NAMES))
         self.install()
         source = self.repo / 'skills/tool-advisor/SKILL.md'
         source.write_text(source.read_text() + 'new core instructions\n')
         self.manifest['components'][0]['version'] = '1.0.1'
-        self.write('advisor-bundle.json', self.manifest)
+        self.save_inventory()
         migrated = self.mod.retire_optional_skills(self.repo, self.skills, self.home)
         self.assertTrue(migrated['ready'])
         self.assertTrue((pathlib.Path(migrated['archive']) / 'skills/council/SKILL.md').is_file())
@@ -172,9 +180,7 @@ class AdvisorInstallTests(unittest.TestCase):
     def test_retire_optional_refuses_modified_files_and_preserves_receipt(self):
         for name in ('grilling', 'find-skills', 'council'):
             self.add_component(name)
-        self.write('advisor-baseline.json', {
-            'schema_version': 1, 'required_skills': list(self.mod.CORE_NAMES),
-            'optional_skills': ['council']})
+        self.set_required(list(self.mod.CORE_NAMES))
         self.install()
         receipt = self.home / 'dev-workspace-advisor/receipt.json'
         before = receipt.read_bytes()
@@ -381,7 +387,7 @@ class AdvisorInstallTests(unittest.TestCase):
         source.write_text(source.read_text() + 'New revision\n')
         self.manifest['bundle_version'] = '3.0.1'
         self.manifest['components'][0]['version'] = '1.0.1'
-        self.write('advisor-bundle.json', self.manifest)
+        self.save_inventory()
         self.install()
         self.assertEqual(self.calls, 2)
         self.assertTrue(self.check()['ready'])

@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "required_skills": [
-    "tool-advisor",
-    "grilling",
-    "find-skills"
-  ],
-  "selection": "Only Tool Advisor, Grilling, and Find Skills are installed by default. Other saved skills remain in the searchable library/bundle for task-specific selection and legacy migration; they have no special baseline status."
-}

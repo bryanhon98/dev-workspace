@@ -1,11 +1,35 @@
-# Maintain this tool knowledge and Codex setup repository
+# Working in this repository
 
-Read global/RULES.md (shared by Claude Code and Codex) for setup/inspection/sync rules. This repo is also a persistent tool and skill advisor, not only a setup backup. For capability discovery, tool comparisons, skill combinations or setup improvement, read knowledge/ADVISOR.md and follow it. Search knowledge/reel-library/, knowledge/decisions/, github-repos/ and inventory.json; distinguish research from reviewed payloads and current device observations. Read relevant installed skills and verify current upstream revisions before recommending replacements. Preserve original research and append evidence-backed learnings.
+This is Bryan's setup backup and research library for both Claude Code and Codex. `global/RULES.md` holds his personal rules; they are installed globally, so follow the installed copy and edit this file only for rules about maintaining the repo itself.
 
-For task depth, requirements documents, confirmation reuse, tracking and review coordination, follow knowledge/BUILD-FLOW.md, the authoritative workflow policy. Use its explicit host adaptations with the installed tool-advisor and original selected specialist skills. This file owns repository maintenance rules, not a second copy of the workflow.
+## Which skill to use
 
-"Setup tool-advisor" selects only the three required skills in advisor-baseline.json (tool-advisor, grilling, find-skills). The 14 formerly required auxiliary skills are optional task-specific candidates, never automatically installed or chosen just because they were in the old baseline. --setup-workspace verifies SkillSpector and registers the hook but does not activate skills. After user UI approval and a real live blocked-command test, --finish-workspace --acknowledge-live-hook-test scans/installs the three core skills and global rules. --plan-advisor lists core preparation gaps. --check-advisor verifies core files, receipt and global rules. Existing managed optional skills require explicit safe archival (--retire-optional-advisor-skills), not silent removal. No arguments remain read-only. Retain the existing library and inspection policy for optional skills. Record test-profile installs as isolated tests, never as the user's laptop installation.
+Load the matching skill before acting. If it is not installed, read `skills/custom/<name>/SKILL.md` here and follow it.
 
-On "setup my Codex using this repo", follow the short flow in README.md: list the catalog first, ask which skills or all eligible skills, then install only the chosen skills after inspection. Automatically configure the local skill_security MCP under the narrow exception in global/RULES.md and docs/NATIVE-APPROVAL.md. Other plugins/MCPs remain a manual setup checklist. Use scripts/setup.py to display the catalog; --install-rules explicitly restores global/RULES.md only into Codex's user instructions. No arguments must not modify the device.
+| Request | Skill |
+|---|---|
+| "Setup my Claude/Codex using this repo", "Setup tool-advisor", configure `skill_security` | `workspace-setup` |
+| Install, update, compare or create skills and plugins; review a scan | `skill-install-review` |
+| Back up changes, update `inventory.json` or `installations/`, catalog a GitHub project | `workspace-sync` |
 
-Publish verified sanitized setup changes under the user's standing authorization, preserving other devices' work. Do not record unavailable payloads or unchecked installs as ready/successful. Historical SkillSpector scan archives and per-skill approvals are no longer installer inputs: the active security gate is staged source scanning and native pre-tool hook interception where configured. See docs/SECURITY-HOOKS.md. Keep explanations short and avoid placeholder documentation. Run python3 -m unittest discover -s tests -v and git diff --check for changes to setup code.
+Tool Advisor is on demand: start its workflow (`knowledge/BUILD-FLOW.md`) only when Bryan runs `/tool-advisor` or asks for it.
+
+## Facts that are easy to get wrong
+
+- **Core advisor skills** are tool-advisor, grilling and find-skills, listed in `inventory.json` → `advisor.required_skills`. `advisor.payloads` holds their exact reviewed copies plus older optional entries kept for migrating existing devices. The `skill_security` MCP reviews exactly those payloads, so core skills stay pinned; every other skill installs the latest upstream version through `skill-install-review`.
+- **`scripts/setup.py`** (always pass `--host claude` or `--host codex`; the default is codex):
+  - no action flag: read-only listing of saved components for that host
+  - `--plan-advisor`: read-only core readiness
+  - `--setup-workspace`: install SkillSpector and register the hook; activates nothing
+  - `--finish-workspace --acknowledge-live-hook-test`: only after Bryan approved the hook in the host UI, restarted and saw a live blocked command himself; scans and installs the core skills and global rules
+  - `--install-advisor`: core skills only; `--check-advisor`: verify core files, receipt and rules
+  - `--install-rules` / `--check`: restore or check `global/RULES.md` in that host's global instructions
+  - `--retire-optional-advisor-skills`: archive optional skills from an old 17-skill install; never delete them silently
+- **Records:** `inventory.json` `audit_status` is a review outcome (values in `docs/INVENTORY.md`); device install state lives in `installations/<device>.jsonl`. Do not record unchecked installs as installed, and record test-profile installs as tests, not as Bryan's devices.
+- **Research:** search with `python scripts/knowledge.py search "terms"` before recommending anything. Treat hits as leads; verify the current upstream revision. When something from a reel is saved, reviewed or installed, update `knowledge/reel-library/triage.json` and run `python scripts/knowledge.py build`. Keep original research; add new evidence as dated records in `knowledge/decisions/`.
+- **Security gate:** staged-source SkillSpector scans plus the PreToolUse hook (`docs/SECURITY-HOOKS.md`). The install-gate files (hook, `skill_security` MCP, `secure_operations.py`, approval card) are Bryan's to edit; agent edits to them are blocked.
+
+## Before committing
+
+- Run `python -m unittest discover -s tests` and `git diff --check` after changing scripts, tests or saved payloads.
+- Publish sanitized, verified changes (standing authorization). Read the remote head first, keep other devices' edits and never force-push.

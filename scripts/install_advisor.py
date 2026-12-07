@@ -61,8 +61,24 @@ def _source_clean(root, item):
         raise ValueError('Skill source has local edits or Git could not verify it: ' + item['name'])
 
 
+def _advisor(root):
+    """Core advisor data, kept in inventory.json under 'advisor'."""
+    advisor = _json(root / 'inventory.json').get('advisor')
+    if not isinstance(advisor, dict):
+        raise ValueError('inventory.json has no advisor section')
+    return advisor
+
+
+def _manifest(root):
+    advisor = _advisor(root)
+    return {'schema_version': advisor.get('schema_version'),
+            'bundle_version': advisor.get('bundle_version'),
+            'scanner': advisor.get('scanner', {}),
+            'components': advisor.get('payloads')}
+
+
 def _bundle(root, selected_names=None):
-    manifest = _json(root / 'advisor-bundle.json')
+    manifest = _manifest(root)
     if manifest.get('schema_version') != 3 or not isinstance(manifest.get('bundle_version'), str):
         raise ValueError('Unsupported advisor bundle manifest')
     if str(manifest.get('scanner', {}).get('source_url', '')).rstrip('/').removesuffix('.git').lower() != SCANNER_SOURCE:
@@ -112,10 +128,8 @@ def _bundle(root, selected_names=None):
 
 def baseline_plan(repo_root):
     root = _path(repo_root)
-    base = _json(root / 'advisor-baseline.json')
-    required = base.get('required_skills')
-    if (base.get('schema_version') != 1
-            or not isinstance(required, list) or not required
+    required = _advisor(root).get('required_skills')
+    if (not isinstance(required, list) or not required
             or any(not isinstance(n, str) for n in required)
             or len(required) != len(set(required))):
         raise ValueError('Invalid advisor baseline: required skills must be unique names')
@@ -389,9 +403,9 @@ def retire_optional_skills(repo_root, skills_root, home, host='codex'):
     root, skills, home = map(_path, (repo_root, skills_root, home))
     plan = require_baseline(root)
     required = set(plan['required_skills'])
-    # Legacy optional entries remain in the saved bundle/library for migration.
+    # Legacy optional entries remain in inventory.json advisor.payloads for migration.
     # They are not part of the three-skill installation baseline.
-    saved = _json(root / 'advisor-bundle.json').get('components', [])
+    saved = _manifest(root).get('components') or []
     archived_candidates = {x['name'] for x in saved if isinstance(x, dict) and
                            isinstance(x.get('name'), str)} - required
     state = _path(home / host_profiles.state_subdir(host))

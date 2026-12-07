@@ -112,11 +112,11 @@ class GlobalSetupTests(unittest.TestCase):
 
     def test_active_workflow_does_not_prefer_a_third_party_execution_framework(self):
         root = SCRIPT.parent.parent
-        baseline = json.loads((root / 'advisor-baseline.json').read_text(encoding='utf-8'))
-        self.assertEqual(baseline['required_skills'],
+        advisor = json.loads((root / 'inventory.json').read_text(encoding='utf-8'))['advisor']
+        self.assertEqual(advisor['required_skills'],
                          ['tool-advisor', 'grilling', 'find-skills'])
-        self.assertNotIn('optional_skills', baseline)
-        self.assertIn('using-superpowers', (root / 'advisor-bundle.json').read_text(encoding='utf-8'))
+        self.assertNotIn('optional_skills', advisor)
+        self.assertIn('using-superpowers', [p['name'] for p in advisor['payloads']])
         for relative in ('AGENTS.md', 'global/RULES.md',
                          'knowledge/BUILD-FLOW.md', 'knowledge/ADVISOR.md',
                          'knowledge/ROUTING.md'):
@@ -213,8 +213,9 @@ class GlobalSetupTests(unittest.TestCase):
         plan = json.loads(result.stdout)
         self.assertNotIn('council', plan['required_skills'])
         self.assertNotIn('optional_skills', plan)
-        self.assertIn('council', (SCRIPT.parent.parent / 'advisor-bundle.json').read_text(encoding='utf-8'))
-        self.assertIn('subagent-driven-development', (SCRIPT.parent.parent / 'advisor-bundle.json').read_text(encoding='utf-8'))
+        payloads = [p['name'] for p in json.loads((SCRIPT.parent.parent / 'inventory.json').read_text(encoding='utf-8'))['advisor']['payloads']]
+        self.assertIn('council', payloads)
+        self.assertIn('subagent-driven-development', payloads)
         self.assertFalse(plan['device_verified'])
         self.assertEqual(list(self.home.iterdir()), [])
 

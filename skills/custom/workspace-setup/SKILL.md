@@ -21,7 +21,7 @@ For a full Codex update, follow `docs/CODEX-FLOW.md`: audit rules, hook registra
 
 ## "Setup tool-advisor"
 
-Install and verify only the three core skills: tool-advisor, grilling and find-skills (`advisor-baseline.json`). Other skills are optional candidates and never part of the default install.
+Install and verify only the three core skills: tool-advisor, grilling and find-skills (`inventory.json` → `advisor.required_skills`). Other skills are optional candidates and never part of the default install.
 
 1. `python scripts/setup.py --host claude|codex --plan-advisor` lists gaps without writing.
 2. `--setup-workspace` verifies the SkillSpector scanner, smoke-tests it and registers the PreToolUse hook. It does not activate skills.

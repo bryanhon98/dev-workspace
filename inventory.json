@@ -3,6 +3,191 @@
   "repository": "bryanhon98/dev-workspace",
   "default_skill_scope": "user",
   "provenance": "Historical component discovery list, not proof of a current installation or scan. Activation requires the fresh staged SkillSpector gate; no shared scan archives.",
+  "advisor": {
+    "about": "Core advisor install data used by scripts/install_advisor.py and the skill_security MCP (formerly advisor-bundle.json and advisor-baseline.json). required_skills are installed on every new device; payloads are the exact reviewed saved copies the core installer scans and installs. Other skills install the latest upstream version through skill-install-review.",
+    "schema_version": 3,
+    "bundle_version": "3.0.0",
+    "scanner": {
+      "source_url": "https://github.com/NVIDIA/SkillSpector",
+      "install_command": "uv tool install git+https://github.com/NVIDIA/skillspector.git"
+    },
+    "required_skills": [
+      "tool-advisor",
+      "grilling",
+      "find-skills"
+    ],
+    "selection": "Only Tool Advisor, Grilling, and Find Skills are installed by default. Other saved skills remain in the searchable library/bundle for task-specific selection and legacy migration; they have no special baseline status.",
+    "payloads": [
+      {
+        "name": "tool-advisor",
+        "path": "skills/custom/tool-advisor",
+        "version": "1.0.0",
+        "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/tool-advisor",
+        "extra_files": [],
+        "exception": null
+      },
+      {
+        "name": "grilling",
+        "path": "skills/external/matt-pocock/grilling",
+        "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+        "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/mattpocock/skills",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "find-skills",
+        "path": "skills/external/find-skills",
+        "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
+        "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/vercel-labs/skills",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "brainstorming",
+        "path": "skills/external/superpowers/brainstorming",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/brainstorming",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "dispatching-parallel-agents",
+        "path": "skills/external/superpowers/dispatching-parallel-agents",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/dispatching-parallel-agents",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "executing-plans",
+        "path": "skills/external/superpowers/executing-plans",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/executing-plans",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "finishing-a-development-branch",
+        "path": "skills/external/superpowers/finishing-a-development-branch",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/finishing-a-development-branch",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "receiving-code-review",
+        "path": "skills/external/superpowers/receiving-code-review",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "requesting-code-review",
+        "path": "skills/external/superpowers/requesting-code-review",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/requesting-code-review",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "subagent-driven-development",
+        "path": "skills/external/superpowers/subagent-driven-development",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/subagent-driven-development",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "systematic-debugging",
+        "path": "skills/external/superpowers/systematic-debugging",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "test-driven-development",
+        "path": "skills/external/superpowers/test-driven-development",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/test-driven-development",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "using-git-worktrees",
+        "path": "skills/external/superpowers/using-git-worktrees",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/using-git-worktrees",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "using-superpowers",
+        "path": "skills/external/superpowers/using-superpowers",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/using-superpowers",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "verification-before-completion",
+        "path": "skills/external/superpowers/verification-before-completion",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/verification-before-completion",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "writing-plans",
+        "path": "skills/external/superpowers/writing-plans",
+        "version": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "source": "https://github.com/obra/superpowers/tree/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/writing-plans",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/obra/superpowers",
+        "upstream_ref": "HEAD"
+      },
+      {
+        "name": "council",
+        "path": "skills/external/council",
+        "version": "14d398f44771be1fc49488ab1b8a348ed76ca172",
+        "source": "https://github.com/0xNyk/council-of-high-intelligence/tree/14d398f44771be1fc49488ab1b8a348ed76ca172",
+        "extra_files": [],
+        "exception": null,
+        "upstream_repository": "https://github.com/0xNyk/council-of-high-intelligence",
+        "upstream_ref": "HEAD"
+      }
+    ]
+  },
   "components": [
     {
       "name": "ian-xiaohei-illustrations",
@@ -32,7 +217,7 @@
       "audit_detail": "pending-review",
       "restorable": false,
       "restore_method": "agent-reviewed-source",
-      "note": "Historical plugin observation only. The 13 selected native skills are separately packaged in advisor-bundle.json; the original plugin distribution remains a separate manual setup option.",
+      "note": "Historical plugin observation only. The 13 selected native skills are separately packaged in inventory.json (advisor.payloads); the original plugin distribution remains a separate manual setup option.",
       "purpose": "Obra's software workflow collection (brainstorm, plan, test-first, debug, review, worktrees). Historical plugin record; the selected skills are listed separately.",
       "setup_requirements": "Manual setup; check client support and any account login.",
       "github_url": "https://github.com/obra/superpowers"
@@ -207,7 +392,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/council",
       "purpose": "Council of High Intelligence: 3-18 thinker personas debate a hard decision in blind, anonymized rounds and vote; a separate Chairman writes the verdict. Codex and Claude use different upstream versions (see host_overrides).",
       "required_tools": [
@@ -353,7 +538,7 @@
       "audit_status": "reviewed-with-exceptions",
       "audit_detail": "installed-with-reviewed-concerns",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/matt-pocock/grilling",
       "purpose": "Questions you relentlessly about a plan, decision or idea to stress-test it. Use when you say 'grill me' or want your thinking challenged.",
       "required_tools": [
@@ -414,7 +599,7 @@
       "audit_status": "reviewed-with-exceptions",
       "audit_detail": "installed-with-reviewed-concerns",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/find-skills",
       "purpose": "Discover candidate agent skills through skills.sh and assess sources before recommending them",
       "required_tools": [
@@ -1021,7 +1206,7 @@
       "audit_status": "reviewed-with-exceptions",
       "audit_detail": "installed-with-reviewed-concerns",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/custom/tool-advisor",
       "purpose": "Interview through grilling, discover and compare capabilities, confirm the combination, coordinate work and track evidence",
       "required_tools": [
@@ -1062,7 +1247,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/brainstorming",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1100,7 +1285,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/dispatching-parallel-agents",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1131,7 +1316,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/executing-plans",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1164,7 +1349,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/finishing-a-development-branch",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1195,7 +1380,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/receiving-code-review",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1226,7 +1411,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/requesting-code-review",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1258,7 +1443,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/subagent-driven-development",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1302,7 +1487,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/systematic-debugging",
       "sha256": {
         "CREATION-LOG.md": "c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789",
@@ -1343,7 +1528,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/test-driven-development",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1375,7 +1560,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/using-git-worktrees",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1406,7 +1591,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/using-superpowers",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1444,7 +1629,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/verification-before-completion",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -1475,7 +1660,7 @@
       "audit_status": "needs-review",
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
-      "restore_method": "explicit-advisor-bundle",
+      "restore_method": "core-advisor-payload",
       "bundle": "skills/external/superpowers/writing-plans",
       "sha256": {
         "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
