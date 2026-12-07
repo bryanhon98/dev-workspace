@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## you-should-know
 
-**You Should Know** · Source outcome: actionable
+**You Should Know** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -32,7 +32,7 @@ Supplied source snippets:
 
 ## youtube
 
-**Youtube** · Source outcome: showcase-link-only
+**Youtube** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -60,7 +60,7 @@ Supplied source snippets:
 
 ## youtube-to-notebooklm
 
-**Youtube To Notebooklm** · Source outcome: actionable
+**Youtube To Notebooklm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -79,7 +79,7 @@ Supplied source snippets:
 
 ## yt-dlp
 
-**Yt Dlp** · Source outcome: actionable
+**Yt Dlp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

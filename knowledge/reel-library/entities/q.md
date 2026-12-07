@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## qdrant
 
-**Qdrant** · Source outcome: showcase-link-only
+**Qdrant** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## query-optimization
 
-**Query Optimization** · Source outcome: actionable
+**Query Optimization** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## quiver-quant
 
-**Quiver Quant** · Source outcome: actionable
+**Quiver Quant** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -65,28 +65,9 @@ Supplied source snippets:
 - reel_Dejzt54pZ0A (actionable) — https://www.instagram.com/reel/Dejzt54pZ0A/
   Claude trading agent with Liquid + Quiver Quant connect Claude to Liquid for stocks crypto forex commodities and Quiver Quant for insider politician institutional tracking prompt watch specific invest
 
-## qwen
-
-**Qwen** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on
-
 ## qwen-image-2-1-turbo
 
-**Qwen Image 2 1 Turbo** · Source outcome: showcase-link-only
+**Qwen Image 2 1 Turbo** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -105,7 +86,7 @@ Supplied source snippets:
 
 ## qwen3-8-max
 
-**Qwen3 8 Max** · Source outcome: showcase-link-only
+**Qwen3 8 Max** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -124,7 +105,7 @@ Supplied source snippets:
 
 ## qwen3-tts
 
-**Qwen3 Tts** · Source outcome: actionable
+**Qwen3 Tts** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

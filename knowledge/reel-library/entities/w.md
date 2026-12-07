@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## watch-skill
 
-**Watch Skill** · Source outcome: actionable
+**Watch Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## watch-video-skill
 
-**Watch Video Skill** · Source outcome: actionable
+**Watch Video Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## wcag-2-2
 
-**Wcag 2 2** · Source outcome: actionable
+**Wcag 2 2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## we-are-brand
 
-**We Are Brand** · Source outcome: showcase-link-only
+**We Are Brand** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -83,7 +83,7 @@ Supplied source snippets:
 
 ## web-design-2026
 
-**Web Design 2026** · Source outcome: showcase-link-only
+**Web Design 2026** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## web-design-guidelines
 
-**Web Design Guidelines** · Source outcome: actionable
+**Web Design Guidelines** · Source outcome: actionable · Triage: followed up → `inventory:web-design-guidelines`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -124,7 +124,7 @@ Supplied source snippets:
 
 ## web-interface-guidelines
 
-**Web Interface Guidelines** · Source outcome: actionable
+**Web Interface Guidelines** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -143,7 +143,7 @@ Supplied source snippets:
 
 ## website-animations
 
-**Website Animations** · Source outcome: showcase-link-only
+**Website Animations** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -162,7 +162,7 @@ Supplied source snippets:
 
 ## websockets
 
-**Websockets** · Source outcome: actionable
+**Websockets** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -181,7 +181,7 @@ Supplied source snippets:
 
 ## weknora
 
-**Weknora** · Source outcome: actionable
+**Weknora** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -200,7 +200,7 @@ Supplied source snippets:
 
 ## whatsapp
 
-**Whatsapp** · Source outcome: actionable
+**Whatsapp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -222,7 +222,7 @@ Supplied source snippets:
 
 ## whatsapp-api
 
-**Whatsapp Api** · Source outcome: actionable
+**Whatsapp Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -241,7 +241,7 @@ Supplied source snippets:
 
 ## whatsapp-cloud-api
 
-**Whatsapp Cloud Api** · Source outcome: actionable
+**Whatsapp Cloud Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -260,7 +260,7 @@ Supplied source snippets:
 
 ## whisper
 
-**Whisper** · Source outcome: actionable
+**Whisper** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -279,7 +279,7 @@ Supplied source snippets:
 
 ## whisper-flow
 
-**Whisper Flow** · Source outcome: actionable
+**Whisper Flow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -298,7 +298,7 @@ Supplied source snippets:
 
 ## whitepages
 
-**Whitepages** · Source outcome: actionable
+**Whitepages** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -317,7 +317,7 @@ Supplied source snippets:
 
 ## wiki
 
-**Wiki** · Source outcome: actionable
+**Wiki** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -339,7 +339,7 @@ Supplied source snippets:
 
 ## wikipedia-signs-of-ai-writing
 
-**Wikipedia Signs Of Ai Writing** · Source outcome: actionable
+**Wikipedia Signs Of Ai Writing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -356,28 +356,9 @@ Supplied source snippets:
 - reel_DeSUSgqDJya (actionable) — https://www.instagram.com/reel/DeSUSgqDJya/
   builder/humanizer GitHub repo with 53K+ stars teaches how to make Claude write like you without paid apps mechanism feeds Wikipedia Signs of AI writing page catches tells like delve into Claude to cre
 
-## winnow-12b
-
-**Winnow 12B** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on
-
 ## wordcraft
 
-**Wordcraft** · Source outcome: actionable
+**Wordcraft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -402,7 +383,7 @@ Supplied source snippets:
 
 ## workbuddy-bench
 
-**Workbuddy Bench** · Source outcome: actionable
+**Workbuddy Bench** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -421,7 +402,7 @@ Supplied source snippets:
 
 ## wrap-up-skill
 
-**Wrap Up Skill** · Source outcome: actionable
+**Wrap Up Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -440,7 +421,7 @@ Supplied source snippets:
 
 ## wshobson-agents
 
-**Wshobson Agents** · Source outcome: actionable
+**Wshobson Agents** · Source outcome: actionable · Triage: followed up → `review:wshobson/agents`
 
 Reported mentions: 1; supplied source records: 1.
 

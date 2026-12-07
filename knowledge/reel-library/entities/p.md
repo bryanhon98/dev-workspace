@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## page-agent
 
-**Page Agent** · Source outcome: actionable
+**Page Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## paid-ads
 
-**Paid Ads** · Source outcome: actionable
+**Paid Ads** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## paper
 
-**Paper** · Source outcome: actionable
+**Paper** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## paper-lab
 
-**Paper Lab** · Source outcome: actionable
+**Paper Lab** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -83,7 +83,7 @@ Supplied source snippets:
 
 ## paper-trading
 
-**Paper Trading** · Source outcome: actionable
+**Paper Trading** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## paperclip
 
-**Paperclip** · Source outcome: actionable
+**Paperclip** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/tools/agent-orchestration.md#paperclipai/paperclip`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -127,7 +127,7 @@ Supplied source snippets:
 
 ## parallel-agents
 
-**Parallel Agents** · Source outcome: actionable
+**Parallel Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -146,7 +146,7 @@ Supplied source snippets:
 
 ## parkinsons-law
 
-**Parkinsons Law** · Source outcome: actionable
+**Parkinsons Law** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -165,7 +165,7 @@ Supplied source snippets:
 
 ## parsing
 
-**Parsing** · Source outcome: showcase-link-only
+**Parsing** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -184,7 +184,7 @@ Supplied source snippets:
 
 ## pasqua-wines-showcase
 
-**Pasqua Wines Showcase** · Source outcome: showcase-link-only
+**Pasqua Wines Showcase** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -206,7 +206,7 @@ Supplied source snippets:
 
 ## pear
 
-**Pear** · Source outcome: showcase-link-only
+**Pear** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -225,7 +225,7 @@ Supplied source snippets:
 
 ## penetration-testing
 
-**Penetration Testing** · Source outcome: actionable
+**Penetration Testing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -242,28 +242,9 @@ Supplied source snippets:
 - reel_DblTPmfPCpB (actionable) — https://www.instagram.com/reel/DblTPmfPCpB/
   Strix free open-source AI penetration testing tool with 45000+ GitHub stars deploys autonomous AI agents to actively hack vibe-coded apps like real attacker It runs app live exploits weak password pol
 
-## peng-heong
-
-**Peng Heong** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy pork ribs pig stomach soup herbal soups outcome is family legacy storytelling
-
-Primary: reel_DWoNtBVk3he — https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied source snippets:
-
-- reel_DWoNtBVk3he (skipped) — https://www.instagram.com/reel/DWoNtBVk3he/
-  Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy
-
 ## pentagi
 
-**Pentagi** · Source outcome: showcase-link-only
+**Pentagi** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -282,7 +263,7 @@ Supplied source snippets:
 
 ## performance-optimization-skill
 
-**Performance Optimization Skill** · Source outcome: actionable
+**Performance Optimization Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -301,7 +282,7 @@ Supplied source snippets:
 
 ## perplexity
 
-**Perplexity** · Source outcome: actionable
+**Perplexity** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -323,7 +304,7 @@ Supplied source snippets:
 
 ## perplexity-connector
 
-**Perplexity Connector** · Source outcome: actionable
+**Perplexity Connector** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -342,7 +323,7 @@ Supplied source snippets:
 
 ## perplexity-mcp
 
-**Perplexity Mcp** · Source outcome: actionable
+**Perplexity Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -364,7 +345,7 @@ Supplied source snippets:
 
 ## personal-task-observer
 
-**Personal Task Observer** · Source outcome: actionable
+**Personal Task Observer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -383,7 +364,7 @@ Supplied source snippets:
 
 ## pessimistic-locking
 
-**Pessimistic Locking** · Source outcome: actionable
+**Pessimistic Locking** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -400,28 +381,9 @@ Supplied source snippets:
 - reel_DeUOuq2x8gY (actionable) — https://www.instagram.com/reel/DeUOuq2x8gY/
   Animated explainer using Rick Sanchez to show two users buying Row F Seat 12 247ms apart causing race condition with read-check-write allowing double sell Fixes workflow pessimistic locking SELECT ...
 
-## petaling-jaya
-
-**Petaling Jaya** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American burger outcome showcases day 10am-12am and night menus with operating hours explained
-
-Primary: reel_DaPcVgsiWd1 — https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied source snippets:
-
-- reel_DaPcVgsiWd1 (skipped) — https://www.instagram.com/reel/DaPcVgsiWd1/
-  Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American b
-
 ## photocraft
 
-**Photocraft** · Source outcome: actionable
+**Photocraft** · Source outcome: actionable · Triage: followed up → `review:storytold/photocraft`
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -449,7 +411,7 @@ Supplied source snippets:
 
 ## photoshop
 
-**Photoshop** · Source outcome: actionable
+**Photoshop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -474,7 +436,7 @@ Supplied source snippets:
 
 ## pinokio
 
-**Pinokio** · Source outcome: actionable
+**Pinokio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -493,7 +455,7 @@ Supplied source snippets:
 
 ## pinterest
 
-**Pinterest** · Source outcome: actionable
+**Pinterest** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -512,7 +474,7 @@ Supplied source snippets:
 
 ## plan
 
-**Plan** · Source outcome: actionable
+**Plan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -531,7 +493,7 @@ Supplied source snippets:
 
 ## playwright
 
-**Playwright** · Source outcome: actionable
+**Playwright** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/research/2026-11-08-nine-projects.md#microsoft/playwright`
 
 Reported mentions: 9; supplied source records: 5.
 
@@ -566,7 +528,7 @@ Supplied source snippets:
 
 ## playwright-cli
 
-**Playwright Cli** · Source outcome: actionable
+**Playwright Cli** · Source outcome: actionable · Triage: followed up → `decision:2026-11-02-additional-workflow-candidates-from-reels`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -597,7 +559,7 @@ Supplied source snippets:
 
 ## playwright-mcp
 
-**Playwright Mcp** · Source outcome: actionable
+**Playwright Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -628,7 +590,7 @@ Supplied source snippets:
 
 ## plugin-marketplace
 
-**Plugin Marketplace** · Source outcome: actionable
+**Plugin Marketplace** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -647,7 +609,7 @@ Supplied source snippets:
 
 ## plugins
 
-**Plugins** · Source outcome: actionable
+**Plugins** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -666,7 +628,7 @@ Supplied source snippets:
 
 ## pnpm
 
-**Pnpm** · Source outcome: actionable
+**Pnpm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -685,7 +647,7 @@ Supplied source snippets:
 
 ## polymarket
 
-**Polymarket** · Source outcome: showcase-link-only
+**Polymarket** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -704,7 +666,7 @@ Supplied source snippets:
 
 ## pomelli
 
-**Pomelli** · Source outcome: showcase-link-only
+**Pomelli** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -723,7 +685,7 @@ Supplied source snippets:
 
 ## ponytail
 
-**Ponytail** · Source outcome: actionable
+**Ponytail** · Source outcome: actionable · Triage: followed up → `inventory:ponytail`
 
 Reported mentions: 14; supplied source records: 5.
 
@@ -759,7 +721,7 @@ Supplied source snippets:
 
 ## portfolio-websites
 
-**Portfolio Websites** · Source outcome: showcase-link-only
+**Portfolio Websites** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -778,7 +740,7 @@ Supplied source snippets:
 
 ## postgres
 
-**Postgres** · Source outcome: actionable
+**Postgres** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -797,7 +759,7 @@ Supplied source snippets:
 
 ## postgresql
 
-**Postgresql** · Source outcome: showcase-link-only
+**Postgresql** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -822,7 +784,7 @@ Supplied source snippets:
 
 ## posthog
 
-**Posthog** · Source outcome: actionable
+**Posthog** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -844,7 +806,7 @@ Supplied source snippets:
 
 ## poteto-mode
 
-**Poteto Mode** · Source outcome: actionable
+**Poteto Mode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -863,7 +825,7 @@ Supplied source snippets:
 
 ## power-washing-website
 
-**Power Washing Website** · Source outcome: showcase-link-only
+**Power Washing Website** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -882,7 +844,7 @@ Supplied source snippets:
 
 ## ppt-master
 
-**Ppt Master** · Source outcome: actionable
+**Ppt Master** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -901,7 +863,7 @@ Supplied source snippets:
 
 ## prd
 
-**Prd** · Source outcome: showcase-link-only
+**Prd** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -920,7 +882,7 @@ Supplied source snippets:
 
 ## prd-md
 
-**Prd Md** · Source outcome: actionable
+**Prd Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -939,7 +901,7 @@ Supplied source snippets:
 
 ## pre-mortem
 
-**Pre Mortem** · Source outcome: actionable
+**Pre Mortem** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -958,7 +920,7 @@ Supplied source snippets:
 
 ## premiere
 
-**Premiere** · Source outcome: showcase-link-only
+**Premiere** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -977,7 +939,7 @@ Supplied source snippets:
 
 ## priority-tracking
 
-**Priority Tracking** · Source outcome: actionable
+**Priority Tracking** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -996,7 +958,7 @@ Supplied source snippets:
 
 ## privacy-risk
 
-**Privacy Risk** · Source outcome: actionable
+**Privacy Risk** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1015,7 +977,7 @@ Supplied source snippets:
 
 ## production-database
 
-**Production Database** · Source outcome: actionable
+**Production Database** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1034,7 +996,7 @@ Supplied source snippets:
 
 ## project-artifact
 
-**Project Artifact** · Source outcome: actionable
+**Project Artifact** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1053,7 +1015,7 @@ Supplied source snippets:
 
 ## prompt-cache
 
-**Prompt Cache** · Source outcome: actionable
+**Prompt Cache** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1072,7 +1034,7 @@ Supplied source snippets:
 
 ## prompt-master
 
-**Prompt Master** · Source outcome: actionable
+**Prompt Master** · Source outcome: actionable · Triage: followed up → `review:nidhinjs/prompt-master`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1091,7 +1053,7 @@ Supplied source snippets:
 
 ## prompt-md
 
-**Prompt Md** · Source outcome: actionable
+**Prompt Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1110,7 +1072,7 @@ Supplied source snippets:
 
 ## prompt-motion
 
-**Prompt Motion** · Source outcome: showcase-link-only
+**Prompt Motion** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1132,7 +1094,7 @@ Supplied source snippets:
 
 ## prompt-template
 
-**Prompt Template** · Source outcome: showcase-link-only
+**Prompt Template** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1151,7 +1113,7 @@ Supplied source snippets:
 
 ## prospector-mod
 
-**Prospector Mod** · Source outcome: actionable
+**Prospector Mod** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1170,7 +1132,7 @@ Supplied source snippets:
 
 ## psd
 
-**Psd** · Source outcome: actionable
+**Psd** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1189,7 +1151,7 @@ Supplied source snippets:
 
 ## pstack
 
-**Pstack** · Source outcome: actionable
+**Pstack** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1211,7 +1173,7 @@ Supplied source snippets:
 
 ## public-apis
 
-**Public Apis** · Source outcome: actionable
+**Public Apis** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1230,7 +1192,7 @@ Supplied source snippets:
 
 ## python
 
-**Python** · Source outcome: actionable
+**Python** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

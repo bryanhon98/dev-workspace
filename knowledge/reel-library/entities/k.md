@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## kag
 
-**Kag** · Source outcome: actionable
+**Kag** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## kapso
 
-**Kapso** · Source outcome: actionable
+**Kapso** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## karpathy-behavioral-skill
 
-**Karpathy Behavioral Skill** · Source outcome: actionable
+**Karpathy Behavioral Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## karpathy-skills
 
-**Karpathy Skills** · Source outcome: actionable
+**Karpathy Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -89,7 +89,7 @@ Supplied source snippets:
 
 ## keepwarm
 
-**Keepwarm** · Source outcome: actionable
+**Keepwarm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -108,7 +108,7 @@ Supplied source snippets:
 
 ## kestrel
 
-**Kestrel** · Source outcome: actionable
+**Kestrel** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -125,28 +125,9 @@ Supplied source snippets:
 - reel_De9NILOAWg6 (actionable) — https://www.instagram.com/reel/De9NILOAWg6/
   Slash Awwwards Kestrel free open-source Claude Code skill creative director designer developer one slash command 800+ stars 9 days /kestrel portfolio 3 concepts Editorial Neo-brutalist Digital atelier
 
-## kev
-
-**Kev** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on
-
 ## keyword-optimization
 
-**Keyword Optimization** · Source outcome: actionable
+**Keyword Optimization** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -165,7 +146,7 @@ Supplied source snippets:
 
 ## kie-ai
 
-**Kie Ai** · Source outcome: actionable
+**Kie Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -184,7 +165,7 @@ Supplied source snippets:
 
 ## kimi
 
-**Kimi** · Source outcome: actionable
+**Kimi** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -203,7 +184,7 @@ Supplied source snippets:
 
 ## kimi-k2
 
-**Kimi K2** · Source outcome: actionable
+**Kimi K2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -222,7 +203,7 @@ Supplied source snippets:
 
 ## kimi-k3
 
-**Kimi K3** · Source outcome: actionable
+**Kimi K3** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -248,28 +229,9 @@ Supplied source snippets:
 - reel_DeriNt5ksia (actionable) — https://www.instagram.com/reel/DeriNt5ksia/
   AirLLM open-source runs huge models Kimi K2/K3 DeepSeek R1 Llama 405B locally on cheap laptops for free loading one layer at a time run then unload printer analogy Works M1-M4 Macs no GPU 1-3min laten
 
-## klang
-
-**Klang** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy pork ribs pig stomach soup herbal soups outcome is family legacy storytelling
-
-Primary: reel_DWoNtBVk3he — https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied source snippets:
-
-- reel_DWoNtBVk3he (skipped) — https://www.instagram.com/reel/DWoNtBVk3he/
-  Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy
-
 ## kling
 
-**Kling** · Source outcome: actionable
+**Kling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -291,7 +253,7 @@ Supplied source snippets:
 
 ## knip
 
-**Knip** · Source outcome: actionable
+**Knip** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -310,7 +272,7 @@ Supplied source snippets:
 
 ## knowledge-graph
 
-**Knowledge Graph** · Source outcome: actionable
+**Knowledge Graph** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -332,7 +294,7 @@ Supplied source snippets:
 
 ## knowledge-md
 
-**Knowledge Md** · Source outcome: actionable
+**Knowledge Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -351,7 +313,7 @@ Supplied source snippets:
 
 ## kokoro-tts
 
-**Kokoro Tts** · Source outcome: actionable
+**Kokoro Tts** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -370,7 +332,7 @@ Supplied source snippets:
 
 ## kronos
 
-**Kronos** · Source outcome: actionable
+**Kronos** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -387,28 +349,9 @@ Supplied source snippets:
 - reel_DeyLvhbjkyW (actionable) — https://www.instagram.com/reel/DeyLvhbjkyW/
   Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out re
 
-## kuala-lumpur
-
-**Kuala Lumpur** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luohanguo longan apple sour plum tongshui plus maggi mee station outcome is casual dine-in under string lights at counter
-
-Primary: reel_DadIVGYMR8a — https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied source snippets:
-
-- reel_DadIVGYMR8a (skipped) — https://www.instagram.com/reel/DadIVGYMR8a/
-  Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luo
-
 ## kubernetes
 
-**Kubernetes** · Source outcome: showcase-link-only
+**Kubernetes** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -427,7 +370,7 @@ Supplied source snippets:
 
 ## kumo
 
-**Kumo** · Source outcome: showcase-link-only
+**Kumo** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -446,7 +389,7 @@ Supplied source snippets:
 
 ## kv-cache
 
-**Kv Cache** · Source outcome: actionable
+**Kv Cache** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -465,7 +408,7 @@ Supplied source snippets:
 
 ## kyutai-pocket-tts
 
-**Kyutai Pocket Tts** · Source outcome: showcase-link-only
+**Kyutai Pocket Tts** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

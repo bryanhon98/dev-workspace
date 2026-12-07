@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## cache
 
-**Cache** · Source outcome: actionable
+**Cache** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -29,7 +29,7 @@ Supplied source snippets:
 
 ## cache-read
 
-**Cache Read** · Source outcome: actionable
+**Cache Read** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -48,7 +48,7 @@ Supplied source snippets:
 
 ## cache-tax
 
-**Cache Tax** · Source outcome: actionable
+**Cache Tax** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -70,7 +70,7 @@ Supplied source snippets:
 
 ## caching
 
-**Caching** · Source outcome: actionable
+**Caching** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -95,7 +95,7 @@ Supplied source snippets:
 
 ## cag
 
-**Cag** · Source outcome: actionable
+**Cag** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -114,7 +114,7 @@ Supplied source snippets:
 
 ## calendly
 
-**Calendly** · Source outcome: showcase-link-only
+**Calendly** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -133,7 +133,7 @@ Supplied source snippets:
 
 ## calorie-tracker
 
-**Calorie Tracker** · Source outcome: actionable
+**Calorie Tracker** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -152,7 +152,7 @@ Supplied source snippets:
 
 ## canary
 
-**Canary** · Source outcome: actionable
+**Canary** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -171,7 +171,7 @@ Supplied source snippets:
 
 ## canary-pattern
 
-**Canary Pattern** · Source outcome: actionable
+**Canary Pattern** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -190,7 +190,7 @@ Supplied source snippets:
 
 ## canva
 
-**Canva** · Source outcome: showcase-link-only
+**Canva** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -209,7 +209,7 @@ Supplied source snippets:
 
 ## canva-pro
 
-**Canva Pro** · Source outcome: showcase-link-only
+**Canva Pro** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -228,7 +228,7 @@ Supplied source snippets:
 
 ## capcut
 
-**Capcut** · Source outcome: actionable
+**Capcut** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -250,7 +250,7 @@ Supplied source snippets:
 
 ## cast-ai-3d-components
 
-**Cast Ai 3D Components** · Source outcome: actionable
+**Cast Ai 3D Components** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -269,7 +269,7 @@ Supplied source snippets:
 
 ## caveman
 
-**Caveman** · Source outcome: showcase-link-only
+**Caveman** · Source outcome: showcase-link-only · Triage: followed up → `review:JuliusBrussee/caveman`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -300,7 +300,7 @@ Supplied source snippets:
 
 ## caveman-skill
 
-**Caveman Skill** · Source outcome: actionable
+**Caveman Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -319,7 +319,7 @@ Supplied source snippets:
 
 ## cc-arcade
 
-**Cc Arcade** · Source outcome: actionable
+**Cc Arcade** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -338,7 +338,7 @@ Supplied source snippets:
 
 ## cctop
 
-**Cctop** · Source outcome: actionable
+**Cctop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -357,7 +357,7 @@ Supplied source snippets:
 
 ## cdn
 
-**Cdn** · Source outcome: actionable
+**Cdn** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -376,7 +376,7 @@ Supplied source snippets:
 
 ## chart-scanner
 
-**Chart Scanner** · Source outcome: actionable
+**Chart Scanner** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -398,7 +398,7 @@ Supplied source snippets:
 
 ## chatgpt
 
-**Chatgpt** · Source outcome: showcase-link-only
+**Chatgpt** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -430,7 +430,7 @@ Supplied source snippets:
 
 ## chatgpt-1-5
 
-**Chatgpt 1 5** · Source outcome: showcase-link-only
+**Chatgpt 1 5** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -449,7 +449,7 @@ Supplied source snippets:
 
 ## chatgpt-god-mode
 
-**Chatgpt God Mode** · Source outcome: showcase-link-only
+**Chatgpt God Mode** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -468,7 +468,7 @@ Supplied source snippets:
 
 ## chief-of-staff
 
-**Chief Of Staff** · Source outcome: actionable
+**Chief Of Staff** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -490,7 +490,7 @@ Supplied source snippets:
 
 ## chrome-devtools-mcp
 
-**Chrome Devtools Mcp** · Source outcome: actionable
+**Chrome Devtools Mcp** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/research/2026-11-08-nine-projects.md#ChromeDevTools/chrome-devtools-mcp`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -521,7 +521,7 @@ Supplied source snippets:
 
 ## chrome-mcp
 
-**Chrome Mcp** · Source outcome: actionable
+**Chrome Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -540,7 +540,7 @@ Supplied source snippets:
 
 ## chunking
 
-**Chunking** · Source outcome: actionable
+**Chunking** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -562,7 +562,7 @@ Supplied source snippets:
 
 ## cicd
 
-**Cicd** · Source outcome: actionable
+**Cicd** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -581,7 +581,7 @@ Supplied source snippets:
 
 ## cinematic-websites
 
-**Cinematic Websites** · Source outcome: showcase-link-only
+**Cinematic Websites** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -600,7 +600,7 @@ Supplied source snippets:
 
 ## citadel
 
-**Citadel** · Source outcome: actionable
+**Citadel** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -619,7 +619,7 @@ Supplied source snippets:
 
 ## claude
 
-**Claude** · Source outcome: actionable
+**Claude** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 42; supplied source records: 5.
 
@@ -655,7 +655,7 @@ Supplied source snippets:
 
 ## claude-101
 
-**Claude 101** · Source outcome: actionable
+**Claude 101** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -674,7 +674,7 @@ Supplied source snippets:
 
 ## claude-academy
 
-**Claude Academy** · Source outcome: actionable
+**Claude Academy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -693,7 +693,7 @@ Supplied source snippets:
 
 ## claude-agents
 
-**Claude Agents** · Source outcome: actionable
+**Claude Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -712,7 +712,7 @@ Supplied source snippets:
 
 ## claude-ai
 
-**Claude Ai** · Source outcome: actionable
+**Claude Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -743,7 +743,7 @@ Supplied source snippets:
 
 ## claude-artifacts
 
-**Claude Artifacts** · Source outcome: showcase-link-only
+**Claude Artifacts** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -762,7 +762,7 @@ Supplied source snippets:
 
 ## claude-auto-handoff
 
-**Claude Auto Handoff** · Source outcome: actionable
+**Claude Auto Handoff** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -781,7 +781,7 @@ Supplied source snippets:
 
 ## claude-bg
 
-**Claude Bg** · Source outcome: actionable
+**Claude Bg** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -800,7 +800,7 @@ Supplied source snippets:
 
 ## claude-code
 
-**Claude Code** · Source outcome: actionable
+**Claude Code** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 122; supplied source records: 5.
 
@@ -836,7 +836,7 @@ Supplied source snippets:
 
 ## claude-code-best-practices
 
-**Claude Code Best Practices** · Source outcome: actionable
+**Claude Code Best Practices** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -855,7 +855,7 @@ Supplied source snippets:
 
 ## claude-code-code-review
 
-**Claude Code Code Review** · Source outcome: actionable
+**Claude Code Code Review** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -874,7 +874,7 @@ Supplied source snippets:
 
 ## claude-code-delete-prompts
 
-**Claude Code Delete Prompts** · Source outcome: actionable
+**Claude Code Delete Prompts** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -893,7 +893,7 @@ Supplied source snippets:
 
 ## claude-code-floorplan
 
-**Claude Code Floorplan** · Source outcome: actionable
+**Claude Code Floorplan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -912,7 +912,7 @@ Supplied source snippets:
 
 ## claude-code-mods
 
-**Claude Code Mods** · Source outcome: actionable
+**Claude Code Mods** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -931,7 +931,7 @@ Supplied source snippets:
 
 ## claude-code-plugin
 
-**Claude Code Plugin** · Source outcome: actionable
+**Claude Code Plugin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -950,7 +950,7 @@ Supplied source snippets:
 
 ## claude-code-projects
 
-**Claude Code Projects** · Source outcome: actionable
+**Claude Code Projects** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -969,7 +969,7 @@ Supplied source snippets:
 
 ## claude-code-proxy
 
-**Claude Code Proxy** · Source outcome: actionable
+**Claude Code Proxy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -988,7 +988,7 @@ Supplied source snippets:
 
 ## claude-code-scraper
 
-**Claude Code Scraper** · Source outcome: actionable
+**Claude Code Scraper** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1007,7 +1007,7 @@ Supplied source snippets:
 
 ## claude-code-setup
 
-**Claude Code Setup** · Source outcome: actionable
+**Claude Code Setup** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -1040,7 +1040,7 @@ Supplied source snippets:
 
 ## claude-code-skill
 
-**Claude Code Skill** · Source outcome: actionable
+**Claude Code Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1059,7 +1059,7 @@ Supplied source snippets:
 
 ## claude-commands
 
-**Claude Commands** · Source outcome: actionable
+**Claude Commands** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1078,7 +1078,7 @@ Supplied source snippets:
 
 ## claude-connectors
 
-**Claude Connectors** · Source outcome: actionable
+**Claude Connectors** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1097,7 +1097,7 @@ Supplied source snippets:
 
 ## claude-cybersecurity
 
-**Claude Cybersecurity** · Source outcome: actionable
+**Claude Cybersecurity** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1119,7 +1119,7 @@ Supplied source snippets:
 
 ## claude-design
 
-**Claude Design** · Source outcome: actionable
+**Claude Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1138,7 +1138,7 @@ Supplied source snippets:
 
 ## claude-duet
 
-**Claude Duet** · Source outcome: showcase-link-only
+**Claude Duet** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1157,7 +1157,7 @@ Supplied source snippets:
 
 ## claude-fable-5
 
-**Claude Fable 5** · Source outcome: actionable
+**Claude Fable 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1176,7 +1176,7 @@ Supplied source snippets:
 
 ## claude-for-financial-services
 
-**Claude For Financial Services** · Source outcome: actionable
+**Claude For Financial Services** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1195,7 +1195,7 @@ Supplied source snippets:
 
 ## claude-haiku-5-5
 
-**Claude Haiku 5 5** · Source outcome: actionable
+**Claude Haiku 5 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1214,7 +1214,7 @@ Supplied source snippets:
 
 ## claude-max
 
-**Claude Max** · Source outcome: actionable
+**Claude Max** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1233,7 +1233,7 @@ Supplied source snippets:
 
 ## claude-mcp
 
-**Claude Mcp** · Source outcome: actionable
+**Claude Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1252,7 +1252,7 @@ Supplied source snippets:
 
 ## claude-md
 
-**Claude Md** · Source outcome: actionable
+**Claude Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -1286,7 +1286,7 @@ Supplied source snippets:
 
 ## claude-md-management
 
-**Claude Md Management** · Source outcome: actionable
+**Claude Md Management** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1305,7 +1305,7 @@ Supplied source snippets:
 
 ## claude-mem
 
-**Claude Mem** · Source outcome: actionable
+**Claude Mem** · Source outcome: actionable · Triage: followed up → `inventory:claude-mem`
 
 Reported mentions: 11; supplied source records: 5.
 
@@ -1341,7 +1341,7 @@ Supplied source snippets:
 
 ## claude-mods
 
-**Claude Mods** · Source outcome: showcase-link-only
+**Claude Mods** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -1369,7 +1369,7 @@ Supplied source snippets:
 
 ## claude-motion
 
-**Claude Motion** · Source outcome: actionable
+**Claude Motion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -1397,7 +1397,7 @@ Supplied source snippets:
 
 ## claude-octopus
 
-**Claude Octopus** · Source outcome: actionable
+**Claude Octopus** · Source outcome: actionable · Triage: followed up → `review:nyldn/claude-octopus`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1419,7 +1419,7 @@ Supplied source snippets:
 
 ## claude-opus
 
-**Claude Opus** · Source outcome: actionable
+**Claude Opus** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1441,7 +1441,7 @@ Supplied source snippets:
 
 ## claude-opus-5-5
 
-**Claude Opus 5 5** · Source outcome: actionable
+**Claude Opus 5 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1463,7 +1463,7 @@ Supplied source snippets:
 
 ## claude-over-agreement
 
-**Claude Over Agreement** · Source outcome: actionable
+**Claude Over Agreement** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1482,7 +1482,7 @@ Supplied source snippets:
 
 ## claude-pro
 
-**Claude Pro** · Source outcome: actionable
+**Claude Pro** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1501,7 +1501,7 @@ Supplied source snippets:
 
 ## claude-projects
 
-**Claude Projects** · Source outcome: actionable
+**Claude Projects** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1523,7 +1523,7 @@ Supplied source snippets:
 
 ## claude-quota
 
-**Claude Quota** · Source outcome: actionable
+**Claude Quota** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1542,7 +1542,7 @@ Supplied source snippets:
 
 ## claude-red
 
-**Claude Red** · Source outcome: actionable
+**Claude Red** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1561,7 +1561,7 @@ Supplied source snippets:
 
 ## claude-security
 
-**Claude Security** · Source outcome: actionable
+**Claude Security** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1580,7 +1580,7 @@ Supplied source snippets:
 
 ## claude-seo
 
-**Claude Seo** · Source outcome: actionable
+**Claude Seo** · Source outcome: actionable · Triage: followed up → `review:AgriciDaniel/claude-seo`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1602,7 +1602,7 @@ Supplied source snippets:
 
 ## claude-skill
 
-**Claude Skill** · Source outcome: actionable
+**Claude Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1627,7 +1627,7 @@ Supplied source snippets:
 
 ## claude-skill-library
 
-**Claude Skill Library** · Source outcome: actionable
+**Claude Skill Library** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1646,7 +1646,7 @@ Supplied source snippets:
 
 ## claude-skills
 
-**Claude Skills** · Source outcome: actionable
+**Claude Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1668,7 +1668,7 @@ Supplied source snippets:
 
 ## claude-skins
 
-**Claude Skins** · Source outcome: actionable
+**Claude Skins** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1687,7 +1687,7 @@ Supplied source snippets:
 
 ## claude-sonnet
 
-**Claude Sonnet** · Source outcome: actionable
+**Claude Sonnet** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1706,7 +1706,7 @@ Supplied source snippets:
 
 ## claude-squad
 
-**Claude Squad** · Source outcome: actionable
+**Claude Squad** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1725,7 +1725,7 @@ Supplied source snippets:
 
 ## claude-token-usage
 
-**Claude Token Usage** · Source outcome: actionable
+**Claude Token Usage** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1744,7 +1744,7 @@ Supplied source snippets:
 
 ## claude-trades
 
-**Claude Trades** · Source outcome: actionable
+**Claude Trades** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1763,7 +1763,7 @@ Supplied source snippets:
 
 ## claude-usage-hack
 
-**Claude Usage Hack** · Source outcome: actionable
+**Claude Usage Hack** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1782,7 +1782,7 @@ Supplied source snippets:
 
 ## claude-video
 
-**Claude Video** · Source outcome: showcase-link-only
+**Claude Video** · Source outcome: showcase-link-only · Triage: followed up → `review:bradautomates/claude-video`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -1813,7 +1813,7 @@ Supplied source snippets:
 
 ## claudex-loop
 
-**Claudex Loop** · Source outcome: showcase-link-only
+**Claudex Loop** · Source outcome: showcase-link-only · Triage: followed up → `review:chaseai-yt/claudex-loop`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1832,7 +1832,7 @@ Supplied source snippets:
 
 ## claw-code
 
-**Claw Code** · Source outcome: actionable
+**Claw Code** · Source outcome: actionable · Triage: followed up → `review:ultraworkers/claw-code`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1851,7 +1851,7 @@ Supplied source snippets:
 
 ## clawhub
 
-**Clawhub** · Source outcome: actionable
+**Clawhub** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1868,28 +1868,9 @@ Supplied source snippets:
 - reel_DeUoYh4td0V (actionable) — https://www.instagram.com/reel/DeUoYh4td0V/
   OpenClaw from OpenClaw Foundation 392K GitHub stars 85K+ skills on ClawHub background service via curl|bash running in WhatsApp Telegram that runs commands without asking by default Hermes-Agent from
 
-## claypot-eel-rice
-
-**Claypot Eel Rice** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American burger outcome showcases day 10am-12am and night menus with operating hours explained
-
-Primary: reel_DaPcVgsiWd1 — https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied source snippets:
-
-- reel_DaPcVgsiWd1 (skipped) — https://www.instagram.com/reel/DaPcVgsiWd1/
-  Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American b
-
 ## clear
 
-**Clear** · Source outcome: actionable
+**Clear** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1908,7 +1889,7 @@ Supplied source snippets:
 
 ## clear-steps
 
-**Clear Steps** · Source outcome: actionable
+**Clear Steps** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1927,7 +1908,7 @@ Supplied source snippets:
 
 ## cli-anything
 
-**Cli Anything** · Source outcome: actionable
+**Cli Anything** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -1958,7 +1939,7 @@ Supplied source snippets:
 
 ## cli-anything-hub
 
-**Cli Anything Hub** · Source outcome: actionable
+**Cli Anything Hub** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1977,7 +1958,7 @@ Supplied source snippets:
 
 ## cli-hub
 
-**Cli Hub** · Source outcome: actionable
+**Cli Hub** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1996,7 +1977,7 @@ Supplied source snippets:
 
 ## closure-principle
 
-**Closure Principle** · Source outcome: actionable
+**Closure Principle** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2015,7 +1996,7 @@ Supplied source snippets:
 
 ## cloud-sessions
 
-**Cloud Sessions** · Source outcome: actionable
+**Cloud Sessions** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2034,7 +2015,7 @@ Supplied source snippets:
 
 ## cloudflare
 
-**Cloudflare** · Source outcome: showcase-link-only
+**Cloudflare** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -2066,7 +2047,7 @@ Supplied source snippets:
 
 ## cloudflare-computer
 
-**Cloudflare Computer** · Source outcome: actionable
+**Cloudflare Computer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2085,7 +2066,7 @@ Supplied source snippets:
 
 ## cloudflare-security-audit-skill
 
-**Cloudflare Security Audit Skill** · Source outcome: actionable
+**Cloudflare Security Audit Skill** · Source outcome: actionable · Triage: followed up → `review:cloudflare/security-audit-skill`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2104,7 +2085,7 @@ Supplied source snippets:
 
 ## cloudflare-workflows
 
-**Cloudflare Workflows** · Source outcome: actionable
+**Cloudflare Workflows** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2123,7 +2104,7 @@ Supplied source snippets:
 
 ## cloudmem
 
-**Cloudmem** · Source outcome: actionable
+**Cloudmem** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2142,7 +2123,7 @@ Supplied source snippets:
 
 ## coconut-ui
 
-**Coconut Ui** · Source outcome: actionable
+**Coconut Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2161,7 +2142,7 @@ Supplied source snippets:
 
 ## code-mode
 
-**Code Mode** · Source outcome: actionable
+**Code Mode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -2186,7 +2167,7 @@ Supplied source snippets:
 
 ## code-review
 
-**Code Review** · Source outcome: actionable
+**Code Review** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2205,7 +2186,7 @@ Supplied source snippets:
 
 ## code-reviewer
 
-**Code Reviewer** · Source outcome: actionable
+**Code Reviewer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2227,7 +2208,7 @@ Supplied source snippets:
 
 ## codebase-memory-mcp
 
-**Codebase Memory Mcp** · Source outcome: actionable
+**Codebase Memory Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -2258,7 +2239,7 @@ Supplied source snippets:
 
 ## codex
 
-**Codex** · Source outcome: actionable
+**Codex** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 17; supplied source records: 5.
 
@@ -2294,7 +2275,7 @@ Supplied source snippets:
 
 ## codex-plugin
 
-**Codex Plugin** · Source outcome: actionable
+**Codex Plugin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2313,7 +2294,7 @@ Supplied source snippets:
 
 ## coffee-brand-showcase
 
-**Coffee Brand Showcase** · Source outcome: showcase-link-only
+**Coffee Brand Showcase** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2332,7 +2313,7 @@ Supplied source snippets:
 
 ## comet
 
-**Comet** · Source outcome: showcase-link-only
+**Comet** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2354,7 +2335,7 @@ Supplied source snippets:
 
 ## comfyui
 
-**Comfyui** · Source outcome: actionable
+**Comfyui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2376,7 +2357,7 @@ Supplied source snippets:
 
 ## compact
 
-**Compact** · Source outcome: actionable
+**Compact** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2398,7 +2379,7 @@ Supplied source snippets:
 
 ## composio
 
-**Composio** · Source outcome: actionable
+**Composio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2420,7 +2401,7 @@ Supplied source snippets:
 
 ## concat
 
-**Concat** · Source outcome: actionable
+**Concat** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2439,7 +2420,7 @@ Supplied source snippets:
 
 ## confidence-escalation
 
-**Confidence Escalation** · Source outcome: actionable
+**Confidence Escalation** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2458,7 +2439,7 @@ Supplied source snippets:
 
 ## connectedness
 
-**Connectedness** · Source outcome: actionable
+**Connectedness** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2477,7 +2458,7 @@ Supplied source snippets:
 
 ## content
 
-**Content** · Source outcome: actionable
+**Content** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2496,7 +2477,7 @@ Supplied source snippets:
 
 ## content-delivery-network
 
-**Content Delivery Network** · Source outcome: actionable
+**Content Delivery Network** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2515,7 +2496,7 @@ Supplied source snippets:
 
 ## content-os
 
-**Content Os** · Source outcome: actionable
+**Content Os** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2534,7 +2515,7 @@ Supplied source snippets:
 
 ## content-plan
 
-**Content Plan** · Source outcome: actionable
+**Content Plan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2553,7 +2534,7 @@ Supplied source snippets:
 
 ## content-principles
 
-**Content Principles** · Source outcome: actionable
+**Content Principles** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2572,7 +2553,7 @@ Supplied source snippets:
 
 ## context-lens
 
-**Context Lens** · Source outcome: actionable
+**Context Lens** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2591,7 +2572,7 @@ Supplied source snippets:
 
 ## context-mode
 
-**Context Mode** · Source outcome: showcase-link-only
+**Context Mode** · Source outcome: showcase-link-only · Triage: followed up → `review:mksglu/context-mode`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2613,7 +2594,7 @@ Supplied source snippets:
 
 ## context-rot
 
-**Context Rot** · Source outcome: actionable
+**Context Rot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2632,7 +2613,7 @@ Supplied source snippets:
 
 ## context-window
 
-**Context Window** · Source outcome: showcase-link-only
+**Context Window** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2654,7 +2635,7 @@ Supplied source snippets:
 
 ## context7
 
-**Context7** · Source outcome: actionable
+**Context7** · Source outcome: actionable · Triage: followed up → `decision:2026-11-02-additional-workflow-candidates-from-reels`
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -2682,7 +2663,7 @@ Supplied source snippets:
 
 ## continuous-delivery
 
-**Continuous Delivery** · Source outcome: actionable
+**Continuous Delivery** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2701,7 +2682,7 @@ Supplied source snippets:
 
 ## continuous-deployment
 
-**Continuous Deployment** · Source outcome: actionable
+**Continuous Deployment** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2720,7 +2701,7 @@ Supplied source snippets:
 
 ## continuous-integration
 
-**Continuous Integration** · Source outcome: actionable
+**Continuous Integration** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2739,7 +2720,7 @@ Supplied source snippets:
 
 ## copilot
 
-**Copilot** · Source outcome: actionable
+**Copilot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2758,7 +2739,7 @@ Supplied source snippets:
 
 ## cosmos
 
-**Cosmos** · Source outcome: actionable
+**Cosmos** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2780,7 +2761,7 @@ Supplied source snippets:
 
 ## credential-stuffing
 
-**Credential Stuffing** · Source outcome: actionable
+**Credential Stuffing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2799,7 +2780,7 @@ Supplied source snippets:
 
 ## crew
 
-**Crew** · Source outcome: actionable
+**Crew** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2818,7 +2799,7 @@ Supplied source snippets:
 
 ## crewai
 
-**Crewai** · Source outcome: showcase-link-only
+**Crewai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2837,7 +2818,7 @@ Supplied source snippets:
 
 ## crypto-arbitrage-bot
 
-**Crypto Arbitrage Bot** · Source outcome: actionable
+**Crypto Arbitrage Bot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2856,7 +2837,7 @@ Supplied source snippets:
 
 ## ctx7
 
-**Ctx7** · Source outcome: actionable
+**Ctx7** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2875,7 +2856,7 @@ Supplied source snippets:
 
 ## cua
 
-**Cua** · Source outcome: actionable
+**Cua** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2894,7 +2875,7 @@ Supplied source snippets:
 
 ## cua-spaces
 
-**Cua Spaces** · Source outcome: actionable
+**Cua Spaces** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2913,7 +2894,7 @@ Supplied source snippets:
 
 ## cult-ui
 
-**Cult Ui** · Source outcome: actionable
+**Cult Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2932,7 +2913,7 @@ Supplied source snippets:
 
 ## cursor
 
-**Cursor** · Source outcome: actionable
+**Cursor** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -2965,7 +2946,7 @@ Supplied source snippets:
 
 ## cursor-tracking
 
-**Cursor Tracking** · Source outcome: showcase-link-only
+**Cursor Tracking** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2984,7 +2965,7 @@ Supplied source snippets:
 
 ## custom-cli
 
-**Custom Cli** · Source outcome: actionable
+**Custom Cli** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -3003,7 +2984,7 @@ Supplied source snippets:
 
 ## custom-dashboard
 
-**Custom Dashboard** · Source outcome: showcase-link-only
+**Custom Dashboard** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -3022,7 +3003,7 @@ Supplied source snippets:
 
 ## cybersecurity-skills
 
-**Cybersecurity Skills** · Source outcome: actionable
+**Cybersecurity Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -3038,22 +3019,3 @@ Supplied source snippets:
 
 - reel_Ddl4bemIeyC (actionable) — https://www.instagram.com/reel/Ddl4bemIeyC/
   Seven under-discussed GitHub repositories that can save developers months when building AI agents Browser Use AI browser agent that opens real browser runs workflows navigating pages clicking buttons
-
-## cygnet
-
-**Cygnet** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on

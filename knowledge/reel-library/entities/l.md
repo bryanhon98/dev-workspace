@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## langchain
 
-**Langchain** · Source outcome: actionable
+**Langchain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## langflow
 
-**Langflow** · Source outcome: actionable
+**Langflow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## langfuse
 
-**Langfuse** · Source outcome: showcase-link-only
+**Langfuse** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## langgraph
 
-**Langgraph** · Source outcome: showcase-link-only
+**Langgraph** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -83,7 +83,7 @@ Supplied source snippets:
 
 ## last-30-days
 
-**Last 30 Days** · Source outcome: actionable
+**Last 30 Days** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## last-30-days-skill
 
-**Last 30 Days Skill** · Source outcome: showcase-link-only
+**Last 30 Days Skill** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -121,7 +121,7 @@ Supplied source snippets:
 
 ## last30days-skill
 
-**Last30Days Skill** · Source outcome: actionable
+**Last30Days Skill** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/research/2026-11-08-nine-projects.md#mvanhorn/last30days-skill`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -143,7 +143,7 @@ Supplied source snippets:
 
 ## launch
 
-**Launch** · Source outcome: actionable
+**Launch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -162,7 +162,7 @@ Supplied source snippets:
 
 ## lauren-tan
 
-**Lauren Tan** · Source outcome: actionable
+**Lauren Tan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -181,7 +181,7 @@ Supplied source snippets:
 
 ## laya
 
-**Laya** · Source outcome: actionable
+**Laya** · Source outcome: actionable · Triage: followed up → `review:NandhaKishorM/laya`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -206,7 +206,7 @@ Supplied source snippets:
 
 ## lead-generation-md
 
-**Lead Generation Md** · Source outcome: actionable
+**Lead Generation Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -225,7 +225,7 @@ Supplied source snippets:
 
 ## lenis
 
-**Lenis** · Source outcome: actionable
+**Lenis** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -247,7 +247,7 @@ Supplied source snippets:
 
 ## less-clutter
 
-**Less Clutter** · Source outcome: actionable
+**Less Clutter** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -266,7 +266,7 @@ Supplied source snippets:
 
 ## lexington-themes
 
-**Lexington Themes** · Source outcome: actionable
+**Lexington Themes** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -285,7 +285,7 @@ Supplied source snippets:
 
 ## lfm2-5-2-6b
 
-**Lfm2 5 2 6B** · Source outcome: showcase-link-only
+**Lfm2 5 2 6B** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -304,7 +304,7 @@ Supplied source snippets:
 
 ## libreoffice
 
-**Libreoffice** · Source outcome: actionable
+**Libreoffice** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -323,7 +323,7 @@ Supplied source snippets:
 
 ## lightcraft
 
-**Lightcraft** · Source outcome: showcase-link-only
+**Lightcraft** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -342,7 +342,7 @@ Supplied source snippets:
 
 ## lightricks
 
-**Lightricks** · Source outcome: actionable
+**Lightricks** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -364,7 +364,7 @@ Supplied source snippets:
 
 ## lightroom
 
-**Lightroom** · Source outcome: showcase-link-only
+**Lightroom** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -383,7 +383,7 @@ Supplied source snippets:
 
 ## linear
 
-**Linear** · Source outcome: actionable
+**Linear** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -405,7 +405,7 @@ Supplied source snippets:
 
 ## linkedin
 
-**Linkedin** · Source outcome: actionable
+**Linkedin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -427,7 +427,7 @@ Supplied source snippets:
 
 ## lint
 
-**Lint** · Source outcome: actionable
+**Lint** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -446,7 +446,7 @@ Supplied source snippets:
 
 ## liquid
 
-**Liquid** · Source outcome: actionable
+**Liquid** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -468,7 +468,7 @@ Supplied source snippets:
 
 ## liquidai
 
-**Liquidai** · Source outcome: showcase-link-only
+**Liquidai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -487,7 +487,7 @@ Supplied source snippets:
 
 ## llama
 
-**Llama** · Source outcome: showcase-link-only
+**Llama** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -509,7 +509,7 @@ Supplied source snippets:
 
 ## llama-405b
 
-**Llama 405B** · Source outcome: actionable
+**Llama 405B** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -528,7 +528,7 @@ Supplied source snippets:
 
 ## llm
 
-**Llm** · Source outcome: actionable
+**Llm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -550,7 +550,7 @@ Supplied source snippets:
 
 ## llm-council
 
-**Llm Council** · Source outcome: actionable
+**Llm Council** · Source outcome: actionable · Triage: followed up → `review:karpathy/llm-council`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -572,7 +572,7 @@ Supplied source snippets:
 
 ## llm-routing
 
-**Llm Routing** · Source outcome: actionable
+**Llm Routing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -591,7 +591,7 @@ Supplied source snippets:
 
 ## lm-studio
 
-**Lm Studio** · Source outcome: actionable
+**Lm Studio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -610,7 +610,7 @@ Supplied source snippets:
 
 ## loading-animations
 
-**Loading Animations** · Source outcome: actionable
+**Loading Animations** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -629,7 +629,7 @@ Supplied source snippets:
 
 ## locally-uncensored
 
-**Locally Uncensored** · Source outcome: showcase-link-only
+**Locally Uncensored** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -648,7 +648,7 @@ Supplied source snippets:
 
 ## login-api
 
-**Login Api** · Source outcome: actionable
+**Login Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -667,7 +667,7 @@ Supplied source snippets:
 
 ## longliveai
 
-**Longliveai** · Source outcome: showcase-link-only
+**Longliveai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -686,7 +686,7 @@ Supplied source snippets:
 
 ## loop
 
-**Loop** · Source outcome: actionable
+**Loop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -705,7 +705,7 @@ Supplied source snippets:
 
 ## loop-engineering
 
-**Loop Engineering** · Source outcome: actionable
+**Loop Engineering** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -724,7 +724,7 @@ Supplied source snippets:
 
 ## loop-system
 
-**Loop System** · Source outcome: actionable
+**Loop System** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -743,7 +743,7 @@ Supplied source snippets:
 
 ## lovable
 
-**Lovable** · Source outcome: actionable
+**Lovable** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -762,7 +762,7 @@ Supplied source snippets:
 
 ## low
 
-**Low** · Source outcome: actionable
+**Low** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -781,7 +781,7 @@ Supplied source snippets:
 
 ## ltx-2
 
-**Ltx 2** · Source outcome: actionable
+**Ltx 2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -800,7 +800,7 @@ Supplied source snippets:
 
 ## ltx-2-5
 
-**Ltx 2 5** · Source outcome: actionable
+**Ltx 2 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -822,7 +822,7 @@ Supplied source snippets:
 
 ## lumea
 
-**Lumea** · Source outcome: showcase-link-only
+**Lumea** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

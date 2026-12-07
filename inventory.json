@@ -209,7 +209,7 @@
       "restorable": true,
       "restore_method": "explicit-advisor-bundle",
       "bundle": "skills/external/council",
-      "purpose": "Structured multi-perspective deliberation inside Codex",
+      "purpose": "Council of High Intelligence: 3-18 thinker personas debate a hard decision in blind, anonymized rounds and vote; a separate Chairman writes the verdict. Codex and Claude use different upstream versions (see host_overrides).",
       "required_tools": [
         "skillspector",
         "at least two actual native workers",

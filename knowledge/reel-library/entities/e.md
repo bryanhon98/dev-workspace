@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## easyspider
 
-**Easyspider** · Source outcome: actionable
+**Easyspider** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## ecc
 
-**Ecc** · Source outcome: actionable
+**Ecc** · Source outcome: actionable · Triage: followed up → `review:affaan-m/ECC`
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -59,7 +59,7 @@ Supplied source snippets:
 
 ## edge-server
 
-**Edge Server** · Source outcome: actionable
+**Edge Server** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -78,7 +78,7 @@ Supplied source snippets:
 
 ## edit
 
-**Edit** · Source outcome: actionable
+**Edit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -97,7 +97,7 @@ Supplied source snippets:
 
 ## effort
 
-**Effort** · Source outcome: actionable
+**Effort** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -119,7 +119,7 @@ Supplied source snippets:
 
 ## effort-levels
 
-**Effort Levels** · Source outcome: actionable
+**Effort Levels** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -138,7 +138,7 @@ Supplied source snippets:
 
 ## elevenlabs
 
-**Elevenlabs** · Source outcome: actionable
+**Elevenlabs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -169,7 +169,7 @@ Supplied source snippets:
 
 ## eli5
 
-**Eli5** · Source outcome: actionable
+**Eli5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -188,7 +188,7 @@ Supplied source snippets:
 
 ## elon-musk
 
-**Elon Musk** · Source outcome: showcase-link-only
+**Elon Musk** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -207,7 +207,7 @@ Supplied source snippets:
 
 ## embedding
 
-**Embedding** · Source outcome: actionable
+**Embedding** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -229,7 +229,7 @@ Supplied source snippets:
 
 ## embeddings
 
-**Embeddings** · Source outcome: showcase-link-only
+**Embeddings** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -248,7 +248,7 @@ Supplied source snippets:
 
 ## emil-kowalski
 
-**Emil Kowalski** · Source outcome: actionable
+**Emil Kowalski** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -267,7 +267,7 @@ Supplied source snippets:
 
 ## emil-kowalski-design-skill
 
-**Emil Kowalski Design Skill** · Source outcome: actionable
+**Emil Kowalski Design Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -289,7 +289,7 @@ Supplied source snippets:
 
 ## emilkowalski-skills
 
-**Emilkowalski Skills** · Source outcome: actionable
+**Emilkowalski Skills** · Source outcome: actionable · Triage: followed up → `review:emilkowalski/skills`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -308,7 +308,7 @@ Supplied source snippets:
 
 ## entrance-reveal
 
-**Entrance Reveal** · Source outcome: showcase-link-only
+**Entrance Reveal** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -327,7 +327,7 @@ Supplied source snippets:
 
 ## entrepreneur
 
-**Entrepreneur** · Source outcome: actionable
+**Entrepreneur** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -346,7 +346,7 @@ Supplied source snippets:
 
 ## eva
 
-**Eva** · Source outcome: showcase-link-only
+**Eva** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -365,7 +365,7 @@ Supplied source snippets:
 
 ## evals
 
-**Evals** · Source outcome: actionable
+**Evals** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -384,7 +384,7 @@ Supplied source snippets:
 
 ## evaluation
 
-**Evaluation** · Source outcome: showcase-link-only
+**Evaluation** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -403,7 +403,7 @@ Supplied source snippets:
 
 ## everything-claude-code
 
-**Everything Claude Code** · Source outcome: actionable
+**Everything Claude Code** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -428,7 +428,7 @@ Supplied source snippets:
 
 ## evolution-api
 
-**Evolution Api** · Source outcome: actionable
+**Evolution Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -447,7 +447,7 @@ Supplied source snippets:
 
 ## expert-advice
 
-**Expert Advice** · Source outcome: actionable
+**Expert Advice** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -466,7 +466,7 @@ Supplied source snippets:
 
 ## expo
 
-**Expo** · Source outcome: actionable
+**Expo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -485,7 +485,7 @@ Supplied source snippets:
 
 ## expo-go
 
-**Expo Go** · Source outcome: actionable
+**Expo Go** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -504,7 +504,7 @@ Supplied source snippets:
 
 ## extra-high
 
-**Extra High** · Source outcome: actionable
+**Extra High** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -523,7 +523,7 @@ Supplied source snippets:
 
 ## extract-design-system
 
-**Extract Design System** · Source outcome: actionable
+**Extract Design System** · Source outcome: actionable · Triage: followed up → `review:arvindrk/extract-design-system`
 
 Reported mentions: 1; supplied source records: 1.
 

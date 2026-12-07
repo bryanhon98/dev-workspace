@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## i-have-adhd
 
-**I Have Adhd** · Source outcome: actionable
+**I Have Adhd** · Source outcome: actionable · Triage: followed up → `review:ayghri/i-have-adhd`
 
 Reported mentions: 9; supplied source records: 5.
 
@@ -42,7 +42,7 @@ Supplied source snippets:
 
 ## idempotency
 
-**Idempotency** · Source outcome: actionable
+**Idempotency** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -61,7 +61,7 @@ Supplied source snippets:
 
 ## ig-comment
 
-**Ig Comment** · Source outcome: showcase-link-only
+**Ig Comment** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -80,7 +80,7 @@ Supplied source snippets:
 
 ## ig-human
 
-**Ig Human** · Source outcome: showcase-link-only
+**Ig Human** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -99,7 +99,7 @@ Supplied source snippets:
 
 ## ig-plan
 
-**Ig Plan** · Source outcome: showcase-link-only
+**Ig Plan** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -118,7 +118,7 @@ Supplied source snippets:
 
 ## ig-reel
 
-**Ig Reel** · Source outcome: showcase-link-only
+**Ig Reel** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -140,7 +140,7 @@ Supplied source snippets:
 
 ## ig-reply
 
-**Ig Reply** · Source outcome: showcase-link-only
+**Ig Reply** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -159,7 +159,7 @@ Supplied source snippets:
 
 ## ig-viral
 
-**Ig Viral** · Source outcome: actionable
+**Ig Viral** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -178,7 +178,7 @@ Supplied source snippets:
 
 ## illustrator
 
-**Illustrator** · Source outcome: showcase-link-only
+**Illustrator** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -197,7 +197,7 @@ Supplied source snippets:
 
 ## img2threejs
 
-**Img2Threejs** · Source outcome: actionable
+**Img2Threejs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -219,7 +219,7 @@ Supplied source snippets:
 
 ## impeccable
 
-**Impeccable** · Source outcome: actionable
+**Impeccable** · Source outcome: actionable · Triage: followed up → `inventory:impeccable`
 
 Reported mentions: 12; supplied source records: 5.
 
@@ -255,7 +255,7 @@ Supplied source snippets:
 
 ## improve-system
 
-**Improve System** · Source outcome: actionable
+**Improve System** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -280,7 +280,7 @@ Supplied source snippets:
 
 ## indexing
 
-**Indexing** · Source outcome: actionable
+**Indexing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -299,7 +299,7 @@ Supplied source snippets:
 
 ## indra-ocr
 
-**Indra Ocr** · Source outcome: actionable
+**Indra Ocr** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -318,7 +318,7 @@ Supplied source snippets:
 
 ## init
 
-**Init** · Source outcome: actionable
+**Init** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -340,7 +340,7 @@ Supplied source snippets:
 
 ## inkwell
 
-**Inkwell** · Source outcome: showcase-link-only
+**Inkwell** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -359,7 +359,7 @@ Supplied source snippets:
 
 ## insomnia
 
-**Insomnia** · Source outcome: actionable
+**Insomnia** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -378,7 +378,7 @@ Supplied source snippets:
 
 ## instagram-agent-skill
 
-**Instagram Agent Skill** · Source outcome: showcase-link-only
+**Instagram Agent Skill** · Source outcome: showcase-link-only · Triage: followed up → `review:Jakeschincariol/instagram-agent-skill`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -400,7 +400,7 @@ Supplied source snippets:
 
 ## instagram-reels
 
-**Instagram Reels** · Source outcome: actionable
+**Instagram Reels** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -419,7 +419,7 @@ Supplied source snippets:
 
 ## interactive-ui-components
 
-**Interactive Ui Components** · Source outcome: actionable
+**Interactive Ui Components** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -438,7 +438,7 @@ Supplied source snippets:
 
 ## iron-man
 
-**Iron Man** · Source outcome: actionable
+**Iron Man** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

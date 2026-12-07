@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## aapl
 
-**Aapl** · Source outcome: actionable
+**Aapl** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## acp
 
-**Acp** · Source outcome: actionable
+**Acp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## action-first
 
-**Action First** · Source outcome: actionable
+**Action First** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## addy-osmani
 
-**Addy Osmani** · Source outcome: actionable
+**Addy Osmani** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -86,7 +86,7 @@ Supplied source snippets:
 
 ## addy-osmani-skills
 
-**Addy Osmani Skills** · Source outcome: showcase-link-only
+**Addy Osmani Skills** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -105,7 +105,7 @@ Supplied source snippets:
 
 ## addyosmani-agent-skills
 
-**Addyosmani Agent Skills** · Source outcome: actionable
+**Addyosmani Agent Skills** · Source outcome: actionable · Triage: followed up → `review:addyosmani/agent-skills`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -124,7 +124,7 @@ Supplied source snippets:
 
 ## adewaskar-jarvis
 
-**Adewaskar Jarvis** · Source outcome: actionable
+**Adewaskar Jarvis** · Source outcome: actionable · Triage: followed up → `review:adewaskar/jarvis`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -143,7 +143,7 @@ Supplied source snippets:
 
 ## adhd
 
-**Adhd** · Source outcome: actionable
+**Adhd** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -162,7 +162,7 @@ Supplied source snippets:
 
 ## adhd-productivity
 
-**Adhd Productivity** · Source outcome: actionable
+**Adhd Productivity** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -181,7 +181,7 @@ Supplied source snippets:
 
 ## adobe
 
-**Adobe** · Source outcome: showcase-link-only
+**Adobe** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -203,7 +203,7 @@ Supplied source snippets:
 
 ## ads
 
-**Ads** · Source outcome: actionable
+**Ads** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -222,7 +222,7 @@ Supplied source snippets:
 
 ## advisor
 
-**Advisor** · Source outcome: actionable
+**Advisor** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -244,7 +244,7 @@ Supplied source snippets:
 
 ## affaan-m-ecc
 
-**Affaan M Ecc** · Source outcome: actionable
+**Affaan M Ecc** · Source outcome: actionable · Triage: followed up → `review:affaan-m/ECC`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -269,7 +269,7 @@ Supplied source snippets:
 
 ## agency-agents
 
-**Agency Agents** · Source outcome: actionable
+**Agency Agents** · Source outcome: actionable · Triage: followed up → `review:msitarzewski/agency-agents`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -300,7 +300,7 @@ Supplied source snippets:
 
 ## agent-client-protocol
 
-**Agent Client Protocol** · Source outcome: actionable
+**Agent Client Protocol** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -319,7 +319,7 @@ Supplied source snippets:
 
 ## agent-flow
 
-**Agent Flow** · Source outcome: actionable
+**Agent Flow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -338,7 +338,7 @@ Supplied source snippets:
 
 ## agent-memory
 
-**Agent Memory** · Source outcome: actionable
+**Agent Memory** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -360,7 +360,7 @@ Supplied source snippets:
 
 ## agent-os
 
-**Agent Os** · Source outcome: actionable
+**Agent Os** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -379,7 +379,7 @@ Supplied source snippets:
 
 ## agent-reach
 
-**Agent Reach** · Source outcome: actionable
+**Agent Reach** · Source outcome: actionable · Triage: followed up → `review:Panniantong/Agent-Reach`
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -412,7 +412,7 @@ Supplied source snippets:
 
 ## agent-skills
 
-**Agent Skills** · Source outcome: actionable
+**Agent Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 10; supplied source records: 5.
 
@@ -448,7 +448,7 @@ Supplied source snippets:
 
 ## agent-standup
 
-**Agent Standup** · Source outcome: actionable
+**Agent Standup** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -467,7 +467,7 @@ Supplied source snippets:
 
 ## agent-teams
 
-**Agent Teams** · Source outcome: actionable
+**Agent Teams** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -486,7 +486,7 @@ Supplied source snippets:
 
 ## agentguard
 
-**Agentguard** · Source outcome: actionable
+**Agentguard** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -505,7 +505,7 @@ Supplied source snippets:
 
 ## agentic-ai
 
-**Agentic Ai** · Source outcome: showcase-link-only
+**Agentic Ai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -524,7 +524,7 @@ Supplied source snippets:
 
 ## agentic-engineering
 
-**Agentic Engineering** · Source outcome: actionable
+**Agentic Engineering** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -543,7 +543,7 @@ Supplied source snippets:
 
 ## agentic-workflow
 
-**Agentic Workflow** · Source outcome: actionable
+**Agentic Workflow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -562,7 +562,7 @@ Supplied source snippets:
 
 ## agentica-harness
 
-**Agentica Harness** · Source outcome: actionable
+**Agentica Harness** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -581,7 +581,7 @@ Supplied source snippets:
 
 ## agents
 
-**Agents** · Source outcome: actionable
+**Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -603,7 +603,7 @@ Supplied source snippets:
 
 ## agents-md
 
-**Agents Md** · Source outcome: actionable
+**Agents Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -622,7 +622,7 @@ Supplied source snippets:
 
 ## ai-agent
 
-**Ai Agent** · Source outcome: showcase-link-only
+**Ai Agent** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -641,7 +641,7 @@ Supplied source snippets:
 
 ## ai-agents
 
-**Ai Agents** · Source outcome: actionable
+**Ai Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -663,7 +663,7 @@ Supplied source snippets:
 
 ## ai-application-architecture
 
-**Ai Application Architecture** · Source outcome: showcase-link-only
+**Ai Application Architecture** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -682,7 +682,7 @@ Supplied source snippets:
 
 ## ai-company-agents
 
-**Ai Company Agents** · Source outcome: actionable
+**Ai Company Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -701,7 +701,7 @@ Supplied source snippets:
 
 ## ai-customer-personas
 
-**Ai Customer Personas** · Source outcome: actionable
+**Ai Customer Personas** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -720,7 +720,7 @@ Supplied source snippets:
 
 ## ai-delegation-loop
 
-**Ai Delegation Loop** · Source outcome: actionable
+**Ai Delegation Loop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -739,7 +739,7 @@ Supplied source snippets:
 
 ## ai-fluency
 
-**Ai Fluency** · Source outcome: actionable
+**Ai Fluency** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -758,7 +758,7 @@ Supplied source snippets:
 
 ## ai-harness
 
-**Ai Harness** · Source outcome: actionable
+**Ai Harness** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -777,7 +777,7 @@ Supplied source snippets:
 
 ## ai-hormed-brain
 
-**Ai Hormed Brain** · Source outcome: actionable
+**Ai Hormed Brain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -796,7 +796,7 @@ Supplied source snippets:
 
 ## ai-hormozi-skills
 
-**Ai Hormozi Skills** · Source outcome: actionable
+**Ai Hormozi Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -828,7 +828,7 @@ Supplied source snippets:
 
 ## ai-levels
 
-**Ai Levels** · Source outcome: actionable
+**Ai Levels** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -850,7 +850,7 @@ Supplied source snippets:
 
 ## ai-marketing-team
 
-**Ai Marketing Team** · Source outcome: actionable
+**Ai Marketing Team** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -872,7 +872,7 @@ Supplied source snippets:
 
 ## ai-native-sdlc-playbook
 
-**Ai Native Sdlc Playbook** · Source outcome: actionable
+**Ai Native Sdlc Playbook** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -891,7 +891,7 @@ Supplied source snippets:
 
 ## ai-office
 
-**Ai Office** · Source outcome: showcase-link-only
+**Ai Office** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -910,7 +910,7 @@ Supplied source snippets:
 
 ## ai-operating-system
 
-**Ai Operating System** · Source outcome: actionable
+**Ai Operating System** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -929,7 +929,7 @@ Supplied source snippets:
 
 ## ai-orchestration
 
-**Ai Orchestration** · Source outcome: actionable
+**Ai Orchestration** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -948,7 +948,7 @@ Supplied source snippets:
 
 ## ai-search
 
-**Ai Search** · Source outcome: actionable
+**Ai Search** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -973,7 +973,7 @@ Supplied source snippets:
 
 ## ai-search-geo
 
-**Ai Search Geo** · Source outcome: actionable
+**Ai Search Geo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -992,7 +992,7 @@ Supplied source snippets:
 
 ## ai-search-visibility
 
-**Ai Search Visibility** · Source outcome: actionable
+**Ai Search Visibility** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1014,7 +1014,7 @@ Supplied source snippets:
 
 ## ai-second-brain
 
-**Ai Second Brain** · Source outcome: actionable
+**Ai Second Brain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1033,7 +1033,7 @@ Supplied source snippets:
 
 ## ai-security-audit-skill
 
-**Ai Security Audit Skill** · Source outcome: actionable
+**Ai Security Audit Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1052,7 +1052,7 @@ Supplied source snippets:
 
 ## ai-ui
 
-**Ai Ui** · Source outcome: actionable
+**Ai Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1071,7 +1071,7 @@ Supplied source snippets:
 
 ## airllm
 
-**Airllm** · Source outcome: actionable
+**Airllm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1096,7 +1096,7 @@ Supplied source snippets:
 
 ## alex-hormozi
 
-**Alex Hormozi** · Source outcome: actionable
+**Alex Hormozi** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1121,7 +1121,7 @@ Supplied source snippets:
 
 ## alex-hormozi-business-coach
 
-**Alex Hormozi Business Coach** · Source outcome: actionable
+**Alex Hormozi Business Coach** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1140,7 +1140,7 @@ Supplied source snippets:
 
 ## alibaba
 
-**Alibaba** · Source outcome: actionable
+**Alibaba** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1162,7 +1162,7 @@ Supplied source snippets:
 
 ## all-star-burgers
 
-**All Star Burgers** · Source outcome: showcase-link-only
+**All Star Burgers** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1181,7 +1181,7 @@ Supplied source snippets:
 
 ## alo-yoga
 
-**Alo Yoga** · Source outcome: actionable
+**Alo Yoga** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1200,7 +1200,7 @@ Supplied source snippets:
 
 ## alook
 
-**Alook** · Source outcome: showcase-link-only
+**Alook** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1219,7 +1219,7 @@ Supplied source snippets:
 
 ## alpaca
 
-**Alpaca** · Source outcome: actionable
+**Alpaca** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1238,7 +1238,7 @@ Supplied source snippets:
 
 ## analytics
 
-**Analytics** · Source outcome: actionable
+**Analytics** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1260,7 +1260,7 @@ Supplied source snippets:
 
 ## analytics-content
 
-**Analytics Content** · Source outcome: actionable
+**Analytics Content** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1279,7 +1279,7 @@ Supplied source snippets:
 
 ## anatomy
 
-**Anatomy** · Source outcome: actionable
+**Anatomy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1301,7 +1301,7 @@ Supplied source snippets:
 
 ## andrej-karpathy
 
-**Andrej Karpathy** · Source outcome: actionable
+**Andrej Karpathy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1326,7 +1326,7 @@ Supplied source snippets:
 
 ## anime-js
 
-**Anime Js** · Source outcome: actionable
+**Anime Js** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1345,7 +1345,7 @@ Supplied source snippets:
 
 ## animos
 
-**Animos** · Source outcome: showcase-link-only
+**Animos** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1364,7 +1364,7 @@ Supplied source snippets:
 
 ## annotated-illustrations
 
-**Annotated Illustrations** · Source outcome: actionable
+**Annotated Illustrations** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1383,7 +1383,7 @@ Supplied source snippets:
 
 ## answer-me-with-html
 
-**Answer Me With Html** · Source outcome: actionable
+**Answer Me With Html** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1402,7 +1402,7 @@ Supplied source snippets:
 
 ## anthropic
 
-**Anthropic** · Source outcome: actionable
+**Anthropic** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 16; supplied source records: 5.
 
@@ -1438,7 +1438,7 @@ Supplied source snippets:
 
 ## anthropic-claude
 
-**Anthropic Claude** · Source outcome: actionable
+**Anthropic Claude** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1460,7 +1460,7 @@ Supplied source snippets:
 
 ## anthropic-cybersecurity-skills
 
-**Anthropic Cybersecurity Skills** · Source outcome: actionable
+**Anthropic Cybersecurity Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1479,7 +1479,7 @@ Supplied source snippets:
 
 ## anthropic-skills-repo
 
-**Anthropic Skills Repo** · Source outcome: actionable
+**Anthropic Skills Repo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1498,7 +1498,7 @@ Supplied source snippets:
 
 ## antigravity
 
-**Antigravity** · Source outcome: showcase-link-only
+**Antigravity** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1517,7 +1517,7 @@ Supplied source snippets:
 
 ## any-framework
 
-**Any Framework** · Source outcome: actionable
+**Any Framework** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1536,7 +1536,7 @@ Supplied source snippets:
 
 ## anydoc
 
-**Anydoc** · Source outcome: actionable
+**Anydoc** · Source outcome: actionable · Triage: followed up → `review:firecrawl/anydoc`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1558,7 +1558,7 @@ Supplied source snippets:
 
 ## api
 
-**Api** · Source outcome: actionable
+**Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1577,7 +1577,7 @@ Supplied source snippets:
 
 ## api-anything
 
-**Api Anything** · Source outcome: actionable
+**Api Anything** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1596,7 +1596,7 @@ Supplied source snippets:
 
 ## app-flow
 
-**App Flow** · Source outcome: showcase-link-only
+**App Flow** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1615,7 +1615,7 @@ Supplied source snippets:
 
 ## apple-design
 
-**Apple Design** · Source outcome: actionable
+**Apple Design** · Source outcome: actionable · Triage: followed up → `inventory:apple-design`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1634,7 +1634,7 @@ Supplied source snippets:
 
 ## apple-design-skill
 
-**Apple Design Skill** · Source outcome: actionable
+**Apple Design Skill** · Source outcome: actionable · Triage: followed up → `decision:2026-11-01-design-skill-overlap-book-showcase`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1659,7 +1659,7 @@ Supplied source snippets:
 
 ## arbiter-prime
 
-**Arbiter Prime** · Source outcome: actionable
+**Arbiter Prime** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1678,7 +1678,7 @@ Supplied source snippets:
 
 ## archify
 
-**Archify** · Source outcome: showcase-link-only
+**Archify** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1703,7 +1703,7 @@ Supplied source snippets:
 
 ## architect
 
-**Architect** · Source outcome: actionable
+**Architect** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1722,7 +1722,7 @@ Supplied source snippets:
 
 ## architecture-md
 
-**Architecture Md** · Source outcome: actionable
+**Architecture Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1741,7 +1741,7 @@ Supplied source snippets:
 
 ## arena-skill
 
-**Arena Skill** · Source outcome: actionable
+**Arena Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1760,7 +1760,7 @@ Supplied source snippets:
 
 ## artcraft
 
-**Artcraft** · Source outcome: actionable
+**Artcraft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -1788,7 +1788,7 @@ Supplied source snippets:
 
 ## astro
 
-**Astro** · Source outcome: actionable
+**Astro** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1807,7 +1807,7 @@ Supplied source snippets:
 
 ## asymmetric-cryptography
 
-**Asymmetric Cryptography** · Source outcome: actionable
+**Asymmetric Cryptography** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1826,7 +1826,7 @@ Supplied source snippets:
 
 ## atomic-update
 
-**Atomic Update** · Source outcome: actionable
+**Atomic Update** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1845,7 +1845,7 @@ Supplied source snippets:
 
 ## auto-handoff
 
-**Auto Handoff** · Source outcome: actionable
+**Auto Handoff** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1864,7 +1864,7 @@ Supplied source snippets:
 
 ## auto-improving-system
 
-**Auto Improving System** · Source outcome: actionable
+**Auto Improving System** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1883,7 +1883,7 @@ Supplied source snippets:
 
 ## autocompact
 
-**Autocompact** · Source outcome: actionable
+**Autocompact** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1902,7 +1902,7 @@ Supplied source snippets:
 
 ## autoresearch
 
-**Autoresearch** · Source outcome: actionable
+**Autoresearch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1921,7 +1921,7 @@ Supplied source snippets:
 
 ## awesome-claude-code
 
-**Awesome Claude Code** · Source outcome: actionable
+**Awesome Claude Code** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1940,7 +1940,7 @@ Supplied source snippets:
 
 ## awesome-claude-design
 
-**Awesome Claude Design** · Source outcome: actionable
+**Awesome Claude Design** · Source outcome: actionable · Triage: followed up → `review:VoltAgent/awesome-claude-design`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1962,7 +1962,7 @@ Supplied source snippets:
 
 ## awesome-design
 
-**Awesome Design** · Source outcome: actionable
+**Awesome Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1984,7 +1984,7 @@ Supplied source snippets:
 
 ## awesome-design-md
 
-**Awesome Design Md** · Source outcome: actionable
+**Awesome Design Md** · Source outcome: actionable · Triage: followed up → `review:VoltAgent/awesome-design-md`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2003,7 +2003,7 @@ Supplied source snippets:
 
 ## awesome-free-llm-apis
 
-**Awesome Free Llm Apis** · Source outcome: actionable
+**Awesome Free Llm Apis** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -2025,7 +2025,7 @@ Supplied source snippets:
 
 ## awesome-harness-engineering
 
-**Awesome Harness Engineering** · Source outcome: actionable
+**Awesome Harness Engineering** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2044,7 +2044,7 @@ Supplied source snippets:
 
 ## awesome-mcp-servers
 
-**Awesome Mcp Servers** · Source outcome: actionable
+**Awesome Mcp Servers** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -2063,7 +2063,7 @@ Supplied source snippets:
 
 ## awesome-opus-5-5-videos
 
-**Awesome Opus 5 5 Videos** · Source outcome: actionable
+**Awesome Opus 5 5 Videos** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

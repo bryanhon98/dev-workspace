@@ -1,1115 +1,1087 @@
 # Reel research index
 
-Generated from all 1,083 supplied entity records. These include tools, concepts, people,
-showcases and skipped food content; this is not a list of 1,083 verified tools.
+Generated from the 1,083 supplied entity records. 30 off-topic records are hidden
+(see [triage.json](triage.json)); the archive under `imports/` is unchanged.
+**74 followed up** (already saved, reviewed or installed) and **979 open leads**
+(unverified ideas, concepts and showcases; not a list of verified tools).
 Categories preserve the supplied index; uncategorized entries remain explicit.
 Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).
 
 ## AI Agents & Orchestration (47)
 
-- [Adewaskar Jarvis](entities/a.md#adewaskar-jarvis) — `adewaskar-jarvis` — actionable
-- [Agency Agents](entities/a.md#agency-agents) — `agency-agents` — actionable
-- [Agent Reach](entities/a.md#agent-reach) — `agent-reach` — actionable
-- [Api Anything](entities/a.md#api-anything) — `api-anything` — actionable
-- [Cache Read](entities/c.md#cache-read) — `cache-read` — actionable
-- [Codex](entities/c.md#codex) — `codex` — actionable
-- [Codex Plugin](entities/c.md#codex-plugin) — `codex-plugin` — actionable
-- [Freellmapi](entities/f.md#freellmapi) — `freellmapi` — actionable
-- [Goodnight000 Api Anything](entities/g.md#goodnight000-api-anything) — `goodnight000-api-anything` — actionable
-- [Graft](entities/g.md#graft) — `graft` — actionable
-- [Graftv](entities/g.md#graftv) — `graftv` — actionable
-- [Hermes Agent](entities/h.md#hermes-agent) — `hermes-agent` — actionable
-- [Jarvis](entities/j.md#jarvis) — `jarvis` — actionable
-- [Jev](entities/j.md#jev) — `jev` — actionable
-- [Jev Ultrafast](entities/j.md#jev-ultrafast) — `jev-ultrafast` — showcase-link-only
-- [Laya](entities/l.md#laya) — `laya` — actionable
-- [Llm Council](entities/l.md#llm-council) — `llm-council` — actionable
-- [Mausbot](entities/m.md#mausbot) — `mausbot` — actionable
-- [Meetily](entities/m.md#meetily) — `meetily` — actionable
-- [Morluto Rea](entities/m.md#morluto-rea) — `morluto-rea` — actionable
-- [Nandhakishorm Laya](entities/n.md#nandhakishorm-laya) — `nandhakishorm-laya` — actionable
-- [Openclaw](entities/o.md#openclaw) — `openclaw` — actionable
-- [Openjarvis](entities/o.md#openjarvis) — `openjarvis` — actionable
-- [Openmontage](entities/o.md#openmontage) — `openmontage` — actionable
-- [Outreach Mod](entities/o.md#outreach-mod) — `outreach-mod` — actionable
-- [Page Agent](entities/p.md#page-agent) — `page-agent` — actionable
-- [Paper](entities/p.md#paper) — `paper` — actionable
-- [Paper Lab](entities/p.md#paper-lab) — `paper-lab` — actionable
-- [Paper Trading](entities/p.md#paper-trading) — `paper-trading` — actionable
-- [Paperclip](entities/p.md#paperclip) — `paperclip` — actionable
-- [Rea](entities/r.md#rea) — `rea` — actionable
-- [React](entities/r.md#react) — `react` — showcase-link-only
-- [React Bits](entities/r.md#react-bits) — `react-bits` — actionable
-- [Read](entities/r.md#read) — `read` — actionable
-- [Read Replicas](entities/r.md#read-replicas) — `read-replicas` — actionable
-- [Real Estate Landing](entities/r.md#real-estate-landing) — `real-estate-landing` — actionable
-- [Real Estate Landing Page](entities/r.md#real-estate-landing-page) — `real-estate-landing-page` — actionable
-- [Reason Network](entities/r.md#reason-network) — `reason-network` — actionable
-- [Ruffo](entities/r.md#ruffo) — `ruffo` — actionable
-- [Ruflow](entities/r.md#ruflow) — `ruflow` — actionable
-- [Ruvnet Ruffo](entities/r.md#ruvnet-ruffo) — `ruvnet-ruffo` — actionable
-- [Seedream](entities/s.md#seedream) — `seedream` — actionable
-- [Skill Creator](entities/s.md#skill-creator) — `skill-creator` — actionable
-- [Streamlit](entities/s.md#streamlit) — `streamlit` — showcase-link-only
-- [Strix](entities/s.md#strix) — `strix` — actionable
-- [Usestrix](entities/u.md#usestrix) — `usestrix` — actionable
-- [Vercel React Best Practices](entities/v.md#vercel-react-best-practices) — `vercel-react-best-practices` — actionable
+- [Adewaskar Jarvis](entities/a.md#adewaskar-jarvis) — `adewaskar-jarvis` — actionable — **followed up** → `review:adewaskar/jarvis`
+- [Agency Agents](entities/a.md#agency-agents) — `agency-agents` — actionable — **followed up** → `review:msitarzewski/agency-agents`
+- [Agent Reach](entities/a.md#agent-reach) — `agent-reach` — actionable — **followed up** → `review:Panniantong/Agent-Reach`
+- [Api Anything](entities/a.md#api-anything) — `api-anything` — actionable — lead
+- [Cache Read](entities/c.md#cache-read) — `cache-read` — actionable — lead
+- [Codex](entities/c.md#codex) — `codex` — actionable — lead
+- [Codex Plugin](entities/c.md#codex-plugin) — `codex-plugin` — actionable — lead
+- [Freellmapi](entities/f.md#freellmapi) — `freellmapi` — actionable — **followed up** → `review:tashfeenahmed/freellmapi`
+- [Goodnight000 Api Anything](entities/g.md#goodnight000-api-anything) — `goodnight000-api-anything` — actionable — lead
+- [Graft](entities/g.md#graft) — `graft` — actionable — lead
+- [Graftv](entities/g.md#graftv) — `graftv` — actionable — lead
+- [Hermes Agent](entities/h.md#hermes-agent) — `hermes-agent` — actionable — **followed up** → `review:NousResearch/hermes-agent`
+- [Jarvis](entities/j.md#jarvis) — `jarvis` — actionable — **followed up** → `review:adewaskar/jarvis`
+- [Jev](entities/j.md#jev) — `jev` — actionable — lead
+- [Jev Ultrafast](entities/j.md#jev-ultrafast) — `jev-ultrafast` — showcase-link-only — lead
+- [Laya](entities/l.md#laya) — `laya` — actionable — **followed up** → `review:NandhaKishorM/laya`
+- [Llm Council](entities/l.md#llm-council) — `llm-council` — actionable — **followed up** → `review:karpathy/llm-council`
+- [Mausbot](entities/m.md#mausbot) — `mausbot` — actionable — lead
+- [Meetily](entities/m.md#meetily) — `meetily` — actionable — lead
+- [Morluto Rea](entities/m.md#morluto-rea) — `morluto-rea` — actionable — lead
+- [Nandhakishorm Laya](entities/n.md#nandhakishorm-laya) — `nandhakishorm-laya` — actionable — **followed up** → `review:NandhaKishorM/laya`
+- [Openclaw](entities/o.md#openclaw) — `openclaw` — actionable — lead
+- [Openjarvis](entities/o.md#openjarvis) — `openjarvis` — actionable — **followed up** → `catalog:github-repos/agents/persistent-assistant.md#open-jarvis/OpenJarvis`
+- [Openmontage](entities/o.md#openmontage) — `openmontage` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-agency-agents-openmontage.md#calesthio/OpenMontage`
+- [Outreach Mod](entities/o.md#outreach-mod) — `outreach-mod` — actionable — lead
+- [Page Agent](entities/p.md#page-agent) — `page-agent` — actionable — lead
+- [Paper](entities/p.md#paper) — `paper` — actionable — lead
+- [Paper Lab](entities/p.md#paper-lab) — `paper-lab` — actionable — lead
+- [Paper Trading](entities/p.md#paper-trading) — `paper-trading` — actionable — lead
+- [Paperclip](entities/p.md#paperclip) — `paperclip` — actionable — **followed up** → `catalog:github-repos/tools/agent-orchestration.md#paperclipai/paperclip`
+- [Rea](entities/r.md#rea) — `rea` — actionable — **followed up** → `inventory:rea`
+- [React](entities/r.md#react) — `react` — showcase-link-only — lead
+- [React Bits](entities/r.md#react-bits) — `react-bits` — actionable — lead
+- [Read](entities/r.md#read) — `read` — actionable — lead
+- [Read Replicas](entities/r.md#read-replicas) — `read-replicas` — actionable — lead
+- [Real Estate Landing](entities/r.md#real-estate-landing) — `real-estate-landing` — actionable — lead
+- [Real Estate Landing Page](entities/r.md#real-estate-landing-page) — `real-estate-landing-page` — actionable — lead
+- [Reason Network](entities/r.md#reason-network) — `reason-network` — actionable — lead
+- [Ruffo](entities/r.md#ruffo) — `ruffo` — actionable — lead
+- [Ruflow](entities/r.md#ruflow) — `ruflow` — actionable — lead
+- [Ruvnet Ruffo](entities/r.md#ruvnet-ruffo) — `ruvnet-ruffo` — actionable — lead
+- [Seedream](entities/s.md#seedream) — `seedream` — actionable — lead
+- [Skill Creator](entities/s.md#skill-creator) — `skill-creator` — actionable — lead
+- [Streamlit](entities/s.md#streamlit) — `streamlit` — showcase-link-only — lead
+- [Strix](entities/s.md#strix) — `strix` — actionable — lead
+- [Usestrix](entities/u.md#usestrix) — `usestrix` — actionable — lead
+- [Vercel React Best Practices](entities/v.md#vercel-react-best-practices) — `vercel-react-best-practices` — actionable — **followed up** → `inventory:vercel-react-best-practices`
 
 ## Backend & System Design (21)
 
-- [Backend Roadmap](entities/b.md#backend-roadmap) — `backend-roadmap` — actionable
-- [Bloom Filter](entities/b.md#bloom-filter) — `bloom-filter` — actionable
-- [Cdn](entities/c.md#cdn) — `cdn` — actionable
-- [Cicd](entities/c.md#cicd) — `cicd` — actionable
-- [Credential Stuffing](entities/c.md#credential-stuffing) — `credential-stuffing` — actionable
-- [Crypto Arbitrage Bot](entities/c.md#crypto-arbitrage-bot) — `crypto-arbitrage-bot` — actionable
-- [Database Scaling](entities/d.md#database-scaling) — `database-scaling` — actionable
-- [Docker](entities/d.md#docker) — `docker` — showcase-link-only
-- [Https](entities/h.md#https) — `https` — actionable
-- [Kubernetes](entities/k.md#kubernetes) — `kubernetes` — showcase-link-only
-- [Message Queue](entities/m.md#message-queue) — `message-queue` — actionable
-- [Model Cascade](entities/m.md#model-cascade) — `model-cascade` — actionable
-- [N Plus One Query](entities/n.md#n-plus-one-query) — `n-plus-one-query` — actionable
-- [Outbox Pattern](entities/o.md#outbox-pattern) — `outbox-pattern` — actionable
-- [Race Condition](entities/r.md#race-condition) — `race-condition` — actionable
-- [Rag](entities/r.md#rag) — `rag` — actionable
-- [Rag Pipeline](entities/r.md#rag-pipeline) — `rag-pipeline` — showcase-link-only
-- [Redis](entities/r.md#redis) — `redis` — actionable
-- [Redis Caching](entities/r.md#redis-caching) — `redis-caching` — actionable
-- [Redisbloom](entities/r.md#redisbloom) — `redisbloom` — actionable
-- [Tls Fingerprint](entities/t.md#tls-fingerprint) — `tls-fingerprint` — actionable
+- [Backend Roadmap](entities/b.md#backend-roadmap) — `backend-roadmap` — actionable — lead
+- [Bloom Filter](entities/b.md#bloom-filter) — `bloom-filter` — actionable — lead
+- [Cdn](entities/c.md#cdn) — `cdn` — actionable — lead
+- [Cicd](entities/c.md#cicd) — `cicd` — actionable — lead
+- [Credential Stuffing](entities/c.md#credential-stuffing) — `credential-stuffing` — actionable — lead
+- [Crypto Arbitrage Bot](entities/c.md#crypto-arbitrage-bot) — `crypto-arbitrage-bot` — actionable — lead
+- [Database Scaling](entities/d.md#database-scaling) — `database-scaling` — actionable — lead
+- [Docker](entities/d.md#docker) — `docker` — showcase-link-only — lead
+- [Https](entities/h.md#https) — `https` — actionable — lead
+- [Kubernetes](entities/k.md#kubernetes) — `kubernetes` — showcase-link-only — lead
+- [Message Queue](entities/m.md#message-queue) — `message-queue` — actionable — lead
+- [Model Cascade](entities/m.md#model-cascade) — `model-cascade` — actionable — lead
+- [N Plus One Query](entities/n.md#n-plus-one-query) — `n-plus-one-query` — actionable — lead
+- [Outbox Pattern](entities/o.md#outbox-pattern) — `outbox-pattern` — actionable — lead
+- [Race Condition](entities/r.md#race-condition) — `race-condition` — actionable — lead
+- [Rag](entities/r.md#rag) — `rag` — actionable — lead
+- [Rag Pipeline](entities/r.md#rag-pipeline) — `rag-pipeline` — showcase-link-only — lead
+- [Redis](entities/r.md#redis) — `redis` — actionable — lead
+- [Redis Caching](entities/r.md#redis-caching) — `redis-caching` — actionable — lead
+- [Redisbloom](entities/r.md#redisbloom) — `redisbloom` — actionable — lead
+- [Tls Fingerprint](entities/t.md#tls-fingerprint) — `tls-fingerprint` — actionable — lead
 
 ## Claude Code Core & Mods (32)
 
-- [Affaan M Ecc](entities/a.md#affaan-m-ecc) — `affaan-m-ecc` — actionable
-- [Agent Flow](entities/a.md#agent-flow) — `agent-flow` — actionable
-- [Autocompact](entities/a.md#autocompact) — `autocompact` — actionable
-- [Awesome Claude Code](entities/a.md#awesome-claude-code) — `awesome-claude-code` — actionable
-- [Behavioral Skills Claude Md](entities/b.md#behavioral-skills-claude-md) — `behavioral-skills-claude-md` — showcase-link-only
-- [Cache Tax](entities/c.md#cache-tax) — `cache-tax` — actionable
-- [Cc Arcade](entities/c.md#cc-arcade) — `cc-arcade` — actionable
-- [Cctop](entities/c.md#cctop) — `cctop` — actionable
-- [Claude Code](entities/c.md#claude-code) — `claude-code` — actionable
-- [Claude Code Best Practices](entities/c.md#claude-code-best-practices) — `claude-code-best-practices` — actionable
-- [Claude Code Code Review](entities/c.md#claude-code-code-review) — `claude-code-code-review` — actionable
-- [Claude Code Delete Prompts](entities/c.md#claude-code-delete-prompts) — `claude-code-delete-prompts` — actionable
-- [Claude Code Floorplan](entities/c.md#claude-code-floorplan) — `claude-code-floorplan` — actionable
-- [Claude Code Mods](entities/c.md#claude-code-mods) — `claude-code-mods` — actionable
-- [Claude Code Plugin](entities/c.md#claude-code-plugin) — `claude-code-plugin` — actionable
-- [Claude Code Projects](entities/c.md#claude-code-projects) — `claude-code-projects` — actionable
-- [Claude Code Proxy](entities/c.md#claude-code-proxy) — `claude-code-proxy` — actionable
-- [Claude Code Scraper](entities/c.md#claude-code-scraper) — `claude-code-scraper` — actionable
-- [Claude Code Setup](entities/c.md#claude-code-setup) — `claude-code-setup` — actionable
-- [Claude Code Skill](entities/c.md#claude-code-skill) — `claude-code-skill` — actionable
-- [Claude Md](entities/c.md#claude-md) — `claude-md` — actionable
-- [Claude Md Management](entities/c.md#claude-md-management) — `claude-md-management` — actionable
-- [Claude Mem](entities/c.md#claude-mem) — `claude-mem` — actionable
-- [Context Lens](entities/c.md#context-lens) — `context-lens` — actionable
-- [Ecc](entities/e.md#ecc) — `ecc` — actionable
-- [Effort Levels](entities/e.md#effort-levels) — `effort-levels` — actionable
-- [Everything Claude Code](entities/e.md#everything-claude-code) — `everything-claude-code` — actionable
-- [Impeccable](entities/i.md#impeccable) — `impeccable` — actionable
-- [Keepwarm](entities/k.md#keepwarm) — `keepwarm` — actionable
-- [Loop System](entities/l.md#loop-system) — `loop-system` — actionable
-- [Oh My Claudecode](entities/o.md#oh-my-claudecode) — `oh-my-claudecode` — actionable
-- [Secret Redactor](entities/s.md#secret-redactor) — `secret-redactor` — actionable
+- [Affaan M Ecc](entities/a.md#affaan-m-ecc) — `affaan-m-ecc` — actionable — **followed up** → `review:affaan-m/ECC`
+- [Agent Flow](entities/a.md#agent-flow) — `agent-flow` — actionable — lead
+- [Autocompact](entities/a.md#autocompact) — `autocompact` — actionable — lead
+- [Awesome Claude Code](entities/a.md#awesome-claude-code) — `awesome-claude-code` — actionable — lead
+- [Behavioral Skills Claude Md](entities/b.md#behavioral-skills-claude-md) — `behavioral-skills-claude-md` — showcase-link-only — lead
+- [Cache Tax](entities/c.md#cache-tax) — `cache-tax` — actionable — lead
+- [Cc Arcade](entities/c.md#cc-arcade) — `cc-arcade` — actionable — lead
+- [Cctop](entities/c.md#cctop) — `cctop` — actionable — lead
+- [Claude Code](entities/c.md#claude-code) — `claude-code` — actionable — lead
+- [Claude Code Best Practices](entities/c.md#claude-code-best-practices) — `claude-code-best-practices` — actionable — lead
+- [Claude Code Code Review](entities/c.md#claude-code-code-review) — `claude-code-code-review` — actionable — lead
+- [Claude Code Delete Prompts](entities/c.md#claude-code-delete-prompts) — `claude-code-delete-prompts` — actionable — lead
+- [Claude Code Floorplan](entities/c.md#claude-code-floorplan) — `claude-code-floorplan` — actionable — lead
+- [Claude Code Mods](entities/c.md#claude-code-mods) — `claude-code-mods` — actionable — lead
+- [Claude Code Plugin](entities/c.md#claude-code-plugin) — `claude-code-plugin` — actionable — lead
+- [Claude Code Projects](entities/c.md#claude-code-projects) — `claude-code-projects` — actionable — lead
+- [Claude Code Proxy](entities/c.md#claude-code-proxy) — `claude-code-proxy` — actionable — lead
+- [Claude Code Scraper](entities/c.md#claude-code-scraper) — `claude-code-scraper` — actionable — lead
+- [Claude Code Setup](entities/c.md#claude-code-setup) — `claude-code-setup` — actionable — lead
+- [Claude Code Skill](entities/c.md#claude-code-skill) — `claude-code-skill` — actionable — lead
+- [Claude Md](entities/c.md#claude-md) — `claude-md` — actionable — lead
+- [Claude Md Management](entities/c.md#claude-md-management) — `claude-md-management` — actionable — lead
+- [Claude Mem](entities/c.md#claude-mem) — `claude-mem` — actionable — **followed up** → `inventory:claude-mem`
+- [Context Lens](entities/c.md#context-lens) — `context-lens` — actionable — lead
+- [Ecc](entities/e.md#ecc) — `ecc` — actionable — **followed up** → `review:affaan-m/ECC`
+- [Effort Levels](entities/e.md#effort-levels) — `effort-levels` — actionable — lead
+- [Everything Claude Code](entities/e.md#everything-claude-code) — `everything-claude-code` — actionable — lead
+- [Impeccable](entities/i.md#impeccable) — `impeccable` — actionable — **followed up** → `inventory:impeccable`
+- [Keepwarm](entities/k.md#keepwarm) — `keepwarm` — actionable — lead
+- [Loop System](entities/l.md#loop-system) — `loop-system` — actionable — lead
+- [Oh My Claudecode](entities/o.md#oh-my-claudecode) — `oh-my-claudecode` — actionable — lead
+- [Secret Redactor](entities/s.md#secret-redactor) — `secret-redactor` — actionable — lead
 
 ## Design, Animation & Media (13)
 
-- [Artcraft](entities/a.md#artcraft) — `artcraft` — actionable
-- [Getartcraft](entities/g.md#getartcraft) — `getartcraft` — showcase-link-only
-- [Graphic Design Styles](entities/g.md#graphic-design-styles) — `graphic-design-styles` — showcase-link-only
-- [Gsap](entities/g.md#gsap) — `gsap` — actionable
-- [Gsap Skills](entities/g.md#gsap-skills) — `gsap-skills` — actionable
-- [Lenis](entities/l.md#lenis) — `lenis` — actionable
-- [Motionmaxxing](entities/m.md#motionmaxxing) — `motionmaxxing` — actionable
-- [Photocraft](entities/p.md#photocraft) — `photocraft` — actionable
-- [React Bits](entities/r.md#react-bits) — `react-bits` — actionable
-- [Thinking Orbs](entities/t.md#thinking-orbs) — `thinking-orbs` — actionable
-- [Ux Laws](entities/u.md#ux-laws) — `ux-laws` — actionable
-- [Web Design 2026](entities/w.md#web-design-2026) — `web-design-2026` — showcase-link-only
-- [Website Animations](entities/w.md#website-animations) — `website-animations` — showcase-link-only
+- [Artcraft](entities/a.md#artcraft) — `artcraft` — actionable — lead
+- [Getartcraft](entities/g.md#getartcraft) — `getartcraft` — showcase-link-only — lead
+- [Graphic Design Styles](entities/g.md#graphic-design-styles) — `graphic-design-styles` — showcase-link-only — lead
+- [Gsap](entities/g.md#gsap) — `gsap` — actionable — lead
+- [Gsap Skills](entities/g.md#gsap-skills) — `gsap-skills` — actionable — **followed up** → `decision:2026-11-01-scroll-book-shirt-showcase`
+- [Lenis](entities/l.md#lenis) — `lenis` — actionable — lead
+- [Motionmaxxing](entities/m.md#motionmaxxing) — `motionmaxxing` — actionable — lead
+- [Photocraft](entities/p.md#photocraft) — `photocraft` — actionable — **followed up** → `review:storytold/photocraft`
+- [React Bits](entities/r.md#react-bits) — `react-bits` — actionable — lead
+- [Thinking Orbs](entities/t.md#thinking-orbs) — `thinking-orbs` — actionable — lead
+- [Ux Laws](entities/u.md#ux-laws) — `ux-laws` — actionable — lead
+- [Web Design 2026](entities/w.md#web-design-2026) — `web-design-2026` — showcase-link-only — lead
+- [Website Animations](entities/w.md#website-animations) — `website-animations` — showcase-link-only — lead
 
 ## MCP / Integrations / Platforms (43)
 
-- [Acp](entities/a.md#acp) — `acp` — actionable
-- [Awesome Mcp Servers](entities/a.md#awesome-mcp-servers) — `awesome-mcp-servers` — actionable
-- [Blotato](entities/b.md#blotato) — `blotato` — actionable
-- [Chrome Devtools Mcp](entities/c.md#chrome-devtools-mcp) — `chrome-devtools-mcp` — actionable
-- [Chrome Mcp](entities/c.md#chrome-mcp) — `chrome-mcp` — actionable
-- [Claude Mcp](entities/c.md#claude-mcp) — `claude-mcp` — actionable
-- [Codebase Memory Mcp](entities/c.md#codebase-memory-mcp) — `codebase-memory-mcp` — actionable
-- [Firecrawl](entities/f.md#firecrawl) — `firecrawl` — actionable
-- [Firecrawl Mcp](entities/f.md#firecrawl-mcp) — `firecrawl-mcp` — actionable
-- [Firecrawl Mcp Server](entities/f.md#firecrawl-mcp-server) — `firecrawl-mcp-server` — actionable
-- [Github](entities/g.md#github) — `github` — actionable
-- [Github Trending](entities/g.md#github-trending) — `github-trending` — actionable
-- [Higgsfield](entities/h.md#higgsfield) — `higgsfield` — actionable
-- [Higgsfield Mcp](entities/h.md#higgsfield-mcp) — `higgsfield-mcp` — actionable
-- [Magic Mcp](entities/m.md#magic-mcp) — `magic-mcp` — actionable
-- [Mcp](entities/m.md#mcp) — `mcp` — actionable
-- [Mcp Server](entities/m.md#mcp-server) — `mcp-server` — actionable
-- [Mcp Servers](entities/m.md#mcp-servers) — `mcp-servers` — actionable
-- [Meta Ads Mcp](entities/m.md#meta-ads-mcp) — `meta-ads-mcp` — actionable
-- [Meta Mcp](entities/m.md#meta-mcp) — `meta-mcp` — actionable
-- [Model Context Protocol](entities/m.md#model-context-protocol) — `model-context-protocol` — actionable
-- [N8N Mcp](entities/n.md#n8n-mcp) — `n8n-mcp` — actionable
-- [Notion](entities/n.md#notion) — `notion` — actionable
-- [Open Higgsfield](entities/o.md#open-higgsfield) — `open-higgsfield` — actionable
-- [Perplexity](entities/p.md#perplexity) — `perplexity` — actionable
-- [Perplexity Connector](entities/p.md#perplexity-connector) — `perplexity-connector` — actionable
-- [Perplexity Mcp](entities/p.md#perplexity-mcp) — `perplexity-mcp` — actionable
-- [Playwright](entities/p.md#playwright) — `playwright` — actionable
-- [Playwright Cli](entities/p.md#playwright-cli) — `playwright-cli` — actionable
-- [Playwright Mcp](entities/p.md#playwright-mcp) — `playwright-mcp` — actionable
-- [Shadcn Mcp](entities/s.md#shadcn-mcp) — `shadcn-mcp` — actionable
-- [Slack](entities/s.md#slack) — `slack` — showcase-link-only
-- [Supabase](entities/s.md#supabase) — `supabase` — actionable
-- [Telegram](entities/t.md#telegram) — `telegram` — actionable
-- [Vercel](entities/v.md#vercel) — `vercel` — actionable
-- [Vercel Agent Skills](entities/v.md#vercel-agent-skills) — `vercel-agent-skills` — actionable
-- [Vercel Labs](entities/v.md#vercel-labs) — `vercel-labs` — actionable
-- [Vercel Labs Agent Skills](entities/v.md#vercel-labs-agent-skills) — `vercel-labs-agent-skills` — actionable
-- [Vercel Labs Skills](entities/v.md#vercel-labs-skills) — `vercel-labs-skills` — actionable
-- [Vercel React Best Practices](entities/v.md#vercel-react-best-practices) — `vercel-react-best-practices` — actionable
-- [Whatsapp](entities/w.md#whatsapp) — `whatsapp` — actionable
-- [Whatsapp Api](entities/w.md#whatsapp-api) — `whatsapp-api` — actionable
-- [Whatsapp Cloud Api](entities/w.md#whatsapp-cloud-api) — `whatsapp-cloud-api` — actionable
+- [Acp](entities/a.md#acp) — `acp` — actionable — lead
+- [Awesome Mcp Servers](entities/a.md#awesome-mcp-servers) — `awesome-mcp-servers` — actionable — lead
+- [Blotato](entities/b.md#blotato) — `blotato` — actionable — lead
+- [Chrome Devtools Mcp](entities/c.md#chrome-devtools-mcp) — `chrome-devtools-mcp` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#ChromeDevTools/chrome-devtools-mcp`
+- [Chrome Mcp](entities/c.md#chrome-mcp) — `chrome-mcp` — actionable — lead
+- [Claude Mcp](entities/c.md#claude-mcp) — `claude-mcp` — actionable — lead
+- [Codebase Memory Mcp](entities/c.md#codebase-memory-mcp) — `codebase-memory-mcp` — actionable — lead
+- [Firecrawl](entities/f.md#firecrawl) — `firecrawl` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#firecrawl/firecrawl`
+- [Firecrawl Mcp](entities/f.md#firecrawl-mcp) — `firecrawl-mcp` — actionable — lead
+- [Firecrawl Mcp Server](entities/f.md#firecrawl-mcp-server) — `firecrawl-mcp-server` — actionable — lead
+- [Github](entities/g.md#github) — `github` — actionable — lead
+- [Github Trending](entities/g.md#github-trending) — `github-trending` — actionable — lead
+- [Higgsfield](entities/h.md#higgsfield) — `higgsfield` — actionable — lead
+- [Higgsfield Mcp](entities/h.md#higgsfield-mcp) — `higgsfield-mcp` — actionable — lead
+- [Magic Mcp](entities/m.md#magic-mcp) — `magic-mcp` — actionable — lead
+- [Mcp](entities/m.md#mcp) — `mcp` — actionable — lead
+- [Mcp Server](entities/m.md#mcp-server) — `mcp-server` — actionable — lead
+- [Mcp Servers](entities/m.md#mcp-servers) — `mcp-servers` — actionable — lead
+- [Meta Ads Mcp](entities/m.md#meta-ads-mcp) — `meta-ads-mcp` — actionable — lead
+- [Meta Mcp](entities/m.md#meta-mcp) — `meta-mcp` — actionable — lead
+- [Model Context Protocol](entities/m.md#model-context-protocol) — `model-context-protocol` — actionable — lead
+- [N8N Mcp](entities/n.md#n8n-mcp) — `n8n-mcp` — actionable — lead
+- [Notion](entities/n.md#notion) — `notion` — actionable — lead
+- [Open Higgsfield](entities/o.md#open-higgsfield) — `open-higgsfield` — actionable — lead
+- [Perplexity](entities/p.md#perplexity) — `perplexity` — actionable — lead
+- [Perplexity Connector](entities/p.md#perplexity-connector) — `perplexity-connector` — actionable — lead
+- [Perplexity Mcp](entities/p.md#perplexity-mcp) — `perplexity-mcp` — actionable — lead
+- [Playwright](entities/p.md#playwright) — `playwright` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#microsoft/playwright`
+- [Playwright Cli](entities/p.md#playwright-cli) — `playwright-cli` — actionable — **followed up** → `decision:2026-11-02-additional-workflow-candidates-from-reels`
+- [Playwright Mcp](entities/p.md#playwright-mcp) — `playwright-mcp` — actionable — lead
+- [Shadcn Mcp](entities/s.md#shadcn-mcp) — `shadcn-mcp` — actionable — lead
+- [Slack](entities/s.md#slack) — `slack` — showcase-link-only — lead
+- [Supabase](entities/s.md#supabase) — `supabase` — actionable — lead
+- [Telegram](entities/t.md#telegram) — `telegram` — actionable — lead
+- [Vercel](entities/v.md#vercel) — `vercel` — actionable — lead
+- [Vercel Agent Skills](entities/v.md#vercel-agent-skills) — `vercel-agent-skills` — actionable — **followed up** → `catalog:github-repos/skills/design.md#vercel-labs/agent-skills`
+- [Vercel Labs](entities/v.md#vercel-labs) — `vercel-labs` — actionable — lead
+- [Vercel Labs Agent Skills](entities/v.md#vercel-labs-agent-skills) — `vercel-labs-agent-skills` — actionable — **followed up** → `review:vercel-labs/agent-skills`
+- [Vercel Labs Skills](entities/v.md#vercel-labs-skills) — `vercel-labs-skills` — actionable — **followed up** → `decision:2026-11-01-skill-advisor-coverage-and-specialists`
+- [Vercel React Best Practices](entities/v.md#vercel-react-best-practices) — `vercel-react-best-practices` — actionable — **followed up** → `inventory:vercel-react-best-practices`
+- [Whatsapp](entities/w.md#whatsapp) — `whatsapp` — actionable — lead
+- [Whatsapp Api](entities/w.md#whatsapp-api) — `whatsapp-api` — actionable — lead
+- [Whatsapp Cloud Api](entities/w.md#whatsapp-cloud-api) — `whatsapp-cloud-api` — actionable — lead
 
 ## Skills & Workflows (30)
 
-- [Addyosmani Agent Skills](entities/a.md#addyosmani-agent-skills) — `addyosmani-agent-skills` — actionable
-- [Agent Skills](entities/a.md#agent-skills) — `agent-skills` — actionable
-- [Blader Humanizer](entities/b.md#blader-humanizer) — `blader-humanizer` — actionable
-- [Brandkit](entities/b.md#brandkit) — `brandkit` — actionable
-- [Builder Humanizer](entities/b.md#builder-humanizer) — `builder-humanizer` — actionable
-- [Business Skills](entities/b.md#business-skills) — `business-skills` — actionable
-- [Chrome Devtools Mcp](entities/c.md#chrome-devtools-mcp) — `chrome-devtools-mcp` — actionable
-- [Claude Seo](entities/c.md#claude-seo) — `claude-seo` — actionable
-- [Find Skills](entities/f.md#find-skills) — `find-skills` — actionable
-- [Frontend Design](entities/f.md#frontend-design) — `frontend-design` — actionable
-- [Frontend Design Plugin](entities/f.md#frontend-design-plugin) — `frontend-design-plugin` — actionable
-- [Graphify](entities/g.md#graphify) — `graphify` — actionable
-- [Humanizer](entities/h.md#humanizer) — `humanizer` — actionable
-- [I Have Adhd](entities/i.md#i-have-adhd) — `i-have-adhd` — actionable
-- [Matt Pocock Skills](entities/m.md#matt-pocock-skills) — `matt-pocock-skills` — actionable
-- [Notfair](entities/n.md#notfair) — `notfair` — actionable
-- [Omniroute](entities/o.md#omniroute) — `omniroute` — actionable
-- [Personal Task Observer](entities/p.md#personal-task-observer) — `personal-task-observer` — actionable
-- [Ponytail](entities/p.md#ponytail) — `ponytail` — actionable
-- [Pstack](entities/p.md#pstack) — `pstack` — actionable
-- [Rankscale](entities/r.md#rankscale) — `rankscale` — actionable
-- [Scientific Agent Skills](entities/s.md#scientific-agent-skills) — `scientific-agent-skills` — actionable
-- [Security Guidance](entities/s.md#security-guidance) — `security-guidance` — actionable
-- [Superpowers](entities/s.md#superpowers) — `superpowers` — actionable
-- [Superpowers Plugin](entities/s.md#superpowers-plugin) — `superpowers-plugin` — actionable
-- [Task Observer](entities/t.md#task-observer) — `task-observer` — actionable
-- [Ui Ux Pro Max](entities/u.md#ui-ux-pro-max) — `ui-ux-pro-max` — actionable
-- [Ui Ux Pro Max Skill](entities/u.md#ui-ux-pro-max-skill) — `ui-ux-pro-max-skill` — actionable
-- [Vercel Agent Skills](entities/v.md#vercel-agent-skills) — `vercel-agent-skills` — actionable
-- [Vercel Labs Agent Skills](entities/v.md#vercel-labs-agent-skills) — `vercel-labs-agent-skills` — actionable
+- [Addyosmani Agent Skills](entities/a.md#addyosmani-agent-skills) — `addyosmani-agent-skills` — actionable — **followed up** → `review:addyosmani/agent-skills`
+- [Agent Skills](entities/a.md#agent-skills) — `agent-skills` — actionable — lead
+- [Blader Humanizer](entities/b.md#blader-humanizer) — `blader-humanizer` — actionable — **followed up** → `review:blader/humanizer`
+- [Brandkit](entities/b.md#brandkit) — `brandkit` — actionable — lead
+- [Builder Humanizer](entities/b.md#builder-humanizer) — `builder-humanizer` — actionable — lead
+- [Business Skills](entities/b.md#business-skills) — `business-skills` — actionable — lead
+- [Chrome Devtools Mcp](entities/c.md#chrome-devtools-mcp) — `chrome-devtools-mcp` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#ChromeDevTools/chrome-devtools-mcp`
+- [Claude Seo](entities/c.md#claude-seo) — `claude-seo` — actionable — **followed up** → `review:AgriciDaniel/claude-seo`
+- [Find Skills](entities/f.md#find-skills) — `find-skills` — actionable — **followed up** → `inventory:find-skills`
+- [Frontend Design](entities/f.md#frontend-design) — `frontend-design` — actionable — lead
+- [Frontend Design Plugin](entities/f.md#frontend-design-plugin) — `frontend-design-plugin` — actionable — lead
+- [Graphify](entities/g.md#graphify) — `graphify` — actionable — **followed up** → `inventory:graphify`
+- [Humanizer](entities/h.md#humanizer) — `humanizer` — actionable — **followed up** → `inventory:humanizer`
+- [I Have Adhd](entities/i.md#i-have-adhd) — `i-have-adhd` — actionable — **followed up** → `review:ayghri/i-have-adhd`
+- [Matt Pocock Skills](entities/m.md#matt-pocock-skills) — `matt-pocock-skills` — actionable — lead
+- [Notfair](entities/n.md#notfair) — `notfair` — actionable — lead
+- [Omniroute](entities/o.md#omniroute) — `omniroute` — actionable — **followed up** → `review:diegosouzapw/OmniRoute`
+- [Personal Task Observer](entities/p.md#personal-task-observer) — `personal-task-observer` — actionable — lead
+- [Ponytail](entities/p.md#ponytail) — `ponytail` — actionable — **followed up** → `inventory:ponytail`
+- [Pstack](entities/p.md#pstack) — `pstack` — actionable — lead
+- [Rankscale](entities/r.md#rankscale) — `rankscale` — actionable — lead
+- [Scientific Agent Skills](entities/s.md#scientific-agent-skills) — `scientific-agent-skills` — actionable — lead
+- [Security Guidance](entities/s.md#security-guidance) — `security-guidance` — actionable — lead
+- [Superpowers](entities/s.md#superpowers) — `superpowers` — actionable — **followed up** → `inventory:superpowers`
+- [Superpowers Plugin](entities/s.md#superpowers-plugin) — `superpowers-plugin` — actionable — lead
+- [Task Observer](entities/t.md#task-observer) — `task-observer` — actionable — lead
+- [Ui Ux Pro Max](entities/u.md#ui-ux-pro-max) — `ui-ux-pro-max` — actionable — **followed up** → `inventory:ui-ux-pro-max`
+- [Ui Ux Pro Max Skill](entities/u.md#ui-ux-pro-max-skill) — `ui-ux-pro-max-skill` — actionable — **followed up** → `review:nextlevelbuilder/ui-ux-pro-max-skill`
+- [Vercel Agent Skills](entities/v.md#vercel-agent-skills) — `vercel-agent-skills` — actionable — **followed up** → `catalog:github-repos/skills/design.md#vercel-labs/agent-skills`
+- [Vercel Labs Agent Skills](entities/v.md#vercel-labs-agent-skills) — `vercel-labs-agent-skills` — actionable — **followed up** → `review:vercel-labs/agent-skills`
 
-## Uncategorized in supplied index (902)
+## Uncategorized in supplied index (872)
 
-- [10 Stage Scaling Course](entities/1.md#10-stage-scaling-course) — `10-stage-scaling-course` — actionable
-- [10X Workflow](entities/1.md#10x-workflow) — `10x-workflow` — showcase-link-only
-- [12 Playbooks](entities/1.md#12-playbooks) — `12-playbooks` — actionable
-- [193X Cheaper](entities/1.md#193x-cheaper) — `193x-cheaper` — showcase-link-only
-- [2000 Video Library](entities/2.md#2000-video-library) — `2000-video-library` — actionable
-- [21St Dev](entities/2.md#21st-dev) — `21st-dev` — actionable
-- [3D Motion](entities/3.md#3d-motion) — `3d-motion` — showcase-link-only
-- [444X Faster](entities/4.md#444x-faster) — `444x-faster` — showcase-link-only
-- [5 Essential Prompts](entities/5.md#5-essential-prompts) — `5-essential-prompts` — actionable
-- [50 Year History](entities/5.md#50-year-history) — `50-year-history` — skipped
-- [500G Platter](entities/5.md#500g-platter) — `500g-platter` — skipped
-- [70B Llm](entities/7.md#70b-llm) — `70b-llm` — actionable
-- [70B Model](entities/7.md#70b-model) — `70b-model` — actionable
-- [90 Day Business Growth Plan](entities/9.md#90-day-business-growth-plan) — `90-day-business-growth-plan` — actionable
-- [Aapl](entities/a.md#aapl) — `aapl` — actionable
-- [Action First](entities/a.md#action-first) — `action-first` — actionable
-- [Addy Osmani](entities/a.md#addy-osmani) — `addy-osmani` — actionable
-- [Addy Osmani Skills](entities/a.md#addy-osmani-skills) — `addy-osmani-skills` — showcase-link-only
-- [Adhd](entities/a.md#adhd) — `adhd` — actionable
-- [Adhd Productivity](entities/a.md#adhd-productivity) — `adhd-productivity` — actionable
-- [Adobe](entities/a.md#adobe) — `adobe` — showcase-link-only
-- [Ads](entities/a.md#ads) — `ads` — actionable
-- [Advisor](entities/a.md#advisor) — `advisor` — actionable
-- [Agent Client Protocol](entities/a.md#agent-client-protocol) — `agent-client-protocol` — actionable
-- [Agent Memory](entities/a.md#agent-memory) — `agent-memory` — actionable
-- [Agent Os](entities/a.md#agent-os) — `agent-os` — actionable
-- [Agent Standup](entities/a.md#agent-standup) — `agent-standup` — actionable
-- [Agent Teams](entities/a.md#agent-teams) — `agent-teams` — actionable
-- [Agentguard](entities/a.md#agentguard) — `agentguard` — actionable
-- [Agentic Ai](entities/a.md#agentic-ai) — `agentic-ai` — showcase-link-only
-- [Agentic Engineering](entities/a.md#agentic-engineering) — `agentic-engineering` — actionable
-- [Agentic Workflow](entities/a.md#agentic-workflow) — `agentic-workflow` — actionable
-- [Agentica Harness](entities/a.md#agentica-harness) — `agentica-harness` — actionable
-- [Agents](entities/a.md#agents) — `agents` — actionable
-- [Agents Md](entities/a.md#agents-md) — `agents-md` — actionable
-- [Ai Agent](entities/a.md#ai-agent) — `ai-agent` — showcase-link-only
-- [Ai Agents](entities/a.md#ai-agents) — `ai-agents` — actionable
-- [Ai Application Architecture](entities/a.md#ai-application-architecture) — `ai-application-architecture` — showcase-link-only
-- [Ai Company Agents](entities/a.md#ai-company-agents) — `ai-company-agents` — actionable
-- [Ai Customer Personas](entities/a.md#ai-customer-personas) — `ai-customer-personas` — actionable
-- [Ai Delegation Loop](entities/a.md#ai-delegation-loop) — `ai-delegation-loop` — actionable
-- [Ai Fluency](entities/a.md#ai-fluency) — `ai-fluency` — actionable
-- [Ai Harness](entities/a.md#ai-harness) — `ai-harness` — actionable
-- [Ai Hormed Brain](entities/a.md#ai-hormed-brain) — `ai-hormed-brain` — actionable
-- [Ai Hormozi Skills](entities/a.md#ai-hormozi-skills) — `ai-hormozi-skills` — actionable
-- [Ai Levels](entities/a.md#ai-levels) — `ai-levels` — actionable
-- [Ai Marketing Team](entities/a.md#ai-marketing-team) — `ai-marketing-team` — actionable
-- [Ai Native Sdlc Playbook](entities/a.md#ai-native-sdlc-playbook) — `ai-native-sdlc-playbook` — actionable
-- [Ai Office](entities/a.md#ai-office) — `ai-office` — showcase-link-only
-- [Ai Operating System](entities/a.md#ai-operating-system) — `ai-operating-system` — actionable
-- [Ai Orchestration](entities/a.md#ai-orchestration) — `ai-orchestration` — actionable
-- [Ai Search](entities/a.md#ai-search) — `ai-search` — actionable
-- [Ai Search Geo](entities/a.md#ai-search-geo) — `ai-search-geo` — actionable
-- [Ai Search Visibility](entities/a.md#ai-search-visibility) — `ai-search-visibility` — actionable
-- [Ai Second Brain](entities/a.md#ai-second-brain) — `ai-second-brain` — actionable
-- [Ai Security Audit Skill](entities/a.md#ai-security-audit-skill) — `ai-security-audit-skill` — actionable
-- [Ai Ui](entities/a.md#ai-ui) — `ai-ui` — actionable
-- [Airllm](entities/a.md#airllm) — `airllm` — actionable
-- [Alex Hormozi](entities/a.md#alex-hormozi) — `alex-hormozi` — actionable
-- [Alex Hormozi Business Coach](entities/a.md#alex-hormozi-business-coach) — `alex-hormozi-business-coach` — actionable
-- [Alibaba](entities/a.md#alibaba) — `alibaba` — actionable
-- [All Star Burgers](entities/a.md#all-star-burgers) — `all-star-burgers` — showcase-link-only
-- [Alo Yoga](entities/a.md#alo-yoga) — `alo-yoga` — actionable
-- [Alook](entities/a.md#alook) — `alook` — showcase-link-only
-- [Alpaca](entities/a.md#alpaca) — `alpaca` — actionable
-- [Analytics](entities/a.md#analytics) — `analytics` — actionable
-- [Analytics Content](entities/a.md#analytics-content) — `analytics-content` — actionable
-- [Anatomy](entities/a.md#anatomy) — `anatomy` — actionable
-- [Andrej Karpathy](entities/a.md#andrej-karpathy) — `andrej-karpathy` — actionable
-- [Anime Js](entities/a.md#anime-js) — `anime-js` — actionable
-- [Animos](entities/a.md#animos) — `animos` — showcase-link-only
-- [Annotated Illustrations](entities/a.md#annotated-illustrations) — `annotated-illustrations` — actionable
-- [Answer Me With Html](entities/a.md#answer-me-with-html) — `answer-me-with-html` — actionable
-- [Anthropic](entities/a.md#anthropic) — `anthropic` — actionable
-- [Anthropic Claude](entities/a.md#anthropic-claude) — `anthropic-claude` — actionable
-- [Anthropic Cybersecurity Skills](entities/a.md#anthropic-cybersecurity-skills) — `anthropic-cybersecurity-skills` — actionable
-- [Anthropic Skills Repo](entities/a.md#anthropic-skills-repo) — `anthropic-skills-repo` — actionable
-- [Antigravity](entities/a.md#antigravity) — `antigravity` — showcase-link-only
-- [Any Framework](entities/a.md#any-framework) — `any-framework` — actionable
-- [Anydoc](entities/a.md#anydoc) — `anydoc` — actionable
-- [Api](entities/a.md#api) — `api` — actionable
-- [App Flow](entities/a.md#app-flow) — `app-flow` — showcase-link-only
-- [Apple Design](entities/a.md#apple-design) — `apple-design` — actionable
-- [Apple Design Skill](entities/a.md#apple-design-skill) — `apple-design-skill` — actionable
-- [Arbiter Prime](entities/a.md#arbiter-prime) — `arbiter-prime` — actionable
-- [Archify](entities/a.md#archify) — `archify` — showcase-link-only
-- [Architect](entities/a.md#architect) — `architect` — actionable
-- [Architecture Md](entities/a.md#architecture-md) — `architecture-md` — actionable
-- [Arena Skill](entities/a.md#arena-skill) — `arena-skill` — actionable
-- [Astro](entities/a.md#astro) — `astro` — actionable
-- [Asymmetric Cryptography](entities/a.md#asymmetric-cryptography) — `asymmetric-cryptography` — actionable
-- [Atomic Update](entities/a.md#atomic-update) — `atomic-update` — actionable
-- [Auto Handoff](entities/a.md#auto-handoff) — `auto-handoff` — actionable
-- [Auto Improving System](entities/a.md#auto-improving-system) — `auto-improving-system` — actionable
-- [Autoresearch](entities/a.md#autoresearch) — `autoresearch` — actionable
-- [Awesome Claude Design](entities/a.md#awesome-claude-design) — `awesome-claude-design` — actionable
-- [Awesome Design](entities/a.md#awesome-design) — `awesome-design` — actionable
-- [Awesome Design Md](entities/a.md#awesome-design-md) — `awesome-design-md` — actionable
-- [Awesome Free Llm Apis](entities/a.md#awesome-free-llm-apis) — `awesome-free-llm-apis` — actionable
-- [Awesome Harness Engineering](entities/a.md#awesome-harness-engineering) — `awesome-harness-engineering` — actionable
-- [Awesome Opus 5 5 Videos](entities/a.md#awesome-opus-5-5-videos) — `awesome-opus-5-5-videos` — actionable
-- [Backend](entities/b.md#backend) — `backend` — actionable
-- [Backend Engineering](entities/b.md#backend-engineering) — `backend-engineering` — showcase-link-only
-- [Background](entities/b.md#background) — `background` — actionable
-- [Backup Strategy](entities/b.md#backup-strategy) — `backup-strategy` — actionable
-- [Banner Blindness](entities/b.md#banner-blindness) — `banner-blindness` — actionable
-- [Basemode](entities/b.md#basemode) — `basemode` — actionable
-- [Bash](entities/b.md#bash) — `bash` — actionable
-- [Batch](entities/b.md#batch) — `batch` — actionable
-- [Batch Query](entities/b.md#batch-query) — `batch-query` — actionable
-- [Bcrypt](entities/b.md#bcrypt) — `bcrypt` — actionable
-- [Be Ambitious](entities/b.md#be-ambitious) — `be-ambitious` — actionable
-- [Be Of Dao](entities/b.md#be-of-dao) — `be-of-dao` — showcase-link-only
-- [Beard Brothers Bbq](entities/b.md#beard-brothers-bbq) — `beard-brothers-bbq` — skipped
-- [Beautiful Product Design](entities/b.md#beautiful-product-design) — `beautiful-product-design` — actionable
-- [Beef Ramen](entities/b.md#beef-ramen) — `beef-ramen` — skipped
-- [Behemoth Platter](entities/b.md#behemoth-platter) — `behemoth-platter` — skipped
-- [Bestfoodmalaysia](entities/b.md#bestfoodmalaysia) — `bestfoodmalaysia` — skipped
-- [Bfly](entities/b.md#bfly) — `bfly` — skipped
-- [Bilawal Sidhu](entities/b.md#bilawal-sidhu) — `bilawal-sidhu` — actionable
-- [Billing](entities/b.md#billing) — `billing` — showcase-link-only
-- [Billion Context](entities/b.md#billion-context) — `billion-context` — actionable
-- [Binance](entities/b.md#binance) — `binance` — actionable
-- [Bionic](entities/b.md#bionic) — `bionic` — actionable
-- [Bklit Ui](entities/b.md#bklit-ui) — `bklit-ui` — actionable
-- [Blackstone](entities/b.md#blackstone) — `blackstone` — actionable
-- [Blast Radius](entities/b.md#blast-radius) — `blast-radius` — actionable
-- [Blender](entities/b.md#blender) — `blender` — actionable
-- [Bluehost](entities/b.md#bluehost) — `bluehost` — showcase-link-only
-- [Bmad Method](entities/b.md#bmad-method) — `bmad-method` — actionable
-- [Bobby](entities/b.md#bobby) — `bobby` — showcase-link-only
-- [Bolt New](entities/b.md#bolt-new) — `bolt-new` — actionable
-- [Bonsai 27B Mlx 1 Bit](entities/b.md#bonsai-27b-mlx-1-bit) — `bonsai-27b-mlx-1-bit` — actionable
-- [Book To Skill](entities/b.md#book-to-skill) — `book-to-skill` — actionable
-- [Boris Cherny](entities/b.md#boris-cherny) — `boris-cherny` — actionable
-- [Bot Attack](entities/b.md#bot-attack) — `bot-attack` — actionable
-- [Bradautomates](entities/b.md#bradautomates) — `bradautomates` — actionable
-- [Branch](entities/b.md#branch) — `branch` — actionable
-- [Brand](entities/b.md#brand) — `brand` — actionable
-- [Bridgewater](entities/b.md#bridgewater) — `bridgewater` — actionable
-- [Brisket](entities/b.md#brisket) — `brisket` — skipped
-- [Browser Agent](entities/b.md#browser-agent) — `browser-agent` — showcase-link-only
-- [Browser Use](entities/b.md#browser-use) — `browser-use` — actionable
-- [Btw](entities/b.md#btw) — `btw` — actionable
-- [Buffet](entities/b.md#buffet) — `buffet` — skipped
-- [Bughunter](entities/b.md#bughunter) — `bughunter` — actionable
-- [Build](entities/b.md#build) — `build` — actionable
-- [Build Partner](entities/b.md#build-partner) — `build-partner` — actionable
-- [Builder Skills Distill Video](entities/b.md#builder-skills-distill-video) — `builder-skills-distill-video` — actionable
-- [Buildpartner Ai](entities/b.md#buildpartner-ai) — `buildpartner-ai` — actionable
-- [Business Coach](entities/b.md#business-coach) — `business-coach` — actionable
-- [Business Strategy](entities/b.md#business-strategy) — `business-strategy` — actionable
-- [Business Strategy Frameworks](entities/b.md#business-strategy-frameworks) — `business-strategy-frameworks` — actionable
-- [Bytedance](entities/b.md#bytedance) — `bytedance` — actionable
-- [Cache](entities/c.md#cache) — `cache` — actionable
-- [Caching](entities/c.md#caching) — `caching` — actionable
-- [Cag](entities/c.md#cag) — `cag` — actionable
-- [Calendly](entities/c.md#calendly) — `calendly` — showcase-link-only
-- [Calorie Tracker](entities/c.md#calorie-tracker) — `calorie-tracker` — actionable
-- [Canary](entities/c.md#canary) — `canary` — actionable
-- [Canary Pattern](entities/c.md#canary-pattern) — `canary-pattern` — actionable
-- [Canva](entities/c.md#canva) — `canva` — showcase-link-only
-- [Canva Pro](entities/c.md#canva-pro) — `canva-pro` — showcase-link-only
-- [Capcut](entities/c.md#capcut) — `capcut` — actionable
-- [Cast Ai 3D Components](entities/c.md#cast-ai-3d-components) — `cast-ai-3d-components` — actionable
-- [Caveman](entities/c.md#caveman) — `caveman` — showcase-link-only
-- [Caveman Skill](entities/c.md#caveman-skill) — `caveman-skill` — actionable
-- [Chart Scanner](entities/c.md#chart-scanner) — `chart-scanner` — actionable
-- [Chatgpt](entities/c.md#chatgpt) — `chatgpt` — showcase-link-only
-- [Chatgpt 1 5](entities/c.md#chatgpt-1-5) — `chatgpt-1-5` — showcase-link-only
-- [Chatgpt God Mode](entities/c.md#chatgpt-god-mode) — `chatgpt-god-mode` — showcase-link-only
-- [Chief Of Staff](entities/c.md#chief-of-staff) — `chief-of-staff` — actionable
-- [Chunking](entities/c.md#chunking) — `chunking` — actionable
-- [Cinematic Websites](entities/c.md#cinematic-websites) — `cinematic-websites` — showcase-link-only
-- [Citadel](entities/c.md#citadel) — `citadel` — actionable
-- [Claude](entities/c.md#claude) — `claude` — actionable
-- [Claude 101](entities/c.md#claude-101) — `claude-101` — actionable
-- [Claude Academy](entities/c.md#claude-academy) — `claude-academy` — actionable
-- [Claude Agents](entities/c.md#claude-agents) — `claude-agents` — actionable
-- [Claude Ai](entities/c.md#claude-ai) — `claude-ai` — actionable
-- [Claude Artifacts](entities/c.md#claude-artifacts) — `claude-artifacts` — showcase-link-only
-- [Claude Auto Handoff](entities/c.md#claude-auto-handoff) — `claude-auto-handoff` — actionable
-- [Claude Bg](entities/c.md#claude-bg) — `claude-bg` — actionable
-- [Claude Commands](entities/c.md#claude-commands) — `claude-commands` — actionable
-- [Claude Connectors](entities/c.md#claude-connectors) — `claude-connectors` — actionable
-- [Claude Cybersecurity](entities/c.md#claude-cybersecurity) — `claude-cybersecurity` — actionable
-- [Claude Design](entities/c.md#claude-design) — `claude-design` — actionable
-- [Claude Duet](entities/c.md#claude-duet) — `claude-duet` — showcase-link-only
-- [Claude Fable 5](entities/c.md#claude-fable-5) — `claude-fable-5` — actionable
-- [Claude For Financial Services](entities/c.md#claude-for-financial-services) — `claude-for-financial-services` — actionable
-- [Claude Haiku 5 5](entities/c.md#claude-haiku-5-5) — `claude-haiku-5-5` — actionable
-- [Claude Max](entities/c.md#claude-max) — `claude-max` — actionable
-- [Claude Mods](entities/c.md#claude-mods) — `claude-mods` — showcase-link-only
-- [Claude Motion](entities/c.md#claude-motion) — `claude-motion` — actionable
-- [Claude Octopus](entities/c.md#claude-octopus) — `claude-octopus` — actionable
-- [Claude Opus](entities/c.md#claude-opus) — `claude-opus` — actionable
-- [Claude Opus 5 5](entities/c.md#claude-opus-5-5) — `claude-opus-5-5` — actionable
-- [Claude Over Agreement](entities/c.md#claude-over-agreement) — `claude-over-agreement` — actionable
-- [Claude Pro](entities/c.md#claude-pro) — `claude-pro` — actionable
-- [Claude Projects](entities/c.md#claude-projects) — `claude-projects` — actionable
-- [Claude Quota](entities/c.md#claude-quota) — `claude-quota` — actionable
-- [Claude Red](entities/c.md#claude-red) — `claude-red` — actionable
-- [Claude Security](entities/c.md#claude-security) — `claude-security` — actionable
-- [Claude Skill](entities/c.md#claude-skill) — `claude-skill` — actionable
-- [Claude Skill Library](entities/c.md#claude-skill-library) — `claude-skill-library` — actionable
-- [Claude Skills](entities/c.md#claude-skills) — `claude-skills` — actionable
-- [Claude Skins](entities/c.md#claude-skins) — `claude-skins` — actionable
-- [Claude Sonnet](entities/c.md#claude-sonnet) — `claude-sonnet` — actionable
-- [Claude Squad](entities/c.md#claude-squad) — `claude-squad` — actionable
-- [Claude Token Usage](entities/c.md#claude-token-usage) — `claude-token-usage` — actionable
-- [Claude Trades](entities/c.md#claude-trades) — `claude-trades` — actionable
-- [Claude Usage Hack](entities/c.md#claude-usage-hack) — `claude-usage-hack` — actionable
-- [Claude Video](entities/c.md#claude-video) — `claude-video` — showcase-link-only
-- [Claudex Loop](entities/c.md#claudex-loop) — `claudex-loop` — showcase-link-only
-- [Claw Code](entities/c.md#claw-code) — `claw-code` — actionable
-- [Clawhub](entities/c.md#clawhub) — `clawhub` — actionable
-- [Claypot Eel Rice](entities/c.md#claypot-eel-rice) — `claypot-eel-rice` — skipped
-- [Clear](entities/c.md#clear) — `clear` — actionable
-- [Clear Steps](entities/c.md#clear-steps) — `clear-steps` — actionable
-- [Cli Anything](entities/c.md#cli-anything) — `cli-anything` — actionable
-- [Cli Anything Hub](entities/c.md#cli-anything-hub) — `cli-anything-hub` — actionable
-- [Cli Hub](entities/c.md#cli-hub) — `cli-hub` — actionable
-- [Closure Principle](entities/c.md#closure-principle) — `closure-principle` — actionable
-- [Cloud Sessions](entities/c.md#cloud-sessions) — `cloud-sessions` — actionable
-- [Cloudflare](entities/c.md#cloudflare) — `cloudflare` — showcase-link-only
-- [Cloudflare Computer](entities/c.md#cloudflare-computer) — `cloudflare-computer` — actionable
-- [Cloudflare Security Audit Skill](entities/c.md#cloudflare-security-audit-skill) — `cloudflare-security-audit-skill` — actionable
-- [Cloudflare Workflows](entities/c.md#cloudflare-workflows) — `cloudflare-workflows` — actionable
-- [Cloudmem](entities/c.md#cloudmem) — `cloudmem` — actionable
-- [Coconut Ui](entities/c.md#coconut-ui) — `coconut-ui` — actionable
-- [Code Mode](entities/c.md#code-mode) — `code-mode` — actionable
-- [Code Review](entities/c.md#code-review) — `code-review` — actionable
-- [Code Reviewer](entities/c.md#code-reviewer) — `code-reviewer` — actionable
-- [Coffee Brand Showcase](entities/c.md#coffee-brand-showcase) — `coffee-brand-showcase` — showcase-link-only
-- [Comet](entities/c.md#comet) — `comet` — showcase-link-only
-- [Comfyui](entities/c.md#comfyui) — `comfyui` — actionable
-- [Compact](entities/c.md#compact) — `compact` — actionable
-- [Composio](entities/c.md#composio) — `composio` — actionable
-- [Concat](entities/c.md#concat) — `concat` — actionable
-- [Confidence Escalation](entities/c.md#confidence-escalation) — `confidence-escalation` — actionable
-- [Connectedness](entities/c.md#connectedness) — `connectedness` — actionable
-- [Content](entities/c.md#content) — `content` — actionable
-- [Content Delivery Network](entities/c.md#content-delivery-network) — `content-delivery-network` — actionable
-- [Content Os](entities/c.md#content-os) — `content-os` — actionable
-- [Content Plan](entities/c.md#content-plan) — `content-plan` — actionable
-- [Content Principles](entities/c.md#content-principles) — `content-principles` — actionable
-- [Context Mode](entities/c.md#context-mode) — `context-mode` — showcase-link-only
-- [Context Rot](entities/c.md#context-rot) — `context-rot` — actionable
-- [Context Window](entities/c.md#context-window) — `context-window` — showcase-link-only
-- [Context7](entities/c.md#context7) — `context7` — actionable
-- [Continuous Delivery](entities/c.md#continuous-delivery) — `continuous-delivery` — actionable
-- [Continuous Deployment](entities/c.md#continuous-deployment) — `continuous-deployment` — actionable
-- [Continuous Integration](entities/c.md#continuous-integration) — `continuous-integration` — actionable
-- [Copilot](entities/c.md#copilot) — `copilot` — actionable
-- [Cosmos](entities/c.md#cosmos) — `cosmos` — actionable
-- [Crew](entities/c.md#crew) — `crew` — actionable
-- [Crewai](entities/c.md#crewai) — `crewai` — showcase-link-only
-- [Ctx7](entities/c.md#ctx7) — `ctx7` — actionable
-- [Cua](entities/c.md#cua) — `cua` — actionable
-- [Cua Spaces](entities/c.md#cua-spaces) — `cua-spaces` — actionable
-- [Cult Ui](entities/c.md#cult-ui) — `cult-ui` — actionable
-- [Cursor](entities/c.md#cursor) — `cursor` — actionable
-- [Cursor Tracking](entities/c.md#cursor-tracking) — `cursor-tracking` — showcase-link-only
-- [Custom Cli](entities/c.md#custom-cli) — `custom-cli` — actionable
-- [Custom Dashboard](entities/c.md#custom-dashboard) — `custom-dashboard` — showcase-link-only
-- [Cybersecurity Skills](entities/c.md#cybersecurity-skills) — `cybersecurity-skills` — actionable
-- [Cygnet](entities/c.md#cygnet) — `cygnet` — skipped
-- [Dan](entities/d.md#dan) — `dan` — actionable
-- [Dashboard Mod](entities/d.md#dashboard-mod) — `dashboard-mod` — actionable
-- [Database](entities/d.md#database) — `database` — actionable
-- [Database Concurrency](entities/d.md#database-concurrency) — `database-concurrency` — actionable
-- [Database Migration](entities/d.md#database-migration) — `database-migration` — actionable
-- [Database Optimization](entities/d.md#database-optimization) — `database-optimization` — actionable
-- [Database Performance](entities/d.md#database-performance) — `database-performance` — actionable
-- [Database Tests](entities/d.md#database-tests) — `database-tests` — actionable
-- [Databricks](entities/d.md#databricks) — `databricks` — actionable
-- [Datalab](entities/d.md#datalab) — `datalab` — actionable
-- [Davinci Resolve](entities/d.md#davinci-resolve) — `davinci-resolve` — actionable
-- [Daw](entities/d.md#daw) — `daw` — actionable
-- [Day Trader Skill](entities/d.md#day-trader-skill) — `day-trader-skill` — actionable
-- [Dead Code](entities/d.md#dead-code) — `dead-code` — actionable
-- [Deadline Tracking](entities/d.md#deadline-tracking) — `deadline-tracking` — actionable
-- [Decision Maker](entities/d.md#decision-maker) — `decision-maker` — showcase-link-only
-- [Deckcraft](entities/d.md#deckcraft) — `deckcraft` — actionable
-- [Deepseek](entities/d.md#deepseek) — `deepseek` — actionable
-- [Deepseek Harness](entities/d.md#deepseek-harness) — `deepseek-harness` — showcase-link-only
-- [Deepseek R1](entities/d.md#deepseek-r1) — `deepseek-r1` — actionable
-- [Deepseek V4 1 Flash](entities/d.md#deepseek-v4-1-flash) — `deepseek-v4-1-flash` — showcase-link-only
-- [Deerflow](entities/d.md#deerflow) — `deerflow` — actionable
-- [Deploy](entities/d.md#deploy) — `deploy` — actionable
-- [Design](entities/d.md#design) — `design` — actionable
-- [Design Code](entities/d.md#design-code) — `design-code` — actionable
-- [Design Md](entities/d.md#design-md) — `design-md` — actionable
-- [Design Md Chrome](entities/d.md#design-md-chrome) — `design-md-chrome` — actionable
-- [Design Md Chrome Extension](entities/d.md#design-md-chrome-extension) — `design-md-chrome-extension` — actionable
-- [Design Motion Principles](entities/d.md#design-motion-principles) — `design-motion-principles` — actionable
-- [Design System Md](entities/d.md#design-system-md) — `design-system-md` — actionable
-- [Design Tokens](entities/d.md#design-tokens) — `design-tokens` — actionable
-- [Devops](entities/d.md#devops) — `devops` — actionable
-- [Diagram Design](entities/d.md#diagram-design) — `diagram-design` — showcase-link-only
-- [Diff](entities/d.md#diff) — `diff` — actionable
-- [Dify](entities/d.md#dify) — `dify` — actionable
-- [Direct Tool Calling](entities/d.md#direct-tool-calling) — `direct-tool-calling` — actionable
-- [Distributed Systems](entities/d.md#distributed-systems) — `distributed-systems` — showcase-link-only
-- [Distributed Transactions](entities/d.md#distributed-transactions) — `distributed-transactions` — actionable
-- [Dont Tell Mama Pj](entities/d.md#dont-tell-mama-pj) — `dont-tell-mama-pj` — skipped
-- [Dots](entities/d.md#dots) — `dots` — showcase-link-only
-- [Easyspider](entities/e.md#easyspider) — `easyspider` — actionable
-- [Edge Server](entities/e.md#edge-server) — `edge-server` — actionable
-- [Edit](entities/e.md#edit) — `edit` — actionable
-- [Effort](entities/e.md#effort) — `effort` — actionable
-- [Elevenlabs](entities/e.md#elevenlabs) — `elevenlabs` — actionable
-- [Eli5](entities/e.md#eli5) — `eli5` — actionable
-- [Elon Musk](entities/e.md#elon-musk) — `elon-musk` — showcase-link-only
-- [Embedding](entities/e.md#embedding) — `embedding` — actionable
-- [Embeddings](entities/e.md#embeddings) — `embeddings` — showcase-link-only
-- [Emil Kowalski](entities/e.md#emil-kowalski) — `emil-kowalski` — actionable
-- [Emil Kowalski Design Skill](entities/e.md#emil-kowalski-design-skill) — `emil-kowalski-design-skill` — actionable
-- [Emilkowalski Skills](entities/e.md#emilkowalski-skills) — `emilkowalski-skills` — actionable
-- [Entrance Reveal](entities/e.md#entrance-reveal) — `entrance-reveal` — showcase-link-only
-- [Entrepreneur](entities/e.md#entrepreneur) — `entrepreneur` — actionable
-- [Eva](entities/e.md#eva) — `eva` — showcase-link-only
-- [Evals](entities/e.md#evals) — `evals` — actionable
-- [Evaluation](entities/e.md#evaluation) — `evaluation` — showcase-link-only
-- [Evolution Api](entities/e.md#evolution-api) — `evolution-api` — actionable
-- [Expert Advice](entities/e.md#expert-advice) — `expert-advice` — actionable
-- [Expo](entities/e.md#expo) — `expo` — actionable
-- [Expo Go](entities/e.md#expo-go) — `expo-go` — actionable
-- [Extra High](entities/e.md#extra-high) — `extra-high` — actionable
-- [Extract Design System](entities/e.md#extract-design-system) — `extract-design-system` — actionable
-- [Fable](entities/f.md#fable) — `fable` — actionable
-- [Fable 5 1](entities/f.md#fable-5-1) — `fable-5-1` — actionable
-- [Fable Loop](entities/f.md#fable-loop) — `fable-loop` — actionable
-- [Fallow](entities/f.md#fallow) — `fallow` — actionable
-- [Family Restaurant](entities/f.md#family-restaurant) — `family-restaurant` — skipped
-- [Figma](entities/f.md#figma) — `figma` — actionable
-- [Figure Ground](entities/f.md#figure-ground) — `figure-ground` — actionable
-- [File Organizer](entities/f.md#file-organizer) — `file-organizer` — actionable
-- [Filmcraft](entities/f.md#filmcraft) — `filmcraft` — showcase-link-only
-- [Financial Analysis Agent](entities/f.md#financial-analysis-agent) — `financial-analysis-agent` — actionable
-- [Financial Planning Analysis](entities/f.md#financial-planning-analysis) — `financial-planning-analysis` — actionable
-- [Financial Report Summarization](entities/f.md#financial-report-summarization) — `financial-report-summarization` — actionable
-- [Find Skill](entities/f.md#find-skill) — `find-skill` — actionable
-- [Finder](entities/f.md#finder) — `finder` — actionable
-- [Firebase](entities/f.md#firebase) — `firebase` — actionable
-- [Firestore](entities/f.md#firestore) — `firestore` — actionable
-- [First Principles](entities/f.md#first-principles) — `first-principles` — actionable
-- [Floorplan](entities/f.md#floorplan) — `floorplan` — actionable
-- [Flora](entities/f.md#flora) — `flora` — showcase-link-only
-- [Flux](entities/f.md#flux) — `flux` — actionable
-- [Foglamp Dev](entities/f.md#foglamp-dev) — `foglamp-dev` — actionable
-- [Footer Design](entities/f.md#footer-design) — `footer-design` — actionable
-- [Forward Secrecy](entities/f.md#forward-secrecy) — `forward-secrecy` — actionable
-- [Framer](entities/f.md#framer) — `framer` — showcase-link-only
-- [Framer Motion](entities/f.md#framer-motion) — `framer-motion` — actionable
-- [Free For Dev](entities/f.md#free-for-dev) — `free-for-dev` — actionable
-- [Fromzero](entities/f.md#fromzero) — `fromzero` — showcase-link-only
-- [Gather](entities/g.md#gather) — `gather` — showcase-link-only
-- [Gbrain](entities/g.md#gbrain) — `gbrain` — actionable
-- [Gemini](entities/g.md#gemini) — `gemini` — showcase-link-only
-- [Gemini 4 Argon](entities/g.md#gemini-4-argon) — `gemini-4-argon` — showcase-link-only
-- [Gemini Api](entities/g.md#gemini-api) — `gemini-api` — actionable
-- [Generate](entities/g.md#generate) — `generate` — actionable
-- [Genjutsu](entities/g.md#genjutsu) — `genjutsu` — actionable
-- [Geo Seo](entities/g.md#geo-seo) — `geo-seo` — actionable
-- [Geo Sleuth](entities/g.md#geo-sleuth) — `geo-sleuth` — actionable
-- [Geoguessr](entities/g.md#geoguessr) — `geoguessr` — actionable
-- [Geolocation](entities/g.md#geolocation) — `geolocation` — actionable
-- [Geospatial Intelligence](entities/g.md#geospatial-intelligence) — `geospatial-intelligence` — actionable
-- [Getdesign Md](entities/g.md#getdesign-md) — `getdesign-md` — actionable
-- [Getlayers](entities/g.md#getlayers) — `getlayers` — showcase-link-only
-- [Git](entities/g.md#git) — `git` — showcase-link-only
-- [Git Ai](entities/g.md#git-ai) — `git-ai` — showcase-link-only
-- [Glassmorphism](entities/g.md#glassmorphism) — `glassmorphism` — actionable
-- [Glm](entities/g.md#glm) — `glm` — actionable
-- [Glm 5 2](entities/g.md#glm-5-2) — `glm-5-2` — actionable
-- [Gmail](entities/g.md#gmail) — `gmail` — actionable
-- [Goal](entities/g.md#goal) — `goal` — actionable
-- [Goat Router](entities/g.md#goat-router) — `goat-router` — actionable
-- [Gobird](entities/g.md#gobird) — `gobird` — showcase-link-only
-- [Gods Eye View](entities/g.md#gods-eye-view) — `gods-eye-view` — actionable
-- [Googl](entities/g.md#googl) — `googl` — actionable
-- [Google](entities/g.md#google) — `google` — actionable
-- [Google Ads](entities/g.md#google-ads) — `google-ads` — actionable
-- [Google Ai Studio](entities/g.md#google-ai-studio) — `google-ai-studio` — actionable
-- [Google Calendar](entities/g.md#google-calendar) — `google-calendar` — actionable
-- [Google Drive](entities/g.md#google-drive) — `google-drive` — showcase-link-only
-- [Google Flights](entities/g.md#google-flights) — `google-flights` — showcase-link-only
-- [Google Flow](entities/g.md#google-flow) — `google-flow` — showcase-link-only
-- [Google Gemini](entities/g.md#google-gemini) — `google-gemini` — showcase-link-only
-- [Google Opal](entities/g.md#google-opal) — `google-opal` — showcase-link-only
-- [Google Research](entities/g.md#google-research) — `google-research` — actionable
-- [Google Search Console](entities/g.md#google-search-console) — `google-search-console` — actionable
-- [Google Stitch](entities/g.md#google-stitch) — `google-stitch` — actionable
-- [Google Workspace](entities/g.md#google-workspace) — `google-workspace` — actionable
-- [Google Workspace Cli](entities/g.md#google-workspace-cli) — `google-workspace-cli` — actionable
-- [Gotcha Md](entities/g.md#gotcha-md) — `gotcha-md` — actionable
-- [Gpt](entities/g.md#gpt) — `gpt` — showcase-link-only
-- [Grep](entities/g.md#grep) — `grep` — actionable
-- [Gridcraft](entities/g.md#gridcraft) — `gridcraft` — actionable
-- [Grill Me](entities/g.md#grill-me) — `grill-me` — actionable
-- [Grill With Docs](entities/g.md#grill-with-docs) — `grill-with-docs` — actionable
-- [Grok](entities/g.md#grok) — `grok` — actionable
-- [Grok Bot](entities/g.md#grok-bot) — `grok-bot` — actionable
-- [Grok Imagine 2](entities/g.md#grok-imagine-2) — `grok-imagine-2` — showcase-link-only
-- [Grounding](entities/g.md#grounding) — `grounding` — showcase-link-only
-- [Gsd Core](entities/g.md#gsd-core) — `gsd-core` — actionable
-- [Guangdong](entities/g.md#guangdong) — `guangdong` — actionable
-- [Gws](entities/g.md#gws) — `gws` — actionable
-- [Hackproduct](entities/h.md#hackproduct) — `hackproduct` — showcase-link-only
-- [Haiku](entities/h.md#haiku) — `haiku` — actionable
-- [Haiku Scheduling](entities/h.md#haiku-scheduling) — `haiku-scheduling` — actionable
-- [Haiku Takes The Chores](entities/h.md#haiku-takes-the-chores) — `haiku-takes-the-chores` — actionable
-- [Hairline](entities/h.md#hairline) — `hairline` — actionable
-- [Hakka Pork Rib](entities/h.md#hakka-pork-rib) — `hakka-pork-rib` — skipped
-- [Halal](entities/h.md#halal) — `halal` — skipped
-- [Hallmark](entities/h.md#hallmark) — `hallmark` — showcase-link-only
-- [Hallucination](entities/h.md#hallucination) — `hallucination` — showcase-link-only
-- [Handoff Md](entities/h.md#handoff-md) — `handoff-md` — actionable
-- [Handover](entities/h.md#handover) — `handover` — actionable
-- [Handy](entities/h.md#handy) — `handy` — actionable
-- [Harness 2](entities/h.md#harness-2) — `harness-2` — actionable
-- [Harness2](entities/h.md#harness2) — `harness2` — actionable
-- [Harvey](entities/h.md#harvey) — `harvey` — actionable
-- [Hash Functions](entities/h.md#hash-functions) — `hash-functions` — actionable
-- [Headroom](entities/h.md#headroom) — `headroom` — showcase-link-only
-- [Hectora](entities/h.md#hectora) — `hectora` — actionable
-- [Herdr](entities/h.md#herdr) — `herdr` — showcase-link-only
-- [Hermes](entities/h.md#hermes) — `hermes` — actionable
-- [Heygen](entities/h.md#heygen) — `heygen` — actionable
-- [Heyimgustavo](entities/h.md#heyimgustavo) — `heyimgustavo` — actionable
-- [High](entities/h.md#high) — `high` — actionable
-- [Hkuds](entities/h.md#hkuds) — `hkuds` — actionable
-- [Honcho](entities/h.md#honcho) — `honcho` — actionable
-- [Hookify](entities/h.md#hookify) — `hookify` — actionable
-- [Hooks](entities/h.md#hooks) — `hooks` — actionable
-- [Hormozi](entities/h.md#hormozi) — `hormozi` — actionable
-- [Hover Effects](entities/h.md#hover-effects) — `hover-effects` — showcase-link-only
-- [Huashu Motion](entities/h.md#huashu-motion) — `huashu-motion` — actionable
-- [Hugging Face](entities/h.md#hugging-face) — `hugging-face` — actionable
-- [Human In The Loop](entities/h.md#human-in-the-loop) — `human-in-the-loop` — actionable
-- [Hunyuan Video](entities/h.md#hunyuan-video) — `hunyuan-video` — actionable
-- [Hybrid Search](entities/h.md#hybrid-search) — `hybrid-search` — showcase-link-only
-- [Hyperframes](entities/h.md#hyperframes) — `hyperframes` — actionable
-- [Hypit](entities/h.md#hypit) — `hypit` — actionable
-- [Hypit Ai](entities/h.md#hypit-ai) — `hypit-ai` — actionable
-- [Idempotency](entities/i.md#idempotency) — `idempotency` — actionable
-- [Ig Comment](entities/i.md#ig-comment) — `ig-comment` — showcase-link-only
-- [Ig Human](entities/i.md#ig-human) — `ig-human` — showcase-link-only
-- [Ig Plan](entities/i.md#ig-plan) — `ig-plan` — showcase-link-only
-- [Ig Reel](entities/i.md#ig-reel) — `ig-reel` — showcase-link-only
-- [Ig Reply](entities/i.md#ig-reply) — `ig-reply` — showcase-link-only
-- [Ig Viral](entities/i.md#ig-viral) — `ig-viral` — actionable
-- [Illustrator](entities/i.md#illustrator) — `illustrator` — showcase-link-only
-- [Img2Threejs](entities/i.md#img2threejs) — `img2threejs` — actionable
-- [Improve System](entities/i.md#improve-system) — `improve-system` — actionable
-- [Indexing](entities/i.md#indexing) — `indexing` — actionable
-- [Indra Ocr](entities/i.md#indra-ocr) — `indra-ocr` — actionable
-- [Init](entities/i.md#init) — `init` — actionable
-- [Inkwell](entities/i.md#inkwell) — `inkwell` — showcase-link-only
-- [Insomnia](entities/i.md#insomnia) — `insomnia` — actionable
-- [Instagram Agent Skill](entities/i.md#instagram-agent-skill) — `instagram-agent-skill` — showcase-link-only
-- [Instagram Reels](entities/i.md#instagram-reels) — `instagram-reels` — actionable
-- [Interactive Ui Components](entities/i.md#interactive-ui-components) — `interactive-ui-components` — actionable
-- [Iron Man](entities/i.md#iron-man) — `iron-man` — actionable
-- [Jakub Antalik](entities/j.md#jakub-antalik) — `jakub-antalik` — actionable
-- [Jamiepine Voicebox](entities/j.md#jamiepine-voicebox) — `jamiepine-voicebox` — actionable
-- [Jeff Bezos](entities/j.md#jeff-bezos) — `jeff-bezos` — actionable
-- [Jsonl](entities/j.md#jsonl) — `jsonl` — actionable
-- [Julia 1](entities/j.md#julia-1) — `julia-1` — skipped
-- [Kag](entities/k.md#kag) — `kag` — actionable
-- [Kapso](entities/k.md#kapso) — `kapso` — actionable
-- [Karpathy Behavioral Skill](entities/k.md#karpathy-behavioral-skill) — `karpathy-behavioral-skill` — actionable
-- [Karpathy Skills](entities/k.md#karpathy-skills) — `karpathy-skills` — actionable
-- [Kestrel](entities/k.md#kestrel) — `kestrel` — actionable
-- [Kev](entities/k.md#kev) — `kev` — skipped
-- [Keyword Optimization](entities/k.md#keyword-optimization) — `keyword-optimization` — actionable
-- [Kie Ai](entities/k.md#kie-ai) — `kie-ai` — actionable
-- [Kimi](entities/k.md#kimi) — `kimi` — actionable
-- [Kimi K2](entities/k.md#kimi-k2) — `kimi-k2` — actionable
-- [Kimi K3](entities/k.md#kimi-k3) — `kimi-k3` — actionable
-- [Klang](entities/k.md#klang) — `klang` — skipped
-- [Kling](entities/k.md#kling) — `kling` — actionable
-- [Knip](entities/k.md#knip) — `knip` — actionable
-- [Knowledge Graph](entities/k.md#knowledge-graph) — `knowledge-graph` — actionable
-- [Knowledge Md](entities/k.md#knowledge-md) — `knowledge-md` — actionable
-- [Kokoro Tts](entities/k.md#kokoro-tts) — `kokoro-tts` — actionable
-- [Kronos](entities/k.md#kronos) — `kronos` — actionable
-- [Kuala Lumpur](entities/k.md#kuala-lumpur) — `kuala-lumpur` — skipped
-- [Kumo](entities/k.md#kumo) — `kumo` — showcase-link-only
-- [Kv Cache](entities/k.md#kv-cache) — `kv-cache` — actionable
-- [Kyutai Pocket Tts](entities/k.md#kyutai-pocket-tts) — `kyutai-pocket-tts` — showcase-link-only
-- [Langchain](entities/l.md#langchain) — `langchain` — actionable
-- [Langflow](entities/l.md#langflow) — `langflow` — actionable
-- [Langfuse](entities/l.md#langfuse) — `langfuse` — showcase-link-only
-- [Langgraph](entities/l.md#langgraph) — `langgraph` — showcase-link-only
-- [Last 30 Days](entities/l.md#last-30-days) — `last-30-days` — actionable
-- [Last 30 Days Skill](entities/l.md#last-30-days-skill) — `last-30-days-skill` — showcase-link-only
-- [Last30Days Skill](entities/l.md#last30days-skill) — `last30days-skill` — actionable
-- [Launch](entities/l.md#launch) — `launch` — actionable
-- [Lauren Tan](entities/l.md#lauren-tan) — `lauren-tan` — actionable
-- [Lead Generation Md](entities/l.md#lead-generation-md) — `lead-generation-md` — actionable
-- [Less Clutter](entities/l.md#less-clutter) — `less-clutter` — actionable
-- [Lexington Themes](entities/l.md#lexington-themes) — `lexington-themes` — actionable
-- [Lfm2 5 2 6B](entities/l.md#lfm2-5-2-6b) — `lfm2-5-2-6b` — showcase-link-only
-- [Libreoffice](entities/l.md#libreoffice) — `libreoffice` — actionable
-- [Lightcraft](entities/l.md#lightcraft) — `lightcraft` — showcase-link-only
-- [Lightricks](entities/l.md#lightricks) — `lightricks` — actionable
-- [Lightroom](entities/l.md#lightroom) — `lightroom` — showcase-link-only
-- [Linear](entities/l.md#linear) — `linear` — actionable
-- [Linkedin](entities/l.md#linkedin) — `linkedin` — actionable
-- [Lint](entities/l.md#lint) — `lint` — actionable
-- [Liquid](entities/l.md#liquid) — `liquid` — actionable
-- [Liquidai](entities/l.md#liquidai) — `liquidai` — showcase-link-only
-- [Llama](entities/l.md#llama) — `llama` — showcase-link-only
-- [Llama 405B](entities/l.md#llama-405b) — `llama-405b` — actionable
-- [Llm](entities/l.md#llm) — `llm` — actionable
-- [Llm Routing](entities/l.md#llm-routing) — `llm-routing` — actionable
-- [Lm Studio](entities/l.md#lm-studio) — `lm-studio` — actionable
-- [Loading Animations](entities/l.md#loading-animations) — `loading-animations` — actionable
-- [Locally Uncensored](entities/l.md#locally-uncensored) — `locally-uncensored` — showcase-link-only
-- [Login Api](entities/l.md#login-api) — `login-api` — actionable
-- [Longliveai](entities/l.md#longliveai) — `longliveai` — showcase-link-only
-- [Loop](entities/l.md#loop) — `loop` — actionable
-- [Loop Engineering](entities/l.md#loop-engineering) — `loop-engineering` — actionable
-- [Lovable](entities/l.md#lovable) — `lovable` — actionable
-- [Low](entities/l.md#low) — `low` — actionable
-- [Ltx 2](entities/l.md#ltx-2) — `ltx-2` — actionable
-- [Ltx 2 5](entities/l.md#ltx-2-5) — `ltx-2-5` — actionable
-- [Lumea](entities/l.md#lumea) — `lumea` — showcase-link-only
-- [Make Interfaces Feel Better](entities/m.md#make-interfaces-feel-better) — `make-interfaces-feel-better` — actionable
-- [Manus Ai](entities/m.md#manus-ai) — `manus-ai` — actionable
-- [Market Research Agent](entities/m.md#market-research-agent) — `market-research-agent` — actionable
-- [Marketing Growth Report](entities/m.md#marketing-growth-report) — `marketing-growth-report` — actionable
-- [Marketing Psychology](entities/m.md#marketing-psychology) — `marketing-psychology` — actionable
-- [Marketing Sales Guidance](entities/m.md#marketing-sales-guidance) — `marketing-sales-guidance` — actionable
-- [Marketing Skills](entities/m.md#marketing-skills) — `marketing-skills` — actionable
-- [Markitdown](entities/m.md#markitdown) — `markitdown` — actionable
-- [Mastra](entities/m.md#mastra) — `mastra` — showcase-link-only
-- [Matt Pocock](entities/m.md#matt-pocock) — `matt-pocock` — actionable
-- [Mattpocock Skills](entities/m.md#mattpocock-skills) — `mattpocock-skills` — actionable
-- [Max](entities/m.md#max) — `max` — actionable
-- [Maximalism](entities/m.md#maximalism) — `maximalism` — showcase-link-only
-- [Medium](entities/m.md#medium) — `medium` — actionable
-- [Mem Palace](entities/m.md#mem-palace) — `mem-palace` — actionable
-- [Memory](entities/m.md#memory) — `memory` — actionable
-- [Message Broker](entities/m.md#message-broker) — `message-broker` — actionable
-- [Meta Ad Library](entities/m.md#meta-ad-library) — `meta-ad-library` — actionable
-- [Meta Ads](entities/m.md#meta-ads) — `meta-ads` — actionable
-- [Meta Muse Code](entities/m.md#meta-muse-code) — `meta-muse-code` — showcase-link-only
-- [Meta Tags](entities/m.md#meta-tags) — `meta-tags` — actionable
-- [Microsoft](entities/m.md#microsoft) — `microsoft` — actionable
-- [Microsoft 365](entities/m.md#microsoft-365) — `microsoft-365` — actionable
-- [Microsoft Excel](entities/m.md#microsoft-excel) — `microsoft-excel` — actionable
-- [Microsoft Powerpoint](entities/m.md#microsoft-powerpoint) — `microsoft-powerpoint` — actionable
-- [Microsoft Word](entities/m.md#microsoft-word) — `microsoft-word` — actionable
-- [Midjourney](entities/m.md#midjourney) — `midjourney` — actionable
-- [Mini Swe Agent](entities/m.md#mini-swe-agent) — `mini-swe-agent` — showcase-link-only
-- [Minimalism](entities/m.md#minimalism) — `minimalism` — showcase-link-only
-- [Mirofish](entities/m.md#mirofish) — `mirofish` — actionable
-- [Mistral Vibe](entities/m.md#mistral-vibe) — `mistral-vibe` — actionable
-- [Mit License](entities/m.md#mit-license) — `mit-license` — actionable
-- [Mixboard](entities/m.md#mixboard) — `mixboard` — showcase-link-only
-- [Mobbin](entities/m.md#mobbin) — `mobbin` — actionable
-- [Modawallabs](entities/m.md#modawallabs) — `modawallabs` — actionable
-- [Model Building Agent](entities/m.md#model-building-agent) — `model-building-agent` — actionable
-- [Monitor Connected Tools](entities/m.md#monitor-connected-tools) — `monitor-connected-tools` — actionable
-- [Morluto](entities/m.md#morluto) — `morluto` — actionable
-- [Morningstar](entities/m.md#morningstar) — `morningstar` — actionable
-- [Motion](entities/m.md#motion) — `motion` — actionable
-- [Motion Canvas](entities/m.md#motion-canvas) — `motion-canvas` — actionable
-- [Motion Dev](entities/m.md#motion-dev) — `motion-dev` — actionable
-- [Motion Sites](entities/m.md#motion-sites) — `motion-sites` — actionable
-- [Motion So](entities/m.md#motion-so) — `motion-so` — actionable
-- [Motionsites Ai](entities/m.md#motionsites-ai) — `motionsites-ai` — actionable
-- [Mountain Silhouette](entities/m.md#mountain-silhouette) — `mountain-silhouette` — actionable
-- [Mrbeast](entities/m.md#mrbeast) — `mrbeast` — showcase-link-only
-- [Muapi](entities/m.md#muapi) — `muapi` — actionable
-- [Multi Agent](entities/m.md#multi-agent) — `multi-agent` — showcase-link-only
-- [N8N](entities/n.md#n8n) — `n8n` — showcase-link-only
-- [Nano Banana](entities/n.md#nano-banana) — `nano-banana` — actionable
-- [Nano Banana Pro](entities/n.md#nano-banana-pro) — `nano-banana-pro` — showcase-link-only
-- [Narva Ai](entities/n.md#narva-ai) — `narva-ai` — showcase-link-only
-- [Navbar Gallery](entities/n.md#navbar-gallery) — `navbar-gallery` — actionable
-- [Nemotron 3 5 Lightning](entities/n.md#nemotron-3-5-lightning) — `nemotron-3-5-lightning` — actionable
-- [Netflix](entities/n.md#netflix) — `netflix` — actionable
-- [Nextjs](entities/n.md#nextjs) — `nextjs` — showcase-link-only
-- [Nimble](entities/n.md#nimble) — `nimble` — skipped
-- [Nocturno Experience](entities/n.md#nocturno-experience) — `nocturno-experience` — showcase-link-only
-- [Nodejs](entities/n.md#nodejs) — `nodejs` — showcase-link-only
-- [Notebooklm](entities/n.md#notebooklm) — `notebooklm` — actionable
-- [Notebooklm Py](entities/n.md#notebooklm-py) — `notebooklm-py` — actionable
-- [Nous Research](entities/n.md#nous-research) — `nous-research` — actionable
-- [Nous Research Hermes Skills Hub](entities/n.md#nous-research-hermes-skills-hub) — `nous-research-hermes-skills-hub` — showcase-link-only
-- [Nousresearch](entities/n.md#nousresearch) — `nousresearch` — actionable
-- [Npm Test](entities/n.md#npm-test) — `npm-test` — actionable
-- [Nvda](entities/n.md#nvda) — `nvda` — actionable
-- [Nvidia](entities/n.md#nvidia) — `nvidia` — actionable
-- [Obs](entities/o.md#obs) — `obs` — actionable
-- [Obsidian](entities/o.md#obsidian) — `obsidian` — actionable
-- [Obsidian Second Brain](entities/o.md#obsidian-second-brain) — `obsidian-second-brain` — actionable
-- [Obsidian Skills](entities/o.md#obsidian-skills) — `obsidian-skills` — actionable
-- [Obsidian Vault](entities/o.md#obsidian-vault) — `obsidian-vault` — actionable
-- [Oho](entities/o.md#oho) — `oho` — showcase-link-only
-- [Ollama](entities/o.md#ollama) — `ollama` — actionable
-- [Omarchy](entities/o.md#omarchy) — `omarchy` — showcase-link-only
-- [Omni Flash](entities/o.md#omni-flash) — `omni-flash` — actionable
-- [One Agent One Playbook](entities/o.md#one-agent-one-playbook) — `one-agent-one-playbook` — actionable
-- [One Next Action](entities/o.md#one-next-action) — `one-next-action` — actionable
-- [Onetake](entities/o.md#onetake) — `onetake` — actionable
-- [Onyx](entities/o.md#onyx) — `onyx` — showcase-link-only
-- [Opcode](entities/o.md#opcode) — `opcode` — actionable
-- [Open Code Review](entities/o.md#open-code-review) — `open-code-review` — actionable
-- [Open Code Review Ai](entities/o.md#open-code-review-ai) — `open-code-review-ai` — actionable
-- [Open Design](entities/o.md#open-design) — `open-design` — actionable
-- [Open Generative Ai](entities/o.md#open-generative-ai) — `open-generative-ai` — actionable
-- [Open Source](entities/o.md#open-source) — `open-source` — actionable
-- [Open Terminal](entities/o.md#open-terminal) — `open-terminal` — actionable
-- [Openai](entities/o.md#openai) — `openai` — actionable
-- [Openchamber](entities/o.md#openchamber) — `openchamber` — actionable
-- [Opencode](entities/o.md#opencode) — `opencode` — showcase-link-only
-- [Opencut](entities/o.md#opencut) — `opencut` — actionable
-- [Opencut App](entities/o.md#opencut-app) — `opencut-app` — actionable
-- [Openseo](entities/o.md#openseo) — `openseo` — actionable
-- [Openwhispr](entities/o.md#openwhispr) — `openwhispr` — actionable
-- [Operations Productivity Systems](entities/o.md#operations-productivity-systems) — `operations-productivity-systems` — actionable
-- [Opus](entities/o.md#opus) — `opus` — actionable
-- [Opus 4 8](entities/o.md#opus-4-8) — `opus-4-8` — actionable
-- [Opus 5](entities/o.md#opus-5) — `opus-5` — showcase-link-only
-- [Opus 5 5](entities/o.md#opus-5-5) — `opus-5-5` — actionable
-- [Orbit Agents](entities/o.md#orbit-agents) — `orbit-agents` — actionable
-- [Orbitagents](entities/o.md#orbitagents) — `orbitagents` — actionable
-- [Orca](entities/o.md#orca) — `orca` — showcase-link-only
-- [Orchestrator](entities/o.md#orchestrator) — `orchestrator` — showcase-link-only
-- [Originkit](entities/o.md#originkit) — `originkit` — actionable
-- [Osint](entities/o.md#osint) — `osint` — actionable
-- [Outbox Relay](entities/o.md#outbox-relay) — `outbox-relay` — actionable
-- [Output](entities/o.md#output) — `output` — actionable
-- [Owasp Skill](entities/o.md#owasp-skill) — `owasp-skill` — actionable
-- [Paid Ads](entities/p.md#paid-ads) — `paid-ads` — actionable
-- [Parallel Agents](entities/p.md#parallel-agents) — `parallel-agents` — actionable
-- [Parkinsons Law](entities/p.md#parkinsons-law) — `parkinsons-law` — actionable
-- [Parsing](entities/p.md#parsing) — `parsing` — showcase-link-only
-- [Pasqua Wines Showcase](entities/p.md#pasqua-wines-showcase) — `pasqua-wines-showcase` — showcase-link-only
-- [Pear](entities/p.md#pear) — `pear` — showcase-link-only
-- [Penetration Testing](entities/p.md#penetration-testing) — `penetration-testing` — actionable
-- [Peng Heong](entities/p.md#peng-heong) — `peng-heong` — skipped
-- [Pentagi](entities/p.md#pentagi) — `pentagi` — showcase-link-only
-- [Performance Optimization Skill](entities/p.md#performance-optimization-skill) — `performance-optimization-skill` — actionable
-- [Pessimistic Locking](entities/p.md#pessimistic-locking) — `pessimistic-locking` — actionable
-- [Petaling Jaya](entities/p.md#petaling-jaya) — `petaling-jaya` — skipped
-- [Photoshop](entities/p.md#photoshop) — `photoshop` — actionable
-- [Pinokio](entities/p.md#pinokio) — `pinokio` — actionable
-- [Pinterest](entities/p.md#pinterest) — `pinterest` — actionable
-- [Plan](entities/p.md#plan) — `plan` — actionable
-- [Plugin Marketplace](entities/p.md#plugin-marketplace) — `plugin-marketplace` — actionable
-- [Plugins](entities/p.md#plugins) — `plugins` — actionable
-- [Pnpm](entities/p.md#pnpm) — `pnpm` — actionable
-- [Polymarket](entities/p.md#polymarket) — `polymarket` — showcase-link-only
-- [Pomelli](entities/p.md#pomelli) — `pomelli` — showcase-link-only
-- [Portfolio Websites](entities/p.md#portfolio-websites) — `portfolio-websites` — showcase-link-only
-- [Postgres](entities/p.md#postgres) — `postgres` — actionable
-- [Postgresql](entities/p.md#postgresql) — `postgresql` — showcase-link-only
-- [Posthog](entities/p.md#posthog) — `posthog` — actionable
-- [Poteto Mode](entities/p.md#poteto-mode) — `poteto-mode` — actionable
-- [Power Washing Website](entities/p.md#power-washing-website) — `power-washing-website` — showcase-link-only
-- [Ppt Master](entities/p.md#ppt-master) — `ppt-master` — actionable
-- [Prd](entities/p.md#prd) — `prd` — showcase-link-only
-- [Prd Md](entities/p.md#prd-md) — `prd-md` — actionable
-- [Pre Mortem](entities/p.md#pre-mortem) — `pre-mortem` — actionable
-- [Premiere](entities/p.md#premiere) — `premiere` — showcase-link-only
-- [Priority Tracking](entities/p.md#priority-tracking) — `priority-tracking` — actionable
-- [Privacy Risk](entities/p.md#privacy-risk) — `privacy-risk` — actionable
-- [Production Database](entities/p.md#production-database) — `production-database` — actionable
-- [Project Artifact](entities/p.md#project-artifact) — `project-artifact` — actionable
-- [Prompt Cache](entities/p.md#prompt-cache) — `prompt-cache` — actionable
-- [Prompt Master](entities/p.md#prompt-master) — `prompt-master` — actionable
-- [Prompt Md](entities/p.md#prompt-md) — `prompt-md` — actionable
-- [Prompt Motion](entities/p.md#prompt-motion) — `prompt-motion` — showcase-link-only
-- [Prompt Template](entities/p.md#prompt-template) — `prompt-template` — showcase-link-only
-- [Prospector Mod](entities/p.md#prospector-mod) — `prospector-mod` — actionable
-- [Psd](entities/p.md#psd) — `psd` — actionable
-- [Public Apis](entities/p.md#public-apis) — `public-apis` — actionable
-- [Python](entities/p.md#python) — `python` — actionable
-- [Qdrant](entities/q.md#qdrant) — `qdrant` — showcase-link-only
-- [Query Optimization](entities/q.md#query-optimization) — `query-optimization` — actionable
-- [Quiver Quant](entities/q.md#quiver-quant) — `quiver-quant` — actionable
-- [Qwen](entities/q.md#qwen) — `qwen` — skipped
-- [Qwen Image 2 1 Turbo](entities/q.md#qwen-image-2-1-turbo) — `qwen-image-2-1-turbo` — showcase-link-only
-- [Qwen3 8 Max](entities/q.md#qwen3-8-max) — `qwen3-8-max` — showcase-link-only
-- [Qwen3 Tts](entities/q.md#qwen3-tts) — `qwen3-tts` — actionable
-- [Rae](entities/r.md#rae) — `rae` — actionable
-- [Railway Bridge](entities/r.md#railway-bridge) — `railway-bridge` — actionable
-- [Rate Limiting](entities/r.md#rate-limiting) — `rate-limiting` — showcase-link-only
-- [Raw](entities/r.md#raw) — `raw` — actionable
-- [Re Ranking](entities/r.md#re-ranking) — `re-ranking` — showcase-link-only
-- [Recap](entities/r.md#recap) — `recap` — actionable
-- [Receipts Plugin](entities/r.md#receipts-plugin) — `receipts-plugin` — actionable
-- [Recon](entities/r.md#recon) — `recon` — actionable
-- [Recordly](entities/r.md#recordly) — `recordly` — actionable
-- [Red Team](entities/r.md#red-team) — `red-team` — actionable
-- [Reddit](entities/r.md#reddit) — `reddit` — actionable
-- [Reelmimic](entities/r.md#reelmimic) — `reelmimic` — actionable
-- [Reflect](entities/r.md#reflect) — `reflect` — actionable
-- [Reflection Beam](entities/r.md#reflection-beam) — `reflection-beam` — showcase-link-only
-- [Relay](entities/r.md#relay) — `relay` — actionable
-- [Remotion](entities/r.md#remotion) — `remotion` — actionable
-- [Replica](entities/r.md#replica) — `replica` — actionable
-- [Replica Skill](entities/r.md#replica-skill) — `replica-skill` — showcase-link-only
-- [Repo Map](entities/r.md#repo-map) — `repo-map` — actionable
-- [Repomix](entities/r.md#repomix) — `repomix` — actionable
-- [Repose Residence](entities/r.md#repose-residence) — `repose-residence` — showcase-link-only
-- [Retrieval](entities/r.md#retrieval) — `retrieval` — showcase-link-only
-- [Retrieval Augmented Generation](entities/r.md#retrieval-augmented-generation) — `retrieval-augmented-generation` — actionable
-- [Retriever](entities/r.md#retriever) — `retriever` — showcase-link-only
-- [Reusable Components](entities/r.md#reusable-components) — `reusable-components` — actionable
-- [Revenuecat](entities/r.md#revenuecat) — `revenuecat` — actionable
-- [Reverse Api Engineer](entities/r.md#reverse-api-engineer) — `reverse-api-engineer` — actionable
-- [Reverse Engineer Anything](entities/r.md#reverse-engineer-anything) — `reverse-engineer-anything` — actionable
-- [Reverseapi Dev](entities/r.md#reverseapi-dev) — `reverseapi-dev` — actionable
-- [Review](entities/r.md#review) — `review` — actionable
-- [Rewind Menu](entities/r.md#rewind-menu) — `rewind-menu` — actionable
-- [Roast Room](entities/r.md#roast-room) — `roast-room` — actionable
-- [Robinhood](entities/r.md#robinhood) — `robinhood` — actionable
-- [Rollback](entities/r.md#rollback) — `rollback` — actionable
-- [Router Agent](entities/r.md#router-agent) — `router-agent` — actionable
-- [Rtk](entities/r.md#rtk) — `rtk` — actionable
-- [Ruflo](entities/r.md#ruflo) — `ruflo` — actionable
-- [Ruflo Agent Swarm Console](entities/r.md#ruflo-agent-swarm-console) — `ruflo-agent-swarm-console` — actionable
-- [Runable Ai](entities/r.md#runable-ai) — `runable-ai` — actionable
-- [Rust](entities/r.md#rust) — `rust` — actionable
-- [Rust Office Clones](entities/r.md#rust-office-clones) — `rust-office-clones` — showcase-link-only
-- [Saas Landing Page](entities/s.md#saas-landing-page) — `saas-landing-page` — actionable
-- [Safety Layer](entities/s.md#safety-layer) — `safety-layer` — showcase-link-only
-- [Sam Altman](entities/s.md#sam-altman) — `sam-altman` — showcase-link-only
-- [Sana Wm](entities/s.md#sana-wm) — `sana-wm` — showcase-link-only
-- [Sarah](entities/s.md#sarah) — `sarah` — showcase-link-only
-- [Scaling](entities/s.md#scaling) — `scaling` — actionable
-- [Scan](entities/s.md#scan) — `scan` — actionable
-- [Sceneai](entities/s.md#sceneai) — `sceneai` — showcase-link-only
-- [Scion](entities/s.md#scion) — `scion` — showcase-link-only
-- [Scout](entities/s.md#scout) — `scout` — showcase-link-only
-- [Scrapling](entities/s.md#scrapling) — `scrapling` — showcase-link-only
-- [Scroll Craft](entities/s.md#scroll-craft) — `scroll-craft` — actionable
-- [Scrolltide](entities/s.md#scrolltide) — `scrolltide` — actionable
-- [Search Sessions](entities/s.md#search-sessions) — `search-sessions` — actionable
-- [Second Brain](entities/s.md#second-brain) — `second-brain` — actionable
-- [Security Audit](entities/s.md#security-audit) — `security-audit` — actionable
-- [Security Audit Skill](entities/s.md#security-audit-skill) — `security-audit-skill` — actionable
-- [Security Sweep](entities/s.md#security-sweep) — `security-sweep` — showcase-link-only
-- [Self Improvement](entities/s.md#self-improvement) — `self-improvement` — actionable
-- [Senior Design Architect](entities/s.md#senior-design-architect) — `senior-design-architect` — actionable
-- [Seo](entities/s.md#seo) — `seo` — actionable
-- [Seo Audit](entities/s.md#seo-audit) — `seo-audit` — actionable
-- [Seo Keywords](entities/s.md#seo-keywords) — `seo-keywords` — actionable
-- [Sequential Agents](entities/s.md#sequential-agents) — `sequential-agents` — actionable
-- [Server](entities/s.md#server) — `server` — actionable
-- [Server Tests](entities/s.md#server-tests) — `server-tests` — actionable
-- [Sessions Team Up](entities/s.md#sessions-team-up) — `sessions-team-up` — showcase-link-only
-- [Shadcn](entities/s.md#shadcn) — `shadcn` — actionable
-- [Shader Library](entities/s.md#shader-library) — `shader-library` — actionable
-- [Shopify](entities/s.md#shopify) — `shopify` — actionable
-- [Simplify Command](entities/s.md#simplify-command) — `simplify-command` — actionable
-- [Sitemap Xml](entities/s.md#sitemap-xml) — `sitemap-xml` — actionable
-- [Skill Finder](entities/s.md#skill-finder) — `skill-finder` — actionable
-- [Skill Md](entities/s.md#skill-md) — `skill-md` — actionable
-- [Skill Ui](entities/s.md#skill-ui) — `skill-ui` — actionable
-- [Skillopt](entities/s.md#skillopt) — `skillopt` — actionable
-- [Skills](entities/s.md#skills) — `skills` — actionable
-- [Skills Agent](entities/s.md#skills-agent) — `skills-agent` — actionable
-- [Skills Hub](entities/s.md#skills-hub) — `skills-hub` — actionable
-- [Skills Sh](entities/s.md#skills-sh) — `skills-sh` — actionable
-- [Skills Toolkit](entities/s.md#skills-toolkit) — `skills-toolkit` — actionable
-- [Skillspector](entities/s.md#skillspector) — `skillspector` — actionable
-- [Skiper Ui](entities/s.md#skiper-ui) — `skiper-ui` — actionable
-- [Slash Commands](entities/s.md#slash-commands) — `slash-commands` — showcase-link-only
-- [Sleep Mode](entities/s.md#sleep-mode) — `sleep-mode` — actionable
-- [Smooth Loader](entities/s.md#smooth-loader) — `smooth-loader` — showcase-link-only
-- [Snailsploit](entities/s.md#snailsploit) — `snailsploit` — actionable
-- [Snapshot](entities/s.md#snapshot) — `snapshot` — actionable
-- [Snug Wrld](entities/s.md#snug-wrld) — `snug-wrld` — showcase-link-only
-- [Social Platforms](entities/s.md#social-platforms) — `social-platforms` — actionable
-- [Sonarqube](entities/s.md#sonarqube) — `sonarqube` — actionable
-- [Sonnet](entities/s.md#sonnet) — `sonnet` — actionable
-- [Sonnet 4 5](entities/s.md#sonnet-4-5) — `sonnet-4-5` — actionable
-- [Sonnet 5 5](entities/s.md#sonnet-5-5) — `sonnet-5-5` — actionable
-- [Spacex](entities/s.md#spacex) — `spacex` — actionable
-- [Spcx](entities/s.md#spcx) — `spcx` — actionable
-- [Spokeo](entities/s.md#spokeo) — `spokeo` — actionable
-- [Spotify](entities/s.md#spotify) — `spotify` — showcase-link-only
-- [Sql Join](entities/s.md#sql-join) — `sql-join` — actionable
-- [Square](entities/s.md#square) — `square` — actionable
-- [St 248](entities/s.md#st-248) — `st-248` — actionable
-- [Stanford](entities/s.md#stanford) — `stanford` — actionable
-- [Steak](entities/s.md#steak) — `steak` — skipped
-- [Steel Man](entities/s.md#steel-man) — `steel-man` — actionable
-- [Stitch](entities/s.md#stitch) — `stitch` — showcase-link-only
-- [Stock Analysis Agent](entities/s.md#stock-analysis-agent) — `stock-analysis-agent` — actionable
-- [Stocktrader](entities/s.md#stocktrader) — `stocktrader` — actionable
-- [Stripe](entities/s.md#stripe) — `stripe` — actionable
-- [Structured Decisions](entities/s.md#structured-decisions) — `structured-decisions` — showcase-link-only
-- [Studio Room Bookings](entities/s.md#studio-room-bookings) — `studio-room-bookings` — actionable
-- [Styles Refero Design](entities/s.md#styles-refero-design) — `styles-refero-design` — actionable
-- [Subagents](entities/s.md#subagents) — `subagents` — actionable
-- [Superclaude Framework](entities/s.md#superclaude-framework) — `superclaude-framework` — actionable
-- [Superset](entities/s.md#superset) — `superset` — actionable
-- [Supper Spot](entities/s.md#supper-spot) — `supper-spot` — skipped
-- [Swarms](entities/s.md#swarms) — `swarms` — actionable
-- [Swift](entities/s.md#swift) — `swift` — actionable
-- [Swoodsmokehouse](entities/s.md#swoodsmokehouse) — `swoodsmokehouse` — skipped
-- [Swot](entities/s.md#swot) — `swot` — actionable
-- [Symmetric Aead](entities/s.md#symmetric-aead) — `symmetric-aead` — actionable
-- [Tailwind Css](entities/t.md#tailwind-css) — `tailwind-css` — actionable
-- [Task Overview](entities/t.md#task-overview) — `task-overview` — actionable
-- [Taste Skill](entities/t.md#taste-skill) — `taste-skill` — actionable
-- [Tcp Handshake](entities/t.md#tcp-handshake) — `tcp-handshake` — actionable
-- [Teach](entities/t.md#teach) — `teach` — actionable
-- [Tencent Hy Mt2](entities/t.md#tencent-hy-mt2) — `tencent-hy-mt2` — showcase-link-only
-- [Terminal Bench 2 0](entities/t.md#terminal-bench-2-0) — `terminal-bench-2-0` — actionable
-- [Terminal Browser](entities/t.md#terminal-browser) — `terminal-browser` — actionable
-- [Test](entities/t.md#test) — `test` — actionable
-- [Texas Bbq](entities/t.md#texas-bbq) — `texas-bbq` — skipped
-- [Text Observer](entities/t.md#text-observer) — `text-observer` — showcase-link-only
-- [Textura Agency](entities/t.md#textura-agency) — `textura-agency` — showcase-link-only
-- [The Art Of Illusion](entities/t.md#the-art-of-illusion) — `the-art-of-illusion` — actionable
-- [Three Js](entities/t.md#three-js) — `three-js` — actionable
-- [Threejs](entities/t.md#threejs) — `threejs` — actionable
-- [Tls](entities/t.md#tls) — `tls` — actionable
-- [Tokenization](entities/t.md#tokenization) — `tokenization` — showcase-link-only
-- [Tom](entities/t.md#tom) — `tom` — showcase-link-only
-- [Tomahawk Steak](entities/t.md#tomahawk-steak) — `tomahawk-steak` — skipped
-- [Tongshui](entities/t.md#tongshui) — `tongshui` — skipped
-- [Tool Agent](entities/t.md#tool-agent) — `tool-agent` — actionable
-- [Top K](entities/t.md#top-k) — `top-k` — showcase-link-only
-- [Total Typescript](entities/t.md#total-typescript) — `total-typescript` — actionable
-- [Trader Skill Pack](entities/t.md#trader-skill-pack) — `trader-skill-pack` — actionable
-- [Trading Agent](entities/t.md#trading-agent) — `trading-agent` — actionable
-- [Trading Agents](entities/t.md#trading-agents) — `trading-agents` — actionable
-- [Trading Bot](entities/t.md#trading-bot) — `trading-bot` — showcase-link-only
-- [Tradingview](entities/t.md#tradingview) — `tradingview` — actionable
-- [Traffic Light System](entities/t.md#traffic-light-system) — `traffic-light-system` — actionable
-- [Transitions Dev](entities/t.md#transitions-dev) — `transitions-dev` — actionable
-- [Trd](entities/t.md#trd) — `trd` — showcase-link-only
-- [Truepeoplesearch](entities/t.md#truepeoplesearch) — `truepeoplesearch` — actionable
-- [Tsla](entities/t.md#tsla) — `tsla` — actionable
-- [Tweakcn](entities/t.md#tweakcn) — `tweakcn` — actionable
-- [Twitter](entities/t.md#twitter) — `twitter` — actionable
-- [Typecheck](entities/t.md#typecheck) — `typecheck` — actionable
-- [Typesafe Ai](entities/t.md#typesafe-ai) — `typesafe-ai` — showcase-link-only
-- [Typescript](entities/t.md#typescript) — `typescript` — actionable
-- [Ultraworkers](entities/u.md#ultraworkers) — `ultraworkers` — actionable
-- [Understand Anything](entities/u.md#understand-anything) — `understand-anything` — actionable
-- [Uniface](entities/u.md#uniface) — `uniface` — actionable
-- [Unique Constraint](entities/u.md#unique-constraint) — `unique-constraint` — actionable
-- [Username Check](entities/u.md#username-check) — `username-check` — actionable
-- [Ux Pro Max](entities/u.md#ux-pro-max) — `ux-pro-max` — showcase-link-only
-- [Ux Ui Agent](entities/u.md#ux-ui-agent) — `ux-ui-agent` — actionable
-- [Valyu](entities/v.md#valyu) — `valyu` — actionable
-- [Vanta](entities/v.md#vanta) — `vanta` — actionable
-- [Vault](entities/v.md#vault) — `vault` — actionable
-- [Vector Database](entities/v.md#vector-database) — `vector-database` — actionable
-- [Vector Db](entities/v.md#vector-db) — `vector-db` — showcase-link-only
-- [Vectorcraft](entities/v.md#vectorcraft) — `vectorcraft` — showcase-link-only
-- [Vengeance Ui](entities/v.md#vengeance-ui) — `vengeance-ui` — actionable
-- [Veo 3](entities/v.md#veo-3) — `veo-3` — actionable
-- [Vertical Scaling](entities/v.md#vertical-scaling) — `vertical-scaling` — actionable
-- [Vibe Coded Apps](entities/v.md#vibe-coded-apps) — `vibe-coded-apps` — actionable
-- [Vibe Coded Systems](entities/v.md#vibe-coded-systems) — `vibe-coded-systems` — actionable
-- [Vibe Coding](entities/v.md#vibe-coding) — `vibe-coding` — actionable
-- [Vibe Wise](entities/v.md#vibe-wise) — `vibe-wise` — actionable
-- [Vibewise](entities/v.md#vibewise) — `vibewise` — actionable
-- [Virtual Company](entities/v.md#virtual-company) — `virtual-company` — actionable
-- [Visible Progress](entities/v.md#visible-progress) — `visible-progress` — actionable
-- [Voice Studio](entities/v.md#voice-studio) — `voice-studio` — actionable
-- [Voicebox](entities/v.md#voicebox) — `voicebox` — actionable
-- [Voicestudio](entities/v.md#voicestudio) — `voicestudio` — actionable
-- [Watch Skill](entities/w.md#watch-skill) — `watch-skill` — actionable
-- [Watch Video Skill](entities/w.md#watch-video-skill) — `watch-video-skill` — actionable
-- [Wcag 2 2](entities/w.md#wcag-2-2) — `wcag-2-2` — actionable
-- [We Are Brand](entities/w.md#we-are-brand) — `we-are-brand` — showcase-link-only
-- [Web Design Guidelines](entities/w.md#web-design-guidelines) — `web-design-guidelines` — actionable
-- [Web Interface Guidelines](entities/w.md#web-interface-guidelines) — `web-interface-guidelines` — actionable
-- [Websockets](entities/w.md#websockets) — `websockets` — actionable
-- [Weknora](entities/w.md#weknora) — `weknora` — actionable
-- [Whisper](entities/w.md#whisper) — `whisper` — actionable
-- [Whisper Flow](entities/w.md#whisper-flow) — `whisper-flow` — actionable
-- [Whitepages](entities/w.md#whitepages) — `whitepages` — actionable
-- [Wiki](entities/w.md#wiki) — `wiki` — actionable
-- [Wikipedia Signs Of Ai Writing](entities/w.md#wikipedia-signs-of-ai-writing) — `wikipedia-signs-of-ai-writing` — actionable
-- [Winnow 12B](entities/w.md#winnow-12b) — `winnow-12b` — skipped
-- [Wordcraft](entities/w.md#wordcraft) — `wordcraft` — actionable
-- [Workbuddy Bench](entities/w.md#workbuddy-bench) — `workbuddy-bench` — actionable
-- [Wrap Up Skill](entities/w.md#wrap-up-skill) — `wrap-up-skill` — actionable
-- [Wshobson Agents](entities/w.md#wshobson-agents) — `wshobson-agents` — actionable
-- [X](entities/x.md#x) — `x` — actionable
-- [Xcode](entities/x.md#xcode) — `xcode` — actionable
-- [Xiaomi Mimo V2 6 Pro](entities/x.md#xiaomi-mimo-v2-6-pro) — `xiaomi-mimo-v2-6-pro` — showcase-link-only
-- [Xtool](entities/x.md#xtool) — `xtool` — actionable
-- [You Should Know](entities/y.md#you-should-know) — `you-should-know` — actionable
-- [Youtube](entities/y.md#youtube) — `youtube` — showcase-link-only
-- [Youtube To Notebooklm](entities/y.md#youtube-to-notebooklm) — `youtube-to-notebooklm` — actionable
-- [Yt Dlp](entities/y.md#yt-dlp) — `yt-dlp` — actionable
+- [10 Stage Scaling Course](entities/1.md#10-stage-scaling-course) — `10-stage-scaling-course` — actionable — lead
+- [10X Workflow](entities/1.md#10x-workflow) — `10x-workflow` — showcase-link-only — lead
+- [12 Playbooks](entities/1.md#12-playbooks) — `12-playbooks` — actionable — lead
+- [193X Cheaper](entities/1.md#193x-cheaper) — `193x-cheaper` — showcase-link-only — lead
+- [2000 Video Library](entities/2.md#2000-video-library) — `2000-video-library` — actionable — lead
+- [21St Dev](entities/2.md#21st-dev) — `21st-dev` — actionable — lead
+- [3D Motion](entities/3.md#3d-motion) — `3d-motion` — showcase-link-only — lead
+- [444X Faster](entities/4.md#444x-faster) — `444x-faster` — showcase-link-only — lead
+- [5 Essential Prompts](entities/5.md#5-essential-prompts) — `5-essential-prompts` — actionable — lead
+- [70B Llm](entities/7.md#70b-llm) — `70b-llm` — actionable — lead
+- [70B Model](entities/7.md#70b-model) — `70b-model` — actionable — lead
+- [90 Day Business Growth Plan](entities/9.md#90-day-business-growth-plan) — `90-day-business-growth-plan` — actionable — lead
+- [Aapl](entities/a.md#aapl) — `aapl` — actionable — lead
+- [Action First](entities/a.md#action-first) — `action-first` — actionable — lead
+- [Addy Osmani](entities/a.md#addy-osmani) — `addy-osmani` — actionable — lead
+- [Addy Osmani Skills](entities/a.md#addy-osmani-skills) — `addy-osmani-skills` — showcase-link-only — lead
+- [Adhd](entities/a.md#adhd) — `adhd` — actionable — lead
+- [Adhd Productivity](entities/a.md#adhd-productivity) — `adhd-productivity` — actionable — lead
+- [Adobe](entities/a.md#adobe) — `adobe` — showcase-link-only — lead
+- [Ads](entities/a.md#ads) — `ads` — actionable — lead
+- [Advisor](entities/a.md#advisor) — `advisor` — actionable — lead
+- [Agent Client Protocol](entities/a.md#agent-client-protocol) — `agent-client-protocol` — actionable — lead
+- [Agent Memory](entities/a.md#agent-memory) — `agent-memory` — actionable — lead
+- [Agent Os](entities/a.md#agent-os) — `agent-os` — actionable — lead
+- [Agent Standup](entities/a.md#agent-standup) — `agent-standup` — actionable — lead
+- [Agent Teams](entities/a.md#agent-teams) — `agent-teams` — actionable — lead
+- [Agentguard](entities/a.md#agentguard) — `agentguard` — actionable — lead
+- [Agentic Ai](entities/a.md#agentic-ai) — `agentic-ai` — showcase-link-only — lead
+- [Agentic Engineering](entities/a.md#agentic-engineering) — `agentic-engineering` — actionable — lead
+- [Agentic Workflow](entities/a.md#agentic-workflow) — `agentic-workflow` — actionable — lead
+- [Agentica Harness](entities/a.md#agentica-harness) — `agentica-harness` — actionable — lead
+- [Agents](entities/a.md#agents) — `agents` — actionable — lead
+- [Agents Md](entities/a.md#agents-md) — `agents-md` — actionable — lead
+- [Ai Agent](entities/a.md#ai-agent) — `ai-agent` — showcase-link-only — lead
+- [Ai Agents](entities/a.md#ai-agents) — `ai-agents` — actionable — lead
+- [Ai Application Architecture](entities/a.md#ai-application-architecture) — `ai-application-architecture` — showcase-link-only — lead
+- [Ai Company Agents](entities/a.md#ai-company-agents) — `ai-company-agents` — actionable — lead
+- [Ai Customer Personas](entities/a.md#ai-customer-personas) — `ai-customer-personas` — actionable — lead
+- [Ai Delegation Loop](entities/a.md#ai-delegation-loop) — `ai-delegation-loop` — actionable — lead
+- [Ai Fluency](entities/a.md#ai-fluency) — `ai-fluency` — actionable — lead
+- [Ai Harness](entities/a.md#ai-harness) — `ai-harness` — actionable — lead
+- [Ai Hormed Brain](entities/a.md#ai-hormed-brain) — `ai-hormed-brain` — actionable — lead
+- [Ai Hormozi Skills](entities/a.md#ai-hormozi-skills) — `ai-hormozi-skills` — actionable — lead
+- [Ai Levels](entities/a.md#ai-levels) — `ai-levels` — actionable — lead
+- [Ai Marketing Team](entities/a.md#ai-marketing-team) — `ai-marketing-team` — actionable — lead
+- [Ai Native Sdlc Playbook](entities/a.md#ai-native-sdlc-playbook) — `ai-native-sdlc-playbook` — actionable — lead
+- [Ai Office](entities/a.md#ai-office) — `ai-office` — showcase-link-only — lead
+- [Ai Operating System](entities/a.md#ai-operating-system) — `ai-operating-system` — actionable — lead
+- [Ai Orchestration](entities/a.md#ai-orchestration) — `ai-orchestration` — actionable — lead
+- [Ai Search](entities/a.md#ai-search) — `ai-search` — actionable — lead
+- [Ai Search Geo](entities/a.md#ai-search-geo) — `ai-search-geo` — actionable — lead
+- [Ai Search Visibility](entities/a.md#ai-search-visibility) — `ai-search-visibility` — actionable — lead
+- [Ai Second Brain](entities/a.md#ai-second-brain) — `ai-second-brain` — actionable — lead
+- [Ai Security Audit Skill](entities/a.md#ai-security-audit-skill) — `ai-security-audit-skill` — actionable — lead
+- [Ai Ui](entities/a.md#ai-ui) — `ai-ui` — actionable — lead
+- [Airllm](entities/a.md#airllm) — `airllm` — actionable — lead
+- [Alex Hormozi](entities/a.md#alex-hormozi) — `alex-hormozi` — actionable — lead
+- [Alex Hormozi Business Coach](entities/a.md#alex-hormozi-business-coach) — `alex-hormozi-business-coach` — actionable — lead
+- [Alibaba](entities/a.md#alibaba) — `alibaba` — actionable — lead
+- [All Star Burgers](entities/a.md#all-star-burgers) — `all-star-burgers` — showcase-link-only — lead
+- [Alo Yoga](entities/a.md#alo-yoga) — `alo-yoga` — actionable — lead
+- [Alook](entities/a.md#alook) — `alook` — showcase-link-only — lead
+- [Alpaca](entities/a.md#alpaca) — `alpaca` — actionable — lead
+- [Analytics](entities/a.md#analytics) — `analytics` — actionable — lead
+- [Analytics Content](entities/a.md#analytics-content) — `analytics-content` — actionable — lead
+- [Anatomy](entities/a.md#anatomy) — `anatomy` — actionable — lead
+- [Andrej Karpathy](entities/a.md#andrej-karpathy) — `andrej-karpathy` — actionable — lead
+- [Anime Js](entities/a.md#anime-js) — `anime-js` — actionable — lead
+- [Animos](entities/a.md#animos) — `animos` — showcase-link-only — lead
+- [Annotated Illustrations](entities/a.md#annotated-illustrations) — `annotated-illustrations` — actionable — lead
+- [Answer Me With Html](entities/a.md#answer-me-with-html) — `answer-me-with-html` — actionable — lead
+- [Anthropic](entities/a.md#anthropic) — `anthropic` — actionable — lead
+- [Anthropic Claude](entities/a.md#anthropic-claude) — `anthropic-claude` — actionable — lead
+- [Anthropic Cybersecurity Skills](entities/a.md#anthropic-cybersecurity-skills) — `anthropic-cybersecurity-skills` — actionable — lead
+- [Anthropic Skills Repo](entities/a.md#anthropic-skills-repo) — `anthropic-skills-repo` — actionable — lead
+- [Antigravity](entities/a.md#antigravity) — `antigravity` — showcase-link-only — lead
+- [Any Framework](entities/a.md#any-framework) — `any-framework` — actionable — lead
+- [Anydoc](entities/a.md#anydoc) — `anydoc` — actionable — **followed up** → `review:firecrawl/anydoc`
+- [Api](entities/a.md#api) — `api` — actionable — lead
+- [App Flow](entities/a.md#app-flow) — `app-flow` — showcase-link-only — lead
+- [Apple Design](entities/a.md#apple-design) — `apple-design` — actionable — **followed up** → `inventory:apple-design`
+- [Apple Design Skill](entities/a.md#apple-design-skill) — `apple-design-skill` — actionable — **followed up** → `decision:2026-11-01-design-skill-overlap-book-showcase`
+- [Arbiter Prime](entities/a.md#arbiter-prime) — `arbiter-prime` — actionable — lead
+- [Archify](entities/a.md#archify) — `archify` — showcase-link-only — lead
+- [Architect](entities/a.md#architect) — `architect` — actionable — lead
+- [Architecture Md](entities/a.md#architecture-md) — `architecture-md` — actionable — lead
+- [Arena Skill](entities/a.md#arena-skill) — `arena-skill` — actionable — lead
+- [Astro](entities/a.md#astro) — `astro` — actionable — lead
+- [Asymmetric Cryptography](entities/a.md#asymmetric-cryptography) — `asymmetric-cryptography` — actionable — lead
+- [Atomic Update](entities/a.md#atomic-update) — `atomic-update` — actionable — lead
+- [Auto Handoff](entities/a.md#auto-handoff) — `auto-handoff` — actionable — lead
+- [Auto Improving System](entities/a.md#auto-improving-system) — `auto-improving-system` — actionable — lead
+- [Autoresearch](entities/a.md#autoresearch) — `autoresearch` — actionable — lead
+- [Awesome Claude Design](entities/a.md#awesome-claude-design) — `awesome-claude-design` — actionable — **followed up** → `review:VoltAgent/awesome-claude-design`
+- [Awesome Design](entities/a.md#awesome-design) — `awesome-design` — actionable — lead
+- [Awesome Design Md](entities/a.md#awesome-design-md) — `awesome-design-md` — actionable — **followed up** → `review:VoltAgent/awesome-design-md`
+- [Awesome Free Llm Apis](entities/a.md#awesome-free-llm-apis) — `awesome-free-llm-apis` — actionable — lead
+- [Awesome Harness Engineering](entities/a.md#awesome-harness-engineering) — `awesome-harness-engineering` — actionable — lead
+- [Awesome Opus 5 5 Videos](entities/a.md#awesome-opus-5-5-videos) — `awesome-opus-5-5-videos` — actionable — lead
+- [Backend](entities/b.md#backend) — `backend` — actionable — lead
+- [Backend Engineering](entities/b.md#backend-engineering) — `backend-engineering` — showcase-link-only — lead
+- [Background](entities/b.md#background) — `background` — actionable — lead
+- [Backup Strategy](entities/b.md#backup-strategy) — `backup-strategy` — actionable — lead
+- [Banner Blindness](entities/b.md#banner-blindness) — `banner-blindness` — actionable — lead
+- [Basemode](entities/b.md#basemode) — `basemode` — actionable — lead
+- [Bash](entities/b.md#bash) — `bash` — actionable — lead
+- [Batch](entities/b.md#batch) — `batch` — actionable — lead
+- [Batch Query](entities/b.md#batch-query) — `batch-query` — actionable — lead
+- [Bcrypt](entities/b.md#bcrypt) — `bcrypt` — actionable — lead
+- [Be Ambitious](entities/b.md#be-ambitious) — `be-ambitious` — actionable — lead
+- [Be Of Dao](entities/b.md#be-of-dao) — `be-of-dao` — showcase-link-only — lead
+- [Beautiful Product Design](entities/b.md#beautiful-product-design) — `beautiful-product-design` — actionable — lead
+- [Bilawal Sidhu](entities/b.md#bilawal-sidhu) — `bilawal-sidhu` — actionable — lead
+- [Billing](entities/b.md#billing) — `billing` — showcase-link-only — lead
+- [Billion Context](entities/b.md#billion-context) — `billion-context` — actionable — lead
+- [Binance](entities/b.md#binance) — `binance` — actionable — lead
+- [Bionic](entities/b.md#bionic) — `bionic` — actionable — lead
+- [Bklit Ui](entities/b.md#bklit-ui) — `bklit-ui` — actionable — lead
+- [Blackstone](entities/b.md#blackstone) — `blackstone` — actionable — lead
+- [Blast Radius](entities/b.md#blast-radius) — `blast-radius` — actionable — lead
+- [Blender](entities/b.md#blender) — `blender` — actionable — lead
+- [Bluehost](entities/b.md#bluehost) — `bluehost` — showcase-link-only — lead
+- [Bmad Method](entities/b.md#bmad-method) — `bmad-method` — actionable — lead
+- [Bobby](entities/b.md#bobby) — `bobby` — showcase-link-only — lead
+- [Bolt New](entities/b.md#bolt-new) — `bolt-new` — actionable — lead
+- [Bonsai 27B Mlx 1 Bit](entities/b.md#bonsai-27b-mlx-1-bit) — `bonsai-27b-mlx-1-bit` — actionable — lead
+- [Book To Skill](entities/b.md#book-to-skill) — `book-to-skill` — actionable — lead
+- [Boris Cherny](entities/b.md#boris-cherny) — `boris-cherny` — actionable — lead
+- [Bot Attack](entities/b.md#bot-attack) — `bot-attack` — actionable — lead
+- [Bradautomates](entities/b.md#bradautomates) — `bradautomates` — actionable — lead
+- [Branch](entities/b.md#branch) — `branch` — actionable — lead
+- [Brand](entities/b.md#brand) — `brand` — actionable — lead
+- [Bridgewater](entities/b.md#bridgewater) — `bridgewater` — actionable — lead
+- [Browser Agent](entities/b.md#browser-agent) — `browser-agent` — showcase-link-only — lead
+- [Browser Use](entities/b.md#browser-use) — `browser-use` — actionable — lead
+- [Btw](entities/b.md#btw) — `btw` — actionable — lead
+- [Bughunter](entities/b.md#bughunter) — `bughunter` — actionable — lead
+- [Build](entities/b.md#build) — `build` — actionable — lead
+- [Build Partner](entities/b.md#build-partner) — `build-partner` — actionable — lead
+- [Builder Skills Distill Video](entities/b.md#builder-skills-distill-video) — `builder-skills-distill-video` — actionable — lead
+- [Buildpartner Ai](entities/b.md#buildpartner-ai) — `buildpartner-ai` — actionable — lead
+- [Business Coach](entities/b.md#business-coach) — `business-coach` — actionable — lead
+- [Business Strategy](entities/b.md#business-strategy) — `business-strategy` — actionable — lead
+- [Business Strategy Frameworks](entities/b.md#business-strategy-frameworks) — `business-strategy-frameworks` — actionable — lead
+- [Bytedance](entities/b.md#bytedance) — `bytedance` — actionable — lead
+- [Cache](entities/c.md#cache) — `cache` — actionable — lead
+- [Caching](entities/c.md#caching) — `caching` — actionable — lead
+- [Cag](entities/c.md#cag) — `cag` — actionable — lead
+- [Calendly](entities/c.md#calendly) — `calendly` — showcase-link-only — lead
+- [Calorie Tracker](entities/c.md#calorie-tracker) — `calorie-tracker` — actionable — lead
+- [Canary](entities/c.md#canary) — `canary` — actionable — lead
+- [Canary Pattern](entities/c.md#canary-pattern) — `canary-pattern` — actionable — lead
+- [Canva](entities/c.md#canva) — `canva` — showcase-link-only — lead
+- [Canva Pro](entities/c.md#canva-pro) — `canva-pro` — showcase-link-only — lead
+- [Capcut](entities/c.md#capcut) — `capcut` — actionable — lead
+- [Cast Ai 3D Components](entities/c.md#cast-ai-3d-components) — `cast-ai-3d-components` — actionable — lead
+- [Caveman](entities/c.md#caveman) — `caveman` — showcase-link-only — **followed up** → `review:JuliusBrussee/caveman`
+- [Caveman Skill](entities/c.md#caveman-skill) — `caveman-skill` — actionable — lead
+- [Chart Scanner](entities/c.md#chart-scanner) — `chart-scanner` — actionable — lead
+- [Chatgpt](entities/c.md#chatgpt) — `chatgpt` — showcase-link-only — lead
+- [Chatgpt 1 5](entities/c.md#chatgpt-1-5) — `chatgpt-1-5` — showcase-link-only — lead
+- [Chatgpt God Mode](entities/c.md#chatgpt-god-mode) — `chatgpt-god-mode` — showcase-link-only — lead
+- [Chief Of Staff](entities/c.md#chief-of-staff) — `chief-of-staff` — actionable — lead
+- [Chunking](entities/c.md#chunking) — `chunking` — actionable — lead
+- [Cinematic Websites](entities/c.md#cinematic-websites) — `cinematic-websites` — showcase-link-only — lead
+- [Citadel](entities/c.md#citadel) — `citadel` — actionable — lead
+- [Claude](entities/c.md#claude) — `claude` — actionable — lead
+- [Claude 101](entities/c.md#claude-101) — `claude-101` — actionable — lead
+- [Claude Academy](entities/c.md#claude-academy) — `claude-academy` — actionable — lead
+- [Claude Agents](entities/c.md#claude-agents) — `claude-agents` — actionable — lead
+- [Claude Ai](entities/c.md#claude-ai) — `claude-ai` — actionable — lead
+- [Claude Artifacts](entities/c.md#claude-artifacts) — `claude-artifacts` — showcase-link-only — lead
+- [Claude Auto Handoff](entities/c.md#claude-auto-handoff) — `claude-auto-handoff` — actionable — lead
+- [Claude Bg](entities/c.md#claude-bg) — `claude-bg` — actionable — lead
+- [Claude Commands](entities/c.md#claude-commands) — `claude-commands` — actionable — lead
+- [Claude Connectors](entities/c.md#claude-connectors) — `claude-connectors` — actionable — lead
+- [Claude Cybersecurity](entities/c.md#claude-cybersecurity) — `claude-cybersecurity` — actionable — lead
+- [Claude Design](entities/c.md#claude-design) — `claude-design` — actionable — lead
+- [Claude Duet](entities/c.md#claude-duet) — `claude-duet` — showcase-link-only — lead
+- [Claude Fable 5](entities/c.md#claude-fable-5) — `claude-fable-5` — actionable — lead
+- [Claude For Financial Services](entities/c.md#claude-for-financial-services) — `claude-for-financial-services` — actionable — lead
+- [Claude Haiku 5 5](entities/c.md#claude-haiku-5-5) — `claude-haiku-5-5` — actionable — lead
+- [Claude Max](entities/c.md#claude-max) — `claude-max` — actionable — lead
+- [Claude Mods](entities/c.md#claude-mods) — `claude-mods` — showcase-link-only — lead
+- [Claude Motion](entities/c.md#claude-motion) — `claude-motion` — actionable — lead
+- [Claude Octopus](entities/c.md#claude-octopus) — `claude-octopus` — actionable — **followed up** → `review:nyldn/claude-octopus`
+- [Claude Opus](entities/c.md#claude-opus) — `claude-opus` — actionable — lead
+- [Claude Opus 5 5](entities/c.md#claude-opus-5-5) — `claude-opus-5-5` — actionable — lead
+- [Claude Over Agreement](entities/c.md#claude-over-agreement) — `claude-over-agreement` — actionable — lead
+- [Claude Pro](entities/c.md#claude-pro) — `claude-pro` — actionable — lead
+- [Claude Projects](entities/c.md#claude-projects) — `claude-projects` — actionable — lead
+- [Claude Quota](entities/c.md#claude-quota) — `claude-quota` — actionable — lead
+- [Claude Red](entities/c.md#claude-red) — `claude-red` — actionable — lead
+- [Claude Security](entities/c.md#claude-security) — `claude-security` — actionable — lead
+- [Claude Skill](entities/c.md#claude-skill) — `claude-skill` — actionable — lead
+- [Claude Skill Library](entities/c.md#claude-skill-library) — `claude-skill-library` — actionable — lead
+- [Claude Skills](entities/c.md#claude-skills) — `claude-skills` — actionable — lead
+- [Claude Skins](entities/c.md#claude-skins) — `claude-skins` — actionable — lead
+- [Claude Sonnet](entities/c.md#claude-sonnet) — `claude-sonnet` — actionable — lead
+- [Claude Squad](entities/c.md#claude-squad) — `claude-squad` — actionable — lead
+- [Claude Token Usage](entities/c.md#claude-token-usage) — `claude-token-usage` — actionable — lead
+- [Claude Trades](entities/c.md#claude-trades) — `claude-trades` — actionable — lead
+- [Claude Usage Hack](entities/c.md#claude-usage-hack) — `claude-usage-hack` — actionable — lead
+- [Claude Video](entities/c.md#claude-video) — `claude-video` — showcase-link-only — **followed up** → `review:bradautomates/claude-video`
+- [Claudex Loop](entities/c.md#claudex-loop) — `claudex-loop` — showcase-link-only — **followed up** → `review:chaseai-yt/claudex-loop`
+- [Claw Code](entities/c.md#claw-code) — `claw-code` — actionable — **followed up** → `review:ultraworkers/claw-code`
+- [Clawhub](entities/c.md#clawhub) — `clawhub` — actionable — lead
+- [Clear](entities/c.md#clear) — `clear` — actionable — lead
+- [Clear Steps](entities/c.md#clear-steps) — `clear-steps` — actionable — lead
+- [Cli Anything](entities/c.md#cli-anything) — `cli-anything` — actionable — lead
+- [Cli Anything Hub](entities/c.md#cli-anything-hub) — `cli-anything-hub` — actionable — lead
+- [Cli Hub](entities/c.md#cli-hub) — `cli-hub` — actionable — lead
+- [Closure Principle](entities/c.md#closure-principle) — `closure-principle` — actionable — lead
+- [Cloud Sessions](entities/c.md#cloud-sessions) — `cloud-sessions` — actionable — lead
+- [Cloudflare](entities/c.md#cloudflare) — `cloudflare` — showcase-link-only — lead
+- [Cloudflare Computer](entities/c.md#cloudflare-computer) — `cloudflare-computer` — actionable — lead
+- [Cloudflare Security Audit Skill](entities/c.md#cloudflare-security-audit-skill) — `cloudflare-security-audit-skill` — actionable — **followed up** → `review:cloudflare/security-audit-skill`
+- [Cloudflare Workflows](entities/c.md#cloudflare-workflows) — `cloudflare-workflows` — actionable — lead
+- [Cloudmem](entities/c.md#cloudmem) — `cloudmem` — actionable — lead
+- [Coconut Ui](entities/c.md#coconut-ui) — `coconut-ui` — actionable — lead
+- [Code Mode](entities/c.md#code-mode) — `code-mode` — actionable — lead
+- [Code Review](entities/c.md#code-review) — `code-review` — actionable — lead
+- [Code Reviewer](entities/c.md#code-reviewer) — `code-reviewer` — actionable — lead
+- [Coffee Brand Showcase](entities/c.md#coffee-brand-showcase) — `coffee-brand-showcase` — showcase-link-only — lead
+- [Comet](entities/c.md#comet) — `comet` — showcase-link-only — lead
+- [Comfyui](entities/c.md#comfyui) — `comfyui` — actionable — lead
+- [Compact](entities/c.md#compact) — `compact` — actionable — lead
+- [Composio](entities/c.md#composio) — `composio` — actionable — lead
+- [Concat](entities/c.md#concat) — `concat` — actionable — lead
+- [Confidence Escalation](entities/c.md#confidence-escalation) — `confidence-escalation` — actionable — lead
+- [Connectedness](entities/c.md#connectedness) — `connectedness` — actionable — lead
+- [Content](entities/c.md#content) — `content` — actionable — lead
+- [Content Delivery Network](entities/c.md#content-delivery-network) — `content-delivery-network` — actionable — lead
+- [Content Os](entities/c.md#content-os) — `content-os` — actionable — lead
+- [Content Plan](entities/c.md#content-plan) — `content-plan` — actionable — lead
+- [Content Principles](entities/c.md#content-principles) — `content-principles` — actionable — lead
+- [Context Mode](entities/c.md#context-mode) — `context-mode` — showcase-link-only — **followed up** → `review:mksglu/context-mode`
+- [Context Rot](entities/c.md#context-rot) — `context-rot` — actionable — lead
+- [Context Window](entities/c.md#context-window) — `context-window` — showcase-link-only — lead
+- [Context7](entities/c.md#context7) — `context7` — actionable — **followed up** → `decision:2026-11-02-additional-workflow-candidates-from-reels`
+- [Continuous Delivery](entities/c.md#continuous-delivery) — `continuous-delivery` — actionable — lead
+- [Continuous Deployment](entities/c.md#continuous-deployment) — `continuous-deployment` — actionable — lead
+- [Continuous Integration](entities/c.md#continuous-integration) — `continuous-integration` — actionable — lead
+- [Copilot](entities/c.md#copilot) — `copilot` — actionable — lead
+- [Cosmos](entities/c.md#cosmos) — `cosmos` — actionable — lead
+- [Crew](entities/c.md#crew) — `crew` — actionable — lead
+- [Crewai](entities/c.md#crewai) — `crewai` — showcase-link-only — lead
+- [Ctx7](entities/c.md#ctx7) — `ctx7` — actionable — lead
+- [Cua](entities/c.md#cua) — `cua` — actionable — lead
+- [Cua Spaces](entities/c.md#cua-spaces) — `cua-spaces` — actionable — lead
+- [Cult Ui](entities/c.md#cult-ui) — `cult-ui` — actionable — lead
+- [Cursor](entities/c.md#cursor) — `cursor` — actionable — lead
+- [Cursor Tracking](entities/c.md#cursor-tracking) — `cursor-tracking` — showcase-link-only — lead
+- [Custom Cli](entities/c.md#custom-cli) — `custom-cli` — actionable — lead
+- [Custom Dashboard](entities/c.md#custom-dashboard) — `custom-dashboard` — showcase-link-only — lead
+- [Cybersecurity Skills](entities/c.md#cybersecurity-skills) — `cybersecurity-skills` — actionable — lead
+- [Dan](entities/d.md#dan) — `dan` — actionable — lead
+- [Dashboard Mod](entities/d.md#dashboard-mod) — `dashboard-mod` — actionable — lead
+- [Database](entities/d.md#database) — `database` — actionable — lead
+- [Database Concurrency](entities/d.md#database-concurrency) — `database-concurrency` — actionable — lead
+- [Database Migration](entities/d.md#database-migration) — `database-migration` — actionable — lead
+- [Database Optimization](entities/d.md#database-optimization) — `database-optimization` — actionable — lead
+- [Database Performance](entities/d.md#database-performance) — `database-performance` — actionable — lead
+- [Database Tests](entities/d.md#database-tests) — `database-tests` — actionable — lead
+- [Databricks](entities/d.md#databricks) — `databricks` — actionable — lead
+- [Datalab](entities/d.md#datalab) — `datalab` — actionable — lead
+- [Davinci Resolve](entities/d.md#davinci-resolve) — `davinci-resolve` — actionable — lead
+- [Daw](entities/d.md#daw) — `daw` — actionable — lead
+- [Day Trader Skill](entities/d.md#day-trader-skill) — `day-trader-skill` — actionable — lead
+- [Dead Code](entities/d.md#dead-code) — `dead-code` — actionable — lead
+- [Deadline Tracking](entities/d.md#deadline-tracking) — `deadline-tracking` — actionable — lead
+- [Decision Maker](entities/d.md#decision-maker) — `decision-maker` — showcase-link-only — lead
+- [Deckcraft](entities/d.md#deckcraft) — `deckcraft` — actionable — lead
+- [Deepseek](entities/d.md#deepseek) — `deepseek` — actionable — lead
+- [Deepseek Harness](entities/d.md#deepseek-harness) — `deepseek-harness` — showcase-link-only — lead
+- [Deepseek R1](entities/d.md#deepseek-r1) — `deepseek-r1` — actionable — lead
+- [Deepseek V4 1 Flash](entities/d.md#deepseek-v4-1-flash) — `deepseek-v4-1-flash` — showcase-link-only — lead
+- [Deerflow](entities/d.md#deerflow) — `deerflow` — actionable — lead
+- [Deploy](entities/d.md#deploy) — `deploy` — actionable — lead
+- [Design](entities/d.md#design) — `design` — actionable — lead
+- [Design Code](entities/d.md#design-code) — `design-code` — actionable — lead
+- [Design Md](entities/d.md#design-md) — `design-md` — actionable — lead
+- [Design Md Chrome](entities/d.md#design-md-chrome) — `design-md-chrome` — actionable — lead
+- [Design Md Chrome Extension](entities/d.md#design-md-chrome-extension) — `design-md-chrome-extension` — actionable — lead
+- [Design Motion Principles](entities/d.md#design-motion-principles) — `design-motion-principles` — actionable — **followed up** → `review:kylezantos/design-motion-principles`
+- [Design System Md](entities/d.md#design-system-md) — `design-system-md` — actionable — lead
+- [Design Tokens](entities/d.md#design-tokens) — `design-tokens` — actionable — lead
+- [Devops](entities/d.md#devops) — `devops` — actionable — lead
+- [Diagram Design](entities/d.md#diagram-design) — `diagram-design` — showcase-link-only — lead
+- [Diff](entities/d.md#diff) — `diff` — actionable — lead
+- [Dify](entities/d.md#dify) — `dify` — actionable — lead
+- [Direct Tool Calling](entities/d.md#direct-tool-calling) — `direct-tool-calling` — actionable — lead
+- [Distributed Systems](entities/d.md#distributed-systems) — `distributed-systems` — showcase-link-only — lead
+- [Distributed Transactions](entities/d.md#distributed-transactions) — `distributed-transactions` — actionable — lead
+- [Dots](entities/d.md#dots) — `dots` — showcase-link-only — lead
+- [Easyspider](entities/e.md#easyspider) — `easyspider` — actionable — lead
+- [Edge Server](entities/e.md#edge-server) — `edge-server` — actionable — lead
+- [Edit](entities/e.md#edit) — `edit` — actionable — lead
+- [Effort](entities/e.md#effort) — `effort` — actionable — lead
+- [Elevenlabs](entities/e.md#elevenlabs) — `elevenlabs` — actionable — lead
+- [Eli5](entities/e.md#eli5) — `eli5` — actionable — lead
+- [Elon Musk](entities/e.md#elon-musk) — `elon-musk` — showcase-link-only — lead
+- [Embedding](entities/e.md#embedding) — `embedding` — actionable — lead
+- [Embeddings](entities/e.md#embeddings) — `embeddings` — showcase-link-only — lead
+- [Emil Kowalski](entities/e.md#emil-kowalski) — `emil-kowalski` — actionable — lead
+- [Emil Kowalski Design Skill](entities/e.md#emil-kowalski-design-skill) — `emil-kowalski-design-skill` — actionable — lead
+- [Emilkowalski Skills](entities/e.md#emilkowalski-skills) — `emilkowalski-skills` — actionable — **followed up** → `review:emilkowalski/skills`
+- [Entrance Reveal](entities/e.md#entrance-reveal) — `entrance-reveal` — showcase-link-only — lead
+- [Entrepreneur](entities/e.md#entrepreneur) — `entrepreneur` — actionable — lead
+- [Eva](entities/e.md#eva) — `eva` — showcase-link-only — lead
+- [Evals](entities/e.md#evals) — `evals` — actionable — lead
+- [Evaluation](entities/e.md#evaluation) — `evaluation` — showcase-link-only — lead
+- [Evolution Api](entities/e.md#evolution-api) — `evolution-api` — actionable — lead
+- [Expert Advice](entities/e.md#expert-advice) — `expert-advice` — actionable — lead
+- [Expo](entities/e.md#expo) — `expo` — actionable — lead
+- [Expo Go](entities/e.md#expo-go) — `expo-go` — actionable — lead
+- [Extra High](entities/e.md#extra-high) — `extra-high` — actionable — lead
+- [Extract Design System](entities/e.md#extract-design-system) — `extract-design-system` — actionable — **followed up** → `review:arvindrk/extract-design-system`
+- [Fable](entities/f.md#fable) — `fable` — actionable — lead
+- [Fable 5 1](entities/f.md#fable-5-1) — `fable-5-1` — actionable — lead
+- [Fable Loop](entities/f.md#fable-loop) — `fable-loop` — actionable — lead
+- [Fallow](entities/f.md#fallow) — `fallow` — actionable — lead
+- [Figma](entities/f.md#figma) — `figma` — actionable — lead
+- [Figure Ground](entities/f.md#figure-ground) — `figure-ground` — actionable — lead
+- [File Organizer](entities/f.md#file-organizer) — `file-organizer` — actionable — lead
+- [Filmcraft](entities/f.md#filmcraft) — `filmcraft` — showcase-link-only — lead
+- [Financial Analysis Agent](entities/f.md#financial-analysis-agent) — `financial-analysis-agent` — actionable — lead
+- [Financial Planning Analysis](entities/f.md#financial-planning-analysis) — `financial-planning-analysis` — actionable — lead
+- [Financial Report Summarization](entities/f.md#financial-report-summarization) — `financial-report-summarization` — actionable — lead
+- [Find Skill](entities/f.md#find-skill) — `find-skill` — actionable — lead
+- [Finder](entities/f.md#finder) — `finder` — actionable — lead
+- [Firebase](entities/f.md#firebase) — `firebase` — actionable — lead
+- [Firestore](entities/f.md#firestore) — `firestore` — actionable — lead
+- [First Principles](entities/f.md#first-principles) — `first-principles` — actionable — lead
+- [Floorplan](entities/f.md#floorplan) — `floorplan` — actionable — lead
+- [Flora](entities/f.md#flora) — `flora` — showcase-link-only — lead
+- [Flux](entities/f.md#flux) — `flux` — actionable — lead
+- [Foglamp Dev](entities/f.md#foglamp-dev) — `foglamp-dev` — actionable — lead
+- [Footer Design](entities/f.md#footer-design) — `footer-design` — actionable — lead
+- [Forward Secrecy](entities/f.md#forward-secrecy) — `forward-secrecy` — actionable — lead
+- [Framer](entities/f.md#framer) — `framer` — showcase-link-only — lead
+- [Framer Motion](entities/f.md#framer-motion) — `framer-motion` — actionable — lead
+- [Free For Dev](entities/f.md#free-for-dev) — `free-for-dev` — actionable — lead
+- [Fromzero](entities/f.md#fromzero) — `fromzero` — showcase-link-only — lead
+- [Gather](entities/g.md#gather) — `gather` — showcase-link-only — lead
+- [Gbrain](entities/g.md#gbrain) — `gbrain` — actionable — lead
+- [Gemini](entities/g.md#gemini) — `gemini` — showcase-link-only — lead
+- [Gemini 4 Argon](entities/g.md#gemini-4-argon) — `gemini-4-argon` — showcase-link-only — lead
+- [Gemini Api](entities/g.md#gemini-api) — `gemini-api` — actionable — lead
+- [Generate](entities/g.md#generate) — `generate` — actionable — lead
+- [Genjutsu](entities/g.md#genjutsu) — `genjutsu` — actionable — lead
+- [Geo Seo](entities/g.md#geo-seo) — `geo-seo` — actionable — lead
+- [Geo Sleuth](entities/g.md#geo-sleuth) — `geo-sleuth` — actionable — **followed up** → `review:Oldcircle/geo-sleuth`
+- [Geoguessr](entities/g.md#geoguessr) — `geoguessr` — actionable — lead
+- [Geolocation](entities/g.md#geolocation) — `geolocation` — actionable — lead
+- [Geospatial Intelligence](entities/g.md#geospatial-intelligence) — `geospatial-intelligence` — actionable — lead
+- [Getdesign Md](entities/g.md#getdesign-md) — `getdesign-md` — actionable — lead
+- [Getlayers](entities/g.md#getlayers) — `getlayers` — showcase-link-only — lead
+- [Git](entities/g.md#git) — `git` — showcase-link-only — lead
+- [Git Ai](entities/g.md#git-ai) — `git-ai` — showcase-link-only — lead
+- [Glassmorphism](entities/g.md#glassmorphism) — `glassmorphism` — actionable — lead
+- [Glm](entities/g.md#glm) — `glm` — actionable — lead
+- [Glm 5 2](entities/g.md#glm-5-2) — `glm-5-2` — actionable — lead
+- [Gmail](entities/g.md#gmail) — `gmail` — actionable — lead
+- [Goal](entities/g.md#goal) — `goal` — actionable — lead
+- [Goat Router](entities/g.md#goat-router) — `goat-router` — actionable — lead
+- [Gobird](entities/g.md#gobird) — `gobird` — showcase-link-only — lead
+- [Gods Eye View](entities/g.md#gods-eye-view) — `gods-eye-view` — actionable — lead
+- [Googl](entities/g.md#googl) — `googl` — actionable — lead
+- [Google](entities/g.md#google) — `google` — actionable — lead
+- [Google Ads](entities/g.md#google-ads) — `google-ads` — actionable — lead
+- [Google Ai Studio](entities/g.md#google-ai-studio) — `google-ai-studio` — actionable — lead
+- [Google Calendar](entities/g.md#google-calendar) — `google-calendar` — actionable — lead
+- [Google Drive](entities/g.md#google-drive) — `google-drive` — showcase-link-only — lead
+- [Google Flights](entities/g.md#google-flights) — `google-flights` — showcase-link-only — lead
+- [Google Flow](entities/g.md#google-flow) — `google-flow` — showcase-link-only — lead
+- [Google Gemini](entities/g.md#google-gemini) — `google-gemini` — showcase-link-only — lead
+- [Google Opal](entities/g.md#google-opal) — `google-opal` — showcase-link-only — lead
+- [Google Research](entities/g.md#google-research) — `google-research` — actionable — lead
+- [Google Search Console](entities/g.md#google-search-console) — `google-search-console` — actionable — lead
+- [Google Stitch](entities/g.md#google-stitch) — `google-stitch` — actionable — lead
+- [Google Workspace](entities/g.md#google-workspace) — `google-workspace` — actionable — lead
+- [Google Workspace Cli](entities/g.md#google-workspace-cli) — `google-workspace-cli` — actionable — lead
+- [Gotcha Md](entities/g.md#gotcha-md) — `gotcha-md` — actionable — lead
+- [Gpt](entities/g.md#gpt) — `gpt` — showcase-link-only — lead
+- [Grep](entities/g.md#grep) — `grep` — actionable — lead
+- [Gridcraft](entities/g.md#gridcraft) — `gridcraft` — actionable — lead
+- [Grill Me](entities/g.md#grill-me) — `grill-me` — actionable — **followed up** → `inventory:grill-me`
+- [Grill With Docs](entities/g.md#grill-with-docs) — `grill-with-docs` — actionable — lead
+- [Grok](entities/g.md#grok) — `grok` — actionable — lead
+- [Grok Bot](entities/g.md#grok-bot) — `grok-bot` — actionable — lead
+- [Grok Imagine 2](entities/g.md#grok-imagine-2) — `grok-imagine-2` — showcase-link-only — lead
+- [Grounding](entities/g.md#grounding) — `grounding` — showcase-link-only — lead
+- [Gsd Core](entities/g.md#gsd-core) — `gsd-core` — actionable — lead
+- [Guangdong](entities/g.md#guangdong) — `guangdong` — actionable — lead
+- [Gws](entities/g.md#gws) — `gws` — actionable — lead
+- [Hackproduct](entities/h.md#hackproduct) — `hackproduct` — showcase-link-only — lead
+- [Haiku](entities/h.md#haiku) — `haiku` — actionable — lead
+- [Haiku Scheduling](entities/h.md#haiku-scheduling) — `haiku-scheduling` — actionable — lead
+- [Haiku Takes The Chores](entities/h.md#haiku-takes-the-chores) — `haiku-takes-the-chores` — actionable — lead
+- [Hairline](entities/h.md#hairline) — `hairline` — actionable — lead
+- [Hallmark](entities/h.md#hallmark) — `hallmark` — showcase-link-only — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#Nutlope/hallmark`
+- [Hallucination](entities/h.md#hallucination) — `hallucination` — showcase-link-only — lead
+- [Handoff Md](entities/h.md#handoff-md) — `handoff-md` — actionable — lead
+- [Handover](entities/h.md#handover) — `handover` — actionable — lead
+- [Handy](entities/h.md#handy) — `handy` — actionable — lead
+- [Harness 2](entities/h.md#harness-2) — `harness-2` — actionable — lead
+- [Harness2](entities/h.md#harness2) — `harness2` — actionable — lead
+- [Harvey](entities/h.md#harvey) — `harvey` — actionable — lead
+- [Hash Functions](entities/h.md#hash-functions) — `hash-functions` — actionable — lead
+- [Headroom](entities/h.md#headroom) — `headroom` — showcase-link-only — lead
+- [Hectora](entities/h.md#hectora) — `hectora` — actionable — lead
+- [Herdr](entities/h.md#herdr) — `herdr` — showcase-link-only — lead
+- [Hermes](entities/h.md#hermes) — `hermes` — actionable — lead
+- [Heygen](entities/h.md#heygen) — `heygen` — actionable — lead
+- [Heyimgustavo](entities/h.md#heyimgustavo) — `heyimgustavo` — actionable — lead
+- [High](entities/h.md#high) — `high` — actionable — lead
+- [Hkuds](entities/h.md#hkuds) — `hkuds` — actionable — lead
+- [Honcho](entities/h.md#honcho) — `honcho` — actionable — lead
+- [Hookify](entities/h.md#hookify) — `hookify` — actionable — lead
+- [Hooks](entities/h.md#hooks) — `hooks` — actionable — lead
+- [Hormozi](entities/h.md#hormozi) — `hormozi` — actionable — lead
+- [Hover Effects](entities/h.md#hover-effects) — `hover-effects` — showcase-link-only — lead
+- [Huashu Motion](entities/h.md#huashu-motion) — `huashu-motion` — actionable — lead
+- [Hugging Face](entities/h.md#hugging-face) — `hugging-face` — actionable — lead
+- [Human In The Loop](entities/h.md#human-in-the-loop) — `human-in-the-loop` — actionable — lead
+- [Hunyuan Video](entities/h.md#hunyuan-video) — `hunyuan-video` — actionable — lead
+- [Hybrid Search](entities/h.md#hybrid-search) — `hybrid-search` — showcase-link-only — lead
+- [Hyperframes](entities/h.md#hyperframes) — `hyperframes` — actionable — **followed up** → `review:heygen-com/hyperframes`
+- [Hypit](entities/h.md#hypit) — `hypit` — actionable — lead
+- [Hypit Ai](entities/h.md#hypit-ai) — `hypit-ai` — actionable — lead
+- [Idempotency](entities/i.md#idempotency) — `idempotency` — actionable — lead
+- [Ig Comment](entities/i.md#ig-comment) — `ig-comment` — showcase-link-only — lead
+- [Ig Human](entities/i.md#ig-human) — `ig-human` — showcase-link-only — lead
+- [Ig Plan](entities/i.md#ig-plan) — `ig-plan` — showcase-link-only — lead
+- [Ig Reel](entities/i.md#ig-reel) — `ig-reel` — showcase-link-only — lead
+- [Ig Reply](entities/i.md#ig-reply) — `ig-reply` — showcase-link-only — lead
+- [Ig Viral](entities/i.md#ig-viral) — `ig-viral` — actionable — lead
+- [Illustrator](entities/i.md#illustrator) — `illustrator` — showcase-link-only — lead
+- [Img2Threejs](entities/i.md#img2threejs) — `img2threejs` — actionable — lead
+- [Improve System](entities/i.md#improve-system) — `improve-system` — actionable — lead
+- [Indexing](entities/i.md#indexing) — `indexing` — actionable — lead
+- [Indra Ocr](entities/i.md#indra-ocr) — `indra-ocr` — actionable — lead
+- [Init](entities/i.md#init) — `init` — actionable — lead
+- [Inkwell](entities/i.md#inkwell) — `inkwell` — showcase-link-only — lead
+- [Insomnia](entities/i.md#insomnia) — `insomnia` — actionable — lead
+- [Instagram Agent Skill](entities/i.md#instagram-agent-skill) — `instagram-agent-skill` — showcase-link-only — **followed up** → `review:Jakeschincariol/instagram-agent-skill`
+- [Instagram Reels](entities/i.md#instagram-reels) — `instagram-reels` — actionable — lead
+- [Interactive Ui Components](entities/i.md#interactive-ui-components) — `interactive-ui-components` — actionable — lead
+- [Iron Man](entities/i.md#iron-man) — `iron-man` — actionable — lead
+- [Jakub Antalik](entities/j.md#jakub-antalik) — `jakub-antalik` — actionable — lead
+- [Jamiepine Voicebox](entities/j.md#jamiepine-voicebox) — `jamiepine-voicebox` — actionable — lead
+- [Jeff Bezos](entities/j.md#jeff-bezos) — `jeff-bezos` — actionable — lead
+- [Jsonl](entities/j.md#jsonl) — `jsonl` — actionable — lead
+- [Kag](entities/k.md#kag) — `kag` — actionable — lead
+- [Kapso](entities/k.md#kapso) — `kapso` — actionable — lead
+- [Karpathy Behavioral Skill](entities/k.md#karpathy-behavioral-skill) — `karpathy-behavioral-skill` — actionable — lead
+- [Karpathy Skills](entities/k.md#karpathy-skills) — `karpathy-skills` — actionable — lead
+- [Kestrel](entities/k.md#kestrel) — `kestrel` — actionable — lead
+- [Keyword Optimization](entities/k.md#keyword-optimization) — `keyword-optimization` — actionable — lead
+- [Kie Ai](entities/k.md#kie-ai) — `kie-ai` — actionable — lead
+- [Kimi](entities/k.md#kimi) — `kimi` — actionable — lead
+- [Kimi K2](entities/k.md#kimi-k2) — `kimi-k2` — actionable — lead
+- [Kimi K3](entities/k.md#kimi-k3) — `kimi-k3` — actionable — lead
+- [Kling](entities/k.md#kling) — `kling` — actionable — lead
+- [Knip](entities/k.md#knip) — `knip` — actionable — lead
+- [Knowledge Graph](entities/k.md#knowledge-graph) — `knowledge-graph` — actionable — lead
+- [Knowledge Md](entities/k.md#knowledge-md) — `knowledge-md` — actionable — lead
+- [Kokoro Tts](entities/k.md#kokoro-tts) — `kokoro-tts` — actionable — lead
+- [Kronos](entities/k.md#kronos) — `kronos` — actionable — lead
+- [Kumo](entities/k.md#kumo) — `kumo` — showcase-link-only — lead
+- [Kv Cache](entities/k.md#kv-cache) — `kv-cache` — actionable — lead
+- [Kyutai Pocket Tts](entities/k.md#kyutai-pocket-tts) — `kyutai-pocket-tts` — showcase-link-only — lead
+- [Langchain](entities/l.md#langchain) — `langchain` — actionable — lead
+- [Langflow](entities/l.md#langflow) — `langflow` — actionable — lead
+- [Langfuse](entities/l.md#langfuse) — `langfuse` — showcase-link-only — lead
+- [Langgraph](entities/l.md#langgraph) — `langgraph` — showcase-link-only — lead
+- [Last 30 Days](entities/l.md#last-30-days) — `last-30-days` — actionable — lead
+- [Last 30 Days Skill](entities/l.md#last-30-days-skill) — `last-30-days-skill` — showcase-link-only — lead
+- [Last30Days Skill](entities/l.md#last30days-skill) — `last30days-skill` — actionable — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#mvanhorn/last30days-skill`
+- [Launch](entities/l.md#launch) — `launch` — actionable — lead
+- [Lauren Tan](entities/l.md#lauren-tan) — `lauren-tan` — actionable — lead
+- [Lead Generation Md](entities/l.md#lead-generation-md) — `lead-generation-md` — actionable — lead
+- [Less Clutter](entities/l.md#less-clutter) — `less-clutter` — actionable — lead
+- [Lexington Themes](entities/l.md#lexington-themes) — `lexington-themes` — actionable — lead
+- [Lfm2 5 2 6B](entities/l.md#lfm2-5-2-6b) — `lfm2-5-2-6b` — showcase-link-only — lead
+- [Libreoffice](entities/l.md#libreoffice) — `libreoffice` — actionable — lead
+- [Lightcraft](entities/l.md#lightcraft) — `lightcraft` — showcase-link-only — lead
+- [Lightricks](entities/l.md#lightricks) — `lightricks` — actionable — lead
+- [Lightroom](entities/l.md#lightroom) — `lightroom` — showcase-link-only — lead
+- [Linear](entities/l.md#linear) — `linear` — actionable — lead
+- [Linkedin](entities/l.md#linkedin) — `linkedin` — actionable — lead
+- [Lint](entities/l.md#lint) — `lint` — actionable — lead
+- [Liquid](entities/l.md#liquid) — `liquid` — actionable — lead
+- [Liquidai](entities/l.md#liquidai) — `liquidai` — showcase-link-only — lead
+- [Llama](entities/l.md#llama) — `llama` — showcase-link-only — lead
+- [Llama 405B](entities/l.md#llama-405b) — `llama-405b` — actionable — lead
+- [Llm](entities/l.md#llm) — `llm` — actionable — lead
+- [Llm Routing](entities/l.md#llm-routing) — `llm-routing` — actionable — lead
+- [Lm Studio](entities/l.md#lm-studio) — `lm-studio` — actionable — lead
+- [Loading Animations](entities/l.md#loading-animations) — `loading-animations` — actionable — lead
+- [Locally Uncensored](entities/l.md#locally-uncensored) — `locally-uncensored` — showcase-link-only — lead
+- [Login Api](entities/l.md#login-api) — `login-api` — actionable — lead
+- [Longliveai](entities/l.md#longliveai) — `longliveai` — showcase-link-only — lead
+- [Loop](entities/l.md#loop) — `loop` — actionable — lead
+- [Loop Engineering](entities/l.md#loop-engineering) — `loop-engineering` — actionable — lead
+- [Lovable](entities/l.md#lovable) — `lovable` — actionable — lead
+- [Low](entities/l.md#low) — `low` — actionable — lead
+- [Ltx 2](entities/l.md#ltx-2) — `ltx-2` — actionable — lead
+- [Ltx 2 5](entities/l.md#ltx-2-5) — `ltx-2-5` — actionable — lead
+- [Lumea](entities/l.md#lumea) — `lumea` — showcase-link-only — lead
+- [Make Interfaces Feel Better](entities/m.md#make-interfaces-feel-better) — `make-interfaces-feel-better` — actionable — lead
+- [Manus Ai](entities/m.md#manus-ai) — `manus-ai` — actionable — lead
+- [Market Research Agent](entities/m.md#market-research-agent) — `market-research-agent` — actionable — lead
+- [Marketing Growth Report](entities/m.md#marketing-growth-report) — `marketing-growth-report` — actionable — lead
+- [Marketing Psychology](entities/m.md#marketing-psychology) — `marketing-psychology` — actionable — lead
+- [Marketing Sales Guidance](entities/m.md#marketing-sales-guidance) — `marketing-sales-guidance` — actionable — lead
+- [Marketing Skills](entities/m.md#marketing-skills) — `marketing-skills` — actionable — lead
+- [Markitdown](entities/m.md#markitdown) — `markitdown` — actionable — lead
+- [Mastra](entities/m.md#mastra) — `mastra` — showcase-link-only — lead
+- [Matt Pocock](entities/m.md#matt-pocock) — `matt-pocock` — actionable — lead
+- [Mattpocock Skills](entities/m.md#mattpocock-skills) — `mattpocock-skills` — actionable — **followed up** → `review:mattpocock/skills`
+- [Max](entities/m.md#max) — `max` — actionable — lead
+- [Maximalism](entities/m.md#maximalism) — `maximalism` — showcase-link-only — lead
+- [Medium](entities/m.md#medium) — `medium` — actionable — lead
+- [Mem Palace](entities/m.md#mem-palace) — `mem-palace` — actionable — lead
+- [Memory](entities/m.md#memory) — `memory` — actionable — lead
+- [Message Broker](entities/m.md#message-broker) — `message-broker` — actionable — lead
+- [Meta Ad Library](entities/m.md#meta-ad-library) — `meta-ad-library` — actionable — lead
+- [Meta Ads](entities/m.md#meta-ads) — `meta-ads` — actionable — lead
+- [Meta Muse Code](entities/m.md#meta-muse-code) — `meta-muse-code` — showcase-link-only — lead
+- [Meta Tags](entities/m.md#meta-tags) — `meta-tags` — actionable — lead
+- [Microsoft](entities/m.md#microsoft) — `microsoft` — actionable — lead
+- [Microsoft 365](entities/m.md#microsoft-365) — `microsoft-365` — actionable — lead
+- [Microsoft Excel](entities/m.md#microsoft-excel) — `microsoft-excel` — actionable — lead
+- [Microsoft Powerpoint](entities/m.md#microsoft-powerpoint) — `microsoft-powerpoint` — actionable — lead
+- [Microsoft Word](entities/m.md#microsoft-word) — `microsoft-word` — actionable — lead
+- [Midjourney](entities/m.md#midjourney) — `midjourney` — actionable — lead
+- [Mini Swe Agent](entities/m.md#mini-swe-agent) — `mini-swe-agent` — showcase-link-only — lead
+- [Minimalism](entities/m.md#minimalism) — `minimalism` — showcase-link-only — lead
+- [Mirofish](entities/m.md#mirofish) — `mirofish` — actionable — lead
+- [Mistral Vibe](entities/m.md#mistral-vibe) — `mistral-vibe` — actionable — lead
+- [Mit License](entities/m.md#mit-license) — `mit-license` — actionable — lead
+- [Mixboard](entities/m.md#mixboard) — `mixboard` — showcase-link-only — lead
+- [Mobbin](entities/m.md#mobbin) — `mobbin` — actionable — lead
+- [Modawallabs](entities/m.md#modawallabs) — `modawallabs` — actionable — lead
+- [Model Building Agent](entities/m.md#model-building-agent) — `model-building-agent` — actionable — lead
+- [Monitor Connected Tools](entities/m.md#monitor-connected-tools) — `monitor-connected-tools` — actionable — lead
+- [Morluto](entities/m.md#morluto) — `morluto` — actionable — lead
+- [Morningstar](entities/m.md#morningstar) — `morningstar` — actionable — lead
+- [Motion](entities/m.md#motion) — `motion` — actionable — lead
+- [Motion Canvas](entities/m.md#motion-canvas) — `motion-canvas` — actionable — lead
+- [Motion Dev](entities/m.md#motion-dev) — `motion-dev` — actionable — lead
+- [Motion Sites](entities/m.md#motion-sites) — `motion-sites` — actionable — lead
+- [Motion So](entities/m.md#motion-so) — `motion-so` — actionable — lead
+- [Motionsites Ai](entities/m.md#motionsites-ai) — `motionsites-ai` — actionable — lead
+- [Mountain Silhouette](entities/m.md#mountain-silhouette) — `mountain-silhouette` — actionable — lead
+- [Mrbeast](entities/m.md#mrbeast) — `mrbeast` — showcase-link-only — lead
+- [Muapi](entities/m.md#muapi) — `muapi` — actionable — lead
+- [Multi Agent](entities/m.md#multi-agent) — `multi-agent` — showcase-link-only — lead
+- [N8N](entities/n.md#n8n) — `n8n` — showcase-link-only — lead
+- [Nano Banana](entities/n.md#nano-banana) — `nano-banana` — actionable — lead
+- [Nano Banana Pro](entities/n.md#nano-banana-pro) — `nano-banana-pro` — showcase-link-only — lead
+- [Narva Ai](entities/n.md#narva-ai) — `narva-ai` — showcase-link-only — lead
+- [Navbar Gallery](entities/n.md#navbar-gallery) — `navbar-gallery` — actionable — lead
+- [Nemotron 3 5 Lightning](entities/n.md#nemotron-3-5-lightning) — `nemotron-3-5-lightning` — actionable — lead
+- [Netflix](entities/n.md#netflix) — `netflix` — actionable — lead
+- [Nextjs](entities/n.md#nextjs) — `nextjs` — showcase-link-only — lead
+- [Nocturno Experience](entities/n.md#nocturno-experience) — `nocturno-experience` — showcase-link-only — lead
+- [Nodejs](entities/n.md#nodejs) — `nodejs` — showcase-link-only — lead
+- [Notebooklm](entities/n.md#notebooklm) — `notebooklm` — actionable — lead
+- [Notebooklm Py](entities/n.md#notebooklm-py) — `notebooklm-py` — actionable — lead
+- [Nous Research](entities/n.md#nous-research) — `nous-research` — actionable — lead
+- [Nous Research Hermes Skills Hub](entities/n.md#nous-research-hermes-skills-hub) — `nous-research-hermes-skills-hub` — showcase-link-only — lead
+- [Nousresearch](entities/n.md#nousresearch) — `nousresearch` — actionable — lead
+- [Npm Test](entities/n.md#npm-test) — `npm-test` — actionable — lead
+- [Nvda](entities/n.md#nvda) — `nvda` — actionable — lead
+- [Nvidia](entities/n.md#nvidia) — `nvidia` — actionable — lead
+- [Obs](entities/o.md#obs) — `obs` — actionable — lead
+- [Obsidian](entities/o.md#obsidian) — `obsidian` — actionable — lead
+- [Obsidian Second Brain](entities/o.md#obsidian-second-brain) — `obsidian-second-brain` — actionable — lead
+- [Obsidian Skills](entities/o.md#obsidian-skills) — `obsidian-skills` — actionable — **followed up** → `review:kepano/obsidian-skills`
+- [Obsidian Vault](entities/o.md#obsidian-vault) — `obsidian-vault` — actionable — lead
+- [Oho](entities/o.md#oho) — `oho` — showcase-link-only — lead
+- [Ollama](entities/o.md#ollama) — `ollama` — actionable — lead
+- [Omarchy](entities/o.md#omarchy) — `omarchy` — showcase-link-only — lead
+- [Omni Flash](entities/o.md#omni-flash) — `omni-flash` — actionable — lead
+- [One Agent One Playbook](entities/o.md#one-agent-one-playbook) — `one-agent-one-playbook` — actionable — lead
+- [One Next Action](entities/o.md#one-next-action) — `one-next-action` — actionable — lead
+- [Onetake](entities/o.md#onetake) — `onetake` — actionable — lead
+- [Onyx](entities/o.md#onyx) — `onyx` — showcase-link-only — lead
+- [Opcode](entities/o.md#opcode) — `opcode` — actionable — lead
+- [Open Code Review](entities/o.md#open-code-review) — `open-code-review` — actionable — **followed up** → `decision:2026-11-02-reviewer-skills-from-reels`
+- [Open Code Review Ai](entities/o.md#open-code-review-ai) — `open-code-review-ai` — actionable — lead
+- [Open Design](entities/o.md#open-design) — `open-design` — actionable — lead
+- [Open Generative Ai](entities/o.md#open-generative-ai) — `open-generative-ai` — actionable — lead
+- [Open Source](entities/o.md#open-source) — `open-source` — actionable — lead
+- [Open Terminal](entities/o.md#open-terminal) — `open-terminal` — actionable — lead
+- [Openai](entities/o.md#openai) — `openai` — actionable — lead
+- [Openchamber](entities/o.md#openchamber) — `openchamber` — actionable — lead
+- [Opencode](entities/o.md#opencode) — `opencode` — showcase-link-only — lead
+- [Opencut](entities/o.md#opencut) — `opencut` — actionable — lead
+- [Opencut App](entities/o.md#opencut-app) — `opencut-app` — actionable — lead
+- [Openseo](entities/o.md#openseo) — `openseo` — actionable — lead
+- [Openwhispr](entities/o.md#openwhispr) — `openwhispr` — actionable — lead
+- [Operations Productivity Systems](entities/o.md#operations-productivity-systems) — `operations-productivity-systems` — actionable — lead
+- [Opus](entities/o.md#opus) — `opus` — actionable — lead
+- [Opus 4 8](entities/o.md#opus-4-8) — `opus-4-8` — actionable — lead
+- [Opus 5](entities/o.md#opus-5) — `opus-5` — showcase-link-only — lead
+- [Opus 5 5](entities/o.md#opus-5-5) — `opus-5-5` — actionable — lead
+- [Orbit Agents](entities/o.md#orbit-agents) — `orbit-agents` — actionable — lead
+- [Orbitagents](entities/o.md#orbitagents) — `orbitagents` — actionable — lead
+- [Orca](entities/o.md#orca) — `orca` — showcase-link-only — lead
+- [Orchestrator](entities/o.md#orchestrator) — `orchestrator` — showcase-link-only — lead
+- [Originkit](entities/o.md#originkit) — `originkit` — actionable — lead
+- [Osint](entities/o.md#osint) — `osint` — actionable — lead
+- [Outbox Relay](entities/o.md#outbox-relay) — `outbox-relay` — actionable — lead
+- [Output](entities/o.md#output) — `output` — actionable — lead
+- [Owasp Skill](entities/o.md#owasp-skill) — `owasp-skill` — actionable — lead
+- [Paid Ads](entities/p.md#paid-ads) — `paid-ads` — actionable — lead
+- [Parallel Agents](entities/p.md#parallel-agents) — `parallel-agents` — actionable — lead
+- [Parkinsons Law](entities/p.md#parkinsons-law) — `parkinsons-law` — actionable — lead
+- [Parsing](entities/p.md#parsing) — `parsing` — showcase-link-only — lead
+- [Pasqua Wines Showcase](entities/p.md#pasqua-wines-showcase) — `pasqua-wines-showcase` — showcase-link-only — lead
+- [Pear](entities/p.md#pear) — `pear` — showcase-link-only — lead
+- [Penetration Testing](entities/p.md#penetration-testing) — `penetration-testing` — actionable — lead
+- [Pentagi](entities/p.md#pentagi) — `pentagi` — showcase-link-only — lead
+- [Performance Optimization Skill](entities/p.md#performance-optimization-skill) — `performance-optimization-skill` — actionable — lead
+- [Pessimistic Locking](entities/p.md#pessimistic-locking) — `pessimistic-locking` — actionable — lead
+- [Photoshop](entities/p.md#photoshop) — `photoshop` — actionable — lead
+- [Pinokio](entities/p.md#pinokio) — `pinokio` — actionable — lead
+- [Pinterest](entities/p.md#pinterest) — `pinterest` — actionable — lead
+- [Plan](entities/p.md#plan) — `plan` — actionable — lead
+- [Plugin Marketplace](entities/p.md#plugin-marketplace) — `plugin-marketplace` — actionable — lead
+- [Plugins](entities/p.md#plugins) — `plugins` — actionable — lead
+- [Pnpm](entities/p.md#pnpm) — `pnpm` — actionable — lead
+- [Polymarket](entities/p.md#polymarket) — `polymarket` — showcase-link-only — lead
+- [Pomelli](entities/p.md#pomelli) — `pomelli` — showcase-link-only — lead
+- [Portfolio Websites](entities/p.md#portfolio-websites) — `portfolio-websites` — showcase-link-only — lead
+- [Postgres](entities/p.md#postgres) — `postgres` — actionable — lead
+- [Postgresql](entities/p.md#postgresql) — `postgresql` — showcase-link-only — lead
+- [Posthog](entities/p.md#posthog) — `posthog` — actionable — lead
+- [Poteto Mode](entities/p.md#poteto-mode) — `poteto-mode` — actionable — lead
+- [Power Washing Website](entities/p.md#power-washing-website) — `power-washing-website` — showcase-link-only — lead
+- [Ppt Master](entities/p.md#ppt-master) — `ppt-master` — actionable — lead
+- [Prd](entities/p.md#prd) — `prd` — showcase-link-only — lead
+- [Prd Md](entities/p.md#prd-md) — `prd-md` — actionable — lead
+- [Pre Mortem](entities/p.md#pre-mortem) — `pre-mortem` — actionable — lead
+- [Premiere](entities/p.md#premiere) — `premiere` — showcase-link-only — lead
+- [Priority Tracking](entities/p.md#priority-tracking) — `priority-tracking` — actionable — lead
+- [Privacy Risk](entities/p.md#privacy-risk) — `privacy-risk` — actionable — lead
+- [Production Database](entities/p.md#production-database) — `production-database` — actionable — lead
+- [Project Artifact](entities/p.md#project-artifact) — `project-artifact` — actionable — lead
+- [Prompt Cache](entities/p.md#prompt-cache) — `prompt-cache` — actionable — lead
+- [Prompt Master](entities/p.md#prompt-master) — `prompt-master` — actionable — **followed up** → `review:nidhinjs/prompt-master`
+- [Prompt Md](entities/p.md#prompt-md) — `prompt-md` — actionable — lead
+- [Prompt Motion](entities/p.md#prompt-motion) — `prompt-motion` — showcase-link-only — lead
+- [Prompt Template](entities/p.md#prompt-template) — `prompt-template` — showcase-link-only — lead
+- [Prospector Mod](entities/p.md#prospector-mod) — `prospector-mod` — actionable — lead
+- [Psd](entities/p.md#psd) — `psd` — actionable — lead
+- [Public Apis](entities/p.md#public-apis) — `public-apis` — actionable — lead
+- [Python](entities/p.md#python) — `python` — actionable — lead
+- [Qdrant](entities/q.md#qdrant) — `qdrant` — showcase-link-only — lead
+- [Query Optimization](entities/q.md#query-optimization) — `query-optimization` — actionable — lead
+- [Quiver Quant](entities/q.md#quiver-quant) — `quiver-quant` — actionable — lead
+- [Qwen Image 2 1 Turbo](entities/q.md#qwen-image-2-1-turbo) — `qwen-image-2-1-turbo` — showcase-link-only — lead
+- [Qwen3 8 Max](entities/q.md#qwen3-8-max) — `qwen3-8-max` — showcase-link-only — lead
+- [Qwen3 Tts](entities/q.md#qwen3-tts) — `qwen3-tts` — actionable — lead
+- [Rae](entities/r.md#rae) — `rae` — actionable — lead
+- [Railway Bridge](entities/r.md#railway-bridge) — `railway-bridge` — actionable — lead
+- [Rate Limiting](entities/r.md#rate-limiting) — `rate-limiting` — showcase-link-only — lead
+- [Raw](entities/r.md#raw) — `raw` — actionable — lead
+- [Re Ranking](entities/r.md#re-ranking) — `re-ranking` — showcase-link-only — lead
+- [Recap](entities/r.md#recap) — `recap` — actionable — lead
+- [Receipts Plugin](entities/r.md#receipts-plugin) — `receipts-plugin` — actionable — lead
+- [Recon](entities/r.md#recon) — `recon` — actionable — lead
+- [Recordly](entities/r.md#recordly) — `recordly` — actionable — lead
+- [Red Team](entities/r.md#red-team) — `red-team` — actionable — lead
+- [Reddit](entities/r.md#reddit) — `reddit` — actionable — lead
+- [Reelmimic](entities/r.md#reelmimic) — `reelmimic` — actionable — lead
+- [Reflect](entities/r.md#reflect) — `reflect` — actionable — lead
+- [Reflection Beam](entities/r.md#reflection-beam) — `reflection-beam` — showcase-link-only — lead
+- [Relay](entities/r.md#relay) — `relay` — actionable — lead
+- [Remotion](entities/r.md#remotion) — `remotion` — actionable — lead
+- [Replica](entities/r.md#replica) — `replica` — actionable — lead
+- [Replica Skill](entities/r.md#replica-skill) — `replica-skill` — showcase-link-only — **followed up** → `review:Jakeschincariol/replica-skill`
+- [Repo Map](entities/r.md#repo-map) — `repo-map` — actionable — lead
+- [Repomix](entities/r.md#repomix) — `repomix` — actionable — lead
+- [Repose Residence](entities/r.md#repose-residence) — `repose-residence` — showcase-link-only — lead
+- [Retrieval](entities/r.md#retrieval) — `retrieval` — showcase-link-only — lead
+- [Retrieval Augmented Generation](entities/r.md#retrieval-augmented-generation) — `retrieval-augmented-generation` — actionable — lead
+- [Retriever](entities/r.md#retriever) — `retriever` — showcase-link-only — lead
+- [Reusable Components](entities/r.md#reusable-components) — `reusable-components` — actionable — lead
+- [Revenuecat](entities/r.md#revenuecat) — `revenuecat` — actionable — lead
+- [Reverse Api Engineer](entities/r.md#reverse-api-engineer) — `reverse-api-engineer` — actionable — lead
+- [Reverse Engineer Anything](entities/r.md#reverse-engineer-anything) — `reverse-engineer-anything` — actionable — **followed up** → `inventory:reverse-engineer-anything`
+- [Reverseapi Dev](entities/r.md#reverseapi-dev) — `reverseapi-dev` — actionable — lead
+- [Review](entities/r.md#review) — `review` — actionable — lead
+- [Rewind Menu](entities/r.md#rewind-menu) — `rewind-menu` — actionable — lead
+- [Roast Room](entities/r.md#roast-room) — `roast-room` — actionable — lead
+- [Robinhood](entities/r.md#robinhood) — `robinhood` — actionable — lead
+- [Rollback](entities/r.md#rollback) — `rollback` — actionable — lead
+- [Router Agent](entities/r.md#router-agent) — `router-agent` — actionable — lead
+- [Rtk](entities/r.md#rtk) — `rtk` — actionable — **followed up** → `catalog:github-repos/tools/token-efficiency.md#rtk-ai/rtk`
+- [Ruflo](entities/r.md#ruflo) — `ruflo` — actionable — **followed up** → `review:ruvnet/ruflo`
+- [Ruflo Agent Swarm Console](entities/r.md#ruflo-agent-swarm-console) — `ruflo-agent-swarm-console` — actionable — lead
+- [Runable Ai](entities/r.md#runable-ai) — `runable-ai` — actionable — lead
+- [Rust](entities/r.md#rust) — `rust` — actionable — lead
+- [Rust Office Clones](entities/r.md#rust-office-clones) — `rust-office-clones` — showcase-link-only — lead
+- [Saas Landing Page](entities/s.md#saas-landing-page) — `saas-landing-page` — actionable — lead
+- [Safety Layer](entities/s.md#safety-layer) — `safety-layer` — showcase-link-only — lead
+- [Sam Altman](entities/s.md#sam-altman) — `sam-altman` — showcase-link-only — lead
+- [Sana Wm](entities/s.md#sana-wm) — `sana-wm` — showcase-link-only — lead
+- [Sarah](entities/s.md#sarah) — `sarah` — showcase-link-only — lead
+- [Scaling](entities/s.md#scaling) — `scaling` — actionable — lead
+- [Scan](entities/s.md#scan) — `scan` — actionable — lead
+- [Sceneai](entities/s.md#sceneai) — `sceneai` — showcase-link-only — lead
+- [Scion](entities/s.md#scion) — `scion` — showcase-link-only — lead
+- [Scout](entities/s.md#scout) — `scout` — showcase-link-only — lead
+- [Scrapling](entities/s.md#scrapling) — `scrapling` — showcase-link-only — lead
+- [Scroll Craft](entities/s.md#scroll-craft) — `scroll-craft` — actionable — lead
+- [Scrolltide](entities/s.md#scrolltide) — `scrolltide` — actionable — lead
+- [Search Sessions](entities/s.md#search-sessions) — `search-sessions` — actionable — lead
+- [Second Brain](entities/s.md#second-brain) — `second-brain` — actionable — lead
+- [Security Audit](entities/s.md#security-audit) — `security-audit` — actionable — lead
+- [Security Audit Skill](entities/s.md#security-audit-skill) — `security-audit-skill` — actionable — **followed up** → `review:cloudflare/security-audit-skill`
+- [Security Sweep](entities/s.md#security-sweep) — `security-sweep` — showcase-link-only — lead
+- [Self Improvement](entities/s.md#self-improvement) — `self-improvement` — actionable — lead
+- [Senior Design Architect](entities/s.md#senior-design-architect) — `senior-design-architect` — actionable — lead
+- [Seo](entities/s.md#seo) — `seo` — actionable — lead
+- [Seo Audit](entities/s.md#seo-audit) — `seo-audit` — actionable — lead
+- [Seo Keywords](entities/s.md#seo-keywords) — `seo-keywords` — actionable — lead
+- [Sequential Agents](entities/s.md#sequential-agents) — `sequential-agents` — actionable — lead
+- [Server](entities/s.md#server) — `server` — actionable — lead
+- [Server Tests](entities/s.md#server-tests) — `server-tests` — actionable — lead
+- [Sessions Team Up](entities/s.md#sessions-team-up) — `sessions-team-up` — showcase-link-only — lead
+- [Shadcn](entities/s.md#shadcn) — `shadcn` — actionable — lead
+- [Shader Library](entities/s.md#shader-library) — `shader-library` — actionable — lead
+- [Shopify](entities/s.md#shopify) — `shopify` — actionable — lead
+- [Simplify Command](entities/s.md#simplify-command) — `simplify-command` — actionable — lead
+- [Sitemap Xml](entities/s.md#sitemap-xml) — `sitemap-xml` — actionable — lead
+- [Skill Finder](entities/s.md#skill-finder) — `skill-finder` — actionable — lead
+- [Skill Md](entities/s.md#skill-md) — `skill-md` — actionable — lead
+- [Skill Ui](entities/s.md#skill-ui) — `skill-ui` — actionable — lead
+- [Skillopt](entities/s.md#skillopt) — `skillopt` — actionable — lead
+- [Skills](entities/s.md#skills) — `skills` — actionable — lead
+- [Skills Agent](entities/s.md#skills-agent) — `skills-agent` — actionable — lead
+- [Skills Hub](entities/s.md#skills-hub) — `skills-hub` — actionable — lead
+- [Skills Sh](entities/s.md#skills-sh) — `skills-sh` — actionable — lead
+- [Skills Toolkit](entities/s.md#skills-toolkit) — `skills-toolkit` — actionable — lead
+- [Skillspector](entities/s.md#skillspector) — `skillspector` — actionable — **followed up** → `inventory:skillspector`
+- [Skiper Ui](entities/s.md#skiper-ui) — `skiper-ui` — actionable — lead
+- [Slash Commands](entities/s.md#slash-commands) — `slash-commands` — showcase-link-only — lead
+- [Sleep Mode](entities/s.md#sleep-mode) — `sleep-mode` — actionable — lead
+- [Smooth Loader](entities/s.md#smooth-loader) — `smooth-loader` — showcase-link-only — lead
+- [Snailsploit](entities/s.md#snailsploit) — `snailsploit` — actionable — lead
+- [Snapshot](entities/s.md#snapshot) — `snapshot` — actionable — lead
+- [Snug Wrld](entities/s.md#snug-wrld) — `snug-wrld` — showcase-link-only — lead
+- [Social Platforms](entities/s.md#social-platforms) — `social-platforms` — actionable — lead
+- [Sonarqube](entities/s.md#sonarqube) — `sonarqube` — actionable — lead
+- [Sonnet](entities/s.md#sonnet) — `sonnet` — actionable — lead
+- [Sonnet 4 5](entities/s.md#sonnet-4-5) — `sonnet-4-5` — actionable — lead
+- [Sonnet 5 5](entities/s.md#sonnet-5-5) — `sonnet-5-5` — actionable — lead
+- [Spacex](entities/s.md#spacex) — `spacex` — actionable — lead
+- [Spcx](entities/s.md#spcx) — `spcx` — actionable — lead
+- [Spokeo](entities/s.md#spokeo) — `spokeo` — actionable — lead
+- [Spotify](entities/s.md#spotify) — `spotify` — showcase-link-only — lead
+- [Sql Join](entities/s.md#sql-join) — `sql-join` — actionable — lead
+- [Square](entities/s.md#square) — `square` — actionable — lead
+- [St 248](entities/s.md#st-248) — `st-248` — actionable — lead
+- [Stanford](entities/s.md#stanford) — `stanford` — actionable — lead
+- [Steel Man](entities/s.md#steel-man) — `steel-man` — actionable — lead
+- [Stitch](entities/s.md#stitch) — `stitch` — showcase-link-only — lead
+- [Stock Analysis Agent](entities/s.md#stock-analysis-agent) — `stock-analysis-agent` — actionable — lead
+- [Stocktrader](entities/s.md#stocktrader) — `stocktrader` — actionable — lead
+- [Stripe](entities/s.md#stripe) — `stripe` — actionable — lead
+- [Structured Decisions](entities/s.md#structured-decisions) — `structured-decisions` — showcase-link-only — lead
+- [Studio Room Bookings](entities/s.md#studio-room-bookings) — `studio-room-bookings` — actionable — lead
+- [Styles Refero Design](entities/s.md#styles-refero-design) — `styles-refero-design` — actionable — lead
+- [Subagents](entities/s.md#subagents) — `subagents` — actionable — lead
+- [Superclaude Framework](entities/s.md#superclaude-framework) — `superclaude-framework` — actionable — lead
+- [Superset](entities/s.md#superset) — `superset` — actionable — lead
+- [Swarms](entities/s.md#swarms) — `swarms` — actionable — lead
+- [Swift](entities/s.md#swift) — `swift` — actionable — lead
+- [Swot](entities/s.md#swot) — `swot` — actionable — lead
+- [Symmetric Aead](entities/s.md#symmetric-aead) — `symmetric-aead` — actionable — lead
+- [Tailwind Css](entities/t.md#tailwind-css) — `tailwind-css` — actionable — lead
+- [Task Overview](entities/t.md#task-overview) — `task-overview` — actionable — lead
+- [Taste Skill](entities/t.md#taste-skill) — `taste-skill` — actionable — **followed up** → `review:Leonxlnx/taste-skill`
+- [Tcp Handshake](entities/t.md#tcp-handshake) — `tcp-handshake` — actionable — lead
+- [Teach](entities/t.md#teach) — `teach` — actionable — lead
+- [Tencent Hy Mt2](entities/t.md#tencent-hy-mt2) — `tencent-hy-mt2` — showcase-link-only — lead
+- [Terminal Bench 2 0](entities/t.md#terminal-bench-2-0) — `terminal-bench-2-0` — actionable — lead
+- [Terminal Browser](entities/t.md#terminal-browser) — `terminal-browser` — actionable — lead
+- [Test](entities/t.md#test) — `test` — actionable — lead
+- [Text Observer](entities/t.md#text-observer) — `text-observer` — showcase-link-only — lead
+- [Textura Agency](entities/t.md#textura-agency) — `textura-agency` — showcase-link-only — lead
+- [The Art Of Illusion](entities/t.md#the-art-of-illusion) — `the-art-of-illusion` — actionable — lead
+- [Three Js](entities/t.md#three-js) — `three-js` — actionable — lead
+- [Threejs](entities/t.md#threejs) — `threejs` — actionable — lead
+- [Tls](entities/t.md#tls) — `tls` — actionable — lead
+- [Tokenization](entities/t.md#tokenization) — `tokenization` — showcase-link-only — lead
+- [Tom](entities/t.md#tom) — `tom` — showcase-link-only — lead
+- [Tool Agent](entities/t.md#tool-agent) — `tool-agent` — actionable — lead
+- [Top K](entities/t.md#top-k) — `top-k` — showcase-link-only — lead
+- [Total Typescript](entities/t.md#total-typescript) — `total-typescript` — actionable — lead
+- [Trader Skill Pack](entities/t.md#trader-skill-pack) — `trader-skill-pack` — actionable — lead
+- [Trading Agent](entities/t.md#trading-agent) — `trading-agent` — actionable — lead
+- [Trading Agents](entities/t.md#trading-agents) — `trading-agents` — actionable — lead
+- [Trading Bot](entities/t.md#trading-bot) — `trading-bot` — showcase-link-only — lead
+- [Tradingview](entities/t.md#tradingview) — `tradingview` — actionable — lead
+- [Traffic Light System](entities/t.md#traffic-light-system) — `traffic-light-system` — actionable — lead
+- [Transitions Dev](entities/t.md#transitions-dev) — `transitions-dev` — actionable — lead
+- [Trd](entities/t.md#trd) — `trd` — showcase-link-only — lead
+- [Truepeoplesearch](entities/t.md#truepeoplesearch) — `truepeoplesearch` — actionable — lead
+- [Tsla](entities/t.md#tsla) — `tsla` — actionable — lead
+- [Tweakcn](entities/t.md#tweakcn) — `tweakcn` — actionable — lead
+- [Twitter](entities/t.md#twitter) — `twitter` — actionable — lead
+- [Typecheck](entities/t.md#typecheck) — `typecheck` — actionable — lead
+- [Typesafe Ai](entities/t.md#typesafe-ai) — `typesafe-ai` — showcase-link-only — lead
+- [Typescript](entities/t.md#typescript) — `typescript` — actionable — lead
+- [Ultraworkers](entities/u.md#ultraworkers) — `ultraworkers` — actionable — lead
+- [Understand Anything](entities/u.md#understand-anything) — `understand-anything` — actionable — lead
+- [Uniface](entities/u.md#uniface) — `uniface` — actionable — lead
+- [Unique Constraint](entities/u.md#unique-constraint) — `unique-constraint` — actionable — lead
+- [Username Check](entities/u.md#username-check) — `username-check` — actionable — lead
+- [Ux Pro Max](entities/u.md#ux-pro-max) — `ux-pro-max` — showcase-link-only — lead
+- [Ux Ui Agent](entities/u.md#ux-ui-agent) — `ux-ui-agent` — actionable — lead
+- [Valyu](entities/v.md#valyu) — `valyu` — actionable — lead
+- [Vanta](entities/v.md#vanta) — `vanta` — actionable — lead
+- [Vault](entities/v.md#vault) — `vault` — actionable — lead
+- [Vector Database](entities/v.md#vector-database) — `vector-database` — actionable — lead
+- [Vector Db](entities/v.md#vector-db) — `vector-db` — showcase-link-only — lead
+- [Vectorcraft](entities/v.md#vectorcraft) — `vectorcraft` — showcase-link-only — lead
+- [Vengeance Ui](entities/v.md#vengeance-ui) — `vengeance-ui` — actionable — lead
+- [Veo 3](entities/v.md#veo-3) — `veo-3` — actionable — lead
+- [Vertical Scaling](entities/v.md#vertical-scaling) — `vertical-scaling` — actionable — lead
+- [Vibe Coded Apps](entities/v.md#vibe-coded-apps) — `vibe-coded-apps` — actionable — lead
+- [Vibe Coded Systems](entities/v.md#vibe-coded-systems) — `vibe-coded-systems` — actionable — lead
+- [Vibe Coding](entities/v.md#vibe-coding) — `vibe-coding` — actionable — lead
+- [Vibe Wise](entities/v.md#vibe-wise) — `vibe-wise` — actionable — lead
+- [Vibewise](entities/v.md#vibewise) — `vibewise` — actionable — lead
+- [Virtual Company](entities/v.md#virtual-company) — `virtual-company` — actionable — lead
+- [Visible Progress](entities/v.md#visible-progress) — `visible-progress` — actionable — lead
+- [Voice Studio](entities/v.md#voice-studio) — `voice-studio` — actionable — lead
+- [Voicebox](entities/v.md#voicebox) — `voicebox` — actionable — lead
+- [Voicestudio](entities/v.md#voicestudio) — `voicestudio` — actionable — lead
+- [Watch Skill](entities/w.md#watch-skill) — `watch-skill` — actionable — lead
+- [Watch Video Skill](entities/w.md#watch-video-skill) — `watch-video-skill` — actionable — lead
+- [Wcag 2 2](entities/w.md#wcag-2-2) — `wcag-2-2` — actionable — lead
+- [We Are Brand](entities/w.md#we-are-brand) — `we-are-brand` — showcase-link-only — lead
+- [Web Design Guidelines](entities/w.md#web-design-guidelines) — `web-design-guidelines` — actionable — **followed up** → `inventory:web-design-guidelines`
+- [Web Interface Guidelines](entities/w.md#web-interface-guidelines) — `web-interface-guidelines` — actionable — lead
+- [Websockets](entities/w.md#websockets) — `websockets` — actionable — lead
+- [Weknora](entities/w.md#weknora) — `weknora` — actionable — lead
+- [Whisper](entities/w.md#whisper) — `whisper` — actionable — lead
+- [Whisper Flow](entities/w.md#whisper-flow) — `whisper-flow` — actionable — lead
+- [Whitepages](entities/w.md#whitepages) — `whitepages` — actionable — lead
+- [Wiki](entities/w.md#wiki) — `wiki` — actionable — lead
+- [Wikipedia Signs Of Ai Writing](entities/w.md#wikipedia-signs-of-ai-writing) — `wikipedia-signs-of-ai-writing` — actionable — lead
+- [Wordcraft](entities/w.md#wordcraft) — `wordcraft` — actionable — lead
+- [Workbuddy Bench](entities/w.md#workbuddy-bench) — `workbuddy-bench` — actionable — lead
+- [Wrap Up Skill](entities/w.md#wrap-up-skill) — `wrap-up-skill` — actionable — lead
+- [Wshobson Agents](entities/w.md#wshobson-agents) — `wshobson-agents` — actionable — **followed up** → `review:wshobson/agents`
+- [X](entities/x.md#x) — `x` — actionable — lead
+- [Xcode](entities/x.md#xcode) — `xcode` — actionable — lead
+- [Xiaomi Mimo V2 6 Pro](entities/x.md#xiaomi-mimo-v2-6-pro) — `xiaomi-mimo-v2-6-pro` — showcase-link-only — lead
+- [Xtool](entities/x.md#xtool) — `xtool` — actionable — lead
+- [You Should Know](entities/y.md#you-should-know) — `you-should-know` — actionable — lead
+- [Youtube](entities/y.md#youtube) — `youtube` — showcase-link-only — lead
+- [Youtube To Notebooklm](entities/y.md#youtube-to-notebooklm) — `youtube-to-notebooklm` — actionable — lead
+- [Yt Dlp](entities/y.md#yt-dlp) — `yt-dlp` — actionable — lead

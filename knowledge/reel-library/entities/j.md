@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## jakub-antalik
 
-**Jakub Antalik** · Source outcome: actionable
+**Jakub Antalik** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## jamiepine-voicebox
 
-**Jamiepine Voicebox** · Source outcome: actionable
+**Jamiepine Voicebox** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## jarvis
 
-**Jarvis** · Source outcome: actionable
+**Jarvis** · Source outcome: actionable · Triage: followed up → `review:adewaskar/jarvis`
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -79,7 +79,7 @@ Supplied source snippets:
 
 ## jeff-bezos
 
-**Jeff Bezos** · Source outcome: actionable
+**Jeff Bezos** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -98,7 +98,7 @@ Supplied source snippets:
 
 ## jev
 
-**Jev** · Source outcome: actionable
+**Jev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -131,7 +131,7 @@ Supplied source snippets:
 
 ## jev-ultrafast
 
-**Jev Ultrafast** · Source outcome: showcase-link-only
+**Jev Ultrafast** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -150,7 +150,7 @@ Supplied source snippets:
 
 ## jsonl
 
-**Jsonl** · Source outcome: actionable
+**Jsonl** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -166,22 +166,3 @@ Supplied source snippets:
 
 - reel_DeAne_MjMoi (actionable) — https://www.instagram.com/reel/DeAne_MjMoi/
   Turn Claude into auto-improving system by mining local conversation history with /improve-system skill from free BuildPartner.ai plugin Every Claude chat saved locally at ~/.claude/projects/&lt;session-u
-
-## julia-1
-
-**Julia 1** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on

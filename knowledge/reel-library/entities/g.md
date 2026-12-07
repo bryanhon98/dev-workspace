@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## gather
 
-**Gather** · Source outcome: showcase-link-only
+**Gather** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## gbrain
 
-**Gbrain** · Source outcome: actionable
+**Gbrain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## gemini
 
-**Gemini** · Source outcome: showcase-link-only
+**Gemini** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -70,7 +70,7 @@ Supplied source snippets:
 
 ## gemini-4-argon
 
-**Gemini 4 Argon** · Source outcome: showcase-link-only
+**Gemini 4 Argon** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -89,7 +89,7 @@ Supplied source snippets:
 
 ## gemini-api
 
-**Gemini Api** · Source outcome: actionable
+**Gemini Api** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -114,7 +114,7 @@ Supplied source snippets:
 
 ## generate
 
-**Generate** · Source outcome: actionable
+**Generate** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -133,7 +133,7 @@ Supplied source snippets:
 
 ## genjutsu
 
-**Genjutsu** · Source outcome: actionable
+**Genjutsu** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -165,7 +165,7 @@ Supplied source snippets:
 
 ## geo-seo
 
-**Geo Seo** · Source outcome: actionable
+**Geo Seo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -184,7 +184,7 @@ Supplied source snippets:
 
 ## geo-sleuth
 
-**Geo Sleuth** · Source outcome: actionable
+**Geo Sleuth** · Source outcome: actionable · Triage: followed up → `review:Oldcircle/geo-sleuth`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -203,7 +203,7 @@ Supplied source snippets:
 
 ## geoguessr
 
-**Geoguessr** · Source outcome: actionable
+**Geoguessr** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -222,7 +222,7 @@ Supplied source snippets:
 
 ## geolocation
 
-**Geolocation** · Source outcome: actionable
+**Geolocation** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -241,7 +241,7 @@ Supplied source snippets:
 
 ## geospatial-intelligence
 
-**Geospatial Intelligence** · Source outcome: actionable
+**Geospatial Intelligence** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -260,7 +260,7 @@ Supplied source snippets:
 
 ## getartcraft
 
-**Getartcraft** · Source outcome: showcase-link-only
+**Getartcraft** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -279,7 +279,7 @@ Supplied source snippets:
 
 ## getdesign-md
 
-**Getdesign Md** · Source outcome: actionable
+**Getdesign Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -298,7 +298,7 @@ Supplied source snippets:
 
 ## getlayers
 
-**Getlayers** · Source outcome: showcase-link-only
+**Getlayers** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -326,7 +326,7 @@ Supplied source snippets:
 
 ## git
 
-**Git** · Source outcome: showcase-link-only
+**Git** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -345,7 +345,7 @@ Supplied source snippets:
 
 ## git-ai
 
-**Git Ai** · Source outcome: showcase-link-only
+**Git Ai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -364,7 +364,7 @@ Supplied source snippets:
 
 ## github
 
-**Github** · Source outcome: actionable
+**Github** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 16; supplied source records: 5.
 
@@ -400,7 +400,7 @@ Supplied source snippets:
 
 ## github-trending
 
-**Github Trending** · Source outcome: actionable
+**Github Trending** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -419,7 +419,7 @@ Supplied source snippets:
 
 ## glassmorphism
 
-**Glassmorphism** · Source outcome: actionable
+**Glassmorphism** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -438,7 +438,7 @@ Supplied source snippets:
 
 ## glm
 
-**Glm** · Source outcome: actionable
+**Glm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -457,7 +457,7 @@ Supplied source snippets:
 
 ## glm-5-2
 
-**Glm 5 2** · Source outcome: actionable
+**Glm 5 2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -479,7 +479,7 @@ Supplied source snippets:
 
 ## gmail
 
-**Gmail** · Source outcome: actionable
+**Gmail** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -510,7 +510,7 @@ Supplied source snippets:
 
 ## goal
 
-**Goal** · Source outcome: actionable
+**Goal** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -529,7 +529,7 @@ Supplied source snippets:
 
 ## goat-router
 
-**Goat Router** · Source outcome: actionable
+**Goat Router** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -548,7 +548,7 @@ Supplied source snippets:
 
 ## gobird
 
-**Gobird** · Source outcome: showcase-link-only
+**Gobird** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -567,7 +567,7 @@ Supplied source snippets:
 
 ## gods-eye-view
 
-**Gods Eye View** · Source outcome: actionable
+**Gods Eye View** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -586,7 +586,7 @@ Supplied source snippets:
 
 ## goodnight000-api-anything
 
-**Goodnight000 Api Anything** · Source outcome: actionable
+**Goodnight000 Api Anything** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -605,7 +605,7 @@ Supplied source snippets:
 
 ## googl
 
-**Googl** · Source outcome: actionable
+**Googl** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -624,7 +624,7 @@ Supplied source snippets:
 
 ## google
 
-**Google** · Source outcome: actionable
+**Google** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -652,7 +652,7 @@ Supplied source snippets:
 
 ## google-ads
 
-**Google Ads** · Source outcome: actionable
+**Google Ads** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -671,7 +671,7 @@ Supplied source snippets:
 
 ## google-ai-studio
 
-**Google Ai Studio** · Source outcome: actionable
+**Google Ai Studio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -690,7 +690,7 @@ Supplied source snippets:
 
 ## google-calendar
 
-**Google Calendar** · Source outcome: actionable
+**Google Calendar** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -721,7 +721,7 @@ Supplied source snippets:
 
 ## google-drive
 
-**Google Drive** · Source outcome: showcase-link-only
+**Google Drive** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -740,7 +740,7 @@ Supplied source snippets:
 
 ## google-flights
 
-**Google Flights** · Source outcome: showcase-link-only
+**Google Flights** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -759,7 +759,7 @@ Supplied source snippets:
 
 ## google-flow
 
-**Google Flow** · Source outcome: showcase-link-only
+**Google Flow** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -778,7 +778,7 @@ Supplied source snippets:
 
 ## google-gemini
 
-**Google Gemini** · Source outcome: showcase-link-only
+**Google Gemini** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -797,7 +797,7 @@ Supplied source snippets:
 
 ## google-opal
 
-**Google Opal** · Source outcome: showcase-link-only
+**Google Opal** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -816,7 +816,7 @@ Supplied source snippets:
 
 ## google-research
 
-**Google Research** · Source outcome: actionable
+**Google Research** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -835,7 +835,7 @@ Supplied source snippets:
 
 ## google-search-console
 
-**Google Search Console** · Source outcome: actionable
+**Google Search Console** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -857,7 +857,7 @@ Supplied source snippets:
 
 ## google-stitch
 
-**Google Stitch** · Source outcome: actionable
+**Google Stitch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -876,7 +876,7 @@ Supplied source snippets:
 
 ## google-workspace
 
-**Google Workspace** · Source outcome: actionable
+**Google Workspace** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -898,7 +898,7 @@ Supplied source snippets:
 
 ## google-workspace-cli
 
-**Google Workspace Cli** · Source outcome: actionable
+**Google Workspace Cli** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -917,7 +917,7 @@ Supplied source snippets:
 
 ## gotcha-md
 
-**Gotcha Md** · Source outcome: actionable
+**Gotcha Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -936,7 +936,7 @@ Supplied source snippets:
 
 ## gpt
 
-**Gpt** · Source outcome: showcase-link-only
+**Gpt** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -955,7 +955,7 @@ Supplied source snippets:
 
 ## graft
 
-**Graft** · Source outcome: actionable
+**Graft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -980,7 +980,7 @@ Supplied source snippets:
 
 ## graftv
 
-**Graftv** · Source outcome: actionable
+**Graftv** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -999,7 +999,7 @@ Supplied source snippets:
 
 ## graphic-design-styles
 
-**Graphic Design Styles** · Source outcome: showcase-link-only
+**Graphic Design Styles** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1018,7 +1018,7 @@ Supplied source snippets:
 
 ## graphify
 
-**Graphify** · Source outcome: actionable
+**Graphify** · Source outcome: actionable · Triage: followed up → `inventory:graphify`
 
 Reported mentions: 11; supplied source records: 5.
 
@@ -1054,7 +1054,7 @@ Supplied source snippets:
 
 ## grep
 
-**Grep** · Source outcome: actionable
+**Grep** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1073,7 +1073,7 @@ Supplied source snippets:
 
 ## gridcraft
 
-**Gridcraft** · Source outcome: actionable
+**Gridcraft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1098,7 +1098,7 @@ Supplied source snippets:
 
 ## grill-me
 
-**Grill Me** · Source outcome: actionable
+**Grill Me** · Source outcome: actionable · Triage: followed up → `inventory:grill-me`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1117,7 +1117,7 @@ Supplied source snippets:
 
 ## grill-with-docs
 
-**Grill With Docs** · Source outcome: actionable
+**Grill With Docs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1136,7 +1136,7 @@ Supplied source snippets:
 
 ## grok
 
-**Grok** · Source outcome: actionable
+**Grok** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1161,7 +1161,7 @@ Supplied source snippets:
 
 ## grok-bot
 
-**Grok Bot** · Source outcome: actionable
+**Grok Bot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -1192,7 +1192,7 @@ Supplied source snippets:
 
 ## grok-imagine-2
 
-**Grok Imagine 2** · Source outcome: showcase-link-only
+**Grok Imagine 2** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1211,7 +1211,7 @@ Supplied source snippets:
 
 ## grounding
 
-**Grounding** · Source outcome: showcase-link-only
+**Grounding** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1230,7 +1230,7 @@ Supplied source snippets:
 
 ## gsap
 
-**Gsap** · Source outcome: actionable
+**Gsap** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1255,7 +1255,7 @@ Supplied source snippets:
 
 ## gsap-skills
 
-**Gsap Skills** · Source outcome: actionable
+**Gsap Skills** · Source outcome: actionable · Triage: followed up → `decision:2026-11-01-scroll-book-shirt-showcase`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1274,7 +1274,7 @@ Supplied source snippets:
 
 ## gsd-core
 
-**Gsd Core** · Source outcome: actionable
+**Gsd Core** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1293,7 +1293,7 @@ Supplied source snippets:
 
 ## guangdong
 
-**Guangdong** · Source outcome: actionable
+**Guangdong** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1312,7 +1312,7 @@ Supplied source snippets:
 
 ## gws
 
-**Gws** · Source outcome: actionable
+**Gws** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

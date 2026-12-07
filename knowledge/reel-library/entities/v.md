@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## valyu
 
-**Valyu** · Source outcome: actionable
+**Valyu** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -29,7 +29,7 @@ Supplied source snippets:
 
 ## vanta
 
-**Vanta** · Source outcome: actionable
+**Vanta** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -48,7 +48,7 @@ Supplied source snippets:
 
 ## vault
 
-**Vault** · Source outcome: actionable
+**Vault** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -70,7 +70,7 @@ Supplied source snippets:
 
 ## vector-database
 
-**Vector Database** · Source outcome: actionable
+**Vector Database** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -92,7 +92,7 @@ Supplied source snippets:
 
 ## vector-db
 
-**Vector Db** · Source outcome: showcase-link-only
+**Vector Db** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -114,7 +114,7 @@ Supplied source snippets:
 
 ## vectorcraft
 
-**Vectorcraft** · Source outcome: showcase-link-only
+**Vectorcraft** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -133,7 +133,7 @@ Supplied source snippets:
 
 ## vengeance-ui
 
-**Vengeance Ui** · Source outcome: actionable
+**Vengeance Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -152,7 +152,7 @@ Supplied source snippets:
 
 ## veo-3
 
-**Veo 3** · Source outcome: actionable
+**Veo 3** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -171,7 +171,7 @@ Supplied source snippets:
 
 ## vercel
 
-**Vercel** · Source outcome: actionable
+**Vercel** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -196,7 +196,7 @@ Supplied source snippets:
 
 ## vercel-agent-skills
 
-**Vercel Agent Skills** · Source outcome: actionable
+**Vercel Agent Skills** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/skills/design.md#vercel-labs/agent-skills`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -215,7 +215,7 @@ Supplied source snippets:
 
 ## vercel-labs
 
-**Vercel Labs** · Source outcome: actionable
+**Vercel Labs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -234,7 +234,7 @@ Supplied source snippets:
 
 ## vercel-labs-agent-skills
 
-**Vercel Labs Agent Skills** · Source outcome: actionable
+**Vercel Labs Agent Skills** · Source outcome: actionable · Triage: followed up → `review:vercel-labs/agent-skills`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -253,7 +253,7 @@ Supplied source snippets:
 
 ## vercel-labs-skills
 
-**Vercel Labs Skills** · Source outcome: actionable
+**Vercel Labs Skills** · Source outcome: actionable · Triage: followed up → `decision:2026-11-01-skill-advisor-coverage-and-specialists`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -272,7 +272,7 @@ Supplied source snippets:
 
 ## vercel-react-best-practices
 
-**Vercel React Best Practices** · Source outcome: actionable
+**Vercel React Best Practices** · Source outcome: actionable · Triage: followed up → `inventory:vercel-react-best-practices`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -291,7 +291,7 @@ Supplied source snippets:
 
 ## vertical-scaling
 
-**Vertical Scaling** · Source outcome: actionable
+**Vertical Scaling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -310,7 +310,7 @@ Supplied source snippets:
 
 ## vibe-coded-apps
 
-**Vibe Coded Apps** · Source outcome: actionable
+**Vibe Coded Apps** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -329,7 +329,7 @@ Supplied source snippets:
 
 ## vibe-coded-systems
 
-**Vibe Coded Systems** · Source outcome: actionable
+**Vibe Coded Systems** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -348,7 +348,7 @@ Supplied source snippets:
 
 ## vibe-coding
 
-**Vibe Coding** · Source outcome: actionable
+**Vibe Coding** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -380,7 +380,7 @@ Supplied source snippets:
 
 ## vibe-wise
 
-**Vibe Wise** · Source outcome: actionable
+**Vibe Wise** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -399,7 +399,7 @@ Supplied source snippets:
 
 ## vibewise
 
-**Vibewise** · Source outcome: actionable
+**Vibewise** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -418,7 +418,7 @@ Supplied source snippets:
 
 ## virtual-company
 
-**Virtual Company** · Source outcome: actionable
+**Virtual Company** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -437,7 +437,7 @@ Supplied source snippets:
 
 ## visible-progress
 
-**Visible Progress** · Source outcome: actionable
+**Visible Progress** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -456,7 +456,7 @@ Supplied source snippets:
 
 ## voice-studio
 
-**Voice Studio** · Source outcome: actionable
+**Voice Studio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -475,7 +475,7 @@ Supplied source snippets:
 
 ## voicebox
 
-**Voicebox** · Source outcome: actionable
+**Voicebox** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -497,7 +497,7 @@ Supplied source snippets:
 
 ## voicestudio
 
-**Voicestudio** · Source outcome: actionable
+**Voicestudio** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 

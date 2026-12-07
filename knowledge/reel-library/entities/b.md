@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## backend
 
-**Backend** · Source outcome: actionable
+**Backend** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## backend-engineering
 
-**Backend Engineering** · Source outcome: showcase-link-only
+**Backend Engineering** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## backend-roadmap
 
-**Backend Roadmap** · Source outcome: actionable
+**Backend Roadmap** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## background
 
-**Background** · Source outcome: actionable
+**Background** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -83,7 +83,7 @@ Supplied source snippets:
 
 ## backup-strategy
 
-**Backup Strategy** · Source outcome: actionable
+**Backup Strategy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## banner-blindness
 
-**Banner Blindness** · Source outcome: actionable
+**Banner Blindness** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -121,7 +121,7 @@ Supplied source snippets:
 
 ## basemode
 
-**Basemode** · Source outcome: actionable
+**Basemode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -140,7 +140,7 @@ Supplied source snippets:
 
 ## bash
 
-**Bash** · Source outcome: actionable
+**Bash** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -159,7 +159,7 @@ Supplied source snippets:
 
 ## batch
 
-**Batch** · Source outcome: actionable
+**Batch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -178,7 +178,7 @@ Supplied source snippets:
 
 ## batch-query
 
-**Batch Query** · Source outcome: actionable
+**Batch Query** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -197,7 +197,7 @@ Supplied source snippets:
 
 ## bcrypt
 
-**Bcrypt** · Source outcome: actionable
+**Bcrypt** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -216,7 +216,7 @@ Supplied source snippets:
 
 ## be-ambitious
 
-**Be Ambitious** · Source outcome: actionable
+**Be Ambitious** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -235,7 +235,7 @@ Supplied source snippets:
 
 ## be-of-dao
 
-**Be Of Dao** · Source outcome: showcase-link-only
+**Be Of Dao** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -252,28 +252,9 @@ Supplied source snippets:
 - reel_De4bF5VONmP (showcase-link-only) — https://www.instagram.com/reel/De4bF5VONmP/
   Be-of-Dao.com free web tool Gather creative playground experimental visuals sound browser uploaded photos portrait PlayStation controller abstract thousands particles scatter gather sound reacts audio
 
-## beard-brothers-bbq
-
-**Beard Brothers Bbq** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grilled Beardyani rice outcome emphasizes halal Muslim-owned and locations Tropicana Avenue PJ and Dato Onn JB
-
-Primary: reel_DaPq5bJTN9H — https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied source snippets:
-
-- reel_DaPq5bJTN9H (skipped) — https://www.instagram.com/reel/DaPq5bJTN9H/
-  Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grill
-
 ## beautiful-product-design
 
-**Beautiful Product Design** · Source outcome: actionable
+**Beautiful Product Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -290,28 +271,9 @@ Supplied source snippets:
 - reel_DeMQYDSz3i- (actionable) — https://www.instagram.com/reel/DeMQYDSz3i-/
   Genjutsu The Art of Illusion Claude Code skill that make interface move give product look build whole website Turns ideas into real products with Claude Code from interactive UI to beautiful designs a
 
-## beef-ramen
-
-**Beef Ramen** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American burger outcome showcases day 10am-12am and night menus with operating hours explained
-
-Primary: reel_DaPcVgsiWd1 — https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied source snippets:
-
-- reel_DaPcVgsiWd1 (skipped) — https://www.instagram.com/reel/DaPcVgsiWd1/
-  Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American b
-
 ## behavioral-skills-claude-md
 
-**Behavioral Skills Claude Md** · Source outcome: showcase-link-only
+**Behavioral Skills Claude Md** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -328,66 +290,9 @@ Supplied source snippets:
 - reel_DdoV5mik0DU (showcase-link-only) — https://www.instagram.com/reel/DdoV5mik0DU/
   Behavioral Skills Claude.md GitHub repo 170k stars attributed to Andrej Karpathy makes Claude noticeably smarter by stopping 4 failure modes over-engineering ignored instructions false completions hal
 
-## behemoth-platter
-
-**Behemoth Platter** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grilled Beardyani rice outcome emphasizes halal Muslim-owned and locations Tropicana Avenue PJ and Dato Onn JB
-
-Primary: reel_DaPq5bJTN9H — https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied source snippets:
-
-- reel_DaPq5bJTN9H (skipped) — https://www.instagram.com/reel/DaPq5bJTN9H/
-  Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grill
-
-## bestfoodmalaysia
-
-**Bestfoodmalaysia** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luohanguo longan apple sour plum tongshui plus maggi mee station outcome is casual dine-in under string lights at counter
-
-Primary: reel_DadIVGYMR8a — https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied source snippets:
-
-- reel_DadIVGYMR8a (skipped) — https://www.instagram.com/reel/DadIVGYMR8a/
-  Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luo
-
-## bfly
-
-**Bfly** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Part 2 Grok bot stock trading experiment $1000 -&gt; $967 -$33 after firing strategy BFLY swing hit 6% stop-loss -$21.56 Canceled stop-loss replaced 4625-word rulebook with simple beliefs buy dips hold SpaceX years built 4-bot team Researcher Skeptic Lead Trader aim 15% in 12mo added PFE dividend balance Not a Claude skill
-
-Primary: reel_DelfHi1goDZ — https://www.instagram.com/reel/DelfHi1goDZ/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DelfHi1goDZ/
-
-Supplied source snippets:
-
-- reel_DelfHi1goDZ (skipped) — https://www.instagram.com/reel/DelfHi1goDZ/
-  Part 2 Grok bot stock trading experiment $1000 -&gt; $967 -$33 after firing strategy BFLY swing hit 6% stop-loss -$21.56 Canceled stop-loss replaced 4625-word rulebook with simple beliefs buy dips hold S
-
 ## bilawal-sidhu
 
-**Bilawal Sidhu** · Source outcome: actionable
+**Bilawal Sidhu** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -406,7 +311,7 @@ Supplied source snippets:
 
 ## billing
 
-**Billing** · Source outcome: showcase-link-only
+**Billing** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -425,7 +330,7 @@ Supplied source snippets:
 
 ## billion-context
 
-**Billion Context** · Source outcome: actionable
+**Billion Context** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -444,7 +349,7 @@ Supplied source snippets:
 
 ## binance
 
-**Binance** · Source outcome: actionable
+**Binance** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -463,7 +368,7 @@ Supplied source snippets:
 
 ## bionic
 
-**Bionic** · Source outcome: actionable
+**Bionic** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -482,7 +387,7 @@ Supplied source snippets:
 
 ## bklit-ui
 
-**Bklit Ui** · Source outcome: actionable
+**Bklit Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -501,7 +406,7 @@ Supplied source snippets:
 
 ## blackstone
 
-**Blackstone** · Source outcome: actionable
+**Blackstone** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -520,7 +425,7 @@ Supplied source snippets:
 
 ## blader-humanizer
 
-**Blader Humanizer** · Source outcome: actionable
+**Blader Humanizer** · Source outcome: actionable · Triage: followed up → `review:blader/humanizer`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -539,7 +444,7 @@ Supplied source snippets:
 
 ## blast-radius
 
-**Blast Radius** · Source outcome: actionable
+**Blast Radius** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -558,7 +463,7 @@ Supplied source snippets:
 
 ## blender
 
-**Blender** · Source outcome: actionable
+**Blender** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -583,7 +488,7 @@ Supplied source snippets:
 
 ## bloom-filter
 
-**Bloom Filter** · Source outcome: actionable
+**Bloom Filter** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -602,7 +507,7 @@ Supplied source snippets:
 
 ## blotato
 
-**Blotato** · Source outcome: actionable
+**Blotato** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -621,7 +526,7 @@ Supplied source snippets:
 
 ## bluehost
 
-**Bluehost** · Source outcome: showcase-link-only
+**Bluehost** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -640,7 +545,7 @@ Supplied source snippets:
 
 ## bmad-method
 
-**Bmad Method** · Source outcome: actionable
+**Bmad Method** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -659,7 +564,7 @@ Supplied source snippets:
 
 ## bobby
 
-**Bobby** · Source outcome: showcase-link-only
+**Bobby** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -678,7 +583,7 @@ Supplied source snippets:
 
 ## bolt-new
 
-**Bolt New** · Source outcome: actionable
+**Bolt New** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -697,7 +602,7 @@ Supplied source snippets:
 
 ## bonsai-27b-mlx-1-bit
 
-**Bonsai 27B Mlx 1 Bit** · Source outcome: actionable
+**Bonsai 27B Mlx 1 Bit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -716,7 +621,7 @@ Supplied source snippets:
 
 ## book-to-skill
 
-**Book To Skill** · Source outcome: actionable
+**Book To Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -735,7 +640,7 @@ Supplied source snippets:
 
 ## boris-cherny
 
-**Boris Cherny** · Source outcome: actionable
+**Boris Cherny** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -754,7 +659,7 @@ Supplied source snippets:
 
 ## bot-attack
 
-**Bot Attack** · Source outcome: actionable
+**Bot Attack** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -773,7 +678,7 @@ Supplied source snippets:
 
 ## bradautomates
 
-**Bradautomates** · Source outcome: actionable
+**Bradautomates** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -792,7 +697,7 @@ Supplied source snippets:
 
 ## branch
 
-**Branch** · Source outcome: actionable
+**Branch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -811,7 +716,7 @@ Supplied source snippets:
 
 ## brand
 
-**Brand** · Source outcome: actionable
+**Brand** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -830,7 +735,7 @@ Supplied source snippets:
 
 ## brandkit
 
-**Brandkit** · Source outcome: actionable
+**Brandkit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -852,7 +757,7 @@ Supplied source snippets:
 
 ## bridgewater
 
-**Bridgewater** · Source outcome: actionable
+**Bridgewater** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -869,28 +774,9 @@ Supplied source snippets:
 - reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
   Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
 
-## brisket
-
-**Brisket** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Malaysian Texan-inspired owner promoting 500g brisket single platter as solo protein load whole brisket with bark and smoke ring sliced offering lean vs fatty cuts standard 100g up to 500g/kilo portions outcome is showcase of juicy smoked meat with sides beans coleslaw pickles
-
-Primary: reel_DYmKwcpx4d- — https://www.instagram.com/reel/DYmKwcpx4d-/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DYmKwcpx4d-/
-
-Supplied source snippets:
-
-- reel_DYmKwcpx4d- (skipped) — https://www.instagram.com/reel/DYmKwcpx4d-/
-  Malaysian Texan-inspired owner promoting 500g brisket single platter as solo protein load whole brisket with bark and smoke ring sliced offering lean vs fatty cuts standard 100g up to 500g/kilo portio
-
 ## browser-agent
 
-**Browser Agent** · Source outcome: showcase-link-only
+**Browser Agent** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -909,7 +795,7 @@ Supplied source snippets:
 
 ## browser-use
 
-**Browser Use** · Source outcome: actionable
+**Browser Use** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -941,7 +827,7 @@ Supplied source snippets:
 
 ## btw
 
-**Btw** · Source outcome: actionable
+**Btw** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -958,28 +844,9 @@ Supplied source snippets:
 - reel_DeUJFAHgTFX (actionable) — https://www.instagram.com/reel/DeUJFAHgTFX/
   Five Claude Code terminal commands to rescue messy sessions /btw asks side questions in separate window without clutter /recap gives one-line summary on return double-tap ESC opens rewind menu to undo
 
-## buffet
-
-**Buffet** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luohanguo longan apple sour plum tongshui plus maggi mee station outcome is casual dine-in under string lights at counter
-
-Primary: reel_DadIVGYMR8a — https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied source snippets:
-
-- reel_DadIVGYMR8a (skipped) — https://www.instagram.com/reel/DadIVGYMR8a/
-  Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luo
-
 ## bughunter
 
-**Bughunter** · Source outcome: actionable
+**Bughunter** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -998,7 +865,7 @@ Supplied source snippets:
 
 ## build
 
-**Build** · Source outcome: actionable
+**Build** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1020,7 +887,7 @@ Supplied source snippets:
 
 ## build-partner
 
-**Build Partner** · Source outcome: actionable
+**Build Partner** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1039,7 +906,7 @@ Supplied source snippets:
 
 ## builder-humanizer
 
-**Builder Humanizer** · Source outcome: actionable
+**Builder Humanizer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1058,7 +925,7 @@ Supplied source snippets:
 
 ## builder-skills-distill-video
 
-**Builder Skills Distill Video** · Source outcome: actionable
+**Builder Skills Distill Video** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1077,7 +944,7 @@ Supplied source snippets:
 
 ## buildpartner-ai
 
-**Buildpartner Ai** · Source outcome: actionable
+**Buildpartner Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1099,7 +966,7 @@ Supplied source snippets:
 
 ## business-coach
 
-**Business Coach** · Source outcome: actionable
+**Business Coach** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1121,7 +988,7 @@ Supplied source snippets:
 
 ## business-skills
 
-**Business Skills** · Source outcome: actionable
+**Business Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -1153,7 +1020,7 @@ Supplied source snippets:
 
 ## business-strategy
 
-**Business Strategy** · Source outcome: actionable
+**Business Strategy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1175,7 +1042,7 @@ Supplied source snippets:
 
 ## business-strategy-frameworks
 
-**Business Strategy Frameworks** · Source outcome: actionable
+**Business Strategy Frameworks** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1194,7 +1061,7 @@ Supplied source snippets:
 
 ## bytedance
 
-**Bytedance** · Source outcome: actionable
+**Bytedance** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

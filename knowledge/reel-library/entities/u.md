@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## ui-ux-pro-max
 
-**Ui Ux Pro Max** · Source outcome: actionable
+**Ui Ux Pro Max** · Source outcome: actionable · Triage: followed up → `inventory:ui-ux-pro-max`
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -41,7 +41,7 @@ Supplied source snippets:
 
 ## ui-ux-pro-max-skill
 
-**Ui Ux Pro Max Skill** · Source outcome: actionable
+**Ui Ux Pro Max Skill** · Source outcome: actionable · Triage: followed up → `review:nextlevelbuilder/ui-ux-pro-max-skill`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -60,7 +60,7 @@ Supplied source snippets:
 
 ## ultraworkers
 
-**Ultraworkers** · Source outcome: actionable
+**Ultraworkers** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -79,7 +79,7 @@ Supplied source snippets:
 
 ## understand-anything
 
-**Understand Anything** · Source outcome: actionable
+**Understand Anything** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -98,7 +98,7 @@ Supplied source snippets:
 
 ## uniface
 
-**Uniface** · Source outcome: actionable
+**Uniface** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -120,7 +120,7 @@ Supplied source snippets:
 
 ## unique-constraint
 
-**Unique Constraint** · Source outcome: actionable
+**Unique Constraint** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -139,7 +139,7 @@ Supplied source snippets:
 
 ## username-check
 
-**Username Check** · Source outcome: actionable
+**Username Check** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -158,7 +158,7 @@ Supplied source snippets:
 
 ## usestrix
 
-**Usestrix** · Source outcome: actionable
+**Usestrix** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -177,7 +177,7 @@ Supplied source snippets:
 
 ## ux-laws
 
-**Ux Laws** · Source outcome: actionable
+**Ux Laws** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -196,7 +196,7 @@ Supplied source snippets:
 
 ## ux-pro-max
 
-**Ux Pro Max** · Source outcome: showcase-link-only
+**Ux Pro Max** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -215,7 +215,7 @@ Supplied source snippets:
 
 ## ux-ui-agent
 
-**Ux Ui Agent** · Source outcome: actionable
+**Ux Ui Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 

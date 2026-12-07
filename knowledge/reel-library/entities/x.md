@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## x
 
-**X** · Source outcome: actionable
+**X** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## xcode
 
-**Xcode** · Source outcome: actionable
+**Xcode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## xiaomi-mimo-v2-6-pro
 
-**Xiaomi Mimo V2 6 Pro** · Source outcome: showcase-link-only
+**Xiaomi Mimo V2 6 Pro** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## xtool
 
-**Xtool** · Source outcome: actionable
+**Xtool** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

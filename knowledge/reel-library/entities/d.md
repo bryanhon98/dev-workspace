@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## dan
 
-**Dan** · Source outcome: actionable
+**Dan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## dashboard-mod
 
-**Dashboard Mod** · Source outcome: actionable
+**Dashboard Mod** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## database
 
-**Database** · Source outcome: actionable
+**Database** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## database-concurrency
 
-**Database Concurrency** · Source outcome: actionable
+**Database Concurrency** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -83,7 +83,7 @@ Supplied source snippets:
 
 ## database-migration
 
-**Database Migration** · Source outcome: actionable
+**Database Migration** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## database-optimization
 
-**Database Optimization** · Source outcome: actionable
+**Database Optimization** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -121,7 +121,7 @@ Supplied source snippets:
 
 ## database-performance
 
-**Database Performance** · Source outcome: actionable
+**Database Performance** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -140,7 +140,7 @@ Supplied source snippets:
 
 ## database-scaling
 
-**Database Scaling** · Source outcome: actionable
+**Database Scaling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -162,7 +162,7 @@ Supplied source snippets:
 
 ## database-tests
 
-**Database Tests** · Source outcome: actionable
+**Database Tests** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -181,7 +181,7 @@ Supplied source snippets:
 
 ## databricks
 
-**Databricks** · Source outcome: actionable
+**Databricks** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -200,7 +200,7 @@ Supplied source snippets:
 
 ## datalab
 
-**Datalab** · Source outcome: actionable
+**Datalab** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -219,7 +219,7 @@ Supplied source snippets:
 
 ## davinci-resolve
 
-**Davinci Resolve** · Source outcome: actionable
+**Davinci Resolve** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -238,7 +238,7 @@ Supplied source snippets:
 
 ## daw
 
-**Daw** · Source outcome: actionable
+**Daw** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -257,7 +257,7 @@ Supplied source snippets:
 
 ## day-trader-skill
 
-**Day Trader Skill** · Source outcome: actionable
+**Day Trader Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -276,7 +276,7 @@ Supplied source snippets:
 
 ## dead-code
 
-**Dead Code** · Source outcome: actionable
+**Dead Code** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -295,7 +295,7 @@ Supplied source snippets:
 
 ## deadline-tracking
 
-**Deadline Tracking** · Source outcome: actionable
+**Deadline Tracking** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -314,7 +314,7 @@ Supplied source snippets:
 
 ## decision-maker
 
-**Decision Maker** · Source outcome: showcase-link-only
+**Decision Maker** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -333,7 +333,7 @@ Supplied source snippets:
 
 ## deckcraft
 
-**Deckcraft** · Source outcome: actionable
+**Deckcraft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -355,7 +355,7 @@ Supplied source snippets:
 
 ## deepseek
 
-**Deepseek** · Source outcome: actionable
+**Deepseek** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -374,7 +374,7 @@ Supplied source snippets:
 
 ## deepseek-harness
 
-**Deepseek Harness** · Source outcome: showcase-link-only
+**Deepseek Harness** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -393,7 +393,7 @@ Supplied source snippets:
 
 ## deepseek-r1
 
-**Deepseek R1** · Source outcome: actionable
+**Deepseek R1** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -412,7 +412,7 @@ Supplied source snippets:
 
 ## deepseek-v4-1-flash
 
-**Deepseek V4 1 Flash** · Source outcome: showcase-link-only
+**Deepseek V4 1 Flash** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -431,7 +431,7 @@ Supplied source snippets:
 
 ## deerflow
 
-**Deerflow** · Source outcome: actionable
+**Deerflow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -450,7 +450,7 @@ Supplied source snippets:
 
 ## deploy
 
-**Deploy** · Source outcome: actionable
+**Deploy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -469,7 +469,7 @@ Supplied source snippets:
 
 ## design
 
-**Design** · Source outcome: actionable
+**Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -488,7 +488,7 @@ Supplied source snippets:
 
 ## design-code
 
-**Design Code** · Source outcome: actionable
+**Design Code** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -519,7 +519,7 @@ Supplied source snippets:
 
 ## design-md
 
-**Design Md** · Source outcome: actionable
+**Design Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -538,7 +538,7 @@ Supplied source snippets:
 
 ## design-md-chrome
 
-**Design Md Chrome** · Source outcome: actionable
+**Design Md Chrome** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -557,7 +557,7 @@ Supplied source snippets:
 
 ## design-md-chrome-extension
 
-**Design Md Chrome Extension** · Source outcome: actionable
+**Design Md Chrome Extension** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -576,7 +576,7 @@ Supplied source snippets:
 
 ## design-motion-principles
 
-**Design Motion Principles** · Source outcome: actionable
+**Design Motion Principles** · Source outcome: actionable · Triage: followed up → `review:kylezantos/design-motion-principles`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -598,7 +598,7 @@ Supplied source snippets:
 
 ## design-system-md
 
-**Design System Md** · Source outcome: actionable
+**Design System Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -617,7 +617,7 @@ Supplied source snippets:
 
 ## design-tokens
 
-**Design Tokens** · Source outcome: actionable
+**Design Tokens** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -642,7 +642,7 @@ Supplied source snippets:
 
 ## devops
 
-**Devops** · Source outcome: actionable
+**Devops** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -661,7 +661,7 @@ Supplied source snippets:
 
 ## diagram-design
 
-**Diagram Design** · Source outcome: showcase-link-only
+**Diagram Design** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -689,7 +689,7 @@ Supplied source snippets:
 
 ## diff
 
-**Diff** · Source outcome: actionable
+**Diff** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -708,7 +708,7 @@ Supplied source snippets:
 
 ## dify
 
-**Dify** · Source outcome: actionable
+**Dify** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -727,7 +727,7 @@ Supplied source snippets:
 
 ## direct-tool-calling
 
-**Direct Tool Calling** · Source outcome: actionable
+**Direct Tool Calling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -746,7 +746,7 @@ Supplied source snippets:
 
 ## distributed-systems
 
-**Distributed Systems** · Source outcome: showcase-link-only
+**Distributed Systems** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -765,7 +765,7 @@ Supplied source snippets:
 
 ## distributed-transactions
 
-**Distributed Transactions** · Source outcome: actionable
+**Distributed Transactions** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -784,7 +784,7 @@ Supplied source snippets:
 
 ## docker
 
-**Docker** · Source outcome: showcase-link-only
+**Docker** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -801,28 +801,9 @@ Supplied source snippets:
 - reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
   AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
 
-## dont-tell-mama-pj
-
-**Dont Tell Mama Pj** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American burger outcome showcases day 10am-12am and night menus with operating hours explained
-
-Primary: reel_DaPcVgsiWd1 — https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied source snippets:
-
-- reel_DaPcVgsiWd1 (skipped) — https://www.instagram.com/reel/DaPcVgsiWd1/
-  Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American b
-
 ## dots
 
-**Dots** · Source outcome: showcase-link-only
+**Dots** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

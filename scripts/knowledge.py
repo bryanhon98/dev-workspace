@@ -24,6 +24,30 @@ def entities():
     return read_json(IMPORT / 'entities.json')['entities']
 
 
+TRIAGE_STATUSES = {'skip', 'followed-up'}
+
+
+def triage():
+    """Overlay that hides off-topic reels and marks followed-up ones; unlisted entities are open leads."""
+    path = LIBRARY / 'triage.json'
+    if not path.exists():
+        return {}
+    entries = read_json(path)['entries']
+    known = {e['id'] for e in entities()}
+    for entity_id, entry in entries.items():
+        if entity_id not in known:
+            raise ValueError('Triage refers to unknown entity: ' + entity_id)
+        if entry.get('status') not in TRIAGE_STATUSES:
+            raise ValueError('Invalid triage status for ' + entity_id)
+        if entry['status'] == 'followed-up' and not entry.get('ref'):
+            raise ValueError('Followed-up triage entry needs a ref: ' + entity_id)
+    return entries
+
+
+def triage_status(marks, entity_id):
+    return marks.get(entity_id, {}).get('status', 'lead')
+
+
 def report_sources():
     rows = []
     for number, line in enumerate((IMPORT / 'FULL_REPORT.md').read_text(encoding='utf-8').splitlines(), 1):
@@ -97,10 +121,15 @@ def verify():
 
 
 def generated():
-    items, groups = entities(), categories()
+    marks = triage()
+    all_items, groups = entities(), categories()
+    items = [e for e in all_items if triage_status(marks, e['id']) != 'skip']
+    counts = Counter(triage_status(marks, e['id']) for e in all_items)
     index = ['# Reel research index', '',
-             'Generated from all 1,083 supplied entity records. These include tools, concepts, people,',
-             'showcases and skipped food content; this is not a list of 1,083 verified tools.',
+             f"Generated from the {len(all_items):,} supplied entity records. {counts['skip']} off-topic records are hidden",
+             '(see [triage.json](triage.json)); the archive under `imports/` is unchanged.',
+             f"**{counts['followed-up']} followed up** (already saved, reviewed or installed) and **{counts['lead']} open leads**",
+             '(unverified ideas, concepts and showcases; not a list of verified tools).',
              'Categories preserve the supplied index; uncategorized entries remain explicit.',
              'Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).', '']
     heading = ['# Supplied entity details', '',
@@ -114,7 +143,9 @@ def generated():
         catalog = catalogs.setdefault(e['id'][0], list(heading))
         for group in groups.get(e['id'], ['Uncategorized in supplied index']):
             by_category[group].append(e)
-        catalog.extend([f"## {e['id']}", '', f"**{html.escape(e['display_name'])}** · Source outcome: {e['outcome']}", '',
+        mark = marks.get(e['id'], {})
+        status = (f"followed up → `{mark['ref']}`" if mark.get('status') == 'followed-up' else 'open lead')
+        catalog.extend([f"## {e['id']}", '', f"**{html.escape(e['display_name'])}** · Source outcome: {e['outcome']} · Triage: {status}", '',
                         f"Reported mentions: {e['mention_count']}; supplied source records: {len(e['sources'])}.", '',
                         html.escape(e['latest_insight']), '', f"Primary: {e['primary_source_id']} — {e['primary_url']}", '',
                         'Supplied URLs:', '', *('- ' + u for u in e['all_urls']), '', 'Supplied source snippets:', ''])
@@ -124,7 +155,10 @@ def generated():
         catalog.append('')
     for group, entries in sorted(by_category.items()):
         index.extend([f'## {group} ({len(entries)})', ''])
-        index.extend(f"- [{html.escape(e['display_name'])}](entities/{e['id'][0]}.md#{e['id']}) — `{e['id']}` — {e['outcome']}" for e in entries)
+        for e in entries:
+            tag = (f"**followed up** → `{marks[e['id']]['ref']}`" if triage_status(marks, e['id']) == 'followed-up'
+                   else 'lead')
+            index.append(f"- [{html.escape(e['display_name'])}](entities/{e['id'][0]}.md#{e['id']}) — `{e['id']}` — {e['outcome']} — {tag}")
         index.append('')
     output = {LIBRARY / 'index.md': '\n'.join(index),
               LIBRARY / 'coverage.json': json.dumps(stats(), indent=2, ensure_ascii=False) + '\n'}
@@ -198,11 +232,15 @@ def search(query, limit):
     if not terms:
         raise ValueError('Provide a nonempty search query')
     records = []
+    marks = triage()
     for e in entities():
-        if e['outcome'] == 'skipped':
+        status = triage_status(marks, e['id'])
+        if e['outcome'] == 'skipped' or status == 'skip':
             continue
         records.append({'id': 'reel:' + e['id'], 'name': e['display_name'], 'collection': 'reels',
-                        'evidence_status': 'unverified-reel-claim', 'purpose': e['latest_insight'],
+                        'evidence_status': 'unverified-reel-claim', 'triage': status,
+                        **({'followed_up_ref': marks[e['id']]['ref']} if status == 'followed-up' else {}),
+                        'purpose': e['latest_insight'],
                         'source': e['primary_url'], 'details': f'knowledge/reel-library/entities/{e["id"][0]}.md#{e["id"]}',
                         '_text': json.dumps(e, ensure_ascii=False)})
     for e in read_json(ROOT / 'inventory.json')['components']:
@@ -251,7 +289,8 @@ def show(entity_id):
     if item is None:
         raise ValueError('Unknown entity ID: ' + entity_id)
     refs = {s['source_id'] for s in item['sources']} | {item['primary_source_id']}
-    return {'entity': item, 'source_list_incomplete': item['mention_count'] > len(item['sources']),
+    return {'entity': item, 'triage': triage().get(entity_id, {'status': 'lead'}),
+            'source_list_incomplete': item['mention_count'] > len(item['sources']),
             'upstream_verified': False, 'categories': categories().get(entity_id, []),
             'report_rows': [r for r in report_sources() if r['source_id'] in refs or entity_id in r['entities'].split(',')],
             'notice': 'Report insights are truncated; primary_url points to a reel, not an official tool source.'}

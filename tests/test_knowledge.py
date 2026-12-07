@@ -26,6 +26,22 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(result['original_index_unique_entities'], 181)
         self.assertTrue(result['archive_hashes_match'])
 
+    def test_triage_hides_off_topic_reels_and_marks_followed_up_ones(self):
+        library = ROOT / 'knowledge/reel-library'
+        marks = json.loads((library / 'triage.json').read_text(encoding='utf-8'))['entries']
+        skipped = [i for i, m in marks.items() if m['status'] == 'skip']
+        self.assertIn('texas-bbq', skipped)
+        index = (library / 'index.md').read_text(encoding='utf-8')
+        for entity_id in skipped:
+            self.assertNotIn('`' + entity_id + '`', index)
+        self.assertNotIn('## texas-bbq\n', (library / 'entities/t.md').read_text(encoding='utf-8'))
+        self.assertEqual(self.run_cli('search', 'brisket', '--limit', '50')['results'], [])
+        graphify = self.run_cli('show', 'graphify')
+        self.assertEqual(graphify['triage']['status'], 'followed-up')
+        hit = next(r for r in self.run_cli('search', 'graphify', '--limit', '5')['results'] if r['id'] == 'reel:graphify')
+        self.assertEqual(hit['triage'], 'followed-up')
+        self.assertTrue(hit['followed_up_ref'])
+
     def test_every_index_link_has_a_readable_detail_target(self):
         library = ROOT / 'knowledge/reel-library'
         links = re.findall(r'\]\(([^)]+)\)', (library / 'index.md').read_text())

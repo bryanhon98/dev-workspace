@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## fable
 
-**Fable** · Source outcome: actionable
+**Fable** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -29,7 +29,7 @@ Supplied source snippets:
 
 ## fable-5-1
 
-**Fable 5 1** · Source outcome: actionable
+**Fable 5 1** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -51,7 +51,7 @@ Supplied source snippets:
 
 ## fable-loop
 
-**Fable Loop** · Source outcome: actionable
+**Fable Loop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -70,7 +70,7 @@ Supplied source snippets:
 
 ## fallow
 
-**Fallow** · Source outcome: actionable
+**Fallow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -87,28 +87,9 @@ Supplied source snippets:
 - reel_DZdboxvTqnm (actionable) — https://www.instagram.com/reel/DZdboxvTqnm/
   Senior software engineer best Claude prompt is not for writing but deleting dead code after vibe-coding After finishing feature ask Claude to find dead code duplicate logic unused components unnecessa
 
-## family-restaurant
-
-**Family Restaurant** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy pork ribs pig stomach soup herbal soups outcome is family legacy storytelling
-
-Primary: reel_DWoNtBVk3he — https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied source snippets:
-
-- reel_DWoNtBVk3he (skipped) — https://www.instagram.com/reel/DWoNtBVk3he/
-  Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy
-
 ## figma
 
-**Figma** · Source outcome: actionable
+**Figma** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -130,7 +111,7 @@ Supplied source snippets:
 
 ## figure-ground
 
-**Figure Ground** · Source outcome: actionable
+**Figure Ground** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -149,7 +130,7 @@ Supplied source snippets:
 
 ## file-organizer
 
-**File Organizer** · Source outcome: actionable
+**File Organizer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -168,7 +149,7 @@ Supplied source snippets:
 
 ## filmcraft
 
-**Filmcraft** · Source outcome: showcase-link-only
+**Filmcraft** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -187,7 +168,7 @@ Supplied source snippets:
 
 ## financial-analysis-agent
 
-**Financial Analysis Agent** · Source outcome: actionable
+**Financial Analysis Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -206,7 +187,7 @@ Supplied source snippets:
 
 ## financial-planning-analysis
 
-**Financial Planning Analysis** · Source outcome: actionable
+**Financial Planning Analysis** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -225,7 +206,7 @@ Supplied source snippets:
 
 ## financial-report-summarization
 
-**Financial Report Summarization** · Source outcome: actionable
+**Financial Report Summarization** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -244,7 +225,7 @@ Supplied source snippets:
 
 ## find-skill
 
-**Find Skill** · Source outcome: actionable
+**Find Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -275,7 +256,7 @@ Supplied source snippets:
 
 ## find-skills
 
-**Find Skills** · Source outcome: actionable
+**Find Skills** · Source outcome: actionable · Triage: followed up → `inventory:find-skills`
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -309,7 +290,7 @@ Supplied source snippets:
 
 ## finder
 
-**Finder** · Source outcome: actionable
+**Finder** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -328,7 +309,7 @@ Supplied source snippets:
 
 ## firebase
 
-**Firebase** · Source outcome: actionable
+**Firebase** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -347,7 +328,7 @@ Supplied source snippets:
 
 ## firecrawl
 
-**Firecrawl** · Source outcome: actionable
+**Firecrawl** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/research/2026-11-08-nine-projects.md#firecrawl/firecrawl`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -378,7 +359,7 @@ Supplied source snippets:
 
 ## firecrawl-mcp
 
-**Firecrawl Mcp** · Source outcome: actionable
+**Firecrawl Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -397,7 +378,7 @@ Supplied source snippets:
 
 ## firecrawl-mcp-server
 
-**Firecrawl Mcp Server** · Source outcome: actionable
+**Firecrawl Mcp Server** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -416,7 +397,7 @@ Supplied source snippets:
 
 ## firestore
 
-**Firestore** · Source outcome: actionable
+**Firestore** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -435,7 +416,7 @@ Supplied source snippets:
 
 ## first-principles
 
-**First Principles** · Source outcome: actionable
+**First Principles** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -454,7 +435,7 @@ Supplied source snippets:
 
 ## floorplan
 
-**Floorplan** · Source outcome: actionable
+**Floorplan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -473,7 +454,7 @@ Supplied source snippets:
 
 ## flora
 
-**Flora** · Source outcome: showcase-link-only
+**Flora** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -492,7 +473,7 @@ Supplied source snippets:
 
 ## flux
 
-**Flux** · Source outcome: actionable
+**Flux** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -511,7 +492,7 @@ Supplied source snippets:
 
 ## foglamp-dev
 
-**Foglamp Dev** · Source outcome: actionable
+**Foglamp Dev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -530,7 +511,7 @@ Supplied source snippets:
 
 ## footer-design
 
-**Footer Design** · Source outcome: actionable
+**Footer Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -549,7 +530,7 @@ Supplied source snippets:
 
 ## forward-secrecy
 
-**Forward Secrecy** · Source outcome: actionable
+**Forward Secrecy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -568,7 +549,7 @@ Supplied source snippets:
 
 ## framer
 
-**Framer** · Source outcome: showcase-link-only
+**Framer** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -587,7 +568,7 @@ Supplied source snippets:
 
 ## framer-motion
 
-**Framer Motion** · Source outcome: actionable
+**Framer Motion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -612,7 +593,7 @@ Supplied source snippets:
 
 ## free-for-dev
 
-**Free For Dev** · Source outcome: actionable
+**Free For Dev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -631,7 +612,7 @@ Supplied source snippets:
 
 ## freellmapi
 
-**Freellmapi** · Source outcome: actionable
+**Freellmapi** · Source outcome: actionable · Triage: followed up → `review:tashfeenahmed/freellmapi`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -653,7 +634,7 @@ Supplied source snippets:
 
 ## fromzero
 
-**Fromzero** · Source outcome: showcase-link-only
+**Fromzero** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -672,7 +653,7 @@ Supplied source snippets:
 
 ## frontend-design
 
-**Frontend Design** · Source outcome: actionable
+**Frontend Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 13; supplied source records: 5.
 
@@ -708,7 +689,7 @@ Supplied source snippets:
 
 ## frontend-design-plugin
 
-**Frontend Design Plugin** · Source outcome: actionable
+**Frontend Design Plugin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

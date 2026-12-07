@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## n-plus-one-query
 
-**N Plus One Query** · Source outcome: actionable
+**N Plus One Query** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -29,7 +29,7 @@ Supplied source snippets:
 
 ## n8n
 
-**N8N** · Source outcome: showcase-link-only
+**N8N** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -57,7 +57,7 @@ Supplied source snippets:
 
 ## n8n-mcp
 
-**N8N Mcp** · Source outcome: actionable
+**N8N Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -76,7 +76,7 @@ Supplied source snippets:
 
 ## nandhakishorm-laya
 
-**Nandhakishorm Laya** · Source outcome: actionable
+**Nandhakishorm Laya** · Source outcome: actionable · Triage: followed up → `review:NandhaKishorM/laya`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -95,7 +95,7 @@ Supplied source snippets:
 
 ## nano-banana
 
-**Nano Banana** · Source outcome: actionable
+**Nano Banana** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -114,7 +114,7 @@ Supplied source snippets:
 
 ## nano-banana-pro
 
-**Nano Banana Pro** · Source outcome: showcase-link-only
+**Nano Banana Pro** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -133,7 +133,7 @@ Supplied source snippets:
 
 ## narva-ai
 
-**Narva Ai** · Source outcome: showcase-link-only
+**Narva Ai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -152,7 +152,7 @@ Supplied source snippets:
 
 ## navbar-gallery
 
-**Navbar Gallery** · Source outcome: actionable
+**Navbar Gallery** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -171,7 +171,7 @@ Supplied source snippets:
 
 ## nemotron-3-5-lightning
 
-**Nemotron 3 5 Lightning** · Source outcome: actionable
+**Nemotron 3 5 Lightning** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -190,7 +190,7 @@ Supplied source snippets:
 
 ## netflix
 
-**Netflix** · Source outcome: actionable
+**Netflix** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -209,7 +209,7 @@ Supplied source snippets:
 
 ## nextjs
 
-**Nextjs** · Source outcome: showcase-link-only
+**Nextjs** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -226,28 +226,9 @@ Supplied source snippets:
 - reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
   AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
 
-## nimble
-
-**Nimble** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on JevBench Recipe was public idea from Nandakishor Mukkunnoth March 2025 paper Laya language models already score next tokens so take free base model like Qwen remove writing part add tiny scoring head train on public data check confidence Copies cost &lt;2hrs on laptop $100 GPU bill 1 night on gaming c
-
-Primary: reel_DeF_wfWpAk9 — https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeF_wfWpAk9/
-
-Supplied source snippets:
-
-- reel_DeF_wfWpAk9 (skipped) — https://www.instagram.com/reel/DeF_wfWpAk9/
-  Closed-source Jev launched Sept 15 2026 $0.0004 per decision 0.4s 76x cheaper 25x faster than GPT-5.6 Terra being replicated by open-source in &lt;14 days Cygnet 73.7 and Winnow-12B 73.2 beat Jev 72.1 on
-
 ## nocturno-experience
 
-**Nocturno Experience** · Source outcome: showcase-link-only
+**Nocturno Experience** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -266,7 +247,7 @@ Supplied source snippets:
 
 ## nodejs
 
-**Nodejs** · Source outcome: showcase-link-only
+**Nodejs** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -285,7 +266,7 @@ Supplied source snippets:
 
 ## notebooklm
 
-**Notebooklm** · Source outcome: actionable
+**Notebooklm** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -307,7 +288,7 @@ Supplied source snippets:
 
 ## notebooklm-py
 
-**Notebooklm Py** · Source outcome: actionable
+**Notebooklm Py** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -329,7 +310,7 @@ Supplied source snippets:
 
 ## notfair
 
-**Notfair** · Source outcome: actionable
+**Notfair** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -361,7 +342,7 @@ Supplied source snippets:
 
 ## notion
 
-**Notion** · Source outcome: actionable
+**Notion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -394,7 +375,7 @@ Supplied source snippets:
 
 ## nous-research
 
-**Nous Research** · Source outcome: actionable
+**Nous Research** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -419,7 +400,7 @@ Supplied source snippets:
 
 ## nous-research-hermes-skills-hub
 
-**Nous Research Hermes Skills Hub** · Source outcome: showcase-link-only
+**Nous Research Hermes Skills Hub** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -438,7 +419,7 @@ Supplied source snippets:
 
 ## nousresearch
 
-**Nousresearch** · Source outcome: actionable
+**Nousresearch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -457,7 +438,7 @@ Supplied source snippets:
 
 ## npm-test
 
-**Npm Test** · Source outcome: actionable
+**Npm Test** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -476,7 +457,7 @@ Supplied source snippets:
 
 ## nvda
 
-**Nvda** · Source outcome: actionable
+**Nvda** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -498,7 +479,7 @@ Supplied source snippets:
 
 ## nvidia
 
-**Nvidia** · Source outcome: actionable
+**Nvidia** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 

@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## tailwind-css
 
-**Tailwind Css** · Source outcome: actionable
+**Tailwind Css** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## task-observer
 
-**Task Observer** · Source outcome: actionable
+**Task Observer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 10; supplied source records: 5.
 
@@ -62,7 +62,7 @@ Supplied source snippets:
 
 ## task-overview
 
-**Task Overview** · Source outcome: actionable
+**Task Overview** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -84,7 +84,7 @@ Supplied source snippets:
 
 ## taste-skill
 
-**Taste Skill** · Source outcome: actionable
+**Taste Skill** · Source outcome: actionable · Triage: followed up → `review:Leonxlnx/taste-skill`
 
 Reported mentions: 10; supplied source records: 5.
 
@@ -120,7 +120,7 @@ Supplied source snippets:
 
 ## tcp-handshake
 
-**Tcp Handshake** · Source outcome: actionable
+**Tcp Handshake** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -139,7 +139,7 @@ Supplied source snippets:
 
 ## teach
 
-**Teach** · Source outcome: actionable
+**Teach** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -158,7 +158,7 @@ Supplied source snippets:
 
 ## telegram
 
-**Telegram** · Source outcome: actionable
+**Telegram** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -180,7 +180,7 @@ Supplied source snippets:
 
 ## tencent-hy-mt2
 
-**Tencent Hy Mt2** · Source outcome: showcase-link-only
+**Tencent Hy Mt2** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -199,7 +199,7 @@ Supplied source snippets:
 
 ## terminal-bench-2-0
 
-**Terminal Bench 2 0** · Source outcome: actionable
+**Terminal Bench 2 0** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -218,7 +218,7 @@ Supplied source snippets:
 
 ## terminal-browser
 
-**Terminal Browser** · Source outcome: actionable
+**Terminal Browser** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -237,7 +237,7 @@ Supplied source snippets:
 
 ## test
 
-**Test** · Source outcome: actionable
+**Test** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -254,31 +254,9 @@ Supplied source snippets:
 - reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
   Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
 
-## texas-bbq
-
-**Texas Bbq** · Source outcome: skipped
-
-Reported mentions: 2; supplied source records: 2.
-
-Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grilled Beardyani rice outcome emphasizes halal Muslim-owned and locations Tropicana Avenue PJ and Dato Onn JB
-
-Primary: reel_DaPq5bJTN9H — https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPq5bJTN9H/
-- https://www.instagram.com/reel/DYmKwcpx4d-/
-
-Supplied source snippets:
-
-- reel_DaPq5bJTN9H (skipped) — https://www.instagram.com/reel/DaPq5bJTN9H/
-  Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grill
-- reel_DYmKwcpx4d- (skipped) — https://www.instagram.com/reel/DYmKwcpx4d-/
-  Malaysian Texan-inspired owner promoting 500g brisket single platter as solo protein load whole brisket with bark and smoke ring sliced offering lean vs fatty cuts standard 100g up to 500g/kilo portio
-
 ## text-observer
 
-**Text Observer** · Source outcome: showcase-link-only
+**Text Observer** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -297,7 +275,7 @@ Supplied source snippets:
 
 ## textura-agency
 
-**Textura Agency** · Source outcome: showcase-link-only
+**Textura Agency** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -316,7 +294,7 @@ Supplied source snippets:
 
 ## the-art-of-illusion
 
-**The Art Of Illusion** · Source outcome: actionable
+**The Art Of Illusion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -344,7 +322,7 @@ Supplied source snippets:
 
 ## thinking-orbs
 
-**Thinking Orbs** · Source outcome: actionable
+**Thinking Orbs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -363,7 +341,7 @@ Supplied source snippets:
 
 ## three-js
 
-**Three Js** · Source outcome: actionable
+**Three Js** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -382,7 +360,7 @@ Supplied source snippets:
 
 ## threejs
 
-**Threejs** · Source outcome: actionable
+**Threejs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -401,7 +379,7 @@ Supplied source snippets:
 
 ## tls
 
-**Tls** · Source outcome: actionable
+**Tls** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -420,7 +398,7 @@ Supplied source snippets:
 
 ## tls-fingerprint
 
-**Tls Fingerprint** · Source outcome: actionable
+**Tls Fingerprint** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -439,7 +417,7 @@ Supplied source snippets:
 
 ## tokenization
 
-**Tokenization** · Source outcome: showcase-link-only
+**Tokenization** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -458,7 +436,7 @@ Supplied source snippets:
 
 ## tom
 
-**Tom** · Source outcome: showcase-link-only
+**Tom** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -475,47 +453,9 @@ Supplied source snippets:
 - reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
   Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
 
-## tomahawk-steak
-
-**Tomahawk Steak** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grilled Beardyani rice outcome emphasizes halal Muslim-owned and locations Tropicana Avenue PJ and Dato Onn JB
-
-Primary: reel_DaPq5bJTN9H — https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied source snippets:
-
-- reel_DaPq5bJTN9H (skipped) — https://www.instagram.com/reel/DaPq5bJTN9H/
-  Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grill
-
-## tongshui
-
-**Tongshui** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luohanguo longan apple sour plum tongshui plus maggi mee station outcome is casual dine-in under string lights at counter
-
-Primary: reel_DadIVGYMR8a — https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied source snippets:
-
-- reel_DadIVGYMR8a (skipped) — https://www.instagram.com/reel/DadIVGYMR8a/
-  Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luo
-
 ## tool-agent
 
-**Tool Agent** · Source outcome: actionable
+**Tool Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -534,7 +474,7 @@ Supplied source snippets:
 
 ## top-k
 
-**Top K** · Source outcome: showcase-link-only
+**Top K** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -553,7 +493,7 @@ Supplied source snippets:
 
 ## total-typescript
 
-**Total Typescript** · Source outcome: actionable
+**Total Typescript** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -572,7 +512,7 @@ Supplied source snippets:
 
 ## trader-skill-pack
 
-**Trader Skill Pack** · Source outcome: actionable
+**Trader Skill Pack** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -591,7 +531,7 @@ Supplied source snippets:
 
 ## trading-agent
 
-**Trading Agent** · Source outcome: actionable
+**Trading Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -610,7 +550,7 @@ Supplied source snippets:
 
 ## trading-agents
 
-**Trading Agents** · Source outcome: actionable
+**Trading Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -629,7 +569,7 @@ Supplied source snippets:
 
 ## trading-bot
 
-**Trading Bot** · Source outcome: showcase-link-only
+**Trading Bot** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -648,7 +588,7 @@ Supplied source snippets:
 
 ## tradingview
 
-**Tradingview** · Source outcome: actionable
+**Tradingview** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -667,7 +607,7 @@ Supplied source snippets:
 
 ## traffic-light-system
 
-**Traffic Light System** · Source outcome: actionable
+**Traffic Light System** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -686,7 +626,7 @@ Supplied source snippets:
 
 ## transitions-dev
 
-**Transitions Dev** · Source outcome: actionable
+**Transitions Dev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -705,7 +645,7 @@ Supplied source snippets:
 
 ## trd
 
-**Trd** · Source outcome: showcase-link-only
+**Trd** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -724,7 +664,7 @@ Supplied source snippets:
 
 ## truepeoplesearch
 
-**Truepeoplesearch** · Source outcome: actionable
+**Truepeoplesearch** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -743,7 +683,7 @@ Supplied source snippets:
 
 ## tsla
 
-**Tsla** · Source outcome: actionable
+**Tsla** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -762,7 +702,7 @@ Supplied source snippets:
 
 ## tweakcn
 
-**Tweakcn** · Source outcome: actionable
+**Tweakcn** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -781,7 +721,7 @@ Supplied source snippets:
 
 ## twitter
 
-**Twitter** · Source outcome: actionable
+**Twitter** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -800,7 +740,7 @@ Supplied source snippets:
 
 ## typecheck
 
-**Typecheck** · Source outcome: actionable
+**Typecheck** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -819,7 +759,7 @@ Supplied source snippets:
 
 ## typesafe-ai
 
-**Typesafe Ai** · Source outcome: showcase-link-only
+**Typesafe Ai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -838,7 +778,7 @@ Supplied source snippets:
 
 ## typescript
 
-**Typescript** · Source outcome: actionable
+**Typescript** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

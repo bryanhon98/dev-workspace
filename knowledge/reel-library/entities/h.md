@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## hackproduct
 
-**Hackproduct** · Source outcome: showcase-link-only
+**Hackproduct** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## haiku
 
-**Haiku** · Source outcome: actionable
+**Haiku** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -57,7 +57,7 @@ Supplied source snippets:
 
 ## haiku-scheduling
 
-**Haiku Scheduling** · Source outcome: actionable
+**Haiku Scheduling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -76,7 +76,7 @@ Supplied source snippets:
 
 ## haiku-takes-the-chores
 
-**Haiku Takes The Chores** · Source outcome: actionable
+**Haiku Takes The Chores** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -95,7 +95,7 @@ Supplied source snippets:
 
 ## hairline
 
-**Hairline** · Source outcome: actionable
+**Hairline** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -112,47 +112,9 @@ Supplied source snippets:
 - reel_DemnYE2vTUg (actionable) — https://www.instagram.com/reel/DemnYE2vTUg/
   Hairline free Claude Code skill hairline.lucasmarkes.com/skill generates clean isometric line animations from one prompt Mechanism /hairline-create + idea teaches Claude 10 design rules hit areas don&#x27;
 
-## hakka-pork-rib
-
-**Hakka Pork Rib** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy pork ribs pig stomach soup herbal soups outcome is family legacy storytelling
-
-Primary: reel_DWoNtBVk3he — https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DWoNtBVk3he/
-
-Supplied source snippets:
-
-- reel_DWoNtBVk3he (skipped) — https://www.instagram.com/reel/DWoNtBVk3he/
-  Food feature profiling 50-year-old Peng Heong Hakka Pork Rib restaurant in Klang founder who built business from RM50 salary and son chef emphasizing quality control discarding pots recipes for crispy
-
-## halal
-
-**Halal** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grilled Beardyani rice outcome emphasizes halal Muslim-owned and locations Tropicana Avenue PJ and Dato Onn JB
-
-Primary: reel_DaPq5bJTN9H — https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPq5bJTN9H/
-
-Supplied source snippets:
-
-- reel_DaPq5bJTN9H (skipped) — https://www.instagram.com/reel/DaPq5bJTN9H/
-  Promotional video for Beard Brothers BBQ claiming best Texas Style BBQ in Malaysia Showcases Behemoth platter with beef ribs pulled lamb burnt ends chicken brisket plus Tomahawk steak smoked and grill
-
 ## hallmark
 
-**Hallmark** · Source outcome: showcase-link-only
+**Hallmark** · Source outcome: showcase-link-only · Triage: followed up → `catalog:github-repos/research/2026-11-08-nine-projects.md#Nutlope/hallmark`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -177,7 +139,7 @@ Supplied source snippets:
 
 ## hallucination
 
-**Hallucination** · Source outcome: showcase-link-only
+**Hallucination** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -196,7 +158,7 @@ Supplied source snippets:
 
 ## handoff-md
 
-**Handoff Md** · Source outcome: actionable
+**Handoff Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -215,7 +177,7 @@ Supplied source snippets:
 
 ## handover
 
-**Handover** · Source outcome: actionable
+**Handover** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -234,7 +196,7 @@ Supplied source snippets:
 
 ## handy
 
-**Handy** · Source outcome: actionable
+**Handy** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -253,7 +215,7 @@ Supplied source snippets:
 
 ## harness-2
 
-**Harness 2** · Source outcome: actionable
+**Harness 2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -275,7 +237,7 @@ Supplied source snippets:
 
 ## harness2
 
-**Harness2** · Source outcome: actionable
+**Harness2** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -294,7 +256,7 @@ Supplied source snippets:
 
 ## harvey
 
-**Harvey** · Source outcome: actionable
+**Harvey** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -313,7 +275,7 @@ Supplied source snippets:
 
 ## hash-functions
 
-**Hash Functions** · Source outcome: actionable
+**Hash Functions** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -332,7 +294,7 @@ Supplied source snippets:
 
 ## headroom
 
-**Headroom** · Source outcome: showcase-link-only
+**Headroom** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -365,7 +327,7 @@ Supplied source snippets:
 
 ## hectora
 
-**Hectora** · Source outcome: actionable
+**Hectora** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -384,7 +346,7 @@ Supplied source snippets:
 
 ## herdr
 
-**Herdr** · Source outcome: showcase-link-only
+**Herdr** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -403,7 +365,7 @@ Supplied source snippets:
 
 ## hermes
 
-**Hermes** · Source outcome: actionable
+**Hermes** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -431,7 +393,7 @@ Supplied source snippets:
 
 ## hermes-agent
 
-**Hermes Agent** · Source outcome: actionable
+**Hermes Agent** · Source outcome: actionable · Triage: followed up → `review:NousResearch/hermes-agent`
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -465,7 +427,7 @@ Supplied source snippets:
 
 ## heygen
 
-**Heygen** · Source outcome: actionable
+**Heygen** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -484,7 +446,7 @@ Supplied source snippets:
 
 ## heyimgustavo
 
-**Heyimgustavo** · Source outcome: actionable
+**Heyimgustavo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -503,7 +465,7 @@ Supplied source snippets:
 
 ## higgsfield
 
-**Higgsfield** · Source outcome: actionable
+**Higgsfield** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -535,7 +497,7 @@ Supplied source snippets:
 
 ## higgsfield-mcp
 
-**Higgsfield Mcp** · Source outcome: actionable
+**Higgsfield Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -554,7 +516,7 @@ Supplied source snippets:
 
 ## high
 
-**High** · Source outcome: actionable
+**High** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -573,7 +535,7 @@ Supplied source snippets:
 
 ## hkuds
 
-**Hkuds** · Source outcome: actionable
+**Hkuds** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -592,7 +554,7 @@ Supplied source snippets:
 
 ## honcho
 
-**Honcho** · Source outcome: actionable
+**Honcho** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -611,7 +573,7 @@ Supplied source snippets:
 
 ## hookify
 
-**Hookify** · Source outcome: actionable
+**Hookify** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -630,7 +592,7 @@ Supplied source snippets:
 
 ## hooks
 
-**Hooks** · Source outcome: actionable
+**Hooks** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -652,7 +614,7 @@ Supplied source snippets:
 
 ## hormozi
 
-**Hormozi** · Source outcome: actionable
+**Hormozi** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -683,7 +645,7 @@ Supplied source snippets:
 
 ## hover-effects
 
-**Hover Effects** · Source outcome: showcase-link-only
+**Hover Effects** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -702,7 +664,7 @@ Supplied source snippets:
 
 ## https
 
-**Https** · Source outcome: actionable
+**Https** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -721,7 +683,7 @@ Supplied source snippets:
 
 ## huashu-motion
 
-**Huashu Motion** · Source outcome: actionable
+**Huashu Motion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -740,7 +702,7 @@ Supplied source snippets:
 
 ## hugging-face
 
-**Hugging Face** · Source outcome: actionable
+**Hugging Face** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -765,7 +727,7 @@ Supplied source snippets:
 
 ## human-in-the-loop
 
-**Human In The Loop** · Source outcome: actionable
+**Human In The Loop** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -784,7 +746,7 @@ Supplied source snippets:
 
 ## humanizer
 
-**Humanizer** · Source outcome: actionable
+**Humanizer** · Source outcome: actionable · Triage: followed up → `inventory:humanizer`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -815,7 +777,7 @@ Supplied source snippets:
 
 ## hunyuan-video
 
-**Hunyuan Video** · Source outcome: actionable
+**Hunyuan Video** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -834,7 +796,7 @@ Supplied source snippets:
 
 ## hybrid-search
 
-**Hybrid Search** · Source outcome: showcase-link-only
+**Hybrid Search** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -853,7 +815,7 @@ Supplied source snippets:
 
 ## hyperframes
 
-**Hyperframes** · Source outcome: actionable
+**Hyperframes** · Source outcome: actionable · Triage: followed up → `review:heygen-com/hyperframes`
 
 Reported mentions: 7; supplied source records: 5.
 
@@ -886,7 +848,7 @@ Supplied source snippets:
 
 ## hypit
 
-**Hypit** · Source outcome: actionable
+**Hypit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -911,7 +873,7 @@ Supplied source snippets:
 
 ## hypit-ai
 
-**Hypit Ai** · Source outcome: actionable
+**Hypit Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

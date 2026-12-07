@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## race-condition
 
-**Race Condition** · Source outcome: actionable
+**Race Condition** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## rae
 
-**Rae** · Source outcome: actionable
+**Rae** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## rag
 
-**Rag** · Source outcome: actionable
+**Rag** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -77,7 +77,7 @@ Supplied source snippets:
 
 ## rag-pipeline
 
-**Rag Pipeline** · Source outcome: showcase-link-only
+**Rag Pipeline** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -96,7 +96,7 @@ Supplied source snippets:
 
 ## railway-bridge
 
-**Railway Bridge** · Source outcome: actionable
+**Railway Bridge** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -115,7 +115,7 @@ Supplied source snippets:
 
 ## rankscale
 
-**Rankscale** · Source outcome: actionable
+**Rankscale** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -134,7 +134,7 @@ Supplied source snippets:
 
 ## rate-limiting
 
-**Rate Limiting** · Source outcome: showcase-link-only
+**Rate Limiting** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -153,7 +153,7 @@ Supplied source snippets:
 
 ## raw
 
-**Raw** · Source outcome: actionable
+**Raw** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -175,7 +175,7 @@ Supplied source snippets:
 
 ## re-ranking
 
-**Re Ranking** · Source outcome: showcase-link-only
+**Re Ranking** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -197,7 +197,7 @@ Supplied source snippets:
 
 ## rea
 
-**Rea** · Source outcome: actionable
+**Rea** · Source outcome: actionable · Triage: followed up → `inventory:rea`
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -228,7 +228,7 @@ Supplied source snippets:
 
 ## react
 
-**React** · Source outcome: showcase-link-only
+**React** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -250,7 +250,7 @@ Supplied source snippets:
 
 ## react-bits
 
-**React Bits** · Source outcome: actionable
+**React Bits** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -275,7 +275,7 @@ Supplied source snippets:
 
 ## read
 
-**Read** · Source outcome: actionable
+**Read** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -294,7 +294,7 @@ Supplied source snippets:
 
 ## read-replicas
 
-**Read Replicas** · Source outcome: actionable
+**Read Replicas** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -316,7 +316,7 @@ Supplied source snippets:
 
 ## real-estate-landing
 
-**Real Estate Landing** · Source outcome: actionable
+**Real Estate Landing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -335,7 +335,7 @@ Supplied source snippets:
 
 ## real-estate-landing-page
 
-**Real Estate Landing Page** · Source outcome: actionable
+**Real Estate Landing Page** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -354,7 +354,7 @@ Supplied source snippets:
 
 ## reason-network
 
-**Reason Network** · Source outcome: actionable
+**Reason Network** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -373,7 +373,7 @@ Supplied source snippets:
 
 ## recap
 
-**Recap** · Source outcome: actionable
+**Recap** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -392,7 +392,7 @@ Supplied source snippets:
 
 ## receipts-plugin
 
-**Receipts Plugin** · Source outcome: actionable
+**Receipts Plugin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -411,7 +411,7 @@ Supplied source snippets:
 
 ## recon
 
-**Recon** · Source outcome: actionable
+**Recon** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -430,7 +430,7 @@ Supplied source snippets:
 
 ## recordly
 
-**Recordly** · Source outcome: actionable
+**Recordly** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -449,7 +449,7 @@ Supplied source snippets:
 
 ## red-team
 
-**Red Team** · Source outcome: actionable
+**Red Team** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -468,7 +468,7 @@ Supplied source snippets:
 
 ## reddit
 
-**Reddit** · Source outcome: actionable
+**Reddit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -487,7 +487,7 @@ Supplied source snippets:
 
 ## redis
 
-**Redis** · Source outcome: actionable
+**Redis** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -512,7 +512,7 @@ Supplied source snippets:
 
 ## redis-caching
 
-**Redis Caching** · Source outcome: actionable
+**Redis Caching** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -531,7 +531,7 @@ Supplied source snippets:
 
 ## redisbloom
 
-**Redisbloom** · Source outcome: actionable
+**Redisbloom** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -550,7 +550,7 @@ Supplied source snippets:
 
 ## reelmimic
 
-**Reelmimic** · Source outcome: actionable
+**Reelmimic** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -569,7 +569,7 @@ Supplied source snippets:
 
 ## reflect
 
-**Reflect** · Source outcome: actionable
+**Reflect** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -588,7 +588,7 @@ Supplied source snippets:
 
 ## reflection-beam
 
-**Reflection Beam** · Source outcome: showcase-link-only
+**Reflection Beam** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -607,7 +607,7 @@ Supplied source snippets:
 
 ## relay
 
-**Relay** · Source outcome: actionable
+**Relay** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -626,7 +626,7 @@ Supplied source snippets:
 
 ## remotion
 
-**Remotion** · Source outcome: actionable
+**Remotion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -658,7 +658,7 @@ Supplied source snippets:
 
 ## replica
 
-**Replica** · Source outcome: actionable
+**Replica** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -683,7 +683,7 @@ Supplied source snippets:
 
 ## replica-skill
 
-**Replica Skill** · Source outcome: showcase-link-only
+**Replica Skill** · Source outcome: showcase-link-only · Triage: followed up → `review:Jakeschincariol/replica-skill`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -702,7 +702,7 @@ Supplied source snippets:
 
 ## repo-map
 
-**Repo Map** · Source outcome: actionable
+**Repo Map** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -721,7 +721,7 @@ Supplied source snippets:
 
 ## repomix
 
-**Repomix** · Source outcome: actionable
+**Repomix** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -740,7 +740,7 @@ Supplied source snippets:
 
 ## repose-residence
 
-**Repose Residence** · Source outcome: showcase-link-only
+**Repose Residence** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -759,7 +759,7 @@ Supplied source snippets:
 
 ## retrieval
 
-**Retrieval** · Source outcome: showcase-link-only
+**Retrieval** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -781,7 +781,7 @@ Supplied source snippets:
 
 ## retrieval-augmented-generation
 
-**Retrieval Augmented Generation** · Source outcome: actionable
+**Retrieval Augmented Generation** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -806,7 +806,7 @@ Supplied source snippets:
 
 ## retriever
 
-**Retriever** · Source outcome: showcase-link-only
+**Retriever** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -825,7 +825,7 @@ Supplied source snippets:
 
 ## reusable-components
 
-**Reusable Components** · Source outcome: actionable
+**Reusable Components** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -844,7 +844,7 @@ Supplied source snippets:
 
 ## revenuecat
 
-**Revenuecat** · Source outcome: actionable
+**Revenuecat** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -869,7 +869,7 @@ Supplied source snippets:
 
 ## reverse-api-engineer
 
-**Reverse Api Engineer** · Source outcome: actionable
+**Reverse Api Engineer** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -891,7 +891,7 @@ Supplied source snippets:
 
 ## reverse-engineer-anything
 
-**Reverse Engineer Anything** · Source outcome: actionable
+**Reverse Engineer Anything** · Source outcome: actionable · Triage: followed up → `inventory:reverse-engineer-anything`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -910,7 +910,7 @@ Supplied source snippets:
 
 ## reverseapi-dev
 
-**Reverseapi Dev** · Source outcome: actionable
+**Reverseapi Dev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -929,7 +929,7 @@ Supplied source snippets:
 
 ## review
 
-**Review** · Source outcome: actionable
+**Review** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -948,7 +948,7 @@ Supplied source snippets:
 
 ## rewind-menu
 
-**Rewind Menu** · Source outcome: actionable
+**Rewind Menu** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -967,7 +967,7 @@ Supplied source snippets:
 
 ## roast-room
 
-**Roast Room** · Source outcome: actionable
+**Roast Room** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -986,7 +986,7 @@ Supplied source snippets:
 
 ## robinhood
 
-**Robinhood** · Source outcome: actionable
+**Robinhood** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1005,7 +1005,7 @@ Supplied source snippets:
 
 ## rollback
 
-**Rollback** · Source outcome: actionable
+**Rollback** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1024,7 +1024,7 @@ Supplied source snippets:
 
 ## router-agent
 
-**Router Agent** · Source outcome: actionable
+**Router Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1043,7 +1043,7 @@ Supplied source snippets:
 
 ## rtk
 
-**Rtk** · Source outcome: actionable
+**Rtk** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/tools/token-efficiency.md#rtk-ai/rtk`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1068,7 +1068,7 @@ Supplied source snippets:
 
 ## ruffo
 
-**Ruffo** · Source outcome: actionable
+**Ruffo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1087,7 +1087,7 @@ Supplied source snippets:
 
 ## ruflo
 
-**Ruflo** · Source outcome: actionable
+**Ruflo** · Source outcome: actionable · Triage: followed up → `review:ruvnet/ruflo`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1106,7 +1106,7 @@ Supplied source snippets:
 
 ## ruflo-agent-swarm-console
 
-**Ruflo Agent Swarm Console** · Source outcome: actionable
+**Ruflo Agent Swarm Console** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1125,7 +1125,7 @@ Supplied source snippets:
 
 ## ruflow
 
-**Ruflow** · Source outcome: actionable
+**Ruflow** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1144,7 +1144,7 @@ Supplied source snippets:
 
 ## runable-ai
 
-**Runable Ai** · Source outcome: actionable
+**Runable Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1163,7 +1163,7 @@ Supplied source snippets:
 
 ## rust
 
-**Rust** · Source outcome: actionable
+**Rust** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1188,7 +1188,7 @@ Supplied source snippets:
 
 ## rust-office-clones
 
-**Rust Office Clones** · Source outcome: showcase-link-only
+**Rust Office Clones** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1207,7 +1207,7 @@ Supplied source snippets:
 
 ## ruvnet-ruffo
 
-**Ruvnet Ruffo** · Source outcome: actionable
+**Ruvnet Ruffo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

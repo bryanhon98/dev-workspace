@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## magic-mcp
 
-**Magic Mcp** · Source outcome: actionable
+**Magic Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## make-interfaces-feel-better
 
-**Make Interfaces Feel Better** · Source outcome: actionable
+**Make Interfaces Feel Better** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -45,7 +45,7 @@ Supplied source snippets:
 
 ## manus-ai
 
-**Manus Ai** · Source outcome: actionable
+**Manus Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## market-research-agent
 
-**Market Research Agent** · Source outcome: actionable
+**Market Research Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -86,7 +86,7 @@ Supplied source snippets:
 
 ## marketing-growth-report
 
-**Marketing Growth Report** · Source outcome: actionable
+**Marketing Growth Report** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -105,7 +105,7 @@ Supplied source snippets:
 
 ## marketing-psychology
 
-**Marketing Psychology** · Source outcome: actionable
+**Marketing Psychology** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -124,7 +124,7 @@ Supplied source snippets:
 
 ## marketing-sales-guidance
 
-**Marketing Sales Guidance** · Source outcome: actionable
+**Marketing Sales Guidance** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -143,7 +143,7 @@ Supplied source snippets:
 
 ## marketing-skills
 
-**Marketing Skills** · Source outcome: actionable
+**Marketing Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -162,7 +162,7 @@ Supplied source snippets:
 
 ## markitdown
 
-**Markitdown** · Source outcome: actionable
+**Markitdown** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -184,7 +184,7 @@ Supplied source snippets:
 
 ## mastra
 
-**Mastra** · Source outcome: showcase-link-only
+**Mastra** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -203,7 +203,7 @@ Supplied source snippets:
 
 ## matt-pocock
 
-**Matt Pocock** · Source outcome: actionable
+**Matt Pocock** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -222,7 +222,7 @@ Supplied source snippets:
 
 ## matt-pocock-skills
 
-**Matt Pocock Skills** · Source outcome: actionable
+**Matt Pocock Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -250,7 +250,7 @@ Supplied source snippets:
 
 ## mattpocock-skills
 
-**Mattpocock Skills** · Source outcome: actionable
+**Mattpocock Skills** · Source outcome: actionable · Triage: followed up → `review:mattpocock/skills`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -269,7 +269,7 @@ Supplied source snippets:
 
 ## mausbot
 
-**Mausbot** · Source outcome: actionable
+**Mausbot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -291,7 +291,7 @@ Supplied source snippets:
 
 ## max
 
-**Max** · Source outcome: actionable
+**Max** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -310,7 +310,7 @@ Supplied source snippets:
 
 ## maximalism
 
-**Maximalism** · Source outcome: showcase-link-only
+**Maximalism** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -329,7 +329,7 @@ Supplied source snippets:
 
 ## mcp
 
-**Mcp** · Source outcome: actionable
+**Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 14; supplied source records: 5.
 
@@ -365,7 +365,7 @@ Supplied source snippets:
 
 ## mcp-server
 
-**Mcp Server** · Source outcome: actionable
+**Mcp Server** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -384,7 +384,7 @@ Supplied source snippets:
 
 ## mcp-servers
 
-**Mcp Servers** · Source outcome: actionable
+**Mcp Servers** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -406,7 +406,7 @@ Supplied source snippets:
 
 ## medium
 
-**Medium** · Source outcome: actionable
+**Medium** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -425,7 +425,7 @@ Supplied source snippets:
 
 ## meetily
 
-**Meetily** · Source outcome: actionable
+**Meetily** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -444,7 +444,7 @@ Supplied source snippets:
 
 ## mem-palace
 
-**Mem Palace** · Source outcome: actionable
+**Mem Palace** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -469,7 +469,7 @@ Supplied source snippets:
 
 ## memory
 
-**Memory** · Source outcome: actionable
+**Memory** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -491,7 +491,7 @@ Supplied source snippets:
 
 ## message-broker
 
-**Message Broker** · Source outcome: actionable
+**Message Broker** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -510,7 +510,7 @@ Supplied source snippets:
 
 ## message-queue
 
-**Message Queue** · Source outcome: actionable
+**Message Queue** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -529,7 +529,7 @@ Supplied source snippets:
 
 ## meta-ad-library
 
-**Meta Ad Library** · Source outcome: actionable
+**Meta Ad Library** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -548,7 +548,7 @@ Supplied source snippets:
 
 ## meta-ads
 
-**Meta Ads** · Source outcome: actionable
+**Meta Ads** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -567,7 +567,7 @@ Supplied source snippets:
 
 ## meta-ads-mcp
 
-**Meta Ads Mcp** · Source outcome: actionable
+**Meta Ads Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -586,7 +586,7 @@ Supplied source snippets:
 
 ## meta-mcp
 
-**Meta Mcp** · Source outcome: actionable
+**Meta Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -605,7 +605,7 @@ Supplied source snippets:
 
 ## meta-muse-code
 
-**Meta Muse Code** · Source outcome: showcase-link-only
+**Meta Muse Code** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -624,7 +624,7 @@ Supplied source snippets:
 
 ## meta-tags
 
-**Meta Tags** · Source outcome: actionable
+**Meta Tags** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -643,7 +643,7 @@ Supplied source snippets:
 
 ## microsoft
 
-**Microsoft** · Source outcome: actionable
+**Microsoft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -665,7 +665,7 @@ Supplied source snippets:
 
 ## microsoft-365
 
-**Microsoft 365** · Source outcome: actionable
+**Microsoft 365** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -684,7 +684,7 @@ Supplied source snippets:
 
 ## microsoft-excel
 
-**Microsoft Excel** · Source outcome: actionable
+**Microsoft Excel** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -703,7 +703,7 @@ Supplied source snippets:
 
 ## microsoft-powerpoint
 
-**Microsoft Powerpoint** · Source outcome: actionable
+**Microsoft Powerpoint** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -722,7 +722,7 @@ Supplied source snippets:
 
 ## microsoft-word
 
-**Microsoft Word** · Source outcome: actionable
+**Microsoft Word** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -741,7 +741,7 @@ Supplied source snippets:
 
 ## midjourney
 
-**Midjourney** · Source outcome: actionable
+**Midjourney** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -760,7 +760,7 @@ Supplied source snippets:
 
 ## mini-swe-agent
 
-**Mini Swe Agent** · Source outcome: showcase-link-only
+**Mini Swe Agent** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -779,7 +779,7 @@ Supplied source snippets:
 
 ## minimalism
 
-**Minimalism** · Source outcome: showcase-link-only
+**Minimalism** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -798,7 +798,7 @@ Supplied source snippets:
 
 ## mirofish
 
-**Mirofish** · Source outcome: actionable
+**Mirofish** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -820,7 +820,7 @@ Supplied source snippets:
 
 ## mistral-vibe
 
-**Mistral Vibe** · Source outcome: actionable
+**Mistral Vibe** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -839,7 +839,7 @@ Supplied source snippets:
 
 ## mit-license
 
-**Mit License** · Source outcome: actionable
+**Mit License** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -858,7 +858,7 @@ Supplied source snippets:
 
 ## mixboard
 
-**Mixboard** · Source outcome: showcase-link-only
+**Mixboard** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -877,7 +877,7 @@ Supplied source snippets:
 
 ## mobbin
 
-**Mobbin** · Source outcome: actionable
+**Mobbin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -896,7 +896,7 @@ Supplied source snippets:
 
 ## modawallabs
 
-**Modawallabs** · Source outcome: actionable
+**Modawallabs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -915,7 +915,7 @@ Supplied source snippets:
 
 ## model-building-agent
 
-**Model Building Agent** · Source outcome: actionable
+**Model Building Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -934,7 +934,7 @@ Supplied source snippets:
 
 ## model-cascade
 
-**Model Cascade** · Source outcome: actionable
+**Model Cascade** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -953,7 +953,7 @@ Supplied source snippets:
 
 ## model-context-protocol
 
-**Model Context Protocol** · Source outcome: actionable
+**Model Context Protocol** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -975,7 +975,7 @@ Supplied source snippets:
 
 ## monitor-connected-tools
 
-**Monitor Connected Tools** · Source outcome: actionable
+**Monitor Connected Tools** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -994,7 +994,7 @@ Supplied source snippets:
 
 ## morluto
 
-**Morluto** · Source outcome: actionable
+**Morluto** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1013,7 +1013,7 @@ Supplied source snippets:
 
 ## morluto-rea
 
-**Morluto Rea** · Source outcome: actionable
+**Morluto Rea** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1032,7 +1032,7 @@ Supplied source snippets:
 
 ## morningstar
 
-**Morningstar** · Source outcome: actionable
+**Morningstar** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1051,7 +1051,7 @@ Supplied source snippets:
 
 ## motion
 
-**Motion** · Source outcome: actionable
+**Motion** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1070,7 +1070,7 @@ Supplied source snippets:
 
 ## motion-canvas
 
-**Motion Canvas** · Source outcome: actionable
+**Motion Canvas** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1089,7 +1089,7 @@ Supplied source snippets:
 
 ## motion-dev
 
-**Motion Dev** · Source outcome: actionable
+**Motion Dev** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1108,7 +1108,7 @@ Supplied source snippets:
 
 ## motion-sites
 
-**Motion Sites** · Source outcome: actionable
+**Motion Sites** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1127,7 +1127,7 @@ Supplied source snippets:
 
 ## motion-so
 
-**Motion So** · Source outcome: actionable
+**Motion So** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1146,7 +1146,7 @@ Supplied source snippets:
 
 ## motionmaxxing
 
-**Motionmaxxing** · Source outcome: actionable
+**Motionmaxxing** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1165,7 +1165,7 @@ Supplied source snippets:
 
 ## motionsites-ai
 
-**Motionsites Ai** · Source outcome: actionable
+**Motionsites Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1187,7 +1187,7 @@ Supplied source snippets:
 
 ## mountain-silhouette
 
-**Mountain Silhouette** · Source outcome: actionable
+**Mountain Silhouette** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1206,7 +1206,7 @@ Supplied source snippets:
 
 ## mrbeast
 
-**Mrbeast** · Source outcome: showcase-link-only
+**Mrbeast** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1225,7 +1225,7 @@ Supplied source snippets:
 
 ## muapi
 
-**Muapi** · Source outcome: actionable
+**Muapi** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1244,7 +1244,7 @@ Supplied source snippets:
 
 ## multi-agent
 
-**Multi Agent** · Source outcome: showcase-link-only
+**Multi Agent** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

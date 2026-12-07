@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-07",
+  "about": "Triage overlay for the archived reel import. The archive stays unchanged; this file marks what to hide or what was already followed up. Entities not listed are open leads.",
+  "statuses": {
+    "skip": "Off-topic; hidden from generated views and search.",
+    "followed-up": "Already saved, reviewed, decided or installed; ref names where.",
+    "lead": "Default for unlisted entities: an unverified idea not yet checked."
+  },
+  "entries": {
+    "50-year-history": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "500g-platter": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "addyosmani-agent-skills": {
+      "status": "followed-up",
+      "ref": "review:addyosmani/agent-skills"
+    },
+    "adewaskar-jarvis": {
+      "status": "followed-up",
+      "ref": "review:adewaskar/jarvis"
+    },
+    "affaan-m-ecc": {
+      "status": "followed-up",
+      "ref": "review:affaan-m/ECC"
+    },
+    "agency-agents": {
+      "status": "followed-up",
+      "ref": "review:msitarzewski/agency-agents"
+    },
+    "agent-reach": {
+      "status": "followed-up",
+      "ref": "review:Panniantong/Agent-Reach"
+    },
+    "anydoc": {
+      "status": "followed-up",
+      "ref": "review:firecrawl/anydoc"
+    },
+    "apple-design": {
+      "status": "followed-up",
+      "ref": "inventory:apple-design"
+    },
+    "apple-design-skill": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-01-design-skill-overlap-book-showcase"
+    },
+    "awesome-claude-design": {
+      "status": "followed-up",
+      "ref": "review:VoltAgent/awesome-claude-design"
+    },
+    "awesome-design-md": {
+      "status": "followed-up",
+      "ref": "review:VoltAgent/awesome-design-md"
+    },
+    "beard-brothers-bbq": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "beef-ramen": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "behemoth-platter": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "bestfoodmalaysia": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "bfly": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "blader-humanizer": {
+      "status": "followed-up",
+      "ref": "review:blader/humanizer"
+    },
+    "brisket": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "buffet": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "caveman": {
+      "status": "followed-up",
+      "ref": "review:JuliusBrussee/caveman"
+    },
+    "chrome-devtools-mcp": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#ChromeDevTools/chrome-devtools-mcp"
+    },
+    "claude-mem": {
+      "status": "followed-up",
+      "ref": "inventory:claude-mem"
+    },
+    "claude-octopus": {
+      "status": "followed-up",
+      "ref": "review:nyldn/claude-octopus"
+    },
+    "claude-seo": {
+      "status": "followed-up",
+      "ref": "review:AgriciDaniel/claude-seo"
+    },
+    "claude-video": {
+      "status": "followed-up",
+      "ref": "review:bradautomates/claude-video"
+    },
+    "claudex-loop": {
+      "status": "followed-up",
+      "ref": "review:chaseai-yt/claudex-loop"
+    },
+    "claw-code": {
+      "status": "followed-up",
+      "ref": "review:ultraworkers/claw-code"
+    },
+    "claypot-eel-rice": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "cloudflare-security-audit-skill": {
+      "status": "followed-up",
+      "ref": "review:cloudflare/security-audit-skill"
+    },
+    "context-mode": {
+      "status": "followed-up",
+      "ref": "review:mksglu/context-mode"
+    },
+    "context7": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-02-additional-workflow-candidates-from-reels"
+    },
+    "cygnet": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "design-motion-principles": {
+      "status": "followed-up",
+      "ref": "review:kylezantos/design-motion-principles"
+    },
+    "dont-tell-mama-pj": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "ecc": {
+      "status": "followed-up",
+      "ref": "review:affaan-m/ECC"
+    },
+    "emilkowalski-skills": {
+      "status": "followed-up",
+      "ref": "review:emilkowalski/skills"
+    },
+    "extract-design-system": {
+      "status": "followed-up",
+      "ref": "review:arvindrk/extract-design-system"
+    },
+    "family-restaurant": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "find-skills": {
+      "status": "followed-up",
+      "ref": "inventory:find-skills"
+    },
+    "firecrawl": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#firecrawl/firecrawl"
+    },
+    "freellmapi": {
+      "status": "followed-up",
+      "ref": "review:tashfeenahmed/freellmapi"
+    },
+    "geo-sleuth": {
+      "status": "followed-up",
+      "ref": "review:Oldcircle/geo-sleuth"
+    },
+    "graphify": {
+      "status": "followed-up",
+      "ref": "inventory:graphify"
+    },
+    "grill-me": {
+      "status": "followed-up",
+      "ref": "inventory:grill-me"
+    },
+    "gsap-skills": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-01-scroll-book-shirt-showcase"
+    },
+    "hakka-pork-rib": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "halal": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "hallmark": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#Nutlope/hallmark"
+    },
+    "hermes-agent": {
+      "status": "followed-up",
+      "ref": "review:NousResearch/hermes-agent"
+    },
+    "humanizer": {
+      "status": "followed-up",
+      "ref": "inventory:humanizer"
+    },
+    "hyperframes": {
+      "status": "followed-up",
+      "ref": "review:heygen-com/hyperframes"
+    },
+    "i-have-adhd": {
+      "status": "followed-up",
+      "ref": "review:ayghri/i-have-adhd"
+    },
+    "impeccable": {
+      "status": "followed-up",
+      "ref": "inventory:impeccable"
+    },
+    "instagram-agent-skill": {
+      "status": "followed-up",
+      "ref": "review:Jakeschincariol/instagram-agent-skill"
+    },
+    "jarvis": {
+      "status": "followed-up",
+      "ref": "review:adewaskar/jarvis"
+    },
+    "julia-1": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "kev": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "klang": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "kuala-lumpur": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "last30days-skill": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#mvanhorn/last30days-skill"
+    },
+    "laya": {
+      "status": "followed-up",
+      "ref": "review:NandhaKishorM/laya"
+    },
+    "llm-council": {
+      "status": "followed-up",
+      "ref": "review:karpathy/llm-council"
+    },
+    "mattpocock-skills": {
+      "status": "followed-up",
+      "ref": "review:mattpocock/skills"
+    },
+    "nandhakishorm-laya": {
+      "status": "followed-up",
+      "ref": "review:NandhaKishorM/laya"
+    },
+    "nimble": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "obsidian-skills": {
+      "status": "followed-up",
+      "ref": "review:kepano/obsidian-skills"
+    },
+    "omniroute": {
+      "status": "followed-up",
+      "ref": "review:diegosouzapw/OmniRoute"
+    },
+    "open-code-review": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-02-reviewer-skills-from-reels"
+    },
+    "openjarvis": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/agents/persistent-assistant.md#open-jarvis/OpenJarvis"
+    },
+    "openmontage": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-agency-agents-openmontage.md#calesthio/OpenMontage"
+    },
+    "paperclip": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/tools/agent-orchestration.md#paperclipai/paperclip"
+    },
+    "peng-heong": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "petaling-jaya": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "photocraft": {
+      "status": "followed-up",
+      "ref": "review:storytold/photocraft"
+    },
+    "playwright": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#microsoft/playwright"
+    },
+    "playwright-cli": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-02-additional-workflow-candidates-from-reels"
+    },
+    "ponytail": {
+      "status": "followed-up",
+      "ref": "inventory:ponytail"
+    },
+    "prompt-master": {
+      "status": "followed-up",
+      "ref": "review:nidhinjs/prompt-master"
+    },
+    "qwen": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "rea": {
+      "status": "followed-up",
+      "ref": "inventory:rea"
+    },
+    "replica-skill": {
+      "status": "followed-up",
+      "ref": "review:Jakeschincariol/replica-skill"
+    },
+    "reverse-engineer-anything": {
+      "status": "followed-up",
+      "ref": "inventory:reverse-engineer-anything"
+    },
+    "rtk": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/tools/token-efficiency.md#rtk-ai/rtk"
+    },
+    "ruflo": {
+      "status": "followed-up",
+      "ref": "review:ruvnet/ruflo"
+    },
+    "security-audit-skill": {
+      "status": "followed-up",
+      "ref": "review:cloudflare/security-audit-skill"
+    },
+    "skillspector": {
+      "status": "followed-up",
+      "ref": "inventory:skillspector"
+    },
+    "steak": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "superpowers": {
+      "status": "followed-up",
+      "ref": "inventory:superpowers"
+    },
+    "supper-spot": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "swoodsmokehouse": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "taste-skill": {
+      "status": "followed-up",
+      "ref": "review:Leonxlnx/taste-skill"
+    },
+    "texas-bbq": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "tomahawk-steak": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "tongshui": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "ui-ux-pro-max": {
+      "status": "followed-up",
+      "ref": "inventory:ui-ux-pro-max"
+    },
+    "ui-ux-pro-max-skill": {
+      "status": "followed-up",
+      "ref": "review:nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "vercel-agent-skills": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/skills/design.md#vercel-labs/agent-skills"
+    },
+    "vercel-labs-agent-skills": {
+      "status": "followed-up",
+      "ref": "review:vercel-labs/agent-skills"
+    },
+    "vercel-labs-skills": {
+      "status": "followed-up",
+      "ref": "decision:2026-11-01-skill-advisor-coverage-and-specialists"
+    },
+    "vercel-react-best-practices": {
+      "status": "followed-up",
+      "ref": "inventory:vercel-react-best-practices"
+    },
+    "web-design-guidelines": {
+      "status": "followed-up",
+      "ref": "inventory:web-design-guidelines"
+    },
+    "winnow-12b": {
+      "status": "skip",
+      "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "wshobson-agents": {
+      "status": "followed-up",
+      "ref": "review:wshobson/agents"
+    }
+  }
+}

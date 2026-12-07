@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## obs
 
-**Obs** · Source outcome: actionable
+**Obs** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -26,7 +26,7 @@ Supplied source snippets:
 
 ## obsidian
 
-**Obsidian** · Source outcome: actionable
+**Obsidian** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -58,7 +58,7 @@ Supplied source snippets:
 
 ## obsidian-second-brain
 
-**Obsidian Second Brain** · Source outcome: actionable
+**Obsidian Second Brain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -77,7 +77,7 @@ Supplied source snippets:
 
 ## obsidian-skills
 
-**Obsidian Skills** · Source outcome: actionable
+**Obsidian Skills** · Source outcome: actionable · Triage: followed up → `review:kepano/obsidian-skills`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -102,7 +102,7 @@ Supplied source snippets:
 
 ## obsidian-vault
 
-**Obsidian Vault** · Source outcome: actionable
+**Obsidian Vault** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -127,7 +127,7 @@ Supplied source snippets:
 
 ## oh-my-claudecode
 
-**Oh My Claudecode** · Source outcome: actionable
+**Oh My Claudecode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -146,7 +146,7 @@ Supplied source snippets:
 
 ## oho
 
-**Oho** · Source outcome: showcase-link-only
+**Oho** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -165,7 +165,7 @@ Supplied source snippets:
 
 ## ollama
 
-**Ollama** · Source outcome: actionable
+**Ollama** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -190,7 +190,7 @@ Supplied source snippets:
 
 ## omarchy
 
-**Omarchy** · Source outcome: showcase-link-only
+**Omarchy** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -209,7 +209,7 @@ Supplied source snippets:
 
 ## omni-flash
 
-**Omni Flash** · Source outcome: actionable
+**Omni Flash** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -228,7 +228,7 @@ Supplied source snippets:
 
 ## omniroute
 
-**Omniroute** · Source outcome: actionable
+**Omniroute** · Source outcome: actionable · Triage: followed up → `review:diegosouzapw/OmniRoute`
 
 Reported mentions: 15; supplied source records: 5.
 
@@ -264,7 +264,7 @@ Supplied source snippets:
 
 ## one-agent-one-playbook
 
-**One Agent One Playbook** · Source outcome: actionable
+**One Agent One Playbook** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -283,7 +283,7 @@ Supplied source snippets:
 
 ## one-next-action
 
-**One Next Action** · Source outcome: actionable
+**One Next Action** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -302,7 +302,7 @@ Supplied source snippets:
 
 ## onetake
 
-**Onetake** · Source outcome: actionable
+**Onetake** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -321,7 +321,7 @@ Supplied source snippets:
 
 ## onyx
 
-**Onyx** · Source outcome: showcase-link-only
+**Onyx** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -340,7 +340,7 @@ Supplied source snippets:
 
 ## opcode
 
-**Opcode** · Source outcome: actionable
+**Opcode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -359,7 +359,7 @@ Supplied source snippets:
 
 ## open-code-review
 
-**Open Code Review** · Source outcome: actionable
+**Open Code Review** · Source outcome: actionable · Triage: followed up → `decision:2026-11-02-reviewer-skills-from-reels`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -378,7 +378,7 @@ Supplied source snippets:
 
 ## open-code-review-ai
 
-**Open Code Review Ai** · Source outcome: actionable
+**Open Code Review Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -397,7 +397,7 @@ Supplied source snippets:
 
 ## open-design
 
-**Open Design** · Source outcome: actionable
+**Open Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -416,7 +416,7 @@ Supplied source snippets:
 
 ## open-generative-ai
 
-**Open Generative Ai** · Source outcome: actionable
+**Open Generative Ai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -438,7 +438,7 @@ Supplied source snippets:
 
 ## open-higgsfield
 
-**Open Higgsfield** · Source outcome: actionable
+**Open Higgsfield** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -457,7 +457,7 @@ Supplied source snippets:
 
 ## open-source
 
-**Open Source** · Source outcome: actionable
+**Open Source** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -482,7 +482,7 @@ Supplied source snippets:
 
 ## open-terminal
 
-**Open Terminal** · Source outcome: actionable
+**Open Terminal** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -501,7 +501,7 @@ Supplied source snippets:
 
 ## openai
 
-**Openai** · Source outcome: actionable
+**Openai** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -520,7 +520,7 @@ Supplied source snippets:
 
 ## openchamber
 
-**Openchamber** · Source outcome: actionable
+**Openchamber** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -539,7 +539,7 @@ Supplied source snippets:
 
 ## openclaw
 
-**Openclaw** · Source outcome: actionable
+**Openclaw** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -570,7 +570,7 @@ Supplied source snippets:
 
 ## opencode
 
-**Opencode** · Source outcome: showcase-link-only
+**Opencode** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -601,7 +601,7 @@ Supplied source snippets:
 
 ## opencut
 
-**Opencut** · Source outcome: actionable
+**Opencut** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -620,7 +620,7 @@ Supplied source snippets:
 
 ## opencut-app
 
-**Opencut App** · Source outcome: actionable
+**Opencut App** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -639,7 +639,7 @@ Supplied source snippets:
 
 ## openjarvis
 
-**Openjarvis** · Source outcome: actionable
+**Openjarvis** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/agents/persistent-assistant.md#open-jarvis/OpenJarvis`
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -658,7 +658,7 @@ Supplied source snippets:
 
 ## openmontage
 
-**Openmontage** · Source outcome: actionable
+**Openmontage** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/research/2026-11-08-agency-agents-openmontage.md#calesthio/OpenMontage`
 
 Reported mentions: 8; supplied source records: 5.
 
@@ -692,7 +692,7 @@ Supplied source snippets:
 
 ## openseo
 
-**Openseo** · Source outcome: actionable
+**Openseo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -717,7 +717,7 @@ Supplied source snippets:
 
 ## openwhispr
 
-**Openwhispr** · Source outcome: actionable
+**Openwhispr** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -736,7 +736,7 @@ Supplied source snippets:
 
 ## operations-productivity-systems
 
-**Operations Productivity Systems** · Source outcome: actionable
+**Operations Productivity Systems** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -755,7 +755,7 @@ Supplied source snippets:
 
 ## opus
 
-**Opus** · Source outcome: actionable
+**Opus** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -777,7 +777,7 @@ Supplied source snippets:
 
 ## opus-4-8
 
-**Opus 4 8** · Source outcome: actionable
+**Opus 4 8** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -796,7 +796,7 @@ Supplied source snippets:
 
 ## opus-5
 
-**Opus 5** · Source outcome: showcase-link-only
+**Opus 5** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -815,7 +815,7 @@ Supplied source snippets:
 
 ## opus-5-5
 
-**Opus 5 5** · Source outcome: actionable
+**Opus 5 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -843,7 +843,7 @@ Supplied source snippets:
 
 ## orbit-agents
 
-**Orbit Agents** · Source outcome: actionable
+**Orbit Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -862,7 +862,7 @@ Supplied source snippets:
 
 ## orbitagents
 
-**Orbitagents** · Source outcome: actionable
+**Orbitagents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -881,7 +881,7 @@ Supplied source snippets:
 
 ## orca
 
-**Orca** · Source outcome: showcase-link-only
+**Orca** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -906,7 +906,7 @@ Supplied source snippets:
 
 ## orchestrator
 
-**Orchestrator** · Source outcome: showcase-link-only
+**Orchestrator** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -925,7 +925,7 @@ Supplied source snippets:
 
 ## originkit
 
-**Originkit** · Source outcome: actionable
+**Originkit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -944,7 +944,7 @@ Supplied source snippets:
 
 ## osint
 
-**Osint** · Source outcome: actionable
+**Osint** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -963,7 +963,7 @@ Supplied source snippets:
 
 ## outbox-pattern
 
-**Outbox Pattern** · Source outcome: actionable
+**Outbox Pattern** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -982,7 +982,7 @@ Supplied source snippets:
 
 ## outbox-relay
 
-**Outbox Relay** · Source outcome: actionable
+**Outbox Relay** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1001,7 +1001,7 @@ Supplied source snippets:
 
 ## output
 
-**Output** · Source outcome: actionable
+**Output** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1023,7 +1023,7 @@ Supplied source snippets:
 
 ## outreach-mod
 
-**Outreach Mod** · Source outcome: actionable
+**Outreach Mod** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1042,7 +1042,7 @@ Supplied source snippets:
 
 ## owasp-skill
 
-**Owasp Skill** · Source outcome: actionable
+**Owasp Skill** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 

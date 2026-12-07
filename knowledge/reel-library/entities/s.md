@@ -7,7 +7,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 ## saas-landing-page
 
-**Saas Landing Page** · Source outcome: actionable
+**Saas Landing Page** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -29,7 +29,7 @@ Supplied source snippets:
 
 ## safety-layer
 
-**Safety Layer** · Source outcome: showcase-link-only
+**Safety Layer** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -48,7 +48,7 @@ Supplied source snippets:
 
 ## sam-altman
 
-**Sam Altman** · Source outcome: showcase-link-only
+**Sam Altman** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -67,7 +67,7 @@ Supplied source snippets:
 
 ## sana-wm
 
-**Sana Wm** · Source outcome: showcase-link-only
+**Sana Wm** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -86,7 +86,7 @@ Supplied source snippets:
 
 ## sarah
 
-**Sarah** · Source outcome: showcase-link-only
+**Sarah** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -105,7 +105,7 @@ Supplied source snippets:
 
 ## scaling
 
-**Scaling** · Source outcome: actionable
+**Scaling** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -127,7 +127,7 @@ Supplied source snippets:
 
 ## scan
 
-**Scan** · Source outcome: actionable
+**Scan** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -146,7 +146,7 @@ Supplied source snippets:
 
 ## sceneai
 
-**Sceneai** · Source outcome: showcase-link-only
+**Sceneai** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -165,7 +165,7 @@ Supplied source snippets:
 
 ## scientific-agent-skills
 
-**Scientific Agent Skills** · Source outcome: actionable
+**Scientific Agent Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -190,7 +190,7 @@ Supplied source snippets:
 
 ## scion
 
-**Scion** · Source outcome: showcase-link-only
+**Scion** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -209,7 +209,7 @@ Supplied source snippets:
 
 ## scout
 
-**Scout** · Source outcome: showcase-link-only
+**Scout** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -228,7 +228,7 @@ Supplied source snippets:
 
 ## scrapling
 
-**Scrapling** · Source outcome: showcase-link-only
+**Scrapling** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -250,7 +250,7 @@ Supplied source snippets:
 
 ## scroll-craft
 
-**Scroll Craft** · Source outcome: actionable
+**Scroll Craft** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -269,7 +269,7 @@ Supplied source snippets:
 
 ## scrolltide
 
-**Scrolltide** · Source outcome: actionable
+**Scrolltide** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -288,7 +288,7 @@ Supplied source snippets:
 
 ## search-sessions
 
-**Search Sessions** · Source outcome: actionable
+**Search Sessions** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -307,7 +307,7 @@ Supplied source snippets:
 
 ## second-brain
 
-**Second Brain** · Source outcome: actionable
+**Second Brain** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -329,7 +329,7 @@ Supplied source snippets:
 
 ## secret-redactor
 
-**Secret Redactor** · Source outcome: actionable
+**Secret Redactor** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -348,7 +348,7 @@ Supplied source snippets:
 
 ## security-audit
 
-**Security Audit** · Source outcome: actionable
+**Security Audit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -373,7 +373,7 @@ Supplied source snippets:
 
 ## security-audit-skill
 
-**Security Audit Skill** · Source outcome: actionable
+**Security Audit Skill** · Source outcome: actionable · Triage: followed up → `review:cloudflare/security-audit-skill`
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -398,7 +398,7 @@ Supplied source snippets:
 
 ## security-guidance
 
-**Security Guidance** · Source outcome: actionable
+**Security Guidance** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -426,7 +426,7 @@ Supplied source snippets:
 
 ## security-sweep
 
-**Security Sweep** · Source outcome: showcase-link-only
+**Security Sweep** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -445,7 +445,7 @@ Supplied source snippets:
 
 ## seedream
 
-**Seedream** · Source outcome: actionable
+**Seedream** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -464,7 +464,7 @@ Supplied source snippets:
 
 ## self-improvement
 
-**Self Improvement** · Source outcome: actionable
+**Self Improvement** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -483,7 +483,7 @@ Supplied source snippets:
 
 ## senior-design-architect
 
-**Senior Design Architect** · Source outcome: actionable
+**Senior Design Architect** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -511,7 +511,7 @@ Supplied source snippets:
 
 ## seo
 
-**Seo** · Source outcome: actionable
+**Seo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 4; supplied source records: 4.
 
@@ -539,7 +539,7 @@ Supplied source snippets:
 
 ## seo-audit
 
-**Seo Audit** · Source outcome: actionable
+**Seo Audit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -564,7 +564,7 @@ Supplied source snippets:
 
 ## seo-keywords
 
-**Seo Keywords** · Source outcome: actionable
+**Seo Keywords** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -583,7 +583,7 @@ Supplied source snippets:
 
 ## sequential-agents
 
-**Sequential Agents** · Source outcome: actionable
+**Sequential Agents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -602,7 +602,7 @@ Supplied source snippets:
 
 ## server
 
-**Server** · Source outcome: actionable
+**Server** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -621,7 +621,7 @@ Supplied source snippets:
 
 ## server-tests
 
-**Server Tests** · Source outcome: actionable
+**Server Tests** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -640,7 +640,7 @@ Supplied source snippets:
 
 ## sessions-team-up
 
-**Sessions Team Up** · Source outcome: showcase-link-only
+**Sessions Team Up** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -659,7 +659,7 @@ Supplied source snippets:
 
 ## shadcn
 
-**Shadcn** · Source outcome: actionable
+**Shadcn** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -678,7 +678,7 @@ Supplied source snippets:
 
 ## shadcn-mcp
 
-**Shadcn Mcp** · Source outcome: actionable
+**Shadcn Mcp** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -697,7 +697,7 @@ Supplied source snippets:
 
 ## shader-library
 
-**Shader Library** · Source outcome: actionable
+**Shader Library** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -716,7 +716,7 @@ Supplied source snippets:
 
 ## shopify
 
-**Shopify** · Source outcome: actionable
+**Shopify** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -735,7 +735,7 @@ Supplied source snippets:
 
 ## simplify-command
 
-**Simplify Command** · Source outcome: actionable
+**Simplify Command** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -754,7 +754,7 @@ Supplied source snippets:
 
 ## sitemap-xml
 
-**Sitemap Xml** · Source outcome: actionable
+**Sitemap Xml** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -773,7 +773,7 @@ Supplied source snippets:
 
 ## skill-creator
 
-**Skill Creator** · Source outcome: actionable
+**Skill Creator** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -792,7 +792,7 @@ Supplied source snippets:
 
 ## skill-finder
 
-**Skill Finder** · Source outcome: actionable
+**Skill Finder** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -811,7 +811,7 @@ Supplied source snippets:
 
 ## skill-md
 
-**Skill Md** · Source outcome: actionable
+**Skill Md** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -830,7 +830,7 @@ Supplied source snippets:
 
 ## skill-ui
 
-**Skill Ui** · Source outcome: actionable
+**Skill Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -849,7 +849,7 @@ Supplied source snippets:
 
 ## skillopt
 
-**Skillopt** · Source outcome: actionable
+**Skillopt** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -868,7 +868,7 @@ Supplied source snippets:
 
 ## skills
 
-**Skills** · Source outcome: actionable
+**Skills** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -893,7 +893,7 @@ Supplied source snippets:
 
 ## skills-agent
 
-**Skills Agent** · Source outcome: actionable
+**Skills Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -912,7 +912,7 @@ Supplied source snippets:
 
 ## skills-hub
 
-**Skills Hub** · Source outcome: actionable
+**Skills Hub** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -931,7 +931,7 @@ Supplied source snippets:
 
 ## skills-sh
 
-**Skills Sh** · Source outcome: actionable
+**Skills Sh** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -950,7 +950,7 @@ Supplied source snippets:
 
 ## skills-toolkit
 
-**Skills Toolkit** · Source outcome: actionable
+**Skills Toolkit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -969,7 +969,7 @@ Supplied source snippets:
 
 ## skillspector
 
-**Skillspector** · Source outcome: actionable
+**Skillspector** · Source outcome: actionable · Triage: followed up → `inventory:skillspector`
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -991,7 +991,7 @@ Supplied source snippets:
 
 ## skiper-ui
 
-**Skiper Ui** · Source outcome: actionable
+**Skiper Ui** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1010,7 +1010,7 @@ Supplied source snippets:
 
 ## slack
 
-**Slack** · Source outcome: showcase-link-only
+**Slack** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 5; supplied source records: 5.
 
@@ -1041,7 +1041,7 @@ Supplied source snippets:
 
 ## slash-commands
 
-**Slash Commands** · Source outcome: showcase-link-only
+**Slash Commands** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1060,7 +1060,7 @@ Supplied source snippets:
 
 ## sleep-mode
 
-**Sleep Mode** · Source outcome: actionable
+**Sleep Mode** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1079,7 +1079,7 @@ Supplied source snippets:
 
 ## smooth-loader
 
-**Smooth Loader** · Source outcome: showcase-link-only
+**Smooth Loader** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1098,7 +1098,7 @@ Supplied source snippets:
 
 ## snailsploit
 
-**Snailsploit** · Source outcome: actionable
+**Snailsploit** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1117,7 +1117,7 @@ Supplied source snippets:
 
 ## snapshot
 
-**Snapshot** · Source outcome: actionable
+**Snapshot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1136,7 +1136,7 @@ Supplied source snippets:
 
 ## snug-wrld
 
-**Snug Wrld** · Source outcome: showcase-link-only
+**Snug Wrld** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1155,7 +1155,7 @@ Supplied source snippets:
 
 ## social-platforms
 
-**Social Platforms** · Source outcome: actionable
+**Social Platforms** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1174,7 +1174,7 @@ Supplied source snippets:
 
 ## sonarqube
 
-**Sonarqube** · Source outcome: actionable
+**Sonarqube** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1193,7 +1193,7 @@ Supplied source snippets:
 
 ## sonnet
 
-**Sonnet** · Source outcome: actionable
+**Sonnet** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1215,7 +1215,7 @@ Supplied source snippets:
 
 ## sonnet-4-5
 
-**Sonnet 4 5** · Source outcome: actionable
+**Sonnet 4 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1234,7 +1234,7 @@ Supplied source snippets:
 
 ## sonnet-5-5
 
-**Sonnet 5 5** · Source outcome: actionable
+**Sonnet 5 5** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1253,7 +1253,7 @@ Supplied source snippets:
 
 ## spacex
 
-**Spacex** · Source outcome: actionable
+**Spacex** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1275,7 +1275,7 @@ Supplied source snippets:
 
 ## spcx
 
-**Spcx** · Source outcome: actionable
+**Spcx** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1294,7 +1294,7 @@ Supplied source snippets:
 
 ## spokeo
 
-**Spokeo** · Source outcome: actionable
+**Spokeo** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1313,7 +1313,7 @@ Supplied source snippets:
 
 ## spotify
 
-**Spotify** · Source outcome: showcase-link-only
+**Spotify** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1332,7 +1332,7 @@ Supplied source snippets:
 
 ## sql-join
 
-**Sql Join** · Source outcome: actionable
+**Sql Join** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 2; supplied source records: 2.
 
@@ -1354,7 +1354,7 @@ Supplied source snippets:
 
 ## square
 
-**Square** · Source outcome: actionable
+**Square** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1373,7 +1373,7 @@ Supplied source snippets:
 
 ## st-248
 
-**St 248** · Source outcome: actionable
+**St 248** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1392,7 +1392,7 @@ Supplied source snippets:
 
 ## stanford
 
-**Stanford** · Source outcome: actionable
+**Stanford** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1409,28 +1409,9 @@ Supplied source snippets:
 - reel_DbBPiy4vcz4 (actionable) — https://www.instagram.com/reel/DbBPiy4vcz4/
   Jarvis AI Assistant Build Jarvis AI personal assistant with Claude Code using Playwright MCP Kokoro TTS RevenueCat and Meta Ads MCP to report app metrics 2459 downloads $4289 revenue Stanford open-sou
 
-## steak
-
-**Steak** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American burger outcome showcases day 10am-12am and night menus with operating hours explained
-
-Primary: reel_DaPcVgsiWd1 — https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaPcVgsiWd1/
-
-Supplied source snippets:
-
-- reel_DaPcVgsiWd1 (skipped) — https://www.instagram.com/reel/DaPcVgsiWd1/
-  Promo for Don&#x27;t Tell Mama PJ featuring Western Asian fusion dishes RM34.90 sliced steak Australian beef brisket ramen curry rice claypot eel rice with furikake tobiko tiger prawn aglio olio American b
-
 ## steel-man
 
-**Steel Man** · Source outcome: actionable
+**Steel Man** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1449,7 +1430,7 @@ Supplied source snippets:
 
 ## stitch
 
-**Stitch** · Source outcome: showcase-link-only
+**Stitch** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1468,7 +1449,7 @@ Supplied source snippets:
 
 ## stock-analysis-agent
 
-**Stock Analysis Agent** · Source outcome: actionable
+**Stock Analysis Agent** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1487,7 +1468,7 @@ Supplied source snippets:
 
 ## stocktrader
 
-**Stocktrader** · Source outcome: actionable
+**Stocktrader** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1506,7 +1487,7 @@ Supplied source snippets:
 
 ## streamlit
 
-**Streamlit** · Source outcome: showcase-link-only
+**Streamlit** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1525,7 +1506,7 @@ Supplied source snippets:
 
 ## stripe
 
-**Stripe** · Source outcome: actionable
+**Stripe** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1544,7 +1525,7 @@ Supplied source snippets:
 
 ## strix
 
-**Strix** · Source outcome: actionable
+**Strix** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 6; supplied source records: 5.
 
@@ -1576,7 +1557,7 @@ Supplied source snippets:
 
 ## structured-decisions
 
-**Structured Decisions** · Source outcome: showcase-link-only
+**Structured Decisions** · Source outcome: showcase-link-only · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1595,7 +1576,7 @@ Supplied source snippets:
 
 ## studio-room-bookings
 
-**Studio Room Bookings** · Source outcome: actionable
+**Studio Room Bookings** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1614,7 +1595,7 @@ Supplied source snippets:
 
 ## styles-refero-design
 
-**Styles Refero Design** · Source outcome: actionable
+**Styles Refero Design** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1633,7 +1614,7 @@ Supplied source snippets:
 
 ## subagents
 
-**Subagents** · Source outcome: actionable
+**Subagents** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1652,7 +1633,7 @@ Supplied source snippets:
 
 ## supabase
 
-**Supabase** · Source outcome: actionable
+**Supabase** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 3; supplied source records: 3.
 
@@ -1677,7 +1658,7 @@ Supplied source snippets:
 
 ## superclaude-framework
 
-**Superclaude Framework** · Source outcome: actionable
+**Superclaude Framework** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1696,7 +1677,7 @@ Supplied source snippets:
 
 ## superpowers
 
-**Superpowers** · Source outcome: actionable
+**Superpowers** · Source outcome: actionable · Triage: followed up → `inventory:superpowers`
 
 Reported mentions: 11; supplied source records: 5.
 
@@ -1732,7 +1713,7 @@ Supplied source snippets:
 
 ## superpowers-plugin
 
-**Superpowers Plugin** · Source outcome: actionable
+**Superpowers Plugin** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1751,7 +1732,7 @@ Supplied source snippets:
 
 ## superset
 
-**Superset** · Source outcome: actionable
+**Superset** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1768,28 +1749,9 @@ Supplied source snippets:
 - reel_DeeJnumCnp2 (actionable) — https://www.instagram.com/reel/DeeJnumCnp2/
   Superset free desktop app orchestrates 100+ AI coding agents like Claude Code and Codex simultaneously each isolated workspace single-screen monitoring output comparison completion alerts overnight sc
 
-## supper-spot
-
-**Supper Spot** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luohanguo longan apple sour plum tongshui plus maggi mee station outcome is casual dine-in under string lights at counter
-
-Primary: reel_DadIVGYMR8a — https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DadIVGYMR8a/
-
-Supplied source snippets:
-
-- reel_DadIVGYMR8a (skipped) — https://www.instagram.com/reel/DadIVGYMR8a/
-  Late-night food vlog showcasing new tongshui supper spot in Kuala Lumpur open until 2:30am buffet trays of fried drumstick fish fillet curry chicken fried egg and cauldrons of red bean wintermelon luo
-
 ## swarms
 
-**Swarms** · Source outcome: actionable
+**Swarms** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1808,7 +1770,7 @@ Supplied source snippets:
 
 ## swift
 
-**Swift** · Source outcome: actionable
+**Swift** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1825,28 +1787,9 @@ Supplied source snippets:
 - reel_De4uosXIUw8 (actionable) — https://www.instagram.com/reel/De4uosXIUw8/
   xtool xtool-org/xtool free open-source CLI 13k+ stars replaces Xcode lets Claude write Swift build sign install iPhone app via USB without Mac xtool new setup dev plugs iPhone builds signs installs Wi
 
-## swoodsmokehouse
-
-**Swoodsmokehouse** · Source outcome: skipped
-
-Reported mentions: 1; supplied source records: 1.
-
-Malaysian Texan-inspired owner promoting 500g brisket single platter as solo protein load whole brisket with bark and smoke ring sliced offering lean vs fatty cuts standard 100g up to 500g/kilo portions outcome is showcase of juicy smoked meat with sides beans coleslaw pickles
-
-Primary: reel_DYmKwcpx4d- — https://www.instagram.com/reel/DYmKwcpx4d-/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DYmKwcpx4d-/
-
-Supplied source snippets:
-
-- reel_DYmKwcpx4d- (skipped) — https://www.instagram.com/reel/DYmKwcpx4d-/
-  Malaysian Texan-inspired owner promoting 500g brisket single platter as solo protein load whole brisket with bark and smoke ring sliced offering lean vs fatty cuts standard 100g up to 500g/kilo portio
-
 ## swot
 
-**Swot** · Source outcome: actionable
+**Swot** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
@@ -1865,7 +1808,7 @@ Supplied source snippets:
 
 ## symmetric-aead
 
-**Symmetric Aead** · Source outcome: actionable
+**Symmetric Aead** · Source outcome: actionable · Triage: open lead
 
 Reported mentions: 1; supplied source records: 1.
 
