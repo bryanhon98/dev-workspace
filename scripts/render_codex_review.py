@@ -57,21 +57,137 @@ def blocks(review, summaries=None, notes=None):
     return result
 
 
+
+
+PLAIN = {
+    'LP3': "Can change files but doesn't declare it up front",
+    'EA2': 'Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
+    'RP1': 'Mentions a download command with no fixed version',
+    'AS1': 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
+    'SCAN_REVIEW': "One part couldn't be fully checked (often a link outside the skill)",
+    'TM1': 'Runs commands with risky options, such as rm -f or --force',
+    'AE1': "A file it points to couldn't be fully checked",
+    'AR2': 'Has wording about leaving out warnings',
+    'EA1': 'Can use any tool, with no stated limits',
+}
+SEVERITY = {'LOW': 0, 'MEDIUM': 1, 'HIGH': 2, 'CRITICAL': 3}
+
+
+def short_text(value, limit):
+    text = re.sub(r'\x1b\[[0-9;?]*[ -/]*[@-~]', '', str(value))
+    text = re.sub(r'\s+', ' ', text).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
+def card_model(review):
+    """Validate display data, not provenance or human approval.
+
+    Preserve Claude's GO/Medium distinction. This function never authorizes
+    install_safe; its eligibility gate remains stricter than the display badge.
+    """
+    validate(review)
+    verdict, total, rows = 'go', 0, []
+    if review.get('install_eligible') is not True:
+        verdict = 'no'
+    for component in review['components']:
+        risk = component['evidence']['risk']
+        groups = component.get('groups', [])
+        if not isinstance(groups, list):
+            raise ValueError('Expected finding groups')
+        count = 0
+        levels = [risk.get('max_issue_severity', 'LOW')]
+        for group in groups:
+            if not isinstance(group, dict):
+                raise ValueError('Expected a finding object')
+            n = group.get('count', 1)
+            if type(n) is not int or n < 1:
+                raise ValueError('Finding count must be a positive integer')
+            count += n
+            levels.append(group.get('severity', 'UNKNOWN'))
+        highest = max(levels, key=lambda s: SEVERITY.get(s, -1))
+        gaps = risk.get('coverage_gaps', [])
+        if not isinstance(gaps, list):
+            raise ValueError('Expected coverage gaps')
+        fatal = any(not isinstance(g, dict) or g.get('fatal') for g in gaps)
+        if (component.get('error') or risk.get('severity') in ('HIGH', 'CRITICAL')
+                or highest in ('HIGH', 'CRITICAL')
+                or risk.get('recommendation') == 'DO_NOT_INSTALL'
+                or risk.get('is_complete') is False):
+            verdict = 'no'
+        elif not (risk.get('severity') == 'LOW'
+                  and risk.get('recommendation') == 'SAFE'
+                  and all(s in SEVERITY for s in levels)
+                  and risk.get('is_complete') is True
+                  and risk.get('coverage_percent') == 100 and not fatal):
+            if verdict != 'no':
+                verdict = 'your-call'
+        rows.append((component, highest, count))
+        total += count
+    return verdict, total, rows
+
+
+def render_fragment(review, summaries=None, notes=None):
+    """Return a script-free inline card from the supplied tool result.
+
+    Caller must preserve the actual tool result. Shape validation and escaping
+    cannot authenticate caller-provided JSON or attest that the host displayed it.
+    """
+    verdict, total, rows = card_model(review)
+    summaries, notes = summaries or {}, notes or {}
+    root = 'codex-review-' + review['review_id'][:16]
+    badge = {'go': 'GO', 'your-call': 'YOUR CALL', 'no': "DON'T INSTALL"}[verdict]
+    headline = {
+        'go': f"Go: low risk. {total} thing{'s' if total != 1 else ''} flagged, none high-risk.",
+        'your-call': 'Your call: something here needs a look before you decide.',
+        'no': "Don't install: the scanner found high-risk or unchecked parts.",
+    }[verdict]
+    recommendation = {
+        'go': 'Recommendation: install. Nothing high-risk was found; the flagged items are cautions to be aware of.',
+        'your-call': 'Recommendation: read the flagged items first, and install only if you trust the source.',
+        'no': "Recommendation: don't install unless you have checked the high-risk parts yourself.",
+    }[verdict]
+    out = [f'<section id="{root}" class="review {verdict}" aria-label="Skill installation review">',
+           '<div class="heading"><strong><span class="accent">◆</span> skill install</strong>',
+           f'<span class="count">{len(rows)} skill{"s" if len(rows) != 1 else ""} · {total} flagged <b class="badge">{badge}</b></span></div>',
+           f'<div class="headline">{escape(headline)}</div>']
+    for component, highest, count in rows:
+        name = component['name']
+        color = highest.lower() if highest in SEVERITY else 'unknown'
+        out.append(f'<div class="skill"><span class="{color}">■</span> <strong>{escape(name)}</strong> <span class="severity {color}">{escape(highest.title())}</span><span class="muted"> · {count} flagged</span></div>')
+        own = summaries.get(name)
+        label = "What it does (Codex's summary):" if own else 'What it does (from its SKILL.md):'
+        about = short_text(own or component.get('about') or 'Not supplied', 300)
+        out.append(f'<div class="indent"><strong>{escape(label)}</strong> {escape(about)}</div>')
+        for group in component.get('groups', []):
+            meaning = PLAIN.get(group.get('id'), group.get('reason') or group.get('id') or 'Finding')
+            times = f" ({group['count']} places)" if group.get('count', 1) > 1 else ''
+            out.append(f'<div class="finding">• {escape(group.get("severity", "UNKNOWN").title())} · {escape(meaning)}{times}</div>')
+        if not component.get('groups'):
+            out.append('<div class="finding">No findings</div>')
+        if notes.get(name):
+            out.append(f'<div class="take">Codex\'s take: {escape(short_text(notes[name], 160))}</div>')
+    out.append(f'<div class="recommendation">{escape(recommendation)}</div>')
+    out.append('</section>')
+    css = '''ROOT{background:#242423;color:#d4d4d4;border-radius:12px;padding:16px;font:14px/21px Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+ROOT *{box-sizing:border-box} ROOT .heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+ROOT .count{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#b5b5b1} ROOT .badge{padding:1px 5px;font-size:12px;line-height:19px;color:#171717;background:var(--verdict)}
+ROOT.go{--verdict:#65bd75} ROOT.your-call{--verdict:#e1d665} ROOT.no{--verdict:#f17979}
+ROOT .headline{color:var(--verdict);font-weight:600} ROOT .accent{color:#d87956}
+ROOT .low{color:#65bd75} ROOT .medium{color:#e1d665} ROOT .high,ROOT .critical{color:#f17979} ROOT .unknown{color:#b5b5b1}
+ROOT .severity{margin-left:12px} ROOT .muted,ROOT .finding,ROOT .take{color:#b5b5b1}
+ROOT .indent,ROOT .finding,ROOT .take{padding-left:8px} ROOT .take{font-style:italic} ROOT .recommendation{font-weight:600}
+ROOT .skill:not(:first-of-type){margin-top:2px}'''
+    return '\n'.join(out) + '\n<style>' + css.replace('ROOT', '#' + root) + '</style>\n'
+
+
 def render_html(review, summaries=None, notes=None):
-    content = '\n'.join(f'<div class="{kind}">{escape(text)}</div>' for kind, text in blocks(review, summaries, notes))
-    return '''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Codex skill review</title><style>
-:root{color-scheme:light dark;font-family:system-ui,sans-serif;background:Canvas;color:CanvasText}
-body{margin:0;padding:16px}.card{max-width:780px;margin:auto;border:1px solid GrayText;border-radius:18px;padding:24px;overflow-wrap:anywhere}
-.title{font-size:24px;font-weight:650}.status{display:inline-block;background:#754b08;color:#fff3d4;border-radius:20px;padding:5px 12px;margin:12px 0}
-.headline{margin:4px 0 20px}.skill{font-weight:650;font-size:20px;border-top:1px solid GrayText;padding-top:18px;margin-top:18px}
-.risk,.identity,.footer{font-size:13px;margin:10px 0;line-height:1.5}.body,.finding,.take,.recommendation{margin:12px 0;line-height:1.6}
-.finding{padding-left:14px;border-left:3px solid #ba7d28}.take{font-style:italic}.recommendation{font-weight:600}
-details{margin-top:16px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px}
-@media(max-width:480px){body{padding:8px}.card{padding:16px}.title{font-size:21px}}
-</style></head><body><main class="card" aria-label="Skill installation review">''' + content + '\n<details><summary>Original scanner summary</summary><pre>' + escape(review['summary']) + '</pre></details></main></body></html>\n'
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
+            '<title>Codex skill review</title></head><body>'
+            + render_fragment(review, summaries, notes) + '</body></html>\n')
 
 
 def render_png(review, output, summaries=None, notes=None):
@@ -130,13 +246,17 @@ def main():
     parser.add_argument('--review', required=True, type=Path, help='Exact review_skill JSON result')
     parser.add_argument('--notes', type=Path, help='JSON with summaries and notes dictionaries keyed by skill name')
     parser.add_argument('--output', required=True, type=Path, help='Local .html or .png file; never an active skill path')
+    parser.add_argument('--fragment', action='store_true', help='Emit inline HTML for the Codex visualization surface')
     args = parser.parse_args()
     review = json.loads(args.review.read_text(encoding='utf-8'))
     notes = json.loads(args.notes.read_text(encoding='utf-8')) if args.notes else {}
     if args.output.suffix.lower() == '.png':
+        if args.fragment:
+            parser.error('--fragment requires .html output')
         render_png(review, args.output, notes.get('summaries'), notes.get('notes'))
     elif args.output.suffix.lower() == '.html':
-        args.output.write_text(render_html(review, notes.get('summaries'), notes.get('notes')), encoding='utf-8')
+        renderer = render_fragment if args.fragment else render_html
+        args.output.write_text(renderer(review, notes.get('summaries'), notes.get('notes')), encoding='utf-8')
     else:
         parser.error('Output must be .html or .png')
     print(args.output.resolve())

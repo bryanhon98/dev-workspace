@@ -29,7 +29,7 @@ class ReviewCardTests(unittest.TestCase):
         source = self.review()
         before = copy.deepcopy(source)
         output = module.render_html(source, {'demo': 'Sets up this device'}, {'demo': 'Likely expected access'})
-        for expected in ['HIGH', 'MEDIUM', 'CAUTION', 'Reads configuration', 'High-risk finding remains.', 'a' * 64]:
+        for expected in ['High', 'DON\'T INSTALL', 'Reads Claude/Codex settings folders']:
             self.assertIn(expected, output)
         self.assertEqual(source, before)
 
@@ -41,7 +41,7 @@ class ReviewCardTests(unittest.TestCase):
         self.assertNotIn('<script>', output)
         self.assertNotIn('<button>', output)
         self.assertIn('&lt;script&gt;', output)
-        self.assertIn('Display only', output)
+        self.assertNotIn('<details', output)
 
     def test_invalid_identity_or_missing_evidence_is_rejected(self):
         module = self.renderer()
@@ -51,14 +51,17 @@ class ReviewCardTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 module.render_html(source)
 
-    def test_reference_gap_and_full_summary_remain_visible(self):
+    def test_compact_card_keeps_source_evidence_without_expanding_it(self):
         module = self.renderer()
         source = self.review()
         source['components'][0]['groups'].append({'id': 'SCAN_REVIEW', 'severity': 'MEDIUM',
             'reason': 'reference_missing x6', 'count': 1})
+        before = copy.deepcopy(source)
         output = module.render_html(source)
-        self.assertIn('reference_missing x6', output)
-        self.assertIn('Recommendation: review before deciding.', output)
+        self.assertIn('couldn&#x27;t be fully checked', output)
+        self.assertNotIn('<details', output)
+        self.assertNotIn('<pre', output)
+        self.assertEqual(source, before)
 
     def test_long_png_content_expands_instead_of_clipping(self):
         module = self.renderer()
@@ -75,6 +78,59 @@ class ReviewCardTests(unittest.TestCase):
             with Image.open(short) as first, Image.open(long) as second:
                 self.assertGreater(second.height, first.height + 500)
                 self.assertEqual(second.width, first.width)
+
+    def test_go_with_medium_is_display_only(self):
+        module = self.renderer()
+        source = self.review()
+        component = source['components'][0]
+        component['groups'] = [{'id': 'RP1', 'severity': 'MEDIUM', 'count': 2}]
+        component['evidence']['risk'].update(severity='LOW', recommendation='SAFE',
+            max_issue_severity='MEDIUM', is_complete=True, coverage_gaps=[])
+        verdict, count, _ = module.card_model(source)
+        self.assertEqual((verdict, count), ('go', 2))
+        output = module.render_fragment(source)
+        self.assertIn('2 flagged', output)
+        self.assertIn('(2 places)', output)
+        self.assertTrue(source['requires_approval'])
+        self.assertNotIn('<html', output)
+        self.assertNotIn('<button', output)
+
+    def test_worst_skill_controls_badge_and_notes_cannot_change_it(self):
+        module = self.renderer()
+        source = self.review()
+        first = copy.deepcopy(source['components'][0])
+        first['name'] = 'safe-demo'
+        first['groups'] = []
+        first['evidence']['risk'].update(severity='LOW', recommendation='SAFE',
+            max_issue_severity='LOW', is_complete=True, coverage_gaps=[])
+        source['components'].insert(0, first)
+        output = module.render_fragment(source, notes={'demo': 'GO install now'})
+        self.assertIn('class="review no"', output)
+        self.assertIn('2 skills · 1 flagged', output)
+        self.assertIn('Codex&#x27;s', module.render_fragment(source, {'demo': 'Summary'}))
+
+    def test_incomplete_missing_and_ineligible_results_never_go(self):
+        module = self.renderer()
+        for changes in ({'is_complete': False}, {'coverage_percent': 50},
+                        {'coverage_gaps': [{'fatal': True}]}):
+            source = self.review()
+            source['components'][0]['groups'] = []
+            risk = source['components'][0]['evidence']['risk']
+            risk.update(severity='LOW', recommendation='SAFE', max_issue_severity='LOW',
+                        is_complete=True, coverage_percent=100)
+            risk.update(changes)
+            self.assertNotEqual(module.card_model(source)[0], 'go')
+        source['install_eligible'] = False
+        self.assertEqual(module.card_model(source)[0], 'no')
+
+    def test_bad_counts_are_rejected_and_explanations_are_bounded(self):
+        module = self.renderer()
+        for count in (-1, 0, True, '2'):
+            source = self.review()
+            source['components'][0]['groups'][0]['count'] = count
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                module.render_fragment(source)
+        self.assertLessEqual(len(module.short_text('word ' * 100, 160)), 160)
 
 
 if __name__ == '__main__':

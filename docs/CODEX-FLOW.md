@@ -10,7 +10,7 @@ change Claude's settings, mods, hooks, skills, prompt layout or schedule.
 | Shared personal rules in CLAUDE.md | The same managed rules in AGENTS.md; preserve unrelated text |
 | Live installation guard | Codex PreToolUse hook plus an observed harmless blocking probe |
 | Fresh SkillSpector review | The same review_skill server, with host set to codex |
-| Full chat review and display-only approval card | Full Markdown review card directly in chat, before the native prompt (not an image) |
+| Full chat review and display-only approval card | Compact inline HTML card generated from the actual review result; separate from the native prompt |
 | Claude's own Allow once / Deny prompt | Codex's own install_reviewed prompt with six fields and no summary argument |
 | Card's assistant explanation | Labeled Codex summary and assessment, separate from scanner evidence |
 | Weekly report-only check | A Codex automation running check_skill_updates.py --host codex |
@@ -29,11 +29,14 @@ host capability rather than claiming equivalent UI exists.
 1. Stage and scan the exact selected files through skill-install-review.
 2. Keep the actual review result private. Preserve review_id, summary, every
    finding, overall rating, highest finding severity and coverage evidence.
-3. Format the review directly in chat using Markdown headings, a compact table
-   and separators. Bryan chose this instead of a PNG/image card. Include the
-   purpose (Codex's summary), source/revision, destination, staged status,
-   findings with counts, coverage gaps, Codex's take, installation consequences
-   and recommendation. Never draw pretend approval buttons.
+3. Generate the approved inline card with `scripts/render_codex_review.py`
+   using the actual result JSON, not assistant-retyped findings. Pass separately
+   labeled summaries and notes through `--notes`, and use `--fragment` for the
+   conversation visualization. This supersedes the earlier Markdown design.
+   Show source/revision, destination, staged status and installation consequences
+   alongside the card when not supplied in the scanner summary. Never draw
+   approval buttons. If rendering fails, stop this operation; do not substitute
+   a fabricated card or claim that installation is code-blocked by the renderer.
 4. Call install_reviewed with exactly target, host, name, source, review_id and
    action. Omit summary: the real review_id binds the evidence, and the server
    rescans before installation. Do not shorten it to review_id alone.
@@ -42,9 +45,23 @@ host capability rather than claiming equivalent UI exists.
    when target was sent first. Do not promise a controllable six-line layout.
 
 The card is chat content, not a Claude-style card embedded in the permission
-dialog. The native prompt alone supplies Allow/Deny. The optional legacy
-scripts/render_codex_review.py exports PNG/HTML only when requested; it is not
-the default review presentation and does not grant approval.
+dialog. The native prompt alone supplies Allow/Deny. The renderer defaults to
+standalone HTML; `--fragment` emits the same card for inline display. PNG remains
+a legacy export, not the approved inline appearance. None grants approval.
+
+Example (paths are placeholders; keep review files outside the repository):
+
+```powershell
+python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --fragment --output CARD.html
+```
+
+`REVIEW.json` is the unchanged JSON object in the review tool's text result.
+`NOTES.json` has optional `summaries` and `notes` maps keyed by skill name.
+Summaries are capped at 300 characters and takes at 160. Load the visualize
+skill and return the generated fragment through its inline content reference.
+That surface currently requires a final response: show the card first and
+leave the native prompt pending until a later turn rather than requesting it
+before the card is visible. Do not call this an integrated prompt/card flow.
 
 ### Compact card order (Claude reference)
 
@@ -57,12 +74,32 @@ so the highest finding severity is not mistaken for the overall rating.
 Use one card per installation prompt. Copy the evidence, not the example's GO
 badge: the real findings determine the verdict. Never add pretend buttons.
 
-Exact visual parity remains unresolved: Claude's card uses its `claude-code`
-UI band extension; this Codex session exposes no equivalent card injection or
-native permission-field ordering control. Chat Markdown is an approximation,
-not proof of an integrated card. Do not claim that a hook configuration alone
-provides this UI. The requested prompt order is Target, Host, Name, Source,
-Review ID, Action, with no Summary.
+The accepted Codex appearance is Arial 14px, 21px line spacing, a dark surface,
+16px padding and no inner outline. Counts and badge sit opposite the title.
+There is no expandable evidence section. Full evidence, original group reasons,
+coverage and unchanged scanner summary remain in the review tool result;
+do not discard or alter them. The card displays the compact summary only.
+The badge and recommendation are deterministic. GO can accompany a Medium
+finding; the automatic-install gate still permits only LOW-or-lower findings.
+
+### Enforcement boundary (verified 2026-12-09)
+
+This renderer validates structure and escapes text; it cannot authenticate a
+caller-written JSON file or prove that the user saw the card. A valid-looking
+review ID is not an approval receipt. No installer or host hook invokes this
+renderer as a mandatory gate. Failed-card refusal above is workflow guidance,
+not code-enforced refusal.
+
+Claude captures reviews and consumes them in its pre-prompt mod. Codex has no
+equivalent verified integration here. In the current server, `_resolve_request`
+bypasses remembered-request lookup when identifying fields are supplied, and
+`activate` removes remembered reviews only for the ID-only form. Do not claim
+one-attempt enforcement for the six-field Codex request. Existing activation-time
+scan and digest validation still apply. Changing protected gate code requires
+an owner-applied change under AGENTS.md. Claude is unchanged by this renderer.
+
+The requested prompt fields remain Target, Host, Name, Source, Review ID,
+Action, with no Summary. Ordering remains host-controlled.
 
 ## Weekly check
 
