@@ -11,6 +11,8 @@ export type CardRow = {
   /** One plain-language point per scanner finding. */
   meaning: string[]
   claude?: string
+  /** Scan coverage and file count. */
+  scan: string
 }
 
 export type Card = {

@@ -178,6 +178,7 @@ PLAIN = {
     'AE1': "A file it points to couldn't be fully checked",
     'AR2': 'Has wording about leaving out warnings',
     'EA1': 'Can use any tool, with no stated limits',
+    'AS2': 'Reads MCP config files, which can hold login tokens',
 }
 RISK_WORD = {'LOW': 'Low', 'MEDIUM': 'Medium', 'HIGH': 'High', 'CRITICAL': 'Critical'}
 VERDICT_RANK = {'go': 0, 'your-call': 1, 'no': 2}

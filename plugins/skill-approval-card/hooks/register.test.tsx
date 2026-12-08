@@ -198,7 +198,6 @@ test('each finding is its own point with its risk level', async ($, on) => {
   await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r10', summary: 'summary-r10' } })
   expect((await band($)).points).toEqual([
     '• High · Reads Claude/Codex settings folders, which can hold keys and personal settings (2 places)',
-    "• Medium · One part couldn't be fully checked (often a link outside the skill)",
     '• Medium · Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
   ])
 })

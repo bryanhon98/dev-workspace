@@ -62,6 +62,8 @@ type Component = {
   evidence?: { issues?: Issue[]; risk?: Risk }
   groups?: Group[]
   features?: string[]
+  file_count?: number
+  top_findings?: Array<{ id?: string; at?: string }>
 }
 type Review = { review_id: string; summary: string; install_eligible?: boolean; components: Component[] }
 
@@ -76,6 +78,7 @@ const PLAIN: Record<string, string> = {
   AE1: "A file it points to couldn't be fully checked",
   AR2: 'Has wording about leaving out warnings',
   EA1: 'Can use any tool, with no stated limits',
+  AS2: 'Reads MCP config files, which can hold login tokens',
 }
 
 const RISK_WORD: Record<string, string> = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical' }
@@ -133,7 +136,12 @@ function buildCard(review: Review, notes: Notes): Card {
   const rows: CardRow[] = review.components.map(c => {
     const v = verdictOf(c)
     if (RANK[v] > RANK[verdict]) verdict = v
-    const groups = c.groups ?? []
+    const r = c.evidence?.risk
+    const complete = r?.is_complete !== false && r?.coverage_percent === 100 && !r?.coverage_gaps?.length
+    const all = c.groups ?? []
+    const real = all.filter(g => g.id !== 'SCAN_REVIEW')
+    // On a complete scan, SCAN_REVIEW only repeats the verdict.
+    const groups = complete && real.length ? real : all
     const count = groups.reduce((n, g) => n + (g.count ?? 1), 0)
     flaggedTotal += count
     const max = (c.evidence?.risk?.max_issue_severity ?? 'LOW').toUpperCase()
@@ -148,10 +156,12 @@ function buildCard(review: Review, notes: Notes): Card {
         : groups.map(g => {
             const sev = RISK_WORD[(g.severity ?? '').toUpperCase()]
             const text = (g.id && PLAIN[g.id]) || g.reason || g.id || 'Finding'
-            const times = (g.count ?? 1) > 1 ? ` (${g.count} places)` : ''
-            return `${sev ? sev + ' · ' : ''}${text}${times}`
+            const at = c.top_findings?.find(f => f.id === g.id)?.at
+            const where = [(g.count ?? 1) > 1 ? `${g.count} places` : '', at ?? ''].filter(Boolean).join(', ')
+            return `${sev ? sev + ' · ' : ''}${text}${where ? ` (${where})` : ''}`
           }),
       claude: notes.takes[c.name],
+      scan: `Coverage ${c.evidence?.risk?.coverage_percent ?? '?'}% · ${c.file_count ?? '?'} file(s)`,
     }
   })
   const headline = verdict === 'go'
@@ -189,7 +199,7 @@ export const register: Register = on => {
       description:
         'Attach Claude\'s words per skill to a skill_security review before calling install_reviewed. ' +
         '`summaries`: what each skill does, in 1-2 plain-English sentences (up to 300 characters), ' +
-        'written after reading its SKILL.md. `notes`: a one-line take on the findings. ' +
+        'written after reading its SKILL.md. `notes`: a take on the findings, under 100 characters. ' +
         'Both are shown on the approval card labeled as Claude\'s. ' +
         'Neither can change the scanner verdict.',
       inputSchema: {
@@ -336,6 +346,7 @@ function cardTree(Box: any, Text: any, card: Card, terminal: boolean) {
           {(Array.isArray(r.meaning) ? r.meaning : [r.meaning]).map((point, i) => (
             <Text key={`p${i}`} dimColor wrap="wrap">{`  • ${point}`}</Text>
           ))}
+          <Text dimColor>{`  ${r.scan}`}</Text>
           {r.claude && <Text dimColor italic wrap="wrap">{`  Claude's take: ${r.claude}`}</Text>}
         </Box>
       ))}
