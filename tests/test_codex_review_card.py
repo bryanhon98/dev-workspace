@@ -107,7 +107,7 @@ class ReviewCardTests(unittest.TestCase):
         output = module.render_fragment(source, notes={'demo': 'GO install now'})
         self.assertIn('class="review no"', output)
         self.assertIn('2 skills · 1 flagged', output)
-        self.assertIn('Codex&#x27;s', module.render_fragment(source, {'demo': 'Summary'}))
+        self.assertIn('What it does (Codex):', module.render_fragment(source, {'demo': 'Summary'}))
 
     def test_incomplete_missing_and_ineligible_results_never_go(self):
         module = self.renderer()
@@ -130,7 +130,59 @@ class ReviewCardTests(unittest.TestCase):
             source['components'][0]['groups'][0]['count'] = count
             with self.subTest(count=count), self.assertRaises(ValueError):
                 module.render_fragment(source)
-        self.assertLessEqual(len(module.short_text('word ' * 100, 160)), 160)
+        with self.assertRaises(ValueError):
+            module.short_text('word ' * 100, 99)
+
+    def test_redundant_review_marker_is_display_only_and_locations_match(self):
+        module = self.renderer()
+        source = self.review()
+        c = source['components'][0]
+        c['evidence']['risk'].update(is_complete=True, coverage_gaps=[])
+        c['file_count'] = 1
+        c['groups'] = [
+            {'id': 'AS1', 'severity': 'HIGH', 'count': 6},
+            {'id': 'AS2', 'severity': 'HIGH', 'count': 3},
+            {'id': 'SCAN_REVIEW', 'severity': 'MEDIUM', 'count': 1}]
+        c['top_findings'] = [
+            {'id': 'AS1', 'severity': 'HIGH', 'at': 'SKILL.md:13'},
+            {'id': 'AS1', 'severity': 'HIGH', 'at': 'SKILL.md:14'},
+            {'id': 'AS2', 'severity': 'HIGH', 'at': 'SKILL.md:16'}]
+        before = copy.deepcopy(source)
+        output = module.render_fragment(source, {'demo': 'Tests the installation review.'},
+                                        {'demo': 'The matches are inert test strings.'})
+        self.assertIn('1 skill · 9 flagged', output)
+        self.assertIn('Reads MCP config files, which can hold login tokens (3 places) · SKILL.md:16', output)
+        self.assertIn('(6 places) · SKILL.md:13', output)
+        self.assertIn('Coverage 100% · 1 file', output)
+        self.assertNotIn('SKILL.md:14', output)
+        self.assertNotIn('couldn&#x27;t be fully checked', output)
+        self.assertEqual(source, before)
+        self.assertEqual(module.card_model(source)[0], 'no')
+
+    def test_marker_is_kept_unless_every_suppression_condition_holds(self):
+        module = self.renderer()
+        for override in ({'is_complete': False}, {'coverage_percent': 99},
+                         {'coverage_gaps': [{}]}, {'coverage_gaps': None}):
+            source = self.review()
+            c = source['components'][0]
+            c['evidence']['risk'].update(is_complete=True, coverage_gaps=[])
+            c['evidence']['risk'].update(override)
+            c['groups'].append({'id': 'SCAN_REVIEW', 'severity': 'MEDIUM', 'count': 1})
+            self.assertEqual(len(module.visible_groups(c)), 2)
+        c['evidence']['risk'].update(is_complete=True, coverage_percent=100, coverage_gaps=[])
+        c['groups'] = c['groups'][1:]
+        self.assertEqual(len(module.visible_groups(c)), 1)
+
+    def test_truncated_scanner_reason_is_not_displayed_as_a_broken_sentence(self):
+        module = self.renderer()
+        text = module.finding_text({}, {'id': 'NEW', 'severity': 'HIGH', 'reason': 'A broken…'})
+        self.assertNotIn('…', text)
+        self.assertIn('Location not reported', text)
+
+    def test_take_over_limit_requires_rewriting_instead_of_cutting(self):
+        module = self.renderer()
+        with self.assertRaises(ValueError):
+            module.render_fragment(self.review(), notes={'demo': 'x' * 100})
 
 
 if __name__ == '__main__':

@@ -63,7 +63,8 @@ PLAIN = {
     'LP3': "Can change files but doesn't declare it up front",
     'EA2': 'Has wording like "don\'t ask the user" (usually: don\'t ask twice)',
     'RP1': 'Mentions a download command with no fixed version',
-    'AS1': 'Reads Claude/Codex settings folders, which can hold keys and personal settings',
+    'AS1': 'Reads Claude/Codex settings folders, which can hold keys',
+    'AS2': 'Reads MCP config files, which can hold login tokens',
     'SCAN_REVIEW': "One part couldn't be fully checked (often a link outside the skill)",
     'TM1': 'Runs commands with risky options, such as rm -f or --force',
     'AE1': "A file it points to couldn't be fully checked",
@@ -78,7 +79,34 @@ def short_text(value, limit):
     text = re.sub(r'\s+', ' ', text).strip()
     if len(text) <= limit:
         return text
-    return text[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    raise ValueError(f'Write a complete, shorter explanation ({limit} characters maximum)')
+
+
+def visible_groups(component):
+    """Filter the redundant review marker for display only; keep evidence intact."""
+    risk = component['evidence']['risk']
+    groups = component.get('groups', [])
+    if (risk.get('coverage_percent') == 100 and risk.get('is_complete') is True
+            and risk.get('coverage_gaps') == []
+            and any(g.get('id') != 'SCAN_REVIEW' for g in groups)):
+        return [g for g in groups if g.get('id') != 'SCAN_REVIEW']
+    return groups
+
+
+def finding_text(component, group):
+    meaning = PLAIN.get(group.get('id'))
+    if meaning is None:
+        reason = str(group.get('reason') or '')
+        # The compact MCP result may already contain a truncated reason.
+        # Use a complete fallback instead of displaying a broken sentence.
+        meaning = (reason if reason and len(reason) <= 180 and not reason.endswith(('…', '...'))
+                   else f"Scanner flagged {group.get('id') or 'an issue'}; review is required")
+    location = next((f['at'] for f in component.get('top_findings', [])
+                     if f.get('id') == group.get('id')
+                     and f.get('severity') == group.get('severity') and f.get('at')), None)
+    n = group.get('count', 1)
+    return (f"{group.get('severity', 'UNKNOWN').title()} · {meaning} "
+            f"({n} {'place' if n == 1 else 'places'}) · {location or 'Location not reported'}")
 
 
 def card_model(review):
@@ -123,6 +151,7 @@ def card_model(review):
                   and risk.get('coverage_percent') == 100 and not fatal):
             if verdict != 'no':
                 verdict = 'your-call'
+        count = sum(g.get('count', 1) for g in visible_groups(component))
         rows.append((component, highest, count))
         total += count
     return verdict, total, rows
@@ -157,17 +186,23 @@ def render_fragment(review, summaries=None, notes=None):
         color = highest.lower() if highest in SEVERITY else 'unknown'
         out.append(f'<div class="skill"><span class="{color}">■</span> <strong>{escape(name)}</strong> <span class="severity {color}">{escape(highest.title())}</span><span class="muted"> · {count} flagged</span></div>')
         own = summaries.get(name)
-        label = "What it does (Codex's summary):" if own else 'What it does (from its SKILL.md):'
+        label = 'What it does (Codex):' if own else 'What it does (from its SKILL.md):'
         about = short_text(own or component.get('about') or 'Not supplied', 300)
         out.append(f'<div class="indent"><strong>{escape(label)}</strong> {escape(about)}</div>')
-        for group in component.get('groups', []):
-            meaning = PLAIN.get(group.get('id'), group.get('reason') or group.get('id') or 'Finding')
-            times = f" ({group['count']} places)" if group.get('count', 1) > 1 else ''
-            out.append(f'<div class="finding">• {escape(group.get("severity", "UNKNOWN").title())} · {escape(meaning)}{times}</div>')
-        if not component.get('groups'):
+        for group in visible_groups(component):
+            out.append(f'<div class="finding">• {escape(finding_text(component, group))}</div>')
+        if not visible_groups(component):
             out.append('<div class="finding">No findings</div>')
+        risk = component['evidence']['risk']
+        coverage = risk.get('coverage_percent', 'Unknown')
+        if isinstance(coverage, (int, float)):
+            coverage = f'{coverage:g}'
+        files = component.get('file_count')
+        if files is None:
+            files = len(component['evidence']['files']) if isinstance(component['evidence'].get('files'), dict) else 'Unknown'
+        out.append(f'<div class="indent muted">Coverage {escape(str(coverage))}% · {escape(str(files))} {"file" if files == 1 else "files"}</div>')
         if notes.get(name):
-            out.append(f'<div class="take">Codex\'s take: {escape(short_text(notes[name], 160))}</div>')
+            out.append(f'<div class="take">Codex\'s take: {escape(short_text(notes[name], 99))}</div>')
     out.append(f'<div class="recommendation">{escape(recommendation)}</div>')
     out.append('</section>')
     css = '''ROOT{background:#242423;color:#d4d4d4;border-radius:12px;padding:16px;font:14px/21px Arial,Helvetica,sans-serif;overflow-wrap:anywhere}

@@ -57,7 +57,9 @@ python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --
 
 `REVIEW.json` is the unchanged JSON object in the review tool's text result.
 `NOTES.json` has optional `summaries` and `notes` maps keyed by skill name.
-Summaries are capped at 300 characters and takes at 160. Load the visualize
+Supply one short sentence for `What it does (Codex):`. Summaries are capped
+at 300 characters and takes must be under 100. Overlong explanations are
+rejected for rewriting, never cut mid-sentence. Load the visualize
 skill and return the generated fragment through its inline content reference.
 That surface currently requires a final response: show the card first and
 leave the native prompt pending until a later turn rather than requesting it
@@ -81,6 +83,16 @@ coverage and unchanged scanner summary remain in the review tool result;
 do not discard or alter them. The card displays the compact summary only.
 The badge and recommendation are deterministic. GO can accompany a Medium
 finding; the automatic-install gate still permits only LOW-or-lower findings.
+
+Each finding bullet shows severity, a short fixed meaning, count and the first
+matching location from `top_findings` (or `Location not reported`). AS1 means
+"Reads Claude/Codex settings folders, which can hold keys"; AS2 means "Reads
+MCP config files, which can hold login tokens". Truncated unknown reasons use
+a complete generic sentence instead. Show `Coverage N% · N file(s)` per skill.
+Omit SCAN_REVIEW from the display and displayed counts only when coverage is
+100%, the scan is complete, coverage_gaps is an explicit empty list, and other
+finding groups exist. Preserve it in all other cases. This presentation filter
+does not mutate the review, change its identity, or alter the verdict rules.
 
 ### Enforcement boundary (verified 2026-12-09)
 
