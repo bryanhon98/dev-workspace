@@ -17,7 +17,7 @@ INSTALL = [
 ]
 ACTIVE = re.compile(
     r'(?:^|[/\s"\x27])(?:[^\s"\x27]*?/)?'
-    r'(?:\.claude/skills|\.claude/plugins|\.agents/skills|\.codex/plugins)'
+    r'(?:\.claude/skills|\.claude/plugins|\.agents/skills|\.codex/skills|\.codex/plugins)'
     r'(?:/|[/\s"\x27]|$)', re.I,
 )
 # Updates are allowed only for Bryan's own marketplace; first installs stay manual.

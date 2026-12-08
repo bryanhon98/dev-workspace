@@ -88,6 +88,10 @@ Check the owning source, not only the age of a chat or installation log:
 - Repository and managed rules match; local customizations are preserved.
 - Hook registration uses the current script and interpreter. Preparation and
   local tests pass. A benign command runs and the harmless install probe blocks.
+  Codex active-path coverage includes both `.agents/skills` and `.codex/skills`,
+  plus `.codex/plugins`. The additional skill path was owner-applied and live
+  patch blocking verified on 2026-12-08. Existing command-classifier limits remain;
+  this is not an operating-system write or deletion barrier.
 - Security MCP registration resolves to the intended checkout; tools are live;
   saved approval settings and the observed human prompt are recorded separately.
 - Selected skills pass fresh scanning and installation verification. A core

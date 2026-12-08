@@ -1806,7 +1806,16 @@
       ],
       "setup_requirements": "Use docs/NATIVE-APPROVAL.md. Reuse registered server, preserve stricter prompts, and personally verify approval/denial. No external credentials required.",
       "note": "2026-11-19: existing registration and three-core scan observed. Added missing 300-second timeout with local backup; parsed comparison confirms no other configuration changes. Saved approval settings already correct. Current chat cannot enforce required reviewed-installation permission; no skills activated and live timeout reload not verified. 2026-12-06: summary optional, readable action input (install/update), review_id-only form supported; Bryan chose the 6-row prompt (see \"Approval layout\" in docs/NATIVE-APPROVAL.md).",
-      "audit_status": "custom"
+      "audit_status": "custom",
+      "hook_observations": {
+        "codex": {
+          "observed_at": "2026-12-08T23:29:10.724786+08:00",
+          "device_alias": "windows-local",
+          "source": "scripts/skill_security_hook.py",
+          "sha256": "61269f048f7b36f06de58599ace95ec0fe02f3e77cf7c4bf43ba12e91c3bd3c8",
+          "verification": "Owner applied the tested addition of .codex/skills to guarded paths. Live apply_patch probe was rejected before execution; nonexistent probe file remained absent. Claude path rules and marketplace exceptions unchanged. This does not extend the existing shell-command classifier or claim OS-level protection."
+        }
+      }
     },
     {
       "name": "phonebox",
