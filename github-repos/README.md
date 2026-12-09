@@ -26,6 +26,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 
 ## Later user-saved library additions
 
+**9 December 2026 — Cheap Flight Finder:** [Optional experimental flight-search skill](skills/user-saved-capabilities.md#roundtable-botcheap-flight-finder); low adoption, MYR accuracy unverified, dependency approval and staged security review required. Catalog only; no installation.
+
 **2 December 2026 — pstack:** [in-your-own-words](skills/user-saved-capabilities.md#pstack--in-your-own-words) saved as an optional explicit requirement-confirmation skill. Individual skill only; no installation or Tool Advisor change.
 
 **30 November 2026 — RTK:** [Rust Token Killer](tools/token-efficiency.md) saved as optional infrastructure research; security-hook compatibility and measured savings required before integration.
