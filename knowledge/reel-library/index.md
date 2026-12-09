@@ -2,7 +2,7 @@
 
 Generated from the 1,083 supplied entity records. 30 off-topic records are hidden
 (see [triage.json](triage.json)); the archive under `imports/` is unchanged.
-**74 followed up** (already saved, reviewed or installed) and **979 open leads**
+**76 followed up** (already saved, reviewed or installed) and **977 open leads**
 (unverified ideas, concepts and showcases; not a list of verified tools).
 Categories preserve the supplied index; uncategorized entries remain explicit.
 Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).
@@ -12,12 +12,12 @@ Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR
 - [Adewaskar Jarvis](entities/a.md#adewaskar-jarvis) — `adewaskar-jarvis` — actionable — **followed up** → `review:adewaskar/jarvis`
 - [Agency Agents](entities/a.md#agency-agents) — `agency-agents` — actionable — **followed up** → `review:msitarzewski/agency-agents`
 - [Agent Reach](entities/a.md#agent-reach) — `agent-reach` — actionable — **followed up** → `review:Panniantong/Agent-Reach`
-- [Api Anything](entities/a.md#api-anything) — `api-anything` — actionable — lead
+- [Api Anything](entities/a.md#api-anything) — `api-anything` — actionable — **followed up** → `installed:skills/external/goodnight000/api-anything`
 - [Cache Read](entities/c.md#cache-read) — `cache-read` — actionable — lead
 - [Codex](entities/c.md#codex) — `codex` — actionable — lead
 - [Codex Plugin](entities/c.md#codex-plugin) — `codex-plugin` — actionable — lead
 - [Freellmapi](entities/f.md#freellmapi) — `freellmapi` — actionable — **followed up** → `review:tashfeenahmed/freellmapi`
-- [Goodnight000 Api Anything](entities/g.md#goodnight000-api-anything) — `goodnight000-api-anything` — actionable — lead
+- [Goodnight000 Api Anything](entities/g.md#goodnight000-api-anything) — `goodnight000-api-anything` — actionable — **followed up** → `installed:skills/external/goodnight000/api-anything`
 - [Graft](entities/g.md#graft) — `graft` — actionable — lead
 - [Graftv](entities/g.md#graftv) — `graftv` — actionable — lead
 - [Hermes Agent](entities/h.md#hermes-agent) — `hermes-agent` — actionable — **followed up** → `review:NousResearch/hermes-agent`

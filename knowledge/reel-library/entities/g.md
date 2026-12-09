@@ -586,7 +586,7 @@ Supplied source snippets:
 
 ## goodnight000-api-anything
 
-**Goodnight000 Api Anything** · Source outcome: actionable · Triage: open lead
+**Goodnight000 Api Anything** · Source outcome: actionable · Triage: followed up → `installed:skills/external/goodnight000/api-anything`
 
 Reported mentions: 1; supplied source records: 1.
 

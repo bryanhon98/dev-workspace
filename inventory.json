@@ -2293,6 +2293,26 @@
       "required_tools": [],
       "setup_requirements": "Skill only (skills/ponytail/SKILL.md, plugin 5.3.3). The upstream plugin also ships 5 companion skills, always-on Node hooks (usage ledger CSV, optional webhook) and a band mod; those were not installed or scanned.",
       "status": "installed"
+    },
+    {
+      "name": "api-anything",
+      "kind": "skill",
+      "source": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
+      "github_url": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
+      "version": "4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a",
+      "scope": "user",
+      "purpose": "Get website data through the site's own requests (shared catalog or one-call learning) instead of a browser",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "reviewed-with-user-approved-exceptions",
+      "restorable": true,
+      "restore_method": "agent-reviewed-source",
+      "payload_path": "skills/external/goodnight000/api-anything",
+      "required_tools": [
+        "api-anything MCP server or CLI (npx -y api-anything)",
+        "Node.js"
+      ],
+      "setup_requirements": "Skill text only; the MCP server/CLI is not installed. Re-scan restored bytes. The skill runs an unpinned npx package (SkillSpector RP1, MEDIUM). Site logins and sharing to the public catalog need Bryan's confirmation each time.",
+      "note": "2026-12-09 windows-local (claude): installed after MEDIUM review (RP1 unpinned npx; 2 unresolved reference links) with host approval. Trending status on GitHub not verified."
     }
   ]
 }
