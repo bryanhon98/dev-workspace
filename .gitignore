@@ -19,3 +19,6 @@ __pycache__/
 node_modules/
 test-results/
 *-test-results.txt
+
+# Local browser profile for scripts/flight_search.py (cookies)
+.flight_browser_profile/
