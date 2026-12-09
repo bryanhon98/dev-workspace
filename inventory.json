@@ -2319,9 +2319,9 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/malaysia-flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/malaysia-flight-finder",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "scope": "user",
-      "purpose": "Browser-based cheap-flight comparison for Malaysia: FlightsFinder, Skyscanner Malaysia (return-trip link, pane JSON reading) and Trip.com in MYR, whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything deliberately not used",
+      "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
       "audit_status": "reviewed-with-exceptions",
       "audit_detail": "installed-after-medium-coverage-gap-review",
       "restorable": true,
@@ -2332,7 +2332,7 @@
       ],
       "setup_requirements": "No credentials. Hand-tested on KUL to BKK one-way and return (2026-12-09); flexible dates, Kayak/Kiwi/Trip.com pane JSON and other routes untested. Re-scan before restoration.",
       "sha256": {
-        "SKILL.md": "74fd629a93e128c6aac7487943b5b08bb5bb66d9447a42b8aec37a8282da31a9"
+        "SKILL.md": "ca34f416db1adb226e4e297497cb922c046fe25c75cb2f7e6c72c76895876e91"
       }
     }
   ]
