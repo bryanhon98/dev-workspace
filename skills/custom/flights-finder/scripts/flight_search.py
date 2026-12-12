@@ -6,9 +6,9 @@ page itself shows. It does not call private endpoints, replay cookies or tokens,
 or hide that it is automated. On a CAPTCHA or bot check it reports "blocked".
 
 Usage:
-  python scripts/flight_search.py KUL BKK 2027-02-11
-  python scripts/flight_search.py KUL KCH 2027-02-10 --engines cheapflights,kayak
-  python scripts/flight_search.py KUL PEK 2027-02-04 --return-date 2027-02-21 --engines cheapflights,skyscanner
+  python skills/custom/flights-finder/scripts/flight_search.py KUL BKK 2027-02-11
+  python skills/custom/flights-finder/scripts/flight_search.py KUL KCH 2027-02-10 --engines cheapflights,kayak
+  python skills/custom/flights-finder/scripts/flight_search.py KUL PEK 2027-02-04 --return-date 2027-02-21 --engines cheapflights,skyscanner
 Options: --headed shows the window; --chrome uses your installed Chrome; --profile keeps cookies between runs (folder is git-ignored).
 Return trips are supported for cheapflights and skyscanner only; other engines are skipped.
 Setup (run once yourself):
@@ -22,7 +22,7 @@ import re
 import sys
 from datetime import date
 
-# Verified in tests (see malaysia-flight-finder). Add a city only after checking its codes.
+# Verified in tests (see flights-finder). Add a city only after checking its codes.
 SKYSCANNER_CITY = {"KUL": "kulm", "BKK": "bkkt", "KCH": "kch", "PEK": "bjsa"}
 KIWI_SLUG = {"KUL": "kuala-lumpur-malaysia", "BKK": "bangkok-thailand",
              "KCH": "kuching-malaysia", "PEK": "beijing-china"}
@@ -30,9 +30,19 @@ GOOGLE_CITY = {"KUL": "Kuala Lumpur", "BKK": "Bangkok", "KCH": "Kuching", "PEK":
 AIRLINES = ["AirAsia X", "Thai AirAsia", "Indonesia AirAsia", "AirAsia", "Batik Air", "Malaysia Airlines",
             "Firefly", "Thai Vietjet Air", "Thai Airways", "Scoot", "Singapore Airlines",
             "China Southern", "Cathay Pacific", "Malindo Air"]
-BLOCK_WORDS = ("captcha", "are you a human", "access denied", "unusual traffic", "verify you are")
+BLOCK_WORDS = ("captcha", "are you a human", "person or a robot", "are you a robot", "not a robot",
+               "access denied", "unusual traffic", "verify you are", "press & hold", "press and hold",
+               "just a moment", "checking your browser")
 MONTH_END = re.compile(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s*$")
-PRICE = re.compile(r"(?:RM|MYR)\s?([0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)")
+# Comma-grouped numbers first (needs at least one ",ddd"), then plain digits: "RM 1210" must stay 1210.
+PRICE = re.compile(r"(?:RM|MYR)\s?((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?)")
+
+
+def blocked_trigger(text, url=""):
+    """Return the bot-check phrase found in the page text or URL, else None."""
+    low = text.lower()
+    hit = next((w for w in BLOCK_WORDS if w in low), None)
+    return hit or ("captcha in url" if "captcha" in url.lower() else None)
 
 
 def urls(engine, o, d, day, ret=None):
@@ -40,7 +50,8 @@ def urls(engine, o, d, day, ret=None):
     if ret and engine not in ("cheapflights", "skyscanner"):
         return None  # return-trip links not verified for this engine
     if engine == "cheapflights":
-        return f"https://www.cheapflights.com.my/flight-search/{o}-{d}/{day}{"/" + ret if ret else ""}/1adults?sort=price_a"
+        back = "/" + ret if ret else ""  # no nested quotes in the f-string: works before Python 3.12
+        return f"https://www.cheapflights.com.my/flight-search/{o}-{d}/{day}{back}/1adults?sort=price_a"
     if engine == "kayak":
         return f"https://www.kayak.com.my/flights/{o}-{d}/{day}?sort=price_a"
     if engine == "skyscanner":
@@ -65,7 +76,8 @@ def parse(text):
     """Return (cheapest_price_myr, airline, snippet). Heuristic: lowest plausible RM price on the page."""
     found = []
     for mt in PRICE.finditer(text):
-        price = int(mt.group(1).replace(",", ""))
+        amount = float(mt.group(1).replace(",", ""))
+        price = int(amount) if amount.is_integer() else amount
         if price < 50:  # ignore fees and stray numbers
             continue
         before = text[max(0, mt.start() - 40):mt.start()].lower()
@@ -113,8 +125,7 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None):
             await page.wait_for_timeout(2000)
             waited += 2
             text = await page.inner_text("body")
-            low = text.lower()
-            hit = next((w for w in BLOCK_WORDS if w in low), None) or ("captcha in url" if "captcha" in page.url.lower() else None)
+            hit = blocked_trigger(text, page.url)
             if hit:
                 return {"engine": engine, "status": "blocked", "trigger": hit,
                         "page_text_start": " ".join(text.split())[:160],
@@ -125,6 +136,11 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None):
             if stable >= 3 and waited >= 10:
                 break
         text = await page.inner_text("body")
+        hit = blocked_trigger(text, page.url)  # a bot check can appear after the last loop read
+        if hit:
+            return {"engine": engine, "status": "blocked", "trigger": hit,
+                    "page_text_start": " ".join(text.split())[:160],
+                    "note": "bot check shown; not worked around"}
         price, airline, snippet = parse(text)
         if price is None:
             usd = "$" in text and "RM" not in text

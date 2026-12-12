@@ -20,5 +20,5 @@ node_modules/
 test-results/
 *-test-results.txt
 
-# Local browser profile for scripts/flight_search.py (cookies)
+# Local browser profile for skills/custom/flights-finder/scripts/flight_search.py (cookies)
 .flight_browser_profile/

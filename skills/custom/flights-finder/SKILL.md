@@ -1,10 +1,10 @@
 ---
-name: malaysia-flight-finder
+name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.0"
-  status: "draft update, not yet scanned or installed"
+  version: "0.3.1"
+  status: "0.3.0 installed 2026-12-09; 0.3.1 moves the script into this skill folder and fixes price parsing and bot-check detection (repo only until reinstalled)"
   tested: "2026-12-09, KUL to BKK on 10 and 11 Feb 2027; see Test notes"
 ---
 
@@ -46,10 +46,10 @@ The airport you type decides what you see. A Bangkok search with `BKK` only hid 
 
 ### 3A. Run the local script (Google, Kiwi, Cheapflights)
 
-The script is in Bryan's research checkout, `C:\Users\Bryan Hon\dev-workspace\scripts\flight_search.py`. It opens each engine once, in parallel, reads the page text and prints JSON, cheapest first.
+The script is in Bryan's research checkout, `C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\flight_search.py`. It opens each engine once, in parallel, reads the page text and prints JSON, cheapest first.
 
 ```
-python "C:\Users\Bryan Hon\dev-workspace\scripts\flight_search.py" KUL BKK 2027-02-11 --headed --engines google,kiwi,cheapflights
+python "C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\flight_search.py" KUL BKK 2027-02-11 --headed --engines google,kiwi,cheapflights
 ```
 
 - Add `--return-date YYYY-MM-DD` for a return trip. Return trips work for `cheapflights` and `skyscanner` only; other engines are skipped.

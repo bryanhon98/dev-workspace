@@ -2315,24 +2315,24 @@
       "note": "2026-12-09 windows-local (claude): installed after MEDIUM review (RP1 unpinned npx; 2 unresolved reference links) with host approval. Trending status on GitHub not verified."
     },
     {
-      "name": "malaysia-flight-finder",
+      "name": "flights-finder",
       "kind": "skill",
-      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/malaysia-flight-finder",
-      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/malaysia-flight-finder",
-      "version": "0.3.0",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
+      "version": "0.3.1",
       "scope": "user",
-      "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
-      "audit_status": "reviewed-with-exceptions",
-      "audit_detail": "installed-after-medium-coverage-gap-review",
+      "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local skills/custom/flights-finder/scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
+      "audit_status": "needs-review",
+      "audit_detail": "0.3.0 (as malaysia-flight-finder) installed after medium coverage-gap review; 0.3.1 renamed, script moved into the skill folder, not yet scanned or installed",
       "restorable": true,
       "restore_method": "saved-custom-source",
-      "bundle": "skills/custom/malaysia-flight-finder",
+      "bundle": "skills/custom/flights-finder",
       "required_tools": [
         "Browser tool (Claude in Chrome or built-in browser)"
       ],
       "setup_requirements": "No credentials. Hand-tested on KUL to BKK one-way and return (2026-12-09); flexible dates, Kayak/Kiwi/Trip.com pane JSON and other routes untested. Re-scan before restoration.",
       "sha256": {
-        "SKILL.md": "ca34f416db1adb226e4e297497cb922c046fe25c75cb2f7e6c72c76895876e91"
+        "SKILL.md": "5119c1f207090872c10c5a84693c30ca6b00dafafe4b566973c86c8936c402be"
       }
     }
   ]
