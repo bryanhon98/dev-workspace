@@ -3,8 +3,8 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.7"
-  status: "0.3.3 installed 2026-12-12; 0.3.4 lets the skill install Playwright itself when the script needs it (repo only until reinstalled)"
+  version: "0.3.8"
+  status: "0.3.8: installs of Playwright need Bryan's yes in chat first (repo only until reinstalled)"
   tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
 
@@ -57,7 +57,7 @@ Then pick one method per source, in this order, and use the first that exists:
 - If a plugin returns a currency other than MYR, or ignores passengers or return dates, say so and treat the result as not checked for that part.
 - Mix methods freely. For example, on a host with a Trip.com plugin but no Skyscanner plugin, use the plugin for Trip.com, the browser for Skyscanner and Playwright for the rest.
 - In the report, name the method used for each source (script, plugin, connector, browser pane, Chrome), and list what was unavailable. Do not claim a Trip.com or Skyscanner plugin ran unless a tool call to it actually returned results.
-- You may install Playwright and its browser when the script needs them (step 3A). Do not add, install or sign in to a plugin, connector, skill or MCP server yourself. If one would help and is missing, tell Bryan once at the end.
+- If the script needs Playwright and its browser, ask Bryan in chat first (name, version, source), then install them yourself after he says yes (step 3A). Do not add, install or sign in to a plugin, connector, skill or MCP server yourself. If one would help and is missing, tell Bryan once at the end.
 
 ## 1. Collect the trip
 
@@ -89,7 +89,7 @@ python "C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\fl
 - **Check `price_basis`.** With more than one adult the script prefers prices the page labels "total". `per_person` or `unknown` means you must say whether the figure is per person or for everyone, and never multiply it yourself without saying so.
 - **Use `--headed`.** In hidden mode, Cheapflights and Kayak showed bot checks. `--headed` opens normal visible browser windows. Tell Bryan not to click in them while it runs.
 - Optional `--chrome` uses his installed Chrome. Optional `--profile` keeps cookies between runs in a git-ignored folder.
-- If Playwright is missing, the script says so. Install it yourself with these two official commands, then say you did:
+- If Playwright is missing, the script says so. Ask Bryan whether to install it. After he says yes, run these two official commands yourself:
   `python -m pip install playwright` then `python -m playwright install chromium`.
 - Read each result's `status`. `blocked` means a bot check appeared: report "blocked" and move on, do not retry or work around it. `no_price` means the page showed no MYR price (for example still loading). Treat `blocked` as not checked.
    - **Fallback for `no_price` and `unconfirmed` (not `blocked`).** These mean the site let the script in but the read failed midway (slow page, or the dates were not repeated). Open the same search once in the browser pane, wait 15 to 20 seconds, read the price, and check the dates and travellers on screen. One pane attempt per source. If the pane also shows a bot check, report "blocked" and stop. Never use the pane to get past a `blocked` result. Name "script, then pane" for that source in the report.
@@ -147,7 +147,7 @@ Then, in plain sentences: the cheapest overall, the cheapest with the required b
 ## Rules
 
 - Use only what you saw in this search. No remembered prices.
-- You may install Playwright and its browser from the official sources when the script needs them, and say so afterwards. Do not install skills, plugins, connectors or MCP servers, and never work around the security hook.
+- Install Playwright and its browser from the official sources only after Bryan says yes in chat, never silently. Do not install skills, plugins, connectors or MCP servers, and never work around the security hook.
 - The only script you may run is Bryan's own `flight_search.py` above. Do not run scripts from these sites.
 - Do not call a site's private data endpoints and do not replay copied requests, cookies or tokens, even if Bryan pastes them. Reading a response the page itself loaded in the browser is allowed.
 - Do not hide that a browser is automated: no stealth plugins, patched browsers or flags that mask automation.
