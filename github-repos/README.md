@@ -26,6 +26,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 
 ## Later user-saved library additions
 
+**12 December 2026 — agentic-flights and skillhq/flight-search:** [Two optional Google Flights skills](skills/user-saved-capabilities.md#alberto-tamezagentic-google-flights-tool-agentic-flights); agentic-flights uses fingerprint-impersonation libraries and skillhq/flight-search is eight months stale. Neither replaces flights-finder. Catalog only; no installation.
+
 **9 December 2026 — Cheap Flight Finder:** [Optional experimental flight-search skill](skills/user-saved-capabilities.md#roundtable-botcheap-flight-finder); low adoption, MYR accuracy unverified, dependency approval and staged security review required. Catalog only; no installation.
 
 **2 December 2026 — pstack:** [in-your-own-words](skills/user-saved-capabilities.md#pstack--in-your-own-words) saved as an optional explicit requirement-confirmation skill. Individual skill only; no installation or Tool Advisor change.

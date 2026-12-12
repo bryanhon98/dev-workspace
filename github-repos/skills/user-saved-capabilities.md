@@ -60,3 +60,27 @@ Last checked revision: `a91262ac1109051e014662d42ecb0b7bc1f113b1`. [README](http
 **Security and next evaluation:** Upstream instructions tell agents to install unpinned Playwright/Chromium without asking and optionally install system dependencies, and attempt automated CAPTCHA solving. Do not adopt these instructions as-is: require explicit dependency approval, pinned/reviewed source, respect provider terms and access controls, use manual verification or mark blocked when needed, and run the existing staged SkillSpector gate before activation. Benchmark against manual searches of identical KUL itineraries in MYR, tracking provider coverage, exact itinerary/total price accuracy and elapsed time; no claim of performance improvement until verified. No code executed, installed or scanned for this catalog addition.
 
 [README](https://github.com/roundtable-bot/cheap-flight-finder/blob/f8b3a483f80860173d97b6575fea45f89fe2b599/README.md) · [Skill](https://github.com/roundtable-bot/cheap-flight-finder/blob/f8b3a483f80860173d97b6575fea45f89fe2b599/skills/cheap-flight-finder/SKILL.md) · [License](https://github.com/roundtable-bot/cheap-flight-finder/blob/f8b3a483f80860173d97b6575fea45f89fe2b599/LICENSE).
+
+## [alberto-tamez/agentic-google-flights-tool (agentic-flights)](https://github.com/alberto-tamez/agentic-google-flights-tool)
+
+**Status (2026-12-12):** User-saved optional Google Flights search skill and CLI; catalog only, not installed, approved or scanned. MIT license; PyPI package `agentic-flights` 0.7.0 links to this repository. Checked revision `3ce576e54cfbdbb1126a04e2ea011b2aa4e102cd` (2026-09-10); 0 stars and 1 open issue observed. Solo project with little community validation.
+
+**Purpose and fit:** Searches Google Flights across nearby airports, dates and trip lengths (one-way, round-trip, multi-city), filters by stops, airline, layover and baggage, and re-checks the final price and baggage rules in a browser. Offers a Claude Code and Codex skill installer, a CLI and an optional local MCP server. Google only: it does not cover Skyscanner, Cheapflights, Wego or seller lists beyond what Google shows. Overlaps the Google path of flights-finder but adds flexible-date and nearby-airport exploration.
+
+**Requirements and limitations:** Python 3.11+, Playwright and Chromium. Its README says discovery uses direct HTTP requests. Its dependencies include `curl-cffi` and `primp`, which are browser-fingerprint impersonation libraries (the same concern as fast-flights); Bryan's no-masking rule needs a decision before adoption. README says Google Flights has no supported API, the tool cannot prove Google showed every fare and results are not price guarantees. MYR and Malaysian market support, and BKK/DMK city handling, not verified. No code executed.
+
+**Next evaluation:** Decide the impersonation question first. If approved, trial in an isolated environment through the staged SkillSpector gate and compare against flights-finder's Google results on identical KUL routes in MYR.
+
+[README](https://github.com/alberto-tamez/agentic-google-flights-tool/blob/3ce576e54cfbdbb1126a04e2ea011b2aa4e102cd/README.md) · [PyPI](https://pypi.org/project/agentic-flights/)
+
+## [skillhq/flight-search](https://github.com/skillhq/flight-search)
+
+**Status (2026-12-12):** User-saved optional Google Flights skill; catalog only, not installed, approved or scanned. MIT license. Checked revision `49ed0d291fef933d52e3722e1e99ec710786f01d` (2026-04-13); 37 stars and 0 open issues observed. Last push is about eight months old, so Google layout changes may have broken it.
+
+**Purpose and fit:** Teaches a coding agent (Claude Code, Codex) to search Google Flights through URL links and browser automation: round trip, one way, business and first class, multiple passengers, and extraction of booking providers with prices and links. The booking-provider list is a seller-level feature flights-finder lacks. Google only.
+
+**Requirements and limitations:** Needs the `agent-browser` CLI on PATH; its identity and source were not verified here. Its README installs through the skills CLI, which for Bryan must go through skill-install-review, never run directly. MYR support and Malaysian market not verified. No code executed.
+
+**Next evaluation:** Read its SKILL.md for how it extracts booking providers, and consider adding that to flights-finder's own Google path instead of installing a second skill.
+
+[README](https://github.com/skillhq/flight-search/blob/49ed0d291fef933d52e3722e1e99ec710786f01d/README.md)
