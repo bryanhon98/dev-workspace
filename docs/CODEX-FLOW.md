@@ -83,6 +83,9 @@ coverage and unchanged scanner summary remain in the review tool result;
 do not discard or alter them. The card displays the compact summary only.
 The badge and recommendation are deterministic. GO can accompany a Medium
 finding; the automatic-install gate still permits only LOW-or-lower findings.
+A scanner highest-finding value of `NONE` (no findings) counts as lower than LOW,
+so a complete, SAFE scan with nothing found is GO. Any other unknown value, a
+non-SAFE result, a coverage gap or an incomplete scan stays YOUR CALL or worse.
 
 Each finding bullet shows severity, a short fixed meaning, count and the first
 matching location from `top_findings` (or `Location not reported`). AS1 means

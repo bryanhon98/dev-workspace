@@ -79,6 +79,21 @@ class ReviewCardTests(unittest.TestCase):
                 self.assertGreater(second.height, first.height + 500)
                 self.assertEqual(second.width, first.width)
 
+    def test_clean_scan_with_none_worst_finding_is_go(self):
+        module = self.renderer()
+        source = self.review()
+        component = source['components'][0]
+        component['groups'] = []
+        component['evidence']['risk'].update(severity='LOW', recommendation='SAFE',
+            max_issue_severity='NONE', is_complete=True, coverage_gaps=[])
+        self.assertEqual(module.card_model(source)[0], 'go')
+        # Anything not clearly good still asks: an unknown value, a gap or a non-SAFE result.
+        for change in ({'max_issue_severity': 'ODD'}, {'recommendation': 'CAUTION'},
+                       {'coverage_percent': 90}, {'is_complete': False}):
+            changed = copy.deepcopy(source)
+            changed['components'][0]['evidence']['risk'].update(change)
+            self.assertNotEqual(module.card_model(changed)[0], 'go', change)
+
     def test_go_with_medium_is_display_only(self):
         module = self.renderer()
         source = self.review()

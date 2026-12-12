@@ -71,7 +71,7 @@ PLAIN = {
     'AR2': 'Has wording about leaving out warnings',
     'EA1': 'Can use any tool, with no stated limits',
 }
-SEVERITY = {'LOW': 0, 'MEDIUM': 1, 'HIGH': 2, 'CRITICAL': 3}
+SEVERITY = {'NONE': -1, 'LOW': 0, 'MEDIUM': 1, 'HIGH': 2, 'CRITICAL': 3}
 
 
 def short_text(value, limit):
@@ -183,7 +183,7 @@ def render_fragment(review, summaries=None, notes=None):
            f'<div class="headline">{escape(headline)}</div>']
     for component, highest, count in rows:
         name = component['name']
-        color = highest.lower() if highest in SEVERITY else 'unknown'
+        color = 'low' if highest == 'NONE' else highest.lower() if highest in SEVERITY else 'unknown'
         out.append(f'<div class="skill"><span class="{color}">■</span> <strong>{escape(name)}</strong> <span class="severity {color}">{escape(highest.title())}</span><span class="muted"> · {count} flagged</span></div>')
         own = summaries.get(name)
         label = 'What it does (Codex):' if own else 'What it does (from its SKILL.md):'
