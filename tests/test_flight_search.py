@@ -55,9 +55,83 @@ class UrlTests(unittest.TestCase):
         self.assertIn("/kulm/bkkt/270211/", url)
         self.assertIn("/270221/", fs.urls("skyscanner", "KUL", "BKK", "2027-02-11", "2027-02-21"))
 
-    def test_unverified_city_or_return_is_skipped(self):
+    def test_unknown_city_is_skipped_unless_mapped(self):
         self.assertIsNone(fs.urls("google", "KUL", "XXX", "2027-02-11"))
-        self.assertIsNone(fs.urls("kayak", "KUL", "BKK", "2027-02-11", "2027-02-21"))
+        self.assertIsNone(fs.urls("kiwi", "KUL", "SIN", "2027-02-11"))
+        mapped = fs.urls("kiwi", "KUL", "SIN", "2027-02-11", maps=fs.parse_maps(["kiwi:SIN=singapore-singapore"]))
+        self.assertIn("/singapore-singapore/", mapped)
+
+    def test_every_engine_builds_a_return_link_with_adults(self):
+        for engine in ("cheapflights", "kayak", "skyscanner", "kiwi", "google"):
+            url = fs.urls(engine, "KUL", "BKK", "2027-02-11", "2027-02-21", adults=2)
+            self.assertIsNotNone(url, engine)
+            self.assertTrue("2adults" in url or "adultsv2=2" in url or "adults=2" in url or "2+passengers" in url, engine)
+            self.assertTrue("2027-02-21" in url or "270221" in url, engine)
+
+    def test_one_way_kiwi_and_cabin(self):
+        self.assertIn("/no-return/", fs.urls("kiwi", "KUL", "BKK", "2027-02-11"))
+        self.assertIn("cabinclass=business", fs.urls("skyscanner", "KUL", "BKK", "2027-02-11", cabin="business"))
+        self.assertIn("business/1adults", fs.urls("kayak", "KUL", "BKK", "2027-02-11", cabin="business"))
+
+    def test_url_has_no_nested_f_string_error_on_return(self):
+        self.assertIn("/2027-02-11/2027-02-21/1adults", fs.urls("cheapflights", "KUL", "BKK", "2027-02-11", "2027-02-21"))
+
+
+class EchoTests(unittest.TestCase):
+    def test_dates_in_common_formats(self):
+        self.assertTrue(fs.date_seen("Thu, Feb 11 KUL", "2027-02-11"))
+        self.assertTrue(fs.date_seen("Departs 11 Feb 2027", "2027-02-11"))
+        self.assertTrue(fs.date_seen("11th February", "2027-02-11"))
+        self.assertFalse(fs.date_seen("Fri, Feb 110", "2027-02-11"))
+        self.assertFalse(fs.date_seen("Thu, Feb 12", "2027-02-11"))
+
+    def test_travellers_and_cabin(self):
+        self.assertTrue(fs.travellers_seen("anything", 1))
+        self.assertTrue(fs.travellers_seen("2 travellers, Economy", 2))
+        self.assertFalse(fs.travellers_seen("1 traveller", 2))
+        self.assertFalse(fs.cabin_seen("Economy", "business"))
+        self.assertTrue(fs.cabin_seen("Business class", "business"))
+
+    def test_wrong_return_date_fails_the_check(self):
+        text = "Feb 11 - Feb 20 2 adults Economy"
+        checks = fs.echo_check(text, "2027-02-11", "2027-02-21", 2, "economy")
+        self.assertFalse(all(checks.values()))
+        self.assertFalse(checks["return_date"])
+
+    def test_price_basis(self):
+        self.assertEqual(fs.price_basis("RM 361 per person"), "per_person")
+        self.assertEqual(fs.price_basis("RM 722 total"), "total")
+        self.assertEqual(fs.price_basis("RM 361"), "unknown")
+
+
+class TotalTests(unittest.TestCase):
+    PAGE = "AirAsia RM 683 per person RM 1,366 total  Batik Air RM 685 RM 1,370 total"
+
+    def test_two_adults_prefer_the_labelled_total(self):
+        self.assertEqual(fs.parse(self.PAGE, adults=2)[0], 1366)
+        self.assertEqual(fs.parse(self.PAGE, adults=1)[0], 683)
+
+    def test_party_size_is_shown_by_price_pair(self):
+        self.assertTrue(fs.travellers_seen(self.PAGE, 2))
+        self.assertFalse(fs.travellers_seen("AirAsia RM 683 RM 1,500 total", 2))
+
+    def test_no_labelled_total_falls_back_to_lowest(self):
+        self.assertEqual(fs.parse("AirAsia RM 900 Batik RM 950", adults=2)[0], 900)
+
+
+class ArgTests(unittest.TestCase):
+    def test_bad_inputs_are_rejected(self):
+        for argv in (["KUL", "BKK", "2027-02-11", "--adults", "0"],
+                     ["KUL", "BKK", "2027-02-11", "--return-date", "2027-02-01"],
+                     ["KUL", "BKK", "2020-01-01"]):
+            with self.assertRaises(SystemExit):
+                fs.main_args(argv)
+
+    def test_good_inputs(self):
+        a = fs.main_args(["KUL", "BKK", "2027-02-11", "--adults", "2", "--cabin", "business",
+                          "--return-date", "2027-02-21", "--map", "kiwi:SIN=singapore-singapore"])
+        self.assertEqual((a.adults, a.cabin), (2, "business"))
+        self.assertEqual(a.maps["kiwi"]["SIN"], "singapore-singapore")
 
 
 if __name__ == "__main__":

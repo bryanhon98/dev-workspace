@@ -3,9 +3,9 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.1"
-  status: "0.3.0 installed 2026-12-09; 0.3.1 moves the script into this skill folder and fixes price parsing and bot-check detection (repo only until reinstalled)"
-  tested: "2026-12-09, KUL to BKK on 10 and 11 Feb 2027; see Test notes"
+  version: "0.3.2"
+  status: "0.3.1 installed 2026-12-12; 0.3.2 adds passengers, cabin, return trips on every engine, a search-echo check, total-price handling and connector use (repo only until reinstalled)"
+  tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
 
 # Malaysia flight finder
@@ -25,6 +25,7 @@ Get live fares from several engines, then give Bryan one table. Report only pric
 | Pane sources | Skyscanner (.com.my), Trip.com | Read in the browser pane in step 3B |
 | Airline-site check | the top 2 results | How many cheapest results to re-check on the airline's own site |
 | Stops | any | `direct` to show nonstop only |
+| Flight connectors | use when present in this host | Kiwi.com, Expedia, eDreams, lastminute.com or Turkish Airlines search tools, if the session has them (step 3C) |
 
 When Bryan says "change my default to X", edit this table and tell him what changed.
 
@@ -52,7 +53,10 @@ The script is in Bryan's research checkout, `C:\Users\Bryan Hon\dev-workspace\sk
 python "C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\flight_search.py" KUL BKK 2027-02-11 --headed --engines google,kiwi,cheapflights
 ```
 
-- Add `--return-date YYYY-MM-DD` for a return trip. Return trips work for `cheapflights` and `skyscanner` only; other engines are skipped.
+- Trip options: `--return-date YYYY-MM-DD` (round trip), `--adults N` (1 to 9), `--cabin economy|premium|business|first`. Every engine builds its own link from them. Bags cannot be set or read by the script: say "not shown" unless the seller page states them.
+- For a city the script does not know, an engine is `skipped`. Give its own value with `--map ENGINE:CODE=VALUE` (for example `--map kiwi:SIN=singapore-singapore`). Read the value from that site's own search box. Do not guess it. Google needs only a city name.
+- **Check `search_confirmed`.** The script looks in the page text for the dates, the number of travellers and the cabin. `ok` means they were found. `unconfirmed` means one was missing (see `checks`): the price may belong to another search, so do not put it in the table as a checked fare. This is a weak text check, not proof.
+- **Check `price_basis`.** With more than one adult the script prefers prices the page labels "total". `per_person` or `unknown` means you must say whether the figure is per person or for everyone, and never multiply it yourself without saying so.
 - **Use `--headed`.** In hidden mode, Cheapflights and Kayak showed bot checks. `--headed` opens normal visible browser windows. Tell Bryan not to click in them while it runs.
 - Optional `--chrome` uses his installed Chrome. Optional `--profile` keeps cookies between runs in a git-ignored folder.
 - If Playwright is missing, the script says so. Give Bryan these two commands to run himself, and do not install anything for him:
@@ -74,7 +78,23 @@ The script cannot read Skyscanner (it shows a "person or a robot" page). Use the
 
 These URLs and layouts were observed on 2026-12-09 and can change. If one stops working, use the site's own search form.
 
-### 3C. Optional extras (not part of the default run)
+### 3C. Flight connectors, when this host has them
+
+Look at the tools you actually have in this session. Do not assume any exist. Known flight search tools (names checked in Claude's connector directory on 2026-12-12; none was connected in Bryan's Claude then):
+
+| Connector | Search tool | Notes |
+|---|---|---|
+| Kiwi.com (`https://mcp.kiwi.com`) | `search-flight` | Official. Return trips, passengers, cabin, flexible dates up to 3 days. Each result has a booking link. |
+| Expedia | `search_flights` | Directory pages say it may be limited to the United States. |
+| eDreams, lastminute.com, Turkish Airlines | `search_flights` | Currency and Malaysian market support not established. |
+| Skyscanner app | none in Claude or Codex | ChatGPT only. Do not claim it ran anywhere else. |
+
+- If one is present, run it as an extra source with the same trip details, in parallel with 3A and 3B. In the table, write its name under "Found through". Use only search tools. Never call a booking, payment or account tool.
+- Check the currency. If it is not MYR, say so and do not convert it into a verified price. Check that the dates and passengers it returns match the request.
+- If none is present, do not claim any ran. At the end, tell Bryan once that Kiwi.com's connector is available and how to add it: add it as a remote connector in the host's own connector settings (Claude: Settings, Connectors; Codex: its MCP server settings) with the URL above. Do not add, install or sign in to a connector yourself.
+- If a connector call fails or is blocked, report it as unavailable and continue.
+
+### 3D. Optional extras (not part of the default run)
 
 - **FlightsFinder** (`https://www.flightsfinder.com/en-my`) is a launcher for other engines. It shares its form between tabs, so never run it in parallel or in several tabs at once, and it submits searches when a field changes. Its Cheapflights and Jetradar tabs showed no prices. Use it only on request, one route at a time. Its links carry affiliate tags: tell Bryan once that the site earns a commission from clicks.
 - **Cheapflights seller list.** Select the cheapest flight on `cheapflights.com.my` and read the seller list in the page. In the 2026-12-09 test, one AirAsia flight was RM 361 at Kiwi, RM 374 to RM 392 at three other sellers and RM 443 at Trip.com. Bags were not stated for most sellers, so a small saving can disappear at checkout.
@@ -117,4 +137,6 @@ Prices change, so use these only to check the method.
 
 **Return trip, Skyscanner pane method** (KUL to BKK, 26 Dec 2026 to 12 Jan 2027, 2 adults, economy, MYR): cheapest totals Thai VietJet RM 1,337, AirAsia RM 1,439, Batik Air RM 1,569, Malaysia Airlines RM 2,158. The top "Best" result was a sponsored Trip.com offer.
 
-Not tested: flexible-date mode, `--return-date` in the script, hidden mode on a different network, the script on routes other than KUL to BKK, Trip.com in the script, AirAsia's own site.
+**Script, 2026-12-12, KUL to BKK return 11 to 21 Feb 2027, 2 adults, economy, `--headed`:** Kiwi RM 1,446 and Google RM 1,562 (AirAsia) passed the echo check (dates, return date, 2 travellers); Cheapflights and KAYAK showed RM 683 per person and RM 1,366 total. The first run picked the per-person RM 683 and flagged both `unconfirmed`; after the fix both returned RM 1,366 total, `ok`. Whether Kiwi's and Google's figures are totals was not shown (`price_basis: unknown`). Kiwi's and KAYAK's cabin and passenger link forms for business class were not tested.
+
+Not tested: flexible-date mode, hidden mode on a different network, routes other than KUL to BKK, Trip.com in the script, AirAsia's own site, any connector, bags.
