@@ -2272,9 +2272,9 @@
       "restore_method": "restage-upstream-revision-and-review",
       "purpose": "Turns a codebase or docs into a persistent knowledge graph (graphify-out/) for architecture questions",
       "required_tools": [
-        "graphifyy Python package (PyPI, needs Python 3.11.5+), not installed and not yet scanned"
+        "graphifyy Python package 0.9.129 (PyPI, Python 3.11.5 to 3.14), installed 2026-12-12 on windows-local with uv tool install --python 3.13; not scanned by decision"
       ],
-      "setup_requirements": "Stage the upstream revision, run review_skill, and install with install_reviewed after Bryan approves. The skill may try to pip install graphifyy unpinned: pin and scan a version first. `graphify claude install` (edits CLAUDE.md, adds a hook) was not run.",
+      "setup_requirements": "Stage the upstream revision, run review_skill, and install with install_reviewed after Bryan approves. Packages are not scanned and get no card; ask Bryan in chat before installing (rule in global/RULES.md). Pinned: graphifyy==0.9.129 via uv tool install with Python 3.13 (3.15 is too new). `graphify claude install` (edits CLAUDE.md, adds a hook) was not run.",
       "note": "SkillSpector: CRITICAL / DO_NOT_INSTALL, 88.9% coverage (TM1 rm -f cache files, AR2 wording, AE1/SCAN_REVIEW missing references). Bryan reviewed and approved the install.",
       "status": "installed"
     },
