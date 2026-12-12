@@ -3,8 +3,8 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.2"
-  status: "0.3.1 installed 2026-12-12; 0.3.2 adds passengers, cabin, return trips on every engine, a search-echo check, total-price handling and connector use (repo only until reinstalled)"
+  version: "0.3.3"
+  status: "0.3.2 installed 2026-12-12; 0.3.3 adds host and capability detection with a per-source method order (repo only until reinstalled)"
   tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
 
@@ -28,6 +28,35 @@ Get live fares from several engines, then give Bryan one table. Report only pric
 | Flight connectors | use when present in this host | Kiwi.com, Expedia, eDreams, lastminute.com or Turkish Airlines search tools, if the session has them (step 3C) |
 
 When Bryan says "change my default to X", edit this table and tell him what changed.
+
+## 0. Detect what this host can do (every run, before searching)
+
+This skill runs in Claude, Codex and other hosts, and each has different tools. Look at the tools you actually have in this session. Match by what a tool does, not by one exact name, because plugin names differ between hosts. Never assume a tool exists, and never say a method ran when it did not.
+
+Check for these four things:
+
+| Capability | How to recognise it |
+|---|---|
+| **Script runner** | You can run shell commands, and `python -c "import playwright"` works (Playwright installed) |
+| **Browser** | A browser tool: Claude's built-in browser pane, Claude in Chrome, or a browser tool Codex or another host provides |
+| **Trip.com plugin or connector** | A tool whose description says it searches flights on Trip.com |
+| **Skyscanner plugin or connector** | A tool whose description says it searches flights on Skyscanner |
+| **Other flight connectors** | Kiwi.com, Expedia, eDreams, lastminute.com, Turkish Airlines (step 3C) |
+
+Then pick one method per source, in this order, and use the first that exists:
+
+| Source | 1st choice | 2nd choice | 3rd choice | If none |
+|---|---|---|---|---|
+| **Skyscanner** | Skyscanner plugin or connector | Browser, reading the page's own data (3B) | Claude in Chrome (3B) | Report "not checked", with the link |
+| **Trip.com** | Trip.com plugin or connector | Browser, reading the page (3B) | Claude in Chrome | Report "not checked", with the link |
+| **Google Flights, Kiwi, Cheapflights, Kayak** | The script with Playwright (3A) | Browser, one tab per site | Kiwi connector for Kiwi | Report "not checked", with the link |
+
+- A plugin or connector comes first because it is structured and costs fewer tokens. The browser is the fallback for sources the host has no plugin for. Playwright covers the script engines only.
+- Use the plugin's search tools only. Never call a booking, payment or account tool.
+- If a plugin returns a currency other than MYR, or ignores passengers or return dates, say so and treat the result as not checked for that part.
+- Mix methods freely. For example, on a host with a Trip.com plugin but no Skyscanner plugin, use the plugin for Trip.com, the browser for Skyscanner and Playwright for the rest.
+- In the report, name the method used for each source (script, plugin, connector, browser pane, Chrome), and list what was unavailable. Do not claim a Trip.com or Skyscanner plugin ran unless a tool call to it actually returned results.
+- Do not install, add or sign in to a plugin, connector or Playwright yourself. If one would help and is missing, tell Bryan once at the end.
 
 ## 1. Collect the trip
 
@@ -67,7 +96,7 @@ python "C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\fl
 
 ### 3B. Read Skyscanner and Trip.com in the browser pane
 
-The script cannot read Skyscanner (it shows a "person or a robot" page). Use the built-in browser pane, or Claude in Chrome, one new tab per site, with the same trip details.
+Use this when step 0 found no Skyscanner or Trip.com plugin, or the plugin failed. The script cannot read Skyscanner (it shows a "person or a robot" page). Use the host's browser (Claude's built-in browser pane, Claude in Chrome, or the browser tool Codex provides), one new tab per site, with the same trip details.
 
 1. **Skyscanner Malaysia.** One-way: `https://www.skyscanner.com.my/transport/flights/{origin}/{destination}/{yymmdd}/?adultsv2=1&cabinclass=economy&currency=MYR`. Return trip with 2 adults: `https://www.skyscanner.com.my/transport/flights/{origin}/{destination}/{yymmdd}/{yymmdd-return}/?adultsv2=2&cabinclass=economy&rtn=1&outboundaltsenabled=false&inboundaltsenabled=false`. Use the city codes from step 2. Confirm the page says MYR.
    - **Load each page once.** A reload triggered Skyscanner's CAPTCHA. Wait about 10 to 20 seconds for prices.
