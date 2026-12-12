@@ -2319,11 +2319,11 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "scope": "user",
       "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local skills/custom/flights-finder/scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
       "audit_status": "needs-review",
-      "audit_detail": "0.3.0 (as malaysia-flight-finder) installed after medium coverage-gap review; 0.3.4 (script scanned with the skill) installed 2026-12-12 after the same medium review (reference_missing x3)",
+      "audit_detail": "0.3.0 (as malaysia-flight-finder) installed after medium coverage-gap review; 0.3.4 (script scanned with the skill) installed 2026-12-12 after the same medium review (reference_missing x3); 0.3.8 installed 2026-12-12 (LOW/SAFE, 100% coverage, same 3 gaps)",
       "restorable": true,
       "restore_method": "saved-custom-source",
       "bundle": "skills/custom/flights-finder",
@@ -2332,7 +2332,7 @@
       ],
       "setup_requirements": "No credentials. Hand-tested on KUL to BKK one-way and return (2026-12-09); flexible dates, Kayak/Kiwi/Trip.com pane JSON and other routes untested. Re-scan before restoration.",
       "sha256": {
-        "SKILL.md": "ec4b5e144b9f3a675b3b003f3972cac51f1fc6ebe573322c8ebf11c5f1d07454"
+        "SKILL.md": "50ce55145a4387b482bfd7d93a624fa3f78c89a8b956f354419af4477e57c45b"
       }
     },
     {
