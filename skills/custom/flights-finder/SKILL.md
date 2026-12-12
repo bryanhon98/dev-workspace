@@ -3,7 +3,7 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.6"
+  version: "0.3.7"
   status: "0.3.3 installed 2026-12-12; 0.3.4 lets the skill install Playwright itself when the script needs it (repo only until reinstalled)"
   tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
@@ -49,7 +49,8 @@ Then pick one method per source, in this order, and use the first that exists:
 |---|---|---|---|---|
 | **Skyscanner** | Skyscanner plugin or connector | Browser, reading the page's own data (3B) | Claude in Chrome (3B) | Report "not checked", with the link |
 | **Trip.com** | Trip.com plugin or connector | Browser, reading the page (3B) | Claude in Chrome | Report "not checked", with the link |
-| **Google Flights, Kiwi, Cheapflights, Kayak** | The script with Playwright (3A) | Browser, one tab per site | Kiwi connector for Kiwi | Report "not checked", with the link |
+| **Kiwi** | Kiwi connector (`search-flight`, 3C): structured, names the airline, shows included bags | The script with Playwright (3A) | Browser | Report "not checked", with the link |
+| **Google Flights, Cheapflights, Kayak** | The script with Playwright (3A) | Browser, one tab per site | none | Report "not checked", with the link |
 
 - A plugin or connector comes first because it is structured and costs fewer tokens. The browser is the fallback for sources the host has no plugin for. Playwright covers the script engines only.
 - Use the plugin's search tools only. Never call a booking, payment or account tool.
@@ -114,11 +115,12 @@ Look at the tools you actually have in this session. Do not assume any exist. Kn
 
 | Connector | Search tool | Notes |
 |---|---|---|
-| Kiwi.com (`https://mcp.kiwi.com`) | `search-flight` | Official. Return trips, passengers, cabin, flexible dates up to 3 days. Each result has a booking link. |
+| Kiwi.com (`https://mcp.kiwi.com`) | `search-flight` | Official, connected on Bryan's Claude since 2026-12-12 (tested: Kuala Lumpur to Bangkok, RM 385, AirAsia, in 0.5 s). Dates are `dd/mm/yyyy`, set `currency` to MYR. Returns airline, flight number, included bags and a booking link. Supports bags, cabin, flexible days and return trips. See the Kiwi rules below. |
 | Expedia | `search_flights` | Directory pages say it may be limited to the United States. |
 | eDreams, lastminute.com, Turkish Airlines | `search_flights` | Currency and Malaysian market support not established. |
 | Skyscanner app | none in Claude or Codex | ChatGPT only. Do not claim it ran anywhere else. |
 
+- **Kiwi connector rules.** Call `search-flight` with `currency` MYR, `adults`, `cabinClass`, `returnDate` for a return trip, and the bag arguments when Bryan wants checked bags. The price is the total for all passengers (check `passengers` in the reply). Read `baggage` in each result: `checkedBag` 0 means no checked bag is included, so the price is not comparable with a fare that includes one. Kiwi can join separate tickets (self-transfer): if an itinerary has more than one carrier or an overnight or airport change, say "self-transfer, separate tickets, risk if the first flight is late". Set `allow_self_transfer` to false when Bryan wants one ticket only. Use only this search tool; never open `bookingUrl` to buy. When the connector is present, use it for Kiwi and skip the script's Kiwi engine (`--engines cheapflights,google`).
 - If one is present, run it as an extra source with the same trip details, in parallel with 3A and 3B. In the table, write its name under "Found through". Use only search tools. Never call a booking, payment or account tool.
 - Check the currency. If it is not MYR, say so and do not convert it into a verified price. Check that the dates and passengers it returns match the request.
 - If none is present, do not claim any ran. At the end, tell Bryan once that Kiwi.com's connector is available and how to add it: add it as a remote connector in the host's own connector settings (Claude: Settings, Connectors; Codex: its MCP server settings) with the URL above. Do not add, install or sign in to a connector yourself.

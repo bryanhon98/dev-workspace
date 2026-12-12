@@ -2319,7 +2319,7 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "scope": "user",
       "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local skills/custom/flights-finder/scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
       "audit_status": "needs-review",
