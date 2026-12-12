@@ -3,7 +3,7 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.5"
+  version: "0.3.6"
   status: "0.3.3 installed 2026-12-12; 0.3.4 lets the skill install Playwright itself when the script needs it (repo only until reinstalled)"
   tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
@@ -90,7 +90,8 @@ python "C:\Users\Bryan Hon\dev-workspace\skills\custom\flights-finder\scripts\fl
 - Optional `--chrome` uses his installed Chrome. Optional `--profile` keeps cookies between runs in a git-ignored folder.
 - If Playwright is missing, the script says so. Install it yourself with these two official commands, then say you did:
   `python -m pip install playwright` then `python -m playwright install chromium`.
-- Read each result's `status`. `blocked` means a bot check appeared: report "blocked" and move on, do not retry or work around it. `no_price` means the page showed no MYR price (for example still loading). Treat both as not checked.
+- Read each result's `status`. `blocked` means a bot check appeared: report "blocked" and move on, do not retry or work around it. `no_price` means the page showed no MYR price (for example still loading). Treat `blocked` as not checked.
+   - **Fallback for `no_price` and `unconfirmed` (not `blocked`).** These mean the site let the script in but the read failed midway (slow page, or the dates were not repeated). Open the same search once in the browser pane, wait 15 to 20 seconds, read the price, and check the dates and travellers on screen. One pane attempt per source. If the pane also shows a bot check, report "blocked" and stop. Never use the pane to get past a `blocked` result. Name "script, then pane" for that source in the report.
 - The price is a heuristic: the lowest plausible RM price on the page. The `context_snippet` shows the text around it. Check the airline and bags from the snippet or the seller page. Kiwi shows logos, so its airline can be empty.
 - If the script file is missing or cannot run, say so and use the pane method (3B) for these engines too.
 

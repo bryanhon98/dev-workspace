@@ -135,6 +135,17 @@ class ArgTests(unittest.TestCase):
 
 
 class SettleTests(unittest.TestCase):
+    def test_cloudflare_security_verification_page_is_blocked(self):
+        self.assertIsNotNone(fs.blocked_trigger("www.wego.com.my Performing security verification", "https://www.wego.com.my/x"))
+
+    def test_numeric_dates_and_url_date(self):
+        self.assertTrue(fs.date_seen("Thu 11/2 1 adult", "2027-02-11"))
+        self.assertFalse(fs.date_seen("price 211/2", "2027-02-11"))
+        self.assertFalse(fs.date_seen("12/2", "2027-02-11"))
+        self.assertTrue(fs.date_in_url("https://x/270211/y", "2027-02-11"))
+        self.assertFalse(fs.date_in_url("https://x/y", "2027-02-11"))
+        self.assertTrue(fs.echo_check("no date here", "2027-02-11", None, 1, "economy", "https://x/2027-02-11")["dates"])
+
     def test_settled_needs_stable_reads_and_time(self):
         self.assertFalse(fs.is_settled([2366, 2366, 2366, 2366], 8))
         self.assertFalse(fs.is_settled([1222, 2366, 2366, 2366], 14))

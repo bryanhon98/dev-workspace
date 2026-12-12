@@ -47,7 +47,8 @@ AIRLINES = ["AirAsia X", "Thai AirAsia", "Indonesia AirAsia", "AirAsia", "Batik 
             "China Southern", "Cathay Pacific", "Malindo Air"]
 BLOCK_WORDS = ("captcha", "are you a human", "person or a robot", "are you a robot", "not a robot",
                "access denied", "unusual traffic", "verify you are", "press & hold", "press and hold",
-               "just a moment", "checking your browser")
+               "just a moment", "checking your browser", "performing security verification",
+               "security service to protect")
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 MONTH_END = re.compile(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s*$")
 # Comma-grouped numbers first (needs at least one ",ddd"), then plain digits: "RM 1210" must stay 1210.
@@ -70,7 +71,16 @@ def date_seen(text, iso):
     if iso in low:
         return True
     pat = rf"(?:\b0?{day}(?:st|nd|rd|th)?\s*{mon}[a-z]*\b|\b{mon}[a-z]*\.?\s*0?{day}(?:st|nd|rd|th)?\b)"
-    return re.search(pat, low) is not None
+    if re.search(pat, low) is not None:
+        return True
+    mm = int(m)  # numeric forms such as "Thu 11/2", "11/02" or "11.02" (day first, as in Malaysia)
+    return re.search(rf"(?<![0-9/.]){day:02d}\s*[/.]\s*0?{mm}(?![0-9])|(?<![0-9/.]){day}\s*[/.]\s*0?{mm}(?![0-9])", low) is not None
+
+
+def date_in_url(url, iso):
+    """The page address still carries the date we asked for (the site did not redirect to another search)."""
+    y, m, d = iso.split("-")
+    return bool(url) and (iso in url or f"{y[2:]}{m}{d}" in url or f"{y}{m}{d}" in url)
 
 
 def travellers_seen(text, adults):
@@ -85,11 +95,13 @@ def cabin_seen(text, cabin):
     return cabin == "economy" or CABIN_WORD[cabin] in text.lower()
 
 
-def echo_check(text, day, ret, adults, cabin):
-    """Does the page text repeat the search we asked for? A weak check: it catches a wrong date or party size."""
-    checks = {"dates": date_seen(text, day), "travellers": travellers_seen(text, adults), "cabin": cabin_seen(text, cabin)}
+def echo_check(text, day, ret, adults, cabin, url=""):
+    """Does the page repeat the search we asked for? A weak check: it catches a wrong date or party size.
+    A date also counts as seen when the final page address still carries it (no redirect to another search)."""
+    checks = {"dates": date_seen(text, day) or date_in_url(url, day),
+              "travellers": travellers_seen(text, adults), "cabin": cabin_seen(text, cabin)}
     if ret:
-        checks["return_date"] = date_seen(text, ret)
+        checks["return_date"] = date_seen(text, ret) or date_in_url(url, ret)
     return checks
 
 
@@ -229,16 +241,23 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
             return {"engine": engine, "status": "blocked", "trigger": hit,
                     "page_text_start": " ".join(text.split())[:160],
                     "note": "bot check shown; not worked around"}
-        if parse(text, adults)[0] is None:  # no price yet: give the same page one more wait, never a reload
+        for _ in range(2):  # no price yet: wait on the same page, up to 2 x 10 s, never a reload
+            if parse(text, adults)[0] is not None:
+                break
             await page.wait_for_timeout(10000)
             text = await page.inner_text("body")
+            hit = blocked_trigger(text, page.url)
+            if hit:
+                return {"engine": engine, "status": "blocked", "trigger": hit,
+                        "page_text_start": " ".join(text.split())[:160],
+                        "note": "bot check shown; not worked around"}
         price, airline, snippet = parse(text, adults)
         if price is None:
             usd = "$" in text and "RM" not in text
             return {"engine": engine, "status": "no_price",
                     "note": "prices shown in another currency" if usd else "no MYR price found",
                     "page_text_start": " ".join(text.split())[:160]}
-        checks = echo_check(text, day, ret, adults, cabin)
+        checks = echo_check(text, day, ret, adults, cabin, page.url)
         confirmed = all(checks.values())
         note = "heuristic: lowest RM price on the page; check airline and bags on the seller page"
         if lowest_seen is not None and lowest_seen < price:
