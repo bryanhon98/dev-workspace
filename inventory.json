@@ -2334,6 +2334,28 @@
       "sha256": {
         "SKILL.md": "ec4b5e144b9f3a675b3b003f3972cac51f1fc6ebe573322c8ebf11c5f1d07454"
       }
+    },
+    {
+      "name": "lemo-opuscar",
+      "kind": "skill",
+      "source": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/plugin/skills/lemo-opuscar",
+      "github_url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "version": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "scope": "user",
+      "purpose": "Make short films entirely in code in one of 99 styles",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-user-exception",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "Node.js >=20",
+        "ffmpeg",
+        "Python 3.11+",
+        "git",
+        "sh"
+      ],
+      "setup_requirements": "Re-scan the staged skill folder on restore. Installed as a standalone skill, not as the marketplace plugin (the plugin manager install path stays blocked). On first use setup.sh clones the library from main into the user home folder lemo-opuscar and installs npm and pip packages and headless Chromium; that runtime code is not covered by the scan. Ask Bryan in chat before each package install. Voice tier (kokoro-onnx) needs Python 3.11-3.13.",
+      "note": "windows-local (2026-12-12): SkillSpector MEDIUM/CAUTION on SKILL.md and scripts/setup.sh (TM2 rm -rf on own folders, LP3 undeclared shell, SCAN_REVIEW reference_missing x6). Bryan approved via host prompt. Code MIT; docs and prompts CC BY-NC 4.0."
     }
   ]
 }
