@@ -123,7 +123,7 @@ function verdictOf(c: Component): Verdict {
     return 'no'
   }
   const fatalGap = (r.coverage_gaps ?? []).some(g => g.fatal)
-  if (sev === 'LOW' && rec === 'SAFE' && ['', 'LOW', 'MEDIUM'].includes(max) &&
+  if (sev === 'LOW' && rec === 'SAFE' && ['', 'NONE', 'LOW', 'MEDIUM'].includes(max) &&
       r.coverage_percent === 100 && !fatalGap) {
     return 'go'
   }

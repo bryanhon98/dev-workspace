@@ -147,6 +147,35 @@ test('a high-risk scan is never shown as Go', async ($, on) => {
   expect(card.md).not.toContain('Go: low risk')
 })
 
+function cleanReview(id: string, max: string) {
+  return {
+    review_id: id,
+    summary: 'summary-' + id,
+    install_eligible: true,
+    components: [{
+      name: 'find-skills',
+      evidence: { risk: { severity: 'LOW', recommendation: 'SAFE', max_issue_severity: max, coverage_percent: 100, is_complete: true, coverage_gaps: [] } },
+      groups: [],
+    }],
+  }
+}
+
+test('a clean scan whose highest finding is NONE is shown as Go', async ($, on) => {
+  engine(on, cleanReview('r9', 'NONE'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r9', summary: 'summary-r9' } })
+  const card = await band($)
+  expect(card.md).toContain('Go: low risk')
+})
+
+test('an unknown highest-finding value still asks', async ($, on) => {
+  engine(on, cleanReview('r10', 'ODD'), {})
+  await $.tool.call({ tool: REVIEW_TOOL, target: 'core', host: 'claude' } as any)
+  await $.tool.check({ tool: INSTALL_TOOL, input: { review_id: 'r10', summary: 'summary-r10' } })
+  const card = await band($)
+  expect(card.md).toContain('Your call')
+})
+
 test("another question dialog is left alone", async ($, on) => {
   const ui = await $.ui.mount({
     plugin: 'skill-approval-card',

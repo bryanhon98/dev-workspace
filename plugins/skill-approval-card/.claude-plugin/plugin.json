@@ -1,6 +1,6 @@
 {
   "name": "skill-approval-card",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Context-bar style approval card above the prompt for dev-workspace skill installs: what each skill does (from its own SKILL.md), its findings in plain English, and the verdict.",
   "types": "./types/index.d.ts"
 }
