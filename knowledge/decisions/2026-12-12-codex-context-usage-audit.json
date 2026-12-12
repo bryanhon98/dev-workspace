@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-12",
+  "host": "codex",
+  "device_alias": "windows-local",
+  "status": "applied-startup-verified-long-task-unverified",
+  "request": "Audit local Codex usage and make justified reversible configuration changes.",
+  "sources": [
+    "https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13.2/codex-rs/core/config.schema.json",
+    "https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13.2/codex-rs/ext/skills/src/render.rs",
+    "https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13.2/codex-rs/core-plugins/src/loader.rs",
+    "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+  ],
+  "observed_versions": {
+    "historical_desktop": "0.171.0-alpha.13.2",
+    "tested_desktop": "0.174.0-alpha.17",
+    "terminal_path": "0.166.0"
+  },
+  "settings": {
+    "model_auto_compact_token_limit": 100000,
+    "memories.use_memories": false,
+    "memories.generate_memories": true,
+    "disabled_plugins": [
+      "vercel@openai-curated-remote",
+      "figma@openai-curated-remote",
+      "canva@openai-curated-remote",
+      "designly@openai-curated-remote"
+    ]
+  },
+  "verification": {
+    "config_backup": "Exact local config backup made and byte-verified before editing; raw backup remains local.",
+    "strict_config": "Current desktop validation passed.",
+    "fresh_desktop_test": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "medium",
+      "same_project_and_prompt": true,
+      "before_input_tokens": 29798,
+      "after_input_tokens": 26102,
+      "saving_tokens": 3696,
+      "saving_percent": 12.4,
+      "memory_absent_after": true,
+      "four_plugins_absent_from_skill_catalog_after": true,
+      "listed_skills_before": 170,
+      "listed_skills_after": 95,
+      "skill_block_chars_before": 22222,
+      "skill_block_chars_after": 22228,
+      "tool_definition_chars_unchanged": true
+    }
+  },
+  "findings": [
+    "Large active contexts and repeated model calls dominate gross input volume.",
+    "Token-status events are not unique model calls; compaction has separately recorded usage.",
+    "Forked cumulative counters can include parent history.",
+    "Automatic compaction was already present near 245k input.",
+    "Observed weekly exhaustion matches the reported reset time.",
+    "Remote installed-plugin state is not fully represented by explicit local TOML entries.",
+    "Fewer plugins did not materially reduce catalog characters because remaining descriptions expanded."
+  ],
+  "limitations": [
+    "No matched long-task quota comparison or Claude comparison.",
+    "Exact memory-only and plugin-only token deltas were not isolated.",
+    "Earlier compaction saves no startup tokens and its long-task effect remains untested.",
+    "Memory generation remains enabled and can still perform background model work.",
+    "Plugin exclusions limit optional capabilities; no payloads or connections were removed."
+  ],
+  "unchanged": [
+    "AGENTS.md",
+    "shared workflow rules",
+    "model and reasoning defaults",
+    "approval and sandbox settings",
+    "installed skill payloads",
+    "Claude configuration"
+  ],
+  "rollback": "Use the local pre-audit config backup to reverse these six changes, preserving any later unrelated edits. Do not restore raw config from this repository.",
+  "privacy": "No raw config, memory, conversation content, account identifiers or credentials are included."
+}
