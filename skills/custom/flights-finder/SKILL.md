@@ -3,7 +3,7 @@ name: flights-finder
 description: Find the cheapest flights for a traveller in Malaysia. Runs Bryan's local flight_search.py script (Google Flights, Kiwi, Cheapflights Malaysia in MYR), reads Skyscanner Malaysia and Trip.com in the browser pane, includes budget airlines such as AirAsia and Batik Air, and reports one table with bag-adjusted totals. Use when Bryan asks for cheap flights, the best fare, flexible dates or a fare comparison.
 license: MIT
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
   status: "0.3.3 installed 2026-12-12; 0.3.4 lets the skill install Playwright itself when the script needs it (repo only until reinstalled)"
   tested: "2026-12-12, KUL to BKK return, 2 adults, 11 to 21 Feb 2027, four engines; see Test notes"
 ---
@@ -21,8 +21,8 @@ Get live fares from several engines, then give Bryan one table. Report only pric
 | Passengers / cabin | 1 adult, economy | Used when he gives none |
 | Bags that must be included | none | Set to `cabin`, `checked` or `both` to compare totals with bags |
 | Flexible dates | off | When on, also check the nearest cheaper days (about 3 days either side) |
-| Script engines | google, kiwi, cheapflights | Engines for step 3A. Kayak shares Cheapflights' backend, so it adds nothing |
-| Pane sources | Skyscanner (.com.my), Trip.com | Read in the browser pane in step 3B |
+| Script engines | google, kiwi, cheapflights | Engines for step 3A (the script's own default). Kayak shares Cheapflights' backend, so it adds nothing; add it with `--engines` only to compare |
+| Pane sources | Skyscanner (.com.my), Trip.com | Default sources, always checked together with the script engines. The script cannot read Skyscanner (robot check) and has no Trip.com support, so use a plugin or the browser pane (step 3B) |
 | Airline-site check | the top 2 results | How many cheapest results to re-check on the airline's own site |
 | Stops | any | `direct` to show nonstop only |
 | Flight connectors | use when present in this host | Kiwi.com, Expedia, eDreams, lastminute.com or Turkish Airlines search tools, if the session has them (step 3C) |
@@ -169,3 +169,5 @@ Prices change, so use these only to check the method.
 **Script, 2026-12-12, KUL to BKK return 11 to 21 Feb 2027, 2 adults, economy, `--headed`:** Kiwi RM 1,446 and Google RM 1,562 (AirAsia) passed the echo check (dates, return date, 2 travellers); Cheapflights and KAYAK showed RM 683 per person and RM 1,366 total. The first run picked the per-person RM 683 and flagged both `unconfirmed`; after the fix both returned RM 1,366 total, `ok`. Whether Kiwi's and Google's figures are totals was not shown (`price_basis: unknown`). Kiwi's and KAYAK's cabin and passenger link forms for business class were not tested.
 
 Not tested: flexible-date mode, hidden mode on a different network, routes other than KUL to BKK, Trip.com in the script, AirAsia's own site, any connector, bags.
+
+**Benchmark, 2026-12-12 (6 scenarios x 4 engines, one load each):** 21 of 24 searches gave a confirmed price. Cheapflights and Kayak matched in all 6, so Kayak left the script default. Kiwi differed in every scenario and was cheapest once (KCH to PEK). Google's first KCH to PEK price (RM 2,366) was a mid-load read; the script now waits until the lowest price holds for several reads (`settled`, `lowest_seen_myr` in the output). Google's page also showed different results in the Claude browser pane (cheapest RM 1,222) than in the script's browser (RM 2,068), so a Google price is not a fixed number across browsers: check it on the page before quoting it.

@@ -134,5 +134,13 @@ class ArgTests(unittest.TestCase):
         self.assertEqual(a.maps["kiwi"]["SIN"], "singapore-singapore")
 
 
+class SettleTests(unittest.TestCase):
+    def test_settled_needs_stable_reads_and_time(self):
+        self.assertFalse(fs.is_settled([2366, 2366, 2366, 2366], 8))
+        self.assertFalse(fs.is_settled([1222, 2366, 2366, 2366], 14))
+        self.assertTrue(fs.is_settled([1900, 2068, 2068, 2068, 2068], 14))
+        self.assertFalse(fs.is_settled([None, None, None, None], 20))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -93,6 +93,12 @@ def echo_check(text, day, ret, adults, cabin):
     return checks
 
 
+def is_settled(reads, waited, need=4, min_wait=12):
+    """True when the lowest price has been the same for the last `need` reads and at least `min_wait` seconds passed.
+    Google and others stream results in, so a price that held for only a few seconds can still be wrong."""
+    return waited >= min_wait and len(reads) >= need and reads[-1] is not None and len(set(reads[-need:])) == 1
+
+
 def price_basis(snippet):
     low = snippet.lower()
     if re.search(r"per person|per traveller|per traveler|/person|\bpp\b", low):
@@ -201,8 +207,8 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
     page = await ctx.new_page()
     try:
         await page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        last, stable, waited = None, 0, 0
-        while waited < wait_s:  # prices stream in: stop when the lowest price is stable for 3 reads, never before 10 s
+        reads, waited, lowest_seen = [], 0, None
+        while waited < wait_s:  # prices stream in: stop only when the lowest price has held for several reads
             await page.wait_for_timeout(2000)
             waited += 2
             text = await page.inner_text("body")
@@ -212,9 +218,10 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
                         "page_text_start": " ".join(text.split())[:160],
                         "note": "bot check shown; not worked around"}
             price, airline, _ = parse(text, adults)
-            stable = stable + 1 if (price is not None and price == last) else 0
-            last = price
-            if stable >= 3 and waited >= 10:
+            reads.append(price)
+            if price is not None:
+                lowest_seen = price if lowest_seen is None else min(lowest_seen, price)
+            if is_settled(reads, waited):
                 break
         text = await page.inner_text("body")
         hit = blocked_trigger(text, page.url)  # a bot check can appear after the last loop read
@@ -222,6 +229,9 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
             return {"engine": engine, "status": "blocked", "trigger": hit,
                     "page_text_start": " ".join(text.split())[:160],
                     "note": "bot check shown; not worked around"}
+        if parse(text, adults)[0] is None:  # no price yet: give the same page one more wait, never a reload
+            await page.wait_for_timeout(10000)
+            text = await page.inner_text("body")
         price, airline, snippet = parse(text, adults)
         if price is None:
             usd = "$" in text and "RM" not in text
@@ -231,11 +241,15 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
         checks = echo_check(text, day, ret, adults, cabin)
         confirmed = all(checks.values())
         note = "heuristic: lowest RM price on the page; check airline and bags on the seller page"
+        if lowest_seen is not None and lowest_seen < price:
+            note = (f"a lower price ({lowest_seen}) was seen while the page loaded and then disappeared; "
+                    "treat this result with care. " + note)
         if not confirmed:
             note = ("page text does not repeat: " + ", ".join(k for k, v in checks.items() if not v)
                     + ". The price may belong to a different search; confirm in the page before using it.")
         return {"engine": engine, "status": "ok" if confirmed else "unconfirmed", "cheapest_price_myr": price,
                 "airline": airline, "price_basis": price_basis(snippet), "search_confirmed": confirmed,
+                "settled": is_settled(reads, waited), "lowest_seen_myr": lowest_seen,
                 "checks": checks, "context_snippet": snippet, "note": note}
     except Exception as exc:  # report, never retry in a loop
         return {"engine": engine, "status": "error", "note": type(exc).__name__}
@@ -262,7 +276,8 @@ def main_args(argv=None):
     ap.add_argument("origin")
     ap.add_argument("destination")
     ap.add_argument("date", help="YYYY-MM-DD departure")
-    ap.add_argument("--engines", default="cheapflights,kayak,skyscanner,kiwi,google")
+    ap.add_argument("--engines", default="cheapflights,kiwi,google",
+                    help="default skips kayak (same prices as cheapflights in testing) and skyscanner (blocks this script)")
     ap.add_argument("--return-date", default=None, help="YYYY-MM-DD for a round trip")
     ap.add_argument("--adults", type=int, default=1, help="1 to 9 adults")
     ap.add_argument("--cabin", choices=CABINS, default="economy")
@@ -270,7 +285,7 @@ def main_args(argv=None):
     ap.add_argument("--headed", action="store_true", help="show a normal browser window instead of hidden")
     ap.add_argument("--chrome", action="store_true", help="use your installed Google Chrome")
     ap.add_argument("--profile", action="store_true", help="keep cookies between runs in .flight_browser_profile/")
-    ap.add_argument("--wait", type=int, default=25, help="max seconds to wait for prices")
+    ap.add_argument("--wait", type=int, default=40, help="max seconds to wait for prices")
     a = ap.parse_args(argv)
     if not 1 <= a.adults <= 9:
         ap.error("--adults must be 1 to 9")
