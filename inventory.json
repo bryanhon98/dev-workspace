@@ -2356,6 +2356,292 @@
       ],
       "setup_requirements": "Re-scan the staged skill folder on restore. Installed as a standalone skill, not as the marketplace plugin (the plugin manager install path stays blocked). On first use setup.sh clones the library from main into the user home folder lemo-opuscar and installs npm and pip packages and headless Chromium; that runtime code is not covered by the scan. Ask Bryan in chat before each package install. Voice tier (kokoro-onnx) needs Python 3.11-3.13.",
       "note": "windows-local (2026-12-12): SkillSpector MEDIUM/CAUTION on SKILL.md and scripts/setup.sh (TM2 rm -rf on own folders, LP3 undeclared shell, SCAN_REVIEW reference_missing x6). Bryan approved via host prompt. Code MIT; docs and prompts CC BY-NC 4.0."
+    },
+    {
+      "name": "ig-audit",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): audit workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-reviewed-concerns: reference_missing",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "ece765baf4a08ef74047c5d3d9ca522824db29cf46cde9329acc690dd0a60bb0"
+      }
+    },
+    {
+      "name": "ig-caption",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): caption workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector",
+        "Python 3 (bundled helper scripts, stdlib only)"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "caption.py": "7952b512abaac7521d6f5838ef7a2c6b04c06146372fd658466814a7e9893917",
+        "SKILL.md": "44bd93bfbceabebd0eac6742aecd948be4c3aa97c57f830845e1b9b6450b55b6"
+      }
+    },
+    {
+      "name": "ig-carousel",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): carousel workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "de943e5720ea6e08c4aa0e56ed3f87994d83fae238105e3fe31acc68d8ff44f7"
+      }
+    },
+    {
+      "name": "ig-comment",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): comment workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "c872ba255cd70f6827eb22b45d7caec32814dda283f8346f6bfb4a021947202e"
+      }
+    },
+    {
+      "name": "ig-dm",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): dm workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "6ce9eaf37997e90e79fc190edcd7b5d3e4d0d0735238a9ae7fd8b08a2ace485b"
+      }
+    },
+    {
+      "name": "ig-human",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): human workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-reviewed-concerns: LP3",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector",
+        "Python 3 (bundled helper scripts, stdlib only)"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "detect.py": "d8cf740741968f25ce49ec6cc65538f53e97f28f6f2ce21b7f21864475fe2075",
+        "humanize.py": "d1c579613d9201f0f77e09978d870e3454092b94b4cfecfbb4465c4f0f198283",
+        "SKILL.md": "bd66947ff98edc0ad73bb30f614b3a0060d89b864656bf1401bd472694483b93",
+        "slop.json": "987dedae2008742c04ba8e2728f9149f67dc6a665beba891731d6e048abdab2d"
+      }
+    },
+    {
+      "name": "ig-plan",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): plan workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-reviewed-concerns: RA2 + reference_missing",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "4e42e13b8a044c23083db7e88d28f0465986602725246a8eacda433d53079918"
+      }
+    },
+    {
+      "name": "ig-profile",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): profile workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "rubric.json": "962085d9157b553386f1f62d90fa54ff1d4acae53a2e08b8372464beda49047a",
+        "SKILL.md": "a2bda7e39066b71f89a6185a640f4cb5fec1c027e9ff3afe40787a965a3e1e15"
+      }
+    },
+    {
+      "name": "ig-reel",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): reel workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector",
+        "Python 3 (bundled helper scripts, stdlib only)"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "beats.py": "2f8a4ecb9e28be0a09a35c418d45665cf1d5aa16e7f852ed051e62f1c6983414",
+        "hooks.json": "147230762fd9e17cf58302913cb97069b3a3c7edae211b3b0196c180adf1412f",
+        "hookscore.py": "8e1d10edda81dcdf0f18cd24ae37716a7ca30873af777e0f65383089addfe69e",
+        "SKILL.md": "fc0374ccc88485d999fa0e2dcd4c7c3932d6949e58008cb6e6f1c484015c5631"
+      }
+    },
+    {
+      "name": "ig-reply",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): reply workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "926f324f71939e368da3011aaa2ca6aef4b9f1219d29315f732c3dc1c992972f"
+      }
+    },
+    {
+      "name": "ig-repurpose",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): repurpose workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-reviewed-concerns: reference_missing",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "545f240a5f13657db9f9245f286d4a01e145718ef49d38ff2a2f0cc84322eb19"
+      }
+    },
+    {
+      "name": "ig-story",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): story workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "installed-low-safe",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "91ab3d60fa7ca87034767d147c31fa3f3db9dca11d6d83296aaede934a885637"
+      }
+    },
+    {
+      "name": "ig-viral",
+      "kind": "skill",
+      "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
+      "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
+      "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "release_version": "1.0.0",
+      "scope": "user",
+      "purpose": "Instagram agent skill pack (13 skills, MIT): viral workflow for drafting Instagram content; drafts text only, never posts.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "installed-with-reviewed-concerns: LP3 + RA2 + reference_missing",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "skillspector",
+        "Python 3 (bundled helper scripts, stdlib only)"
+      ],
+      "setup_requirements": "Fresh static SkillSpector review before restoration. Plan and swipe notes live in ~/.claude/instagram/.",
+      "sha256": {
+        "SKILL.md": "22c2e46a442b4f992d9876aaa72f8f56502dd54a08291f5572afb42ccb16f616",
+        "swipe.py": "8c7075910414fe5bb46a28b8433fbe1f7cdceece4ca9cb098f5ad809bdbbe84b"
+      }
     }
   ]
 }
