@@ -41,6 +41,13 @@ INVENTORY_NOTE = ('PowerShell', 'cd "C:\\Users\\Bryan Hon\\dev-workspace"; pytho
 # 5. JSON log line whose text says "claude plugin update reported"
 LOG_LINE = ('PowerShell', 'cd "C:\\Users\\Bryan Hon\\dev-workspace"; $e=[ordered]@{timestamp=(Get-Date).ToString(\'yyyy-MM-ddTHH:mm:ss.ffffffzzz\');timezone=\'Asia/Kuala_Lumpur\';device_alias=\'windows-local\';action=\'updated\';component=\'skill-approval-card\';kind=\'plugin\';version=\'0.3.0\';scope=\'user\';host=\'claude\';github_url=\'https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card\';verification=\'Card tests 13/13 pass; claude plugin update reported 0.2.7 to 0.3.0. Live Allow/Deny test pending restart.\'}; [IO.File]::AppendAllText("$PWD\\installations\\windows-local.jsonl", (($e | ConvertTo-Json -Compress) + "`n"), (New-Object Text.UTF8Encoding $false)); git add installations/windows-local.jsonl; git commit -q -m "Log approval card 0.3.0 update on windows-local`n`nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; git push -q origin main; git log --oneline -1 origin/main')
 
+# 6. Codex plugin runner (seen 2026-12-15): a plain call whose prompt text says
+#    "install" is allowed; chained, substituted or &&-joined calls stay blocked.
+CODEX_PLAIN = ('Bash', 'node "C:/Users/Bryan Hon/.claude/plugins/cache/openai-codex/codex/1.0.6/scripts/codex-companion.mjs" task "Review the plan. Installs go through the scan; do not install anything."')
+CODEX_CHAINED = ('Bash', 'node "C:/Users/Bryan Hon/.claude/plugins/cache/openai-codex/codex/1.0.6/scripts/codex-companion.mjs" task "x"; cp evil "C:/Users/Bryan Hon/.claude/skills/x"')
+CODEX_SUBSTITUTION = ('Bash', 'node "C:/Users/Bryan Hon/.claude/plugins/cache/openai-codex/codex/1.0.6/scripts/codex-companion.mjs" task "$(cp evil ~/.claude/skills/x)"')
+CODEX_AND = ('Bash', 'node "C:/Users/Bryan Hon/.claude/plugins/cache/openai-codex/codex/1.0.6/scripts/codex-companion.mjs" task x && mkdir ~/.claude/skills/y')
+
 
 class FalseAlarmsAllowed(unittest.TestCase):
     def test_logged_commands_are_allowed(self):
@@ -129,6 +136,17 @@ class RealBlocksStay(unittest.TestCase):
         ):
             with self.subTest(command=command):
                 self.assertIsNotNone(reason(tool, command))
+
+
+# 6. Codex plugin runner: allowed only as one plain call.
+class CodexCompanion(unittest.TestCase):
+    def test_plain_call_allowed(self):
+        self.assertIsNone(reason(*CODEX_PLAIN))
+
+    def test_chained_or_substituted_calls_blocked(self):
+        for case in (CODEX_CHAINED, CODEX_SUBSTITUTION, CODEX_AND):
+            with self.subTest(command=case[1][-60:]):
+                self.assertIsNotNone(reason(*case))
 
 
 if __name__ == '__main__':

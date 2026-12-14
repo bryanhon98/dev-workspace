@@ -250,7 +250,23 @@ def _patch_decision(args):
         return GATE_REASON, None
     return None, None
 
+# Codex plugin's own runner. Allowed only as one node call to the
+# installed companion script, with no chaining, substitution or redirect.
+CODEX_COMPANION = re.compile(
+    r'\A\s*node\s+(?P<q>"?)[^"\n]*/\.claude/plugins/cache/openai-codex/codex/'
+    r'[0-9][0-9.]*/scripts/codex-companion\.mjs(?P=q)\s+'
+    r'(?:task|task-resume-candidate|status|result|cancel)(?=\s|\Z)', re.I)
+QUOTED_TEXT = re.compile(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'')
 
+
+def _codex_companion_call(normalized):
+    """True only for a single, plain codex-companion.mjs call."""
+    if not CODEX_COMPANION.match(normalized):
+        return False
+    if '$(' in normalized or '`' in normalized:
+        return False
+    outside_quotes = QUOTED_TEXT.sub('', normalized)
+    return not re.search(r'[;&|<>\n]', outside_quotes)
 def decide(payload):
     """Return (block_reason, None); the second value is kept for compatibility."""
     if not isinstance(payload, dict):
@@ -307,7 +323,8 @@ def decide(payload):
         if _foreign_plugin_update(normalized):
             return ('Plugin updates are allowed only as claude plugin update '
                     '<name>@dev-workspace; ask Bryan to update other plugins himself'), None
-        if ACTIVE.search(normalized) and MUTATE.search(normalized) and not bounded_read:
+        if (ACTIVE.search(normalized) and MUTATE.search(normalized) and not bounded_read
+                and not _codex_companion_call(normalized)):
             return 'Direct activation in agent skill/plugin directories is blocked', None
     patch = str(args.get('patch') or '')
     if tool in ('Write', 'Edit', 'MultiEdit', 'apply_patch') and ACTIVE.search(patch.replace('\\', '/')):
