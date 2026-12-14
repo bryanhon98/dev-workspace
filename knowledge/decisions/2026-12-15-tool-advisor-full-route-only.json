@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-15-tool-advisor-full-route-only",
+  "date": "2026-12-15",
+  "task": "Make every Tool Advisor invocation use the Full route, so no stage or discovery pass is skipped.",
+  "constraints": {
+    "user_requirement": "The search should always be on full route tho, i dont want to miss any step. No focus or direct work",
+    "follow_up_requirement": "Same general flow for Claude and Codex; update the repo, the Obsidian vault and local installs together.",
+    "interpretation": "Full-only applies inside Tool Advisor. Tool Advisor stays on demand, so tasks where it is not invoked keep the ordinary host workflow. Council, EGM and browser tools stay conditional on their own triggers."
+  },
+  "supersedes": "2026-11-03-proportional-advisor-workflow (routing part only: Direct/Focused routes removed)",
+  "decision": {
+    "status": "applied",
+    "authoritative_workflow": "knowledge/BUILD-FLOW.md",
+    "routing": "Full only: all seven stages on every invocation, including grilling, job map, two-pass local and external find-skills discovery per job, reviewable proposal with confirmation, and the advisor ledger. A stage can be brief when facts are settled but is never skipped.",
+    "hosts": "Host-neutral. global/RULES.md and knowledge/BUILD-FLOW.md are shared by Claude Code and Codex; no host-specific text was added.",
+    "files": [
+      "knowledge/BUILD-FLOW.md",
+      "knowledge/ADVISOR.md",
+      "knowledge/ROUTING.md",
+      "global/RULES.md",
+      "README.md",
+      "tests/tool-advisor-scenarios.md",
+      "docs/WORKFLOW-REGRESSION-CASES.md"
+    ]
+  },
+  "accepted_cost": "The simple-task lightweight control (docs/WORKFLOW-CHANGE-REVIEW.md item 5) is removed on purpose. A one-line fix run through Tool Advisor now costs a short interview, external searches and a proposal/confirmation round-trip. Not measured.",
+  "independent_review": {
+    "reviewer": "fresh-context general-purpose Claude subagent, same session, read-only",
+    "inputs": "user requirement, candidate diff, HEAD version for comparison, WORKFLOW-CHANGE-REVIEW policy",
+    "verdict": "approve-with-fixes",
+    "objections_and_disposition": [
+      "ADVISOR.md two-pass rule still scoped to substantial tasks: fixed.",
+      "README.md said small tasks go straight to work: fixed.",
+      "ROUTING.md scoped interview/discovery to substantial tasks: fixed.",
+      "Historical W2/W3 results could read as current passes: labelled pre-15 Dec 2026.",
+      "Misspelled-label trigger scenario: kept as a non-trigger case, clarified that invoking Tool Advisor means Full route.",
+      "Accepted cost not recorded: recorded here.",
+      "skills/custom/tool-advisor/SKILL.md:11 and references/discovery.md still describe a direct path; BUILD-FLOW override governs by SKILL.md:15, but the pinned core skill text should be aligned through the skill-install-review rescan. Open follow-up."
+    ],
+    "limits": "Same underlying model; fresh context reduces but does not remove shared bias. Unit tests do not cover routing prose."
+  },
+  "evidence": {
+    "tests": "python -m unittest discover -s tests passed before and after (268 tests, 6 skipped); they do not check routing text.",
+    "unperformed": [
+      "No live Tool Advisor run under the new route",
+      "No measured time or token cost",
+      "Core tool-advisor skill text not yet aligned or rescanned"
+    ]
+  },
+  "rollback": "Revert this decision's commit and run python scripts/setup.py --host claude --install-rules and --host codex --install-rules."
+}

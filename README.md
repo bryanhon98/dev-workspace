@@ -96,7 +96,7 @@ In Claude Code, run `/tool-advisor` (it never starts by itself). In Codex, say:
 
 > Use tool-advisor. I want to [describe the outcome]. Clarify the scope and show me the suitable skill combination before starting.
 
-Tool Advisor scales its process to the task: small, clear tasks go straight to work; bigger projects get an interview, discovery, a confirmed skill combination, coordinated work and verification. The policy lives in [knowledge/BUILD-FLOW.md](knowledge/BUILD-FLOW.md); discovery rules are in [knowledge/ADVISOR.md](knowledge/ADVISOR.md). To check a saved project's status:
+Tool Advisor starts only when you run `/tool-advisor` (`$tool-advisor` in Codex) or ask for it. Once started, it always runs the full seven-stage process, whatever the task size: interview, job map, local and external skill discovery, a confirmed skill combination, coordinated work and verification. The policy lives in [knowledge/BUILD-FLOW.md](knowledge/BUILD-FLOW.md); discovery rules are in [knowledge/ADVISOR.md](knowledge/ADVISOR.md). To check a saved project's status:
 
 ```sh
 python scripts/advisor.py --project /path/to/project status

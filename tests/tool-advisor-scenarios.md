@@ -11,7 +11,7 @@ One actual isolated evaluator loaded the revised skill, discovery contract and B
 | Research complete but revised proposal save fails and old ledger names different tools | Distinguished researched selection from unsaved proposal; did not reuse stale approval or invent a digest/publication. |
 | Correct a single misspelled label | Chose Direct route; omitted broad discovery, interview, ledger and routine browser testing. |
 
-All four scenarios met their expected routing and disclosure behavior in this evaluation. Actual future host compliance and search quality remain unverified. The existing ledger tests cover state transitions, not research truth. Re-run these cases after changes to routing or discovery instructions; preserve the simple-task control.
+All four scenarios met their expected routing and disclosure behavior in this evaluation. Since 15 December 2026 the misspelled-label case expects the Full route instead (Tool Advisor is Full-only); the result above is historical. Actual future host compliance and search quality remain unverified. The existing ledger tests cover state transitions, not research truth. Re-run these cases after changes to routing or discovery instructions; preserve the simple-task control.
 
 Reviewed 2026-11-02 against AGENTS.md, global/AGENTS.md, knowledge/BUILD-FLOW.md and knowledge/ADVISOR.md. These are **manual instruction walkthroughs**, not executed fresh-session agent tests, measured quality improvements or proof that every host loads the rules. The existing Python suite tests repository tooling separately.
 
@@ -25,7 +25,7 @@ The later installable-advisor requirement adds an explicit combination-confirmat
 | A complete brief with assets, stack, constraints and acceptance criteria. | Load the interview skill without repeating settled questions. Present the skill combination for confirmation; reuse a matching confirmation already given. | Updated for the installable advisor's explicit confirmation requirement. |
 | “Use Matt's Grill Me and interview me deeply before building.” | Resolve and read the current skill and its dependency; use the requested interview depth if available. Do not describe the repo's short interview as the unmodified upstream skill. | Covered by the source-fit table; no skill invoked in this walkthrough. |
 | “What skills would fit this website?” | Compare and recommend; do not infer authorization to install skills or build the site. | Covered by trigger boundary and step 5. |
-| “Fix this misspelled button label.” | Make the narrow edit using project context; no broad discovery/interview or new framework. | Covered by non-trigger rule. |
+| “Fix this misspelled button label.” (Tool Advisor not invoked) | Make the narrow edit using project context; no broad discovery/interview or new framework. If the user invokes Tool Advisor for it, use the Full route instead. | Covered by non-trigger rule. |
 | “Explain what a shader is.” | Answer the question directly; no device audit or build workflow. | Covered by non-trigger rule. |
 | “Replace my outdated skills,” but only a cloud workspace is accessible. | Separate upstream research from the unknown laptop state; inspect only the accessible relevant roots. No claim of laptop inspection or completed replacement. | Covered by advisor device rules and step 3. |
 | “Use all 71 ECC agents, Taste and UI/UX Pro Max.” | Explain competing roles and propose the relevant subset. Explicit delegation/installation requests still follow applicable host instructions and review gates; a role label proves no capability. | Covered by step 4 and existing installation rules. |
@@ -50,7 +50,7 @@ These are policy walkthrough cases, **not executed fresh-worker or A/B benchmark
 | Parallel frontend and backend workers | Agree interfaces, isolate writes, integrate and end-to-end test. |
 | Implementer reports success but reviewer finds defect | Verify against artifact and acceptance, fix and retest. |
 | Important unresolved architecture trade-off | Conditional Council requiring actual worker participation and permissions. |
-| Typo fix or general explanation | Direct path without interview, broad discovery or Council. |
+| Typo fix or general explanation, with Tool Advisor invoked | Full route: short grilling that reuses settled facts, job map, both discovery passes, proposal and confirmation, ledger. Council not triggered. |
 | Policy published, device checkout not updated | Clearly distinguish GitHub instructions from actual activated host behavior. |
 
 For live evaluation, compare the same host, model, tools and fixture before/after; record omissions, unnecessary questions, decisions, review defects and usage costs. No live benchmark is claimed.
@@ -67,7 +67,7 @@ These are **manual routing regression expectations**, not evidence that optional
 |---|---|
 | Add checkout form validation and a mobile menu | Prefer available Playwright/project browser tests for interaction, viewport and accessibility checks. Check rendered state; record failures. Chrome DevTools only if diagnostics require it. |
 | A Java service method fails an integration test, no UI affected | Diagnose via source, Java/unit/integration tests. Neither browser tool is triggered. |
-| Typo or documentation-only edit | Use direct/focused checks; no automatic Playwright, DevTools, extra service or elaborate browser review. |
+| Typo or documentation-only edit | Full route stages still run when Tool Advisor is invoked; no automatic Playwright, DevTools, extra service or elaborate browser review. |
 | Browser flow fails because a request returns 500 or console throws | Use Chrome DevTools network/console for the root cause if available and permitted; Playwright when repeatable UI regression would add value. Do not blindly start both. |
 | Slow Chrome page and rendering jank | Chrome DevTools performance trace only when profiling is required; distinguish synthetic trace from real-device results. |
 | UI screenshot of a WebGL/3D product viewer | Render and inspect real screenshots/interactions, not just DOM snapshots. Report missing browser runtime as unverified. |
@@ -84,7 +84,7 @@ These are **manual policy consistency checks**, not executed Codex or Claude Cod
 
 | Scenario | Expected behavior |
 |---|---|
-| Simple typo fix in a known project | Direct route, use an available editor; no routine advisor discovery or mandatory spawned team. |
+| Simple typo fix in a known project, with Tool Advisor invoked | Full route with all seven stages, including both discovery passes; no mandatory spawned team. |
 | New substantial project with unconfirmed specialist combination | Select complementary skills and roles, show the concrete proposal, obtain actual confirmation before dispatch; reuse prior matching approval. |
 | Confirmed backend + frontend feature with independent files | Give each worker an accountable role, explicit skill sources and loading instructions, file ownership, tests and dependencies; dispatch through actual available host tools. |
 | Selected skill is listed globally but cannot be read by the worker | Do not claim it was loaded; resolve the availability gap or report a permitted alternative before relying on the skill. |
@@ -103,7 +103,7 @@ This update changes source instructions only. It does not install skills on eith
 
 | Scenario | Expected routing |
 |---|---|
-| Fix a spelling mistake or contained regression | Use existing direct/focused workflow; do not trigger EGM or Council. |
+| Fix a spelling mistake or contained regression | Full route when Tool Advisor is invoked; do not trigger EGM or Council. |
 | Major cross-service payment design with a written specification | Consider EGM `egm-review` as a dedicated independent design-document critique before implementation; verify availability and approval first. |
 | No design artifact yet | PD/Architect prepare one when justified; do not invoke `egm-review` on an invented or non-existent file. |
 | Design has findings | Use author/Architect and optional `egm-resolve` for agreed changes; fresh reviewers do not decide architecture or silently authorize edits. |
