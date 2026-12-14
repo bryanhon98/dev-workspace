@@ -2642,6 +2642,33 @@
         "SKILL.md": "22c2e46a442b4f992d9876aaa72f8f56502dd54a08291f5572afb42ccb16f616",
         "swipe.py": "8c7075910414fe5bb46a28b8433fbe1f7cdceece4ca9cb098f5ad809bdbbe84b"
       }
+    },
+    {
+      "name": "human-writer",
+      "kind": "skill",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/human-writer",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/human-writer",
+      "version": "1.0.0",
+      "scope": "user",
+      "purpose": "Permanent writing rule set for Bryan: avoids the AI-writing signs listed on Wikipedia's 'Signs of AI writing' page and keeps his meaning and tone",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "SkillSpector LOW/SAFE, 0 findings, 100% coverage",
+      "restorable": true,
+      "restore_method": "fresh-scan-reviewed-install",
+      "bundle": "skills/custom/human-writer",
+      "required_tools": [],
+      "setup_requirements": "Instruction-only; no credentials. Behavior not yet benchmarked on real drafts. Overlaps the humanizer skill. Restart the host session to load.",
+      "status": "installed",
+      "sha256": {
+        "SKILL.md": "9511bded9545564da2422a2199792177c330ba251f480de1ebce56cdddf2086f"
+      },
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-14T20:27:27.971664+08:00",
+          "status": "installed-files-verified",
+          "verification": "Installed on Claude Code via install_safe after a full static scan; installed SKILL.md hash matches the saved copy."
+        }
+      }
     }
   ]
 }
