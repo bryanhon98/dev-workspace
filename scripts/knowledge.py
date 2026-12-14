@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import glob
 import hashlib
 import html
 import json
@@ -30,11 +31,13 @@ TRIAGE_STATUSES = {'skip', 'followed-up'}
 
 def triage():
     """Overlay that hides off-topic reels and marks followed-up ones; unlisted entities are open leads."""
-    path = LIBRARY / 'triage.json'
+    path = LIBRARY / 'triage.json'  # read at call time so tests can point LIBRARY elsewhere
     if not path.exists():
         return {}
     entries = read_json(path)['entries']
     known = {e['id'] for e in entities()}
+    for folder in batch_dirs():
+        known |= {r['reel_id'] for r in read_json(folder / 'batch.json')['reels']}
     for entity_id, entry in entries.items():
         if entity_id not in known:
             raise ValueError('Triage refers to unknown entity: ' + entity_id)
@@ -339,7 +342,8 @@ REEL_ID = re.compile(r'[A-Za-z0-9_-]{5,40}')
 ACCESS = {'watched', 'caption_only', 'not_accessible'}
 
 
-def batch_dirs(library=LIBRARY):
+def batch_dirs(library=None):
+    library = library or LIBRARY
     return sorted(p.parent for p in (library / 'imports').glob('*/batch.json'))
 
 
@@ -370,22 +374,24 @@ def check_batch(data, label):
     return reels, problems, warnings
 
 
-def known_reel_ids(library=LIBRARY):
+def known_reel_ids(library=None):
+    library = library or LIBRARY
     """Reel codes already in the library: the November report plus every imported batch."""
     ids = set()
-    if library == LIBRARY:
-        ids |= {r['source_id'].removeprefix('reel_') for r in report_sources()}
+    ids |= {r['source_id'].removeprefix('reel_') for r in report_sources()}
     for folder in batch_dirs(library):
         ids |= {r['reel_id'] for r in read_json(folder / 'batch.json')['reels']}
     return ids
 
 
-def import_batch(paths, name, library=LIBRARY, dry_run=False, today=None):
+def import_batch(paths, name, library=None, dry_run=False, today=None):
     """Check Meta reel-batch-v1 files, drop reels already in the library and save the rest unchanged."""
+    library = library or LIBRARY
     if not re.fullmatch(r'[a-z0-9-]{1,40}', name):
         raise ValueError('--name must be lowercase letters, digits and hyphens')
     reels, problems, warnings, sources = [], [], [], []
-    for path in map(Path, paths):
+    expanded = [Path(m) for p in paths for m in (sorted(glob.glob(str(p))) or [p])]
+    for path in expanded:
         raw = path.read_bytes()
         found, bad, warn = check_batch(json.loads(raw.decode('utf-8-sig')), path.name)
         reels += found
@@ -400,7 +406,7 @@ def import_batch(paths, name, library=LIBRARY, dry_run=False, today=None):
         seen.add(reel['reel_id'])
     folder = library / 'imports' / f"{today or datetime.now().date().isoformat()}-{name}"
     if folder.exists():
-        raise ValueError('Import folder already exists: ' + str(folder.relative_to(ROOT if library == LIBRARY else library)))
+        raise ValueError('Import folder already exists: ' + folder.name)
     report = {'folder': folder.name, 'reels_in_files': len(reels), 'new_reels': len(unique),
               'already_in_library': sorted(r['reel_id'] for r in repeated),
               'access': dict(Counter(r.get('access') for r in unique)),
@@ -419,17 +425,22 @@ def import_batch(paths, name, library=LIBRARY, dry_run=False, today=None):
     return report
 
 
-def batch_records(library=LIBRARY):
+def batch_records(library=None):
+    library = library or LIBRARY
     """Search records for imported reel batches: one per reel and one per tool it names."""
     records = []
+    marks = triage()
     for folder in batch_dirs(library):
-        details = (folder / 'batch.json').relative_to(ROOT).as_posix()
+        details = (folder / 'batch.json').relative_to(library.parent.parent).as_posix()
         for reel in read_json(folder / 'batch.json')['reels']:
-            if reel.get('topic') == 'off_topic':
-                continue
             rid = reel['reel_id']
+            mark = marks.get(rid, {})
+            if reel.get('topic') == 'off_topic' or mark.get('status') == 'skip':
+                continue
             records.append({'id': f'reel-batch:{rid}', 'name': f"reel {rid} {reel.get('creator') or ''}".strip(),
                             'collection': 'reel-batch', 'evidence_status': 'unverified-reel-claim; access=' + str(reel.get('access')),
+                            'triage': mark.get('status', 'lead'),
+                            **({'followed_up_ref': mark['ref']} if mark.get('status') == 'followed-up' else {}),
                             'purpose': reel.get('summary') or '', 'source': reel.get('url'), 'details': details,
                             '_body': {k: reel.get(k) for k in ('caption', 'workflow_steps', 'notes')}})
             for n, tool in enumerate(reel.get('tools') or [], 1):
@@ -632,7 +643,9 @@ def tool_index():
         if not tool or record['collection'] not in order:
             continue
         entry = best.setdefault(tool, {'tool': tool, 'repo': record.get('repo'), 'evidence': set(), 'purpose': None, 'rank': 9})
-        entry['evidence'].add({'inventory': 'inventory', 'reviews': 'reviewed', 'saved-github': 'catalog'}[record['collection']])
+        entry['evidence'].add({'inventory': 'inventory' + (':' + record['install_status'] if record.get('install_status') else ''),
+                               'saved-github': 'catalog'}.get(record['collection'])
+                              or 'reviewed:' + str(record.get('prior_decision') or 'unknown'))
         text = re.sub(r'\*\*[^*]+:\*\*\s*', '', record.get('purpose') or '')
         text = re.sub(r'[`*_#>]|\[([^\]]*)\]\([^)]*\)', lambda m: m[1] or '', text)
         text = ' '.join(text.split())

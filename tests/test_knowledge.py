@@ -226,7 +226,7 @@ class KnowledgeTests(unittest.TestCase):
             (library / 'imports').mkdir()
             good = library / 'part-1.json'
             good.write_text(json.dumps({'format': 'reel-batch-v1', 'reels': [reel, dict(reel)]}), encoding='utf-8')
-            report = module.import_batch([good], 'test', library=library, today='2026-12-15')
+            report = module.import_batch([str(library / 'part-*.json')], 'test', library=library, today='2026-12-15')
             self.assertEqual((report['reels_in_files'], report['new_reels']), (2, 1))
             self.assertEqual(report['already_in_library'], ['AbCdE12345'])
             saved = json.loads((library / 'imports/2026-12-15-test/batch.json').read_text(encoding='utf-8'))
@@ -238,6 +238,14 @@ class KnowledgeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.import_batch([bad], 'bad', library=library)
             self.assertFalse((library / 'imports/2026-12-15-bad').exists())
+            # A triage entry for a batch reel must not break search, and links the reel to the tool.
+            real = json.loads((ROOT / 'knowledge/reel-library/triage.json').read_text(encoding='utf-8'))
+            real['entries']['AbCdE12345'] = {'status': 'followed-up', 'ref': 'saved-github:mksglu/context-mode'}
+            (library / 'triage.json').write_text(json.dumps(real), encoding='utf-8')
+            module.LIBRARY = library
+            records = {r['id']: r for r in module.search_records()}
+            self.assertEqual(records['reel-batch:AbCdE12345']['tool'], 'mksglu/context-mode')
+            self.assertEqual(records['reel-batch:AbCdE12345:1']['tool'], 'mksglu/context-mode')
 
     def test_tool_index_lists_every_saved_identity_once(self):
         result = self.run_cli('tools')

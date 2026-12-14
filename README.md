@@ -107,7 +107,7 @@ python scripts/advisor.py --project /path/to/project status
 ```sh
 python scripts/knowledge.py tools                           # every saved tool, one purpose line (read it whole)
 python scripts/knowledge.py search "design accessibility"   # reels, catalog, reviews, inventory and decisions
-python scripts/knowledge.py import-batch reels-*.json --name meta-batch   # add a Meta reel-batch-v1 export
+python scripts/knowledge.py import-batch "reels-*.json" --name meta-batch   # add a Meta reel-batch-v1 export
 python scripts/knowledge.py show graphify                   # one reel entry in full
 python scripts/knowledge.py verify                          # check the reel archive and generated views
 python scripts/knowledge.py build                           # regenerate views after editing triage.json

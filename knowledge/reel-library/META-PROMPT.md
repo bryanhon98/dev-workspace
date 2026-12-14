@@ -3,8 +3,8 @@
 Give Meta your Instagram export of saved reels with the prompt below. Send the JSON file(s) it produces back to Claude or Codex, which run:
 
 ```sh
-python scripts/knowledge.py import-batch reels-YYYY-MM-DD*.json --name meta-YYYY-MM --dry-run   # check first
-python scripts/knowledge.py import-batch reels-YYYY-MM-DD*.json --name meta-YYYY-MM             # save
+python scripts/knowledge.py import-batch "reels-YYYY-MM-DD*.json" --name meta-YYYY-MM --dry-run   # check first
+python scripts/knowledge.py import-batch "reels-YYYY-MM-DD*.json" --name meta-YYYY-MM             # save
 ```
 
 The importer rejects files that break the format, drops reels already in the library, and saves the rest unchanged with hashes. Each tool's `job` field is what lets Tool Advisor find a tool by what it does.

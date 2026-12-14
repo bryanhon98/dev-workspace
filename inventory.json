@@ -2289,7 +2289,7 @@
       "audit_detail": "reviewed-low-safe-auto-installed",
       "restorable": false,
       "restore_method": "restage-upstream-revision-and-review",
-      "purpose": "Lazy senior dev mode: smallest complete change, reuse before new code (YAGNI)",
+      "purpose": "Lazy senior dev mode: smallest complete change, reuse before new code (YAGNI), and short replies a busy human understands in one read (fewer output tokens)",
       "required_tools": [],
       "setup_requirements": "Skill only (skills/ponytail/SKILL.md, plugin 5.3.3). The upstream plugin also ships 5 companion skills, always-on Node hooks (usage ledger CSV, optional webhook) and a band mod; those were not installed or scanned.",
       "status": "installed"
