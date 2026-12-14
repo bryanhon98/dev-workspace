@@ -61,11 +61,12 @@ def evaluate(limit=200, **options):
     inventory_repos = {c['name']: repo_of(c.get('github_url') or c.get('source'))
                        for c in knowledge.read_json(ROOT / 'inventory.json')['components']}
     groups = {}
-    for case in data['cases']:
-        held = data['families'][case['family']]['held_out']
+    labelled = [(('held_out' if data['families'][c['family']]['held_out'] else 'tuning'), c) for c in data['cases']]
+    labelled += [('post_freeze', c) for c in data.get('post_freeze_cases', [])]
+    for label, case in labelled:
         ranked = ranked_identities(knowledge.search(case['query'], limit, **options), inventory_repos)
         ranks = {t: first_rank(t, ranked) for t in case['primary'] + case['acceptable']}
-        g = groups.setdefault('held_out' if held else 'tuning', {'cases': 0, 'p10': 0.0, 'p30': 0.0, 'any10': 0, 'rr': 0.0, 'misses': []})
+        g = groups.setdefault(label, {'cases': 0, 'p10': 0.0, 'p30': 0.0, 'any10': 0, 'rr': 0.0, 'misses': []})
         g['cases'] += 1
         prim = [ranks[t] for t in case['primary']]
         g['p10'] += sum(r is not None and r <= 10 for r in prim) / len(prim)
@@ -83,7 +84,7 @@ def evaluate(limit=200, **options):
                         'any_answer_in_top_10': round(g['any10'] / n, 3),
                         'mean_reciprocal_rank': round(g['rr'] / n, 3), 'primary_misses_at_10': g['misses']}
     negatives = {}
-    for query in data['negatives']:
+    for query in data['negatives'] + data.get('post_freeze_negatives', []):
         result = knowledge.search(query, limit, **options)
         negatives[query] = len(ranked_identities(result, inventory_repos))
     report['negatives_tools_returned'] = negatives

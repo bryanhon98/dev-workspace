@@ -213,6 +213,39 @@ class KnowledgeTests(unittest.TestCase):
         for job in jobs:
             self.assertEqual(set(job), {'id', 'triggers', 'terms'}, job['id'])
 
+    def test_reel_batch_import_checks_dedupes_and_saves(self):
+        spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        reel = {'reel_id': 'AbCdE12345', 'url': 'https://www.instagram.com/reel/AbCdE12345/',
+                'access': 'watched', 'topic': 'ai_tools', 'summary': 'Shows a context saver.',
+                'tools': [{'name': 'Context Mode', 'kind': 'plugin', 'job': 'cut tool output tokens',
+                           'links_shown': ['https://github.com/mksglu/context-mode'], 'claims': []}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp)
+            (library / 'imports').mkdir()
+            good = library / 'part-1.json'
+            good.write_text(json.dumps({'format': 'reel-batch-v1', 'reels': [reel, dict(reel)]}), encoding='utf-8')
+            report = module.import_batch([good], 'test', library=library, today='2026-12-15')
+            self.assertEqual((report['reels_in_files'], report['new_reels']), (2, 1))
+            self.assertEqual(report['already_in_library'], ['AbCdE12345'])
+            saved = json.loads((library / 'imports/2026-12-15-test/batch.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(saved['reels']), 1)
+            again = module.import_batch([good], 'again', library=library, dry_run=True, today='2026-12-15')
+            self.assertEqual(again['new_reels'], 0)
+            bad = library / 'bad.json'
+            bad.write_text(json.dumps({'format': 'reel-batch-v1', 'reels': [{'reel_id': 'x'}]}), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                module.import_batch([bad], 'bad', library=library)
+            self.assertFalse((library / 'imports/2026-12-15-bad').exists())
+
+    def test_tool_index_lists_every_saved_identity_once(self):
+        result = self.run_cli('tools')
+        names = [line.split(' | ')[0] for line in result['lines']]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertIn('graphify', names)
+        self.assertIn('mksglu/context-mode', names)
+
     def test_empty_search_and_unknown_id_fail_clearly(self):
         for args in [('search', '   '), ('show', 'not-a-real-id')]:
             result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)

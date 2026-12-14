@@ -114,6 +114,11 @@ def verify():
         data = (IMPORT / entry['path']).read_bytes()
         if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
             raise ValueError('Archive integrity mismatch: ' + entry['path'])
+    for folder in batch_dirs():
+        for entry in read_json(folder / 'manifest.json')['files']:
+            data = (folder / entry['path']).read_bytes()
+            if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
+                raise ValueError('Batch integrity mismatch: ' + folder.name + '/' + entry['path'])
     result = stats()
     for path, expected in generated().items():
         if not path.exists() or path.read_text(encoding='utf-8') != expected:
@@ -246,7 +251,8 @@ SUFFIXES = ('ational', 'ations', 'ation', 'ions', 'ion', 'ings', 'ing', 'ers', '
             'ied', 'es', 'ed', 'ly', 's', 'e')
 FIELD_WEIGHTS = {'name': 3.0, 'purpose': 2.0, 'body': 1.0}
 EXPANSION_WEIGHT = 0.4
-MIN_COVERAGE = 0.5
+# Lowest value that kept every negative test query empty on 2026-12-15 (see decision note).
+MIN_COVERAGE = 0.25
 CAPABILITIES = ROOT / 'knowledge/capabilities.json'
 
 
@@ -328,6 +334,115 @@ def expand_query(query_tokens, jobs):
     return matched, extra
 
 
+BATCH_FORMAT = 'reel-batch-v1'
+REEL_ID = re.compile(r'[A-Za-z0-9_-]{5,40}')
+ACCESS = {'watched', 'caption_only', 'not_accessible'}
+
+
+def batch_dirs(library=LIBRARY):
+    return sorted(p.parent for p in (library / 'imports').glob('*/batch.json'))
+
+
+def check_batch(data, label):
+    """Return (reels, problems, warnings) for one reel-batch-v1 file."""
+    problems, warnings = [], []
+    if not isinstance(data, dict) or data.get('format') != BATCH_FORMAT:
+        return [], [f'{label}: format must be "{BATCH_FORMAT}"'], []
+    reels = data.get('reels')
+    if not isinstance(reels, list):
+        return [], [f'{label}: "reels" must be a list'], []
+    for i, reel in enumerate(reels):
+        where = f'{label} reel {i + 1}'
+        if not isinstance(reel, dict) or not REEL_ID.fullmatch(str(reel.get('reel_id', ''))):
+            problems.append(where + ': missing or invalid reel_id')
+            continue
+        if reel.get('access') not in ACCESS:
+            problems.append(where + ': access must be watched, caption_only or not_accessible')
+        if not isinstance(reel.get('tools', []), list):
+            problems.append(where + ': tools must be a list')
+        for tool in reel.get('tools') or []:
+            if not isinstance(tool, dict) or not str(tool.get('name') or '').strip():
+                problems.append(where + ': every tool needs a name')
+        for text in [reel.get('summary'), reel.get('caption')] + [
+                t.get('job') for t in reel.get('tools') or [] if isinstance(t, dict)]:
+            if isinstance(text, str) and text.rstrip().endswith(('...', '\u2026')):
+                warnings.append(where + ': text looks cut off')
+    return reels, problems, warnings
+
+
+def known_reel_ids(library=LIBRARY):
+    """Reel codes already in the library: the November report plus every imported batch."""
+    ids = set()
+    if library == LIBRARY:
+        ids |= {r['source_id'].removeprefix('reel_') for r in report_sources()}
+    for folder in batch_dirs(library):
+        ids |= {r['reel_id'] for r in read_json(folder / 'batch.json')['reels']}
+    return ids
+
+
+def import_batch(paths, name, library=LIBRARY, dry_run=False, today=None):
+    """Check Meta reel-batch-v1 files, drop reels already in the library and save the rest unchanged."""
+    if not re.fullmatch(r'[a-z0-9-]{1,40}', name):
+        raise ValueError('--name must be lowercase letters, digits and hyphens')
+    reels, problems, warnings, sources = [], [], [], []
+    for path in map(Path, paths):
+        raw = path.read_bytes()
+        found, bad, warn = check_batch(json.loads(raw.decode('utf-8-sig')), path.name)
+        reels += found
+        problems += bad
+        warnings += warn
+        sources.append({'original_name': path.name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+    if problems:
+        raise ValueError('Batch rejected; nothing saved:\n' + '\n'.join(problems))
+    seen, unique, repeated = known_reel_ids(library), [], []
+    for reel in reels:
+        (repeated if reel['reel_id'] in seen else unique).append(reel)
+        seen.add(reel['reel_id'])
+    folder = library / 'imports' / f"{today or datetime.now().date().isoformat()}-{name}"
+    if folder.exists():
+        raise ValueError('Import folder already exists: ' + str(folder.relative_to(ROOT if library == LIBRARY else library)))
+    report = {'folder': folder.name, 'reels_in_files': len(reels), 'new_reels': len(unique),
+              'already_in_library': sorted(r['reel_id'] for r in repeated),
+              'access': dict(Counter(r.get('access') for r in unique)),
+              'topics': dict(Counter(r.get('topic') for r in unique)),
+              'tools_named': sum(len(r.get('tools') or []) for r in unique), 'warnings': warnings,
+              'saved': not dry_run}
+    if not dry_run:
+        folder.mkdir(parents=True)
+        batch = {'format': BATCH_FORMAT, 'imported_on': folder.name[:10], 'sources': sources, 'reels': unique}
+        data = (json.dumps(batch, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+        (folder / 'batch.json').write_bytes(data)
+        manifest = {'schema_version': 1, 'imported_on': batch['imported_on'], 'format': BATCH_FORMAT,
+                    'scope': 'supplied-artifacts-only; reels and upstream tools not independently verified',
+                    'files': [{'path': 'batch.json', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}]}
+        (folder / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+    return report
+
+
+def batch_records(library=LIBRARY):
+    """Search records for imported reel batches: one per reel and one per tool it names."""
+    records = []
+    for folder in batch_dirs(library):
+        details = (folder / 'batch.json').relative_to(ROOT).as_posix()
+        for reel in read_json(folder / 'batch.json')['reels']:
+            if reel.get('topic') == 'off_topic':
+                continue
+            rid = reel['reel_id']
+            records.append({'id': f'reel-batch:{rid}', 'name': f"reel {rid} {reel.get('creator') or ''}".strip(),
+                            'collection': 'reel-batch', 'evidence_status': 'unverified-reel-claim; access=' + str(reel.get('access')),
+                            'purpose': reel.get('summary') or '', 'source': reel.get('url'), 'details': details,
+                            '_body': {k: reel.get(k) for k in ('caption', 'workflow_steps', 'notes')}})
+            for n, tool in enumerate(reel.get('tools') or [], 1):
+                links = tool.get('links_shown') or []
+                records.append({'id': f'reel-batch:{rid}:{n}', 'name': tool['name'], 'collection': 'reel-batch',
+                                'evidence_status': 'unverified-reel-claim; access=' + str(reel.get('access')),
+                                'purpose': ' '.join(filter(None, [tool.get('job'), *(tool.get('claims') or [])])),
+                                'source': next(iter(links), None) or reel.get('url'), 'details': details,
+                                '_body': {'kind': tool.get('kind'), 'links': links},
+                                '_tool_name': tool['name'], '_repos': [r for r in map(repo_of, links) if r]})
+    return records
+
+
 def search_records():
     records = []
     marks = triage()
@@ -364,6 +479,7 @@ def search_records():
                         'details': 'knowledge/reel-library/imports/2026-11-01-meta/FULL_REPORT.md',
                         'report_line': e['report_line'], '_body': e})
     records.extend(decision_records(ROOT / 'knowledge/decisions'))
+    records.extend(batch_records())
     assign_identities(records)
     return records
 
@@ -400,6 +516,21 @@ def assign_identities(records):
         target = names.get(ref) or anchors.get(ref.removeprefix('catalog:'))
         if target is None and ref.startswith('review:'):
             target = names.get('review:' + ref[7:])
+        if target is not None:
+            r['tool'], r['repo'] = target['tool'], target.get('repo')
+    # Tools named in imported reel batches join a known identity by GitHub link or exact name only.
+    by_tool_repo = {}
+    for r in records:
+        if r.get('tool') and r['collection'] in ('inventory', 'reviews', 'saved-github') and r.get('repo'):
+            current = by_tool_repo.get(r['repo'])
+            if current is None or r['tool'] == r['repo']:
+                by_tool_repo[r['repo']] = r
+    by_name = {' '.join(tokens(r['name'])): r for r in components}
+    for r in records:
+        if r['collection'] != 'reel-batch' or not r.get('_tool_name'):
+            continue
+        target = next((by_tool_repo[repo] for repo in r.pop('_repos') if repo in by_tool_repo), None)
+        target = target or by_name.get(' '.join(tokens(r.pop('_tool_name'))))
         if target is not None:
             r['tool'], r['repo'] = target['tool'], target.get('repo')
 
@@ -471,11 +602,12 @@ def search(query, limit, expand=True):
             entry['records'].append(r['id'])
             note = {'reels': 'reel mention (unverified claim)', 'reviews': 'source review: ' + str(r.get('prior_decision')),
                     'saved-github': 'saved in github-repos catalog', 'decisions': 'decision note',
+                    'reel-batch': 'reel batch mention (unverified claim)',
                     'inventory': 'inventory: ' + r['evidence_status'] + ('; ' + r['install_status'] if r.get('install_status') else '')}[r['collection']]
             if note not in entry['evidence']:
                 entry['evidence'].append(note)
             entry.setdefault('purpose', r.get('purpose', '')[:300])
-        elif r['collection'] in ('reels', 'report'):
+        elif r['collection'] in ('reels', 'report', 'reel-batch'):
             leads.append({k: r[k] for k in ('id', 'name', 'retrieval_score', 'purpose', 'details') if k in r})
     tool_list = sorted(tools.values(), key=lambda t: (-t['score'], t['tool']))
     return {'query': query,
@@ -485,6 +617,34 @@ def search(query, limit, expand=True):
             **({'matched_jobs': jobs, 'expanded_terms': sorted(extra)} if jobs else {}),
             'total_matches': len(ranked), 'tools': tool_list[:limit], 'leads': leads[:limit],
             'results': ranked[:limit]}
+
+
+BOOKKEEPING = re.compile(r'\b(revision|checked|verified|saved from|user-saved|status|observed|commit|'
+                         r'not installed|no installation|catalog only|[0-9a-f]{12,})\b', re.I)
+
+
+def tool_index():
+    """One line per known tool identity, for reading in full when word search may miss a tool."""
+    best = {}
+    order = {'inventory': 0, 'reviews': 1, 'saved-github': 2}
+    for record, _, _ in search_index()[0]:
+        tool = record.get('tool')
+        if not tool or record['collection'] not in order:
+            continue
+        entry = best.setdefault(tool, {'tool': tool, 'repo': record.get('repo'), 'evidence': set(), 'purpose': None, 'rank': 9})
+        entry['evidence'].add({'inventory': 'inventory', 'reviews': 'reviewed', 'saved-github': 'catalog'}[record['collection']])
+        text = re.sub(r'\*\*[^*]+:\*\*\s*', '', record.get('purpose') or '')
+        text = re.sub(r'[`*_#>]|\[([^\]]*)\]\([^)]*\)', lambda m: m[1] or '', text)
+        text = ' '.join(text.split())
+        kept = [t for t in re.split(r'(?<=[.;])\s+', text) if not BOOKKEEPING.search(t)]
+        text = ' '.join(kept) or text
+        if text and order[record['collection']] < entry['rank']:
+            entry['purpose'], entry['rank'] = text[:220], order[record['collection']]
+    lines = [f"{e['tool']} | {'+'.join(sorted(e['evidence']))} | {e['purpose'] or ''}"
+             for e in sorted(best.values(), key=lambda e: e['tool'])]
+    return {'notice': ('Every saved tool identity with one purpose line. Read it whole when a job may use '
+                       'words the search does not know; then open the full records with search or show.'),
+            'tools': len(lines), 'lines': lines}
 
 
 def show(entity_id):
@@ -560,6 +720,11 @@ def main():
     detail.add_argument('id')
     local = commands.add_parser('inspect')
     local.add_argument('--root', action='append', required=True)
+    commands.add_parser('tools', help='List every saved tool identity with one purpose line')
+    batch = commands.add_parser('import-batch', help='Check and save Meta reel-batch-v1 files as a new dated import')
+    batch.add_argument('files', nargs='+')
+    batch.add_argument('--name', required=True, help='short folder name, e.g. meta-december')
+    batch.add_argument('--dry-run', action='store_true', help='check and report without saving')
     commands.add_parser('verify')
     commands.add_parser('build', help='Regenerate readable views; preserves archived originals')
     args = parser.parse_args()
@@ -572,6 +737,10 @@ def main():
             result = show(args.id)
         elif args.command == 'inspect':
             result = inspect(args.root)
+        elif args.command == 'tools':
+            result = tool_index()
+        elif args.command == 'import-batch':
+            result = import_batch(args.files, args.name, dry_run=args.dry_run)
         elif args.command == 'verify':
             result = verify()
         else:
