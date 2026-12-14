@@ -135,3 +135,27 @@ Checked revision: `add880bd6ec9f5592a1482846fc0dd282c9161bc` · [README](https:/
 **Overlap and caution:** The current saved Taste-family **BrandKit** already covers identity boards; compare actual export and measurement requirements before selecting either. Brand Identity has more detailed documented measurement/output workflow, but is heavier: Python >=3.10, browser and optional `uv`/Python dependencies downloaded from package repositories; fonts loaded from Google Fonts. The author reports about 40 agent turns for a board, so ordinary model usage can be significant. Logo copyright or trademark clearance is **not** established by this skill; brand assets require legal/visual review before production. MIT and third-party notices.
 
 **Evidence:** [skill instructions](https://github.com/fatihaydost/brand-identity-skill/blob/3ba008e57b9363cf2a9117303237f951a7c1ef00/skills/brand-identity/SKILL.md) · [README, requirements and author-reported tests](https://github.com/fatihaydost/brand-identity-skill/blob/3ba008e57b9363cf2a9117303237f951a7c1ef00/README.md). Checked revision `3ba008e57b9363cf2a9117303237f951a7c1ef00`. Author examples are not independent benchmark proof; no local trial or scan.
+
+## [Unslop — Damir Sokolovsky](https://github.com/heydamir/unslop)
+
+**Status:** Saved from a user-supplied Instagram Reel, checked 2026-12-15 at `896748a3220f50b16070b065941d9abba9e9b4f3`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Redesign a finished screen that looks AI-generated. It first lists the "slop" signs (purple gradients, glows, emoji labels, loud copy, uneven spacing), proposes a direction taken from the product, and only then edits. It works in nine passes: spacing, color, icons, copy, type, layout, details, visuals and motion. If a screen is already good, it suggests small refinements instead. Works with React, Tailwind, Vue, Svelte or plain HTML/CSS, and can work from a live URL.
+
+**Overlap:** Same job as Hallmark's redesign/audit modes, Impeccable and Oil UI. Choose one primary design director per task. Unslop's audit-before-edit step makes it the easiest of these to try in read-only mode first.
+
+**Prerequisites and cautions:** Ships as a Claude Code plugin (its own marketplace, `heydamir/unslop`) or a plain skill folder. Live-site snapshots and the optional "story video" need Playwright with Chromium and ffmpeg. It can generate hero images through a connected image service (fal, Replicate, OpenAI images or Higgsfield); its README says it shows the prompt and asks before every paid generation. License is **CC BY 4.0**, not a software license: keep the author credit in any copy or adaptation. Star count (about 30k) is popularity, not a quality or security check.
+
+**Evidence:** [README](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/README.md) · [SKILL.md](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/SKILL.md) · [license](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/LICENSE). Not live-tested.
+
+## [Hairline — Lucas Markes](https://github.com/lucasmarkes/hairline)
+
+**Status:** Saved from a user-supplied Instagram Reel (an earlier reel lead also named it), checked 2026-12-15 at `034f4bf9902c6adcf3cf39d82f85e6010cb4e094`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Narrow. Hairline is mainly an npm library (`@lucasmarkes/hairline`) of 33 isometric line figures that react to the pointer, for React or any DOM page. The repo also has two skills: `hairline-create` draws one new figure from an idea as a single self-contained HTML file, and `hairline-adopt` rebuilds an existing SVG (icon, logo, illustration) as a Hairline figure. Useful for a hero or empty-state illustration with motion, not for general page design.
+
+**Overlap:** Emil Kowalski's motion subset covers animation quality in general; Dimensional Drawing covers isometric drawing. Hairline is a fixed visual style, so use it only when that style fits the product.
+
+**Prerequisites and cautions:** The skills run Node scripts (`build.mjs`, `validate.mjs`, `look.mjs`) from the skill folder. MIT. The reel's "10 design rules" claim comes from the skill's own guidance; not independently checked.
+
+**Evidence:** [README](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/README.md) · [hairline-create SKILL.md](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-create/SKILL.md) · [hairline-adopt SKILL.md](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-adopt/SKILL.md). Not live-tested.

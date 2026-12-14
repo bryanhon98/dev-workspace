@@ -2,7 +2,7 @@
 
 Generated from the 1,083 supplied entity records. 30 off-topic records are hidden
 (see [triage.json](triage.json)); the archive under `imports/` is unchanged.
-**77 followed up** (already saved, reviewed or installed) and **976 open leads**
+**79 followed up** (already saved, reviewed or installed) and **974 open leads**
 (unverified ideas, concepts and showcases; not a list of verified tools).
 Categories preserve the supplied index; uncategorized entries remain explicit.
 Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).
@@ -218,7 +218,7 @@ Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR
 - [12 Playbooks](entities/1.md#12-playbooks) — `12-playbooks` — actionable — lead
 - [193X Cheaper](entities/1.md#193x-cheaper) — `193x-cheaper` — showcase-link-only — lead
 - [2000 Video Library](entities/2.md#2000-video-library) — `2000-video-library` — actionable — lead
-- [21St Dev](entities/2.md#21st-dev) — `21st-dev` — actionable — lead
+- [21St Dev](entities/2.md#21st-dev) — `21st-dev` — actionable — **followed up** → `catalog:github-repos/mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev`
 - [3D Motion](entities/3.md#3d-motion) — `3d-motion` — showcase-link-only — lead
 - [444X Faster](entities/4.md#444x-faster) — `444x-faster` — showcase-link-only — lead
 - [5 Essential Prompts](entities/5.md#5-essential-prompts) — `5-essential-prompts` — actionable — lead
@@ -613,7 +613,7 @@ Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR
 - [Haiku](entities/h.md#haiku) — `haiku` — actionable — lead
 - [Haiku Scheduling](entities/h.md#haiku-scheduling) — `haiku-scheduling` — actionable — lead
 - [Haiku Takes The Chores](entities/h.md#haiku-takes-the-chores) — `haiku-takes-the-chores` — actionable — lead
-- [Hairline](entities/h.md#hairline) — `hairline` — actionable — lead
+- [Hairline](entities/h.md#hairline) — `hairline` — actionable — **followed up** → `catalog:github-repos/skills/design.md#hairline--lucas-markes`
 - [Hallmark](entities/h.md#hallmark) — `hallmark` — showcase-link-only — **followed up** → `catalog:github-repos/research/2026-11-08-nine-projects.md#Nutlope/hallmark`
 - [Hallucination](entities/h.md#hallucination) — `hallucination` — showcase-link-only — lead
 - [Handoff Md](entities/h.md#handoff-md) — `handoff-md` — actionable — lead

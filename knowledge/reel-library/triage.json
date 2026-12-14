@@ -435,6 +435,14 @@
     "xtool": {
       "status": "followed-up",
       "ref": "catalog:github-repos/tools/ios-development.md#xtool"
+    },
+    "hairline": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/skills/design.md#hairline--lucas-markes"
+    },
+    "21st-dev": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev"
     }
   }
 }

@@ -95,7 +95,7 @@ Supplied source snippets:
 
 ## hairline
 
-**Hairline** · Source outcome: actionable · Triage: open lead
+**Hairline** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/skills/design.md#hairline--lucas-markes`
 
 Reported mentions: 1; supplied source records: 1.
 

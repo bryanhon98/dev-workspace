@@ -7,7 +7,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | Category | Saved options |
 |---|---|
 | [Engineering and security skills](skills/engineering.md) | Matt Pocock — architecture subset; Addy Osmani — performance subset; Anthropic — MCP Builder only; Cloudflare Security Audit; shadcn/improve (optional audit/planning) |
-| [Design and motion skills](skills/design.md) | Vercel Agent Skills; UI/UX Pro Max; Taste — BrandKit and Image-to-Code only; Emil Kowalski — motion subset; Extract Design System; Ian Xiaohei Illustrations; Stageshow; Impeccable (restricted); Dimensional Drawing; Oil UI; Brand Identity |
+| [Design and motion skills](skills/design.md) | Vercel Agent Skills; UI/UX Pro Max; Taste — BrandKit and Image-to-Code only; Emil Kowalski — motion subset; Extract Design System; Ian Xiaohei Illustrations; Stageshow; Impeccable (restricted); Dimensional Drawing; Oil UI; Brand Identity; Unslop; Hairline |
 | [Marketing and writing skills](skills/marketing-and-writing.md) | Corey Haines Marketing Skills; Humanizer; Claude SEO; Instagram Agent Skills |
 | [Knowledge and image investigation skills](skills/knowledge-and-investigation.md) | Geo-Sleuth; Obsidian Skills |
 | [Design references](references/design.md) | Awesome Design MD; Meta Astryx (React design system) |
@@ -15,7 +15,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Document and video tools](tools/documents-and-video.md) | AnyDoc; Watch (claude-video); rea-video (video breakdown/remake planning) |
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill) |
 | [Context and image MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft |
-| [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill) |
+| [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill); 21st MCP — React/Tailwind components (not a skill, needs an account) |
 | [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
@@ -26,6 +26,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**15 December 2026 — Instagram web-design Reel:** saved [Unslop](skills/design.md#unslop--damir-sokolovsky) (redesigns AI-looking screens), [Hairline](skills/design.md#hairline--lucas-markes) (isometric pointer-reactive figures) and the [21st MCP](mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev) (React/Tailwind components; needs an account). Hallmark and Meta Astryx from the same reel were already saved. Catalog only; no installation.
 
 **15 December 2026 — xtool:** [Optional iOS build tool](tools/ios-development.md#xtool) that builds, signs and installs iOS apps without a Mac. On Windows it needs WSL and USB passthrough; the free Apple ID sign-in uses private Apple APIs. Catalog only; no installation.
 
