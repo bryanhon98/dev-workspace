@@ -64,7 +64,7 @@ Supplied source snippets:
 
 ## xtool
 
-**Xtool** · Source outcome: actionable · Triage: open lead
+**Xtool** · Source outcome: actionable · Triage: followed up → `catalog:github-repos/tools/ios-development.md#xtool`
 
 Reported mentions: 1; supplied source records: 1.
 

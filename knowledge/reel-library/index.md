@@ -2,7 +2,7 @@
 
 Generated from the 1,083 supplied entity records. 30 off-topic records are hidden
 (see [triage.json](triage.json)); the archive under `imports/` is unchanged.
-**76 followed up** (already saved, reviewed or installed) and **977 open leads**
+**77 followed up** (already saved, reviewed or installed) and **976 open leads**
 (unverified ideas, concepts and showcases; not a list of verified tools).
 Categories preserve the supplied index; uncategorized entries remain explicit.
 Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).
@@ -1080,7 +1080,7 @@ Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR
 - [X](entities/x.md#x) — `x` — actionable — lead
 - [Xcode](entities/x.md#xcode) — `xcode` — actionable — lead
 - [Xiaomi Mimo V2 6 Pro](entities/x.md#xiaomi-mimo-v2-6-pro) — `xiaomi-mimo-v2-6-pro` — showcase-link-only — lead
-- [Xtool](entities/x.md#xtool) — `xtool` — actionable — lead
+- [Xtool](entities/x.md#xtool) — `xtool` — actionable — **followed up** → `catalog:github-repos/tools/ios-development.md#xtool`
 - [You Should Know](entities/y.md#you-should-know) — `you-should-know` — actionable — lead
 - [Youtube](entities/y.md#youtube) — `youtube` — showcase-link-only — lead
 - [Youtube To Notebooklm](entities/y.md#youtube-to-notebooklm) — `youtube-to-notebooklm` — actionable — lead

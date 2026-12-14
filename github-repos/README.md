@@ -23,8 +23,11 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox — Android desk dashboard, optional |
 | [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
 | [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
+| [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**15 December 2026 — xtool:** [Optional iOS build tool](tools/ios-development.md#xtool) that builds, signs and installs iOS apps without a Mac. On Windows it needs WSL and USB passthrough; the free Apple ID sign-in uses private Apple APIs. Catalog only; no installation.
 
 **9 December 2026 — Cheap Flight Finder:** [Optional experimental flight-search skill](skills/user-saved-capabilities.md#roundtable-botcheap-flight-finder); low adoption, MYR accuracy unverified, dependency approval and staged security review required. Catalog only; no installation.
 

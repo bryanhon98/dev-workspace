@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-15",
   "about": "Triage overlay for the archived reel import. The archive stays unchanged; this file marks what to hide or what was already followed up. Entities not listed are open leads.",
   "statuses": {
     "skip": "Off-topic; hidden from generated views and search.",
@@ -431,6 +431,10 @@
     "api-anything": {
       "status": "followed-up",
       "ref": "installed:skills/external/goodnight000/api-anything"
+    },
+    "xtool": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/tools/ios-development.md#xtool"
     }
   }
 }
