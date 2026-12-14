@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import html
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -203,6 +204,7 @@ def saved_github_records(library_dir):
             entry = found[repo]
             if document not in entry['catalog_files']:
                 entry['catalog_files'].append(document)
+            entry.setdefault('anchors', []).append((document, heading_anchor(heading)))
             entry['_text'] += '\n' + section[:2400]
     return list(found.values())
 
@@ -227,10 +229,106 @@ def decision_records(directory):
     return records
 
 
-def search(query, limit):
-    terms = set(re.findall(r'\w+', query.casefold()))
-    if not terms:
-        raise ValueError('Provide a nonempty search query')
+STOP_WORDS = set('''a an and are as at be but by can could do does for from has have how i if in
+into is it its like me my of on or our so than that the their them then there these this to too
+up us use used using want was we what when where which while who why will with without would you
+your out over via any all some one more most very just also only not no should get got make need
+https http www com org io html md json github githubusercontent tree blob main master raw'''.split())
+# Fields that hold identifiers, hashes or install bookkeeping, not what a tool does.
+SKIP_FIELDS = {'sha', 'sha256', 'version', 'revision', 'release_version', 'backup_revision',
+               'audit_detail', 'audit_status', 'restore_method', 'restorable', 'scope', 'status',
+               'setup_requirements', 'required_tools', 'payload_path', 'bundle', 'backup_source',
+               'device_observations', 'device_audits', 'exception_ref', 'exceptions', 'hosts',
+               'host_overrides', 'previous_source', 'source_id', 'primary_source_id', 'url',
+               'primary_url', 'all_urls', 'mention_count', 'outcome', 'id', 'slug', 'kind',
+               'report_line', 'ordinal', 'recorded_at', 'date', 'catalog_decision', 'decision'}
+SUFFIXES = ('ational', 'ations', 'ation', 'ions', 'ion', 'ings', 'ing', 'ers', 'er', 'ies',
+            'ied', 'es', 'ed', 'ly', 's', 'e')
+FIELD_WEIGHTS = {'name': 3.0, 'purpose': 2.0, 'body': 1.0}
+EXPANSION_WEIGHT = 0.4
+MIN_COVERAGE = 0.5
+CAPABILITIES = ROOT / 'knowledge/capabilities.json'
+
+
+def stem(word):
+    """Light suffix stripping so 'animations', 'animating' and 'animate' share a key."""
+    if any(c.isdigit() for c in word) or len(word) <= 4:
+        return word
+    for suffix in SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[:-len(suffix)]
+            if suffix == 'ies' or suffix == 'ied':
+                word += 'y'
+            break
+    return word
+
+
+def tokens(text):
+    return [stem(w) for w in re.findall(r'[a-z0-9]+', str(text).casefold())
+            if w not in STOP_WORDS and not re.fullmatch(r'[0-9a-f]{7,}', w)]
+
+
+def content_text(value, key=None):
+    """Values only, without JSON field names or bookkeeping fields."""
+    if key in SKIP_FIELDS:
+        return ''
+    if isinstance(value, dict):
+        return ' '.join(content_text(v, k) for k, v in value.items())
+    if isinstance(value, list):
+        return ' '.join(content_text(v) for v in value)
+    if isinstance(value, str):
+        return re.sub(r'https?://\S+', lambda m: ' '.join(m[0].split('/')[3:5]), value)
+    return ''
+
+
+def repo_of(url):
+    match = re.search(r'github\.com/([\w.-]+)/([\w.-]+)', url or '', re.I)
+    return f'{match[1]}/{match[2].removesuffix(".git")}'.lower() if match else None
+
+
+def heading_anchor(heading):
+    """GitHub-style anchor for a Markdown heading, used by catalog: triage refs."""
+    text = re.sub(r'^#+\s*', '', heading)
+    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text).strip().casefold()
+    return re.sub(r'[^\w\- ]', '', text).replace(' ', '-')
+
+
+def saved_skill_description(component):
+    """The saved SKILL.md description for an inventory component, when the repo keeps a copy."""
+    folder = component.get('bundle') or component.get('payload_path')
+    path = ROOT / folder / 'SKILL.md' if folder else None
+    if not path or not path.is_file():
+        return ''
+    header = re.match(r'---\n(.*?)\n---', path.read_text(encoding='utf-8'), re.S)
+    match = re.search(r'^description:\s*(?:[>|]-?\s*\n)?(.+?)(?=^\S|\Z)', header[1], re.M | re.S) if header else None
+    return ' '.join(match[1].split()) if match else ''
+
+
+def capability_vocabulary(path=CAPABILITIES):
+    if not path.exists():
+        return []
+    jobs = read_json(path)['jobs']
+    for job in jobs:
+        if not job.get('id') or not job.get('triggers') or not job.get('terms'):
+            raise ValueError('Capability job needs id, triggers and terms: ' + str(job.get('id')))
+    return jobs
+
+
+def expand_query(query_tokens, jobs):
+    """Add a job's other wording when the query uses one of its trigger phrases."""
+    present = set(query_tokens)
+    matched, extra = [], {}
+    for job in jobs:
+        if any(set(tokens(t)) <= present for t in job['triggers'] if tokens(t)):
+            matched.append(job['id'])
+            for term in job['terms'] + job['triggers']:
+                for t in tokens(term):
+                    if t not in present:
+                        extra[t] = EXPANSION_WEIGHT
+    return matched, extra
+
+
+def search_records():
     records = []
     marks = triage()
     for e in entities():
@@ -242,19 +340,20 @@ def search(query, limit):
                         **({'followed_up_ref': marks[e['id']]['ref']} if status == 'followed-up' else {}),
                         'purpose': e['latest_insight'],
                         'source': e['primary_url'], 'details': f'knowledge/reel-library/entities/{e["id"][0]}.md#{e["id"]}',
-                        '_text': json.dumps(e, ensure_ascii=False)})
+                        '_body': e})
     for e in read_json(ROOT / 'inventory.json')['components']:
         records.append({'id': 'inventory:' + e['name'], 'name': e['name'], 'collection': 'inventory',
                         'evidence_status': e.get('audit_status', 'unknown'), 'purpose': e.get('purpose', ''),
                         'source': e.get('github_url', e.get('source')), 'details': 'inventory.json',
                         'version': e.get('version'), 'restorable': e.get('restorable', False),
-                        '_text': json.dumps(e, ensure_ascii=False)})
+                        **({'install_status': e['status']} if e.get('status') else {}),
+                        '_body': [e, saved_skill_description(e)]})
     for e in read_json(ROOT / 'github-repos/reviews.json')['repositories']:
         records.append({'id': 'review:' + e['repo'], 'name': e['repo'], 'collection': 'reviews',
                         'evidence_status': 'historical-source-review; refresh-before-recommending',
                         'purpose': e.get('purpose', ''), 'source': 'https://github.com/' + e['repo'],
                         'details': 'github-repos/reviews.json', 'version': e.get('sha'),
-                        'prior_decision': e.get('catalog_decision'), '_text': json.dumps(e, ensure_ascii=False)})
+                        'prior_decision': e.get('catalog_decision') or e.get('decision'), '_body': e})
     records.extend(saved_github_records(ROOT / 'github-repos'))
     for e in report_sources():
         if e['outcome'] in {'skipped', 'blocked'}:
@@ -263,24 +362,129 @@ def search(query, limit):
                         'evidence_status': 'unverified-reel-claim; truncated-report-insight',
                         'purpose': e['insight'], 'source': e['url'],
                         'details': 'knowledge/reel-library/imports/2026-11-01-meta/FULL_REPORT.md',
-                        'report_line': e['report_line'], '_text': json.dumps(e, ensure_ascii=False)})
+                        'report_line': e['report_line'], '_body': e})
     records.extend(decision_records(ROOT / 'knowledge/decisions'))
-    ranked = []
+    assign_identities(records)
+    return records
+
+
+def assign_identities(records):
+    """Give each record a canonical tool identity (component name or owner/repo) where one is known.
+
+    An inventory component is its own identity, linked to its parent repository. A repository-level
+    record (review, catalog) joins a component only when that repository has exactly one saved
+    component and the component's name appears in the repository or record name; otherwise it
+    stays the repository's identity. Reel leads, report rows and decisions have no identity.
+    """
+    components = [r for r in records if r['collection'] == 'inventory']
+    by_repo = defaultdict(list)
+    for r in components:
+        r['tool'], r['repo'] = r['name'], repo_of(r.get('source'))
+        if r['repo']:
+            by_repo[r['repo']].append(r)
+    anchors = {}
     for r in records:
-        words = set(re.findall(r'\w+', r.pop('_text').casefold()))
-        name_words = set(re.findall(r'\w+', r['name'].casefold()))
-        matches = terms & words
-        if not matches:
+        if r['collection'] in ('reviews', 'saved-github'):
+            r['repo'] = r['id'].split(':', 1)[1].lower()
+            r['tool'] = r['repo']
+            children = by_repo.get(r['repo'], [])
+            if len(children) == 1:
+                child = children[0]['name']
+                if set(tokens(child)) <= set(tokens(r['repo'] + ' ' + r['name'])):
+                    r['tool'] = child
+            for path, anchor in r.get('anchors', []):
+                anchors[path + '#' + anchor] = r
+    names = {r['id']: r for r in records if r.get('tool')}
+    for r in records:
+        ref = r.get('followed_up_ref', '')
+        target = names.get(ref) or anchors.get(ref.removeprefix('catalog:'))
+        if target is None and ref.startswith('review:'):
+            target = names.get('review:' + ref[7:])
+        if target is not None:
+            r['tool'], r['repo'] = target['tool'], target.get('repo')
+
+
+_INDEX = None
+
+
+def search_index():
+    """Tokenized records plus document frequencies, built once per process."""
+    global _INDEX
+    if _INDEX is None:
+        docs = []
+        for r in search_records():
+            body = r.pop('_body', None)
+            text = r.pop('_text', '')
+            fields = {'name': tokens(r['name']), 'purpose': tokens(r.get('purpose', '')),
+                      'body': tokens(content_text(body) + ' ' + content_text(text))}
+            docs.append((r, fields, {t for f in fields.values() for t in f}))
+        df = Counter(t for _, _, vocab in docs for t in vocab)
+        avg = sum(len(f['body']) + len(f['purpose']) for _, f, _ in docs) / max(len(docs), 1)
+        _INDEX = (docs, df, avg)
+    return _INDEX
+
+
+def search(query, limit, expand=True):
+    query_terms = list(dict.fromkeys(tokens(query)))
+    if not query_terms:
+        if not re.findall(r'\w+', query):
+            raise ValueError('Provide a nonempty search query')
+        query_terms = list(dict.fromkeys(re.findall(r'\w+', query.casefold())))
+    docs, df, avg = search_index()
+    n = len(docs)
+    jobs, extra = expand_query(query_terms, capability_vocabulary()) if expand else ([], {})
+    weights = {t: 1.0 for t in query_terms}
+    weights.update(extra)
+    idf = {t: math.log(1 + (n - df.get(t, 0) + 0.5) / (df.get(t, 0) + 0.5)) for t in weights}
+    query_mass = sum(idf[t] for t in query_terms)
+    exact = ' '.join(re.findall(r'\w+', query.casefold()))
+    ranked = []
+    for record, fields, vocab in docs:
+        matched = [t for t in weights if t in vocab]
+        if not matched:
             continue
-        score = len(matches) + 4 * len(terms & name_words)
-        if terms == name_words:
+        original = [t for t in matched if t in query_terms]
+        coverage = sum(idf[t] for t in original) / query_mass if query_mass else 0
+        expanded = [t for t in matched if t not in query_terms]
+        if coverage < MIN_COVERAGE and len(expanded) < 2:
+            continue
+        length = len(fields['body']) + len(fields['purpose'])
+        score = 0.0
+        for t in matched:
+            tf = sum(FIELD_WEIGHTS[f] * fields[f].count(t) for f in fields)
+            score += weights[t] * idf[t] * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * length / avg))
+        if exact and exact == ' '.join(re.findall(r'\w+', record['name'].casefold())):
             score += 100
-        r['retrieval_score'] = score
-        r['matched_terms'] = sorted(matches)
-        ranked.append(r)
+        item = dict(record, retrieval_score=round(score, 3), matched_terms=sorted(original),
+                    **({'expanded_terms': sorted(expanded)} if expanded else {}))
+        ranked.append(item)
     ranked.sort(key=lambda r: (-r['retrieval_score'], r['id']))
-    return {'query': query, 'notice': 'Lexical discovery only, not a suitability ranking. Read details and verify upstream before recommending.',
-            'total_matches': len(ranked), 'results': ranked[:limit]}
+    tools, leads = {}, []
+    for r in ranked:
+        if r.get('tool'):
+            entry = tools.setdefault(r['tool'], {'tool': r['tool'], 'repo': r.get('repo'), 'score': 0.0,
+                                                 'names': [], 'evidence': [], 'records': []})
+            entry['score'] = round(max(entry['score'], r['retrieval_score']) +
+                                   (0.1 * r['retrieval_score'] if entry['records'] else 0), 3)
+            if r['name'] not in entry['names']:
+                entry['names'].append(r['name'])
+            entry['records'].append(r['id'])
+            note = {'reels': 'reel mention (unverified claim)', 'reviews': 'source review: ' + str(r.get('prior_decision')),
+                    'saved-github': 'saved in github-repos catalog', 'decisions': 'decision note',
+                    'inventory': 'inventory: ' + r['evidence_status'] + ('; ' + r['install_status'] if r.get('install_status') else '')}[r['collection']]
+            if note not in entry['evidence']:
+                entry['evidence'].append(note)
+            entry.setdefault('purpose', r.get('purpose', '')[:300])
+        elif r['collection'] in ('reels', 'report'):
+            leads.append({k: r[k] for k in ('id', 'name', 'retrieval_score', 'purpose', 'details') if k in r})
+    tool_list = sorted(tools.values(), key=lambda t: (-t['score'], t['tool']))
+    return {'query': query,
+            'notice': ('Word-match discovery over saved notes, not a suitability ranking. Read each tool\'s '
+                       'records and verify upstream before recommending. Evidence lists where a tool is '
+                       'recorded; it is not proof that it is installed or working on this device.'),
+            **({'matched_jobs': jobs, 'expanded_terms': sorted(extra)} if jobs else {}),
+            'total_matches': len(ranked), 'tools': tool_list[:limit], 'leads': leads[:limit],
+            'results': ranked[:limit]}
 
 
 def show(entity_id):

@@ -183,6 +183,36 @@ class KnowledgeTests(unittest.TestCase):
             self.assertEqual(len(list(base.rglob('*'))), 4)
             self.assertEqual((base/'a/SKILL.md').read_bytes(), data)
 
+    def test_job_queries_meet_recall_floor(self):
+        spec = importlib.util.spec_from_file_location('search_eval', ROOT / 'scripts/search_eval.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        report = module.evaluate()
+        # Floors sit just under the 2026-12-15 measurement so a regression fails loudly.
+        self.assertGreaterEqual(report['tuning']['primary_recall_at_10'], 0.9, report['tuning'])
+        self.assertGreaterEqual(report['held_out']['primary_recall_at_10'], 0.8, report['held_out'])
+        self.assertEqual(set(report['negatives_tools_returned'].values()), {0})
+
+    def test_search_groups_records_into_tools_and_keeps_leads_apart(self):
+        result = self.run_cli('search', 'codebase map', '--limit', '10')
+        graphify = next(t for t in result['tools'] if t['tool'] == 'graphify')
+        self.assertIn('inventory:graphify', graphify['records'])
+        self.assertIn('reel:graphify', graphify['records'])
+        self.assertEqual(graphify['repo'], 'graphify-labs/graphify')
+        self.assertTrue(all(not lead['id'].startswith(('inventory:', 'review:', 'saved-github:'))
+                            for lead in result['leads']))
+
+    def test_field_names_do_not_match(self):
+        # 'purpose' and 'audit_status' are JSON keys on every inventory record, not content.
+        tools = {t['tool'] for t in self.run_cli('search', 'audit_status', '--limit', '50')['tools']}
+        self.assertNotIn('graphify', tools)
+
+    def test_capability_vocabulary_holds_wording_only(self):
+        jobs = json.loads((ROOT / 'knowledge/capabilities.json').read_text(encoding='utf-8'))['jobs']
+        self.assertEqual(len({j['id'] for j in jobs}), len(jobs))
+        for job in jobs:
+            self.assertEqual(set(job), {'id', 'triggers', 'terms'}, job['id'])
+
     def test_empty_search_and_unknown_id_fail_clearly(self):
         for args in [('search', '   '), ('show', 'not-a-real-id')]:
             result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
