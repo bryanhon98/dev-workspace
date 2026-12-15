@@ -608,5 +608,197 @@
   "post_freeze_negatives": [
     "best pizza dough hydration",
     "how to repot a monstera plant"
+  ],
+  "independent_about": "Written by Codex on 2026-12-15 from a copy of inventory.json and github-repos/ only, told not to open other folders. It was not shown the earlier cases, the job vocabulary or any score. Committed unedited before scoring; never used for tuning.",
+  "independent_cases": [
+    {
+      "query": "I only have a Windows laptop. How can I compile my Swift project and try it on my own iPhone without buying a Mac?",
+      "primary": [
+        "xtool-org/xtool"
+      ],
+      "acceptable": [],
+      "reason": "The saved record describes building and signing iOS apps through WSL and installing them on an iPhone."
+    },
+    {
+      "query": "People-search sites keep showing my home address; help me request its removal and keep track of which sites have answered.",
+      "primary": [
+        "k7cfo/remove-your-data"
+      ],
+      "acceptable": [],
+      "reason": "This record covers broker removal requests, verification, follow-ups and local tracking."
+    },
+    {
+      "query": "I found an old holiday photo with no location tag; can you use the hills and shop signs to work out where I took it?",
+      "primary": [
+        "oldcircle/geo-sleuth"
+      ],
+      "acceptable": [],
+      "reason": "The saved capability investigates image locations using visual clues and corroborating geographic evidence."
+    },
+    {
+      "query": "I have a folder of Word files, slide decks and ebooks; turn their contents into plain readable files that my assistant can search locally.",
+      "primary": [
+        "firecrawl/anydoc"
+      ],
+      "acceptable": [
+        "anthropics/skills"
+      ],
+      "reason": "AnyDoc provides local document conversion, while the Anthropic collection also records document-format capabilities."
+    },
+    {
+      "query": "I need to change the same named layer in twenty PSD files on my computer while keeping the other layers editable.",
+      "primary": [
+        "storytold/photocraft"
+      ],
+      "acceptable": [],
+      "reason": "The record explicitly covers local PSD editing, layers and batch operations."
+    },
+    {
+      "query": "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.",
+      "primary": [
+        "flights-finder"
+      ],
+      "acceptable": [
+        "roundtable-bot/cheap-flight-finder"
+      ],
+      "reason": "The Malaysia-focused tool includes baggage-adjusted comparisons, and the other saved flight workflow is a reasonable alternative with documented fare limitations."
+    },
+    {
+      "query": "Thousands of incoming messages only need a yes/no decision or one category; can a small model on my machine handle that without generating a paragraph each time?",
+      "primary": [
+        "nandhakishorm/laya"
+      ],
+      "acceptable": [],
+      "reason": "The saved runtime supplies local classification and typed decisions rather than general text generation."
+    },
+    {
+      "query": "My coding assistant fills the conversation with pages of successful build messages; keep the useful failures and cut down what it has to read.",
+      "primary": [
+        "rtk-ai/rtk",
+        "mksglu/context-mode"
+      ],
+      "acceptable": [
+        "juliusbrussee/caveman"
+      ],
+      "reason": "The records describe command-output compression, filtered retrieval and an alternative runtime with input compression."
+    },
+    {
+      "query": "I want to make something like this advert; explain how each scene was probably filmed or assembled and what I would need to reproduce the effect.",
+      "primary": [
+        "juneyaooo/rea-video"
+      ],
+      "acceptable": [
+        "watch",
+        "bradautomates/claude-video"
+      ],
+      "reason": "Rea-video specifically diagnoses production methods and reconstruction needs, while Watch supplies footage evidence for a more manual analysis."
+    },
+    {
+      "query": "I'm new to this Java service; show me which functions run after a request arrives and let me follow the explanation back to the code.",
+      "primary": [
+        "repo-flow-atlas",
+        "graphify"
+      ],
+      "acceptable": [],
+      "reason": "Both records support source-linked call-flow exploration, with Graphify documenting limits around dynamic Java behavior."
+    },
+    {
+      "query": "Turn my long blog article into several Instagram posts that I can review and publish myself.",
+      "primary": [
+        "ig-repurpose"
+      ],
+      "acceptable": [
+        "jakeschincariol/instagram-agent-skill",
+        "coreyhaines31/marketingskills"
+      ],
+      "reason": "The Instagram child and its parent support content adaptation, and the marketing collection offers relevant social-content workflows."
+    },
+    {
+      "query": "Can my spare Android handset sit beside my keyboard and show how hot or busy my PC is while my coding assistants work?",
+      "primary": [
+        "phonebox"
+      ],
+      "acceptable": [],
+      "reason": "The saved application combines PC hardware readings and coding-session information on an Android device."
+    },
+    {
+      "query": "Before anyone builds this payment service, have reviewers who haven't seen our conversation challenge the written proposal for gaps.",
+      "primary": [
+        "google/elephant-goldfish-model"
+      ],
+      "acceptable": [
+        "chaseai-yt/claudex-loop"
+      ],
+      "reason": "The first record explicitly provides fresh-context specification critique, and the second supports independent cross-provider plan review."
+    },
+    {
+      "query": "When one AI provider is unavailable or out of allowance, I want my coding client to try another account or provider automatically.",
+      "primary": [
+        "musistudio/claude-code-router",
+        "diegosouzapw/omniroute"
+      ],
+      "acceptable": [
+        "tashfeenahmed/freellmapi"
+      ],
+      "reason": "All three saved gateways document provider switching or fallback, with different account and quota scopes."
+    },
+    {
+      "query": "Make a single handoff sheet for this existing button showing its measured gaps, corner sizes and how its parts line up; mark anything we cannot measure.",
+      "primary": [
+        "enesozturk/dimensional-drawing"
+      ],
+      "acceptable": [],
+      "reason": "The record specifies component measurement sheets and requires unknown dimensions to remain unspecified."
+    },
+    {
+      "query": "My Obsidian notes should appear as a table filtered by their properties, and I also need a board connecting related notes without breaking the file formats.",
+      "primary": [
+        "kepano/obsidian-skills"
+      ],
+      "acceptable": [],
+      "reason": "The collection provides explicit Bases and JSON Canvas format guidance."
+    },
+    {
+      "query": "We have an old desktop program but none of its source; help me inspect the executable to understand what it does.",
+      "primary": [
+        "reverse-engineer-anything"
+      ],
+      "acceptable": [
+        "rea",
+        "rea-agents"
+      ],
+      "reason": "The skill and both recorded tool identities cover inspection and decompilation of shipped applications."
+    },
+    {
+      "query": "After every release, automatically go through signup and checkout in Chrome, Firefox and Safari's browser engine so we catch broken steps.",
+      "primary": [
+        "microsoft/playwright"
+      ],
+      "acceptable": [],
+      "reason": "The saved framework supports repeatable end-to-end tests across browser engines rather than Chrome-only diagnosis."
+    },
+    {
+      "query": "I want to turn still pictures into moving clips using my own graphics card instead of paying a website for every attempt.",
+      "primary": [
+        "deepbeepmeep/wangp"
+      ],
+      "acceptable": [],
+      "reason": "The saved runtime runs compatible generative video models locally, subject to model and hardware requirements."
+    },
+    {
+      "query": "When Claude asks to run a terminal command, I need a short explanation of what it will touch and how risky it is before I decide.",
+      "primary": [
+        "explain-commands"
+      ],
+      "acceptable": [],
+      "reason": "This saved mod adds a plain-language impact and risk explanation to command permission prompts."
+    }
+  ],
+  "independent_negatives": [
+    "Recover my deleted family photos from an SD card by scanning its raw sectors.",
+    "Calculate the correct prescription strength from my eye examination results.",
+    "Align these DNA sequencing reads to a reference genome and produce a variant-call file.",
+    "Convert my electronic circuit schematic into a routed PCB and export manufacturing Gerber files.",
+    "Use my telescope's guide camera to correct its tracking throughout tonight's exposure."
   ]
 }
