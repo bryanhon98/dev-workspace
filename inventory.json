@@ -672,7 +672,15 @@
       "exceptions": [
         "rea-6.7.0-20261024-user-approved"
       ],
-      "payload_path": "skills/external/reverse-engineer-anything"
+      "payload_path": "skills/external/reverse-engineer-anything",
+      "host_overrides": {
+        "codex": {
+          "version": "7.1.0",
+          "source": "npm:rea-agents@7.1.0/skills/reverse-engineer-anything",
+          "status": "installed",
+          "observed_at": "2026-12-16T06:28:12+08:00"
+        }
+      }
     },
     {
       "name": "rea-agents",
