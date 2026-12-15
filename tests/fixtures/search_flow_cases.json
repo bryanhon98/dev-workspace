@@ -1,0 +1,134 @@
+{
+ "about": "End-to-end search-flow cases, written 2026-12-16 before the search-flow v2 code and never used to tune it. 'primary' must be found; 'acceptable' is fine to find. A 'reel:' prefix is an entry in `knowledge.py reels`. Written by the agent that built the change, so the answers are not independent. mirroir-mcp is acceptable only if its macOS requirement is stated.",
+ "cases": [
+  {
+   "id": "design-skills",
+   "need": "design skills",
+   "primary": [
+    "impeccable",
+    "design-taste-frontend",
+    "ui-ux-pro-max",
+    "web-design-guidelines"
+   ],
+   "acceptable": [
+    "emilkowalski/skills",
+    "apple-design",
+    "nutlope/hallmark",
+    "oil-oil/oil-ui",
+    "heydamir/unslop",
+    "ai-graphic-design"
+   ]
+  },
+  {
+   "id": "reduce-token",
+   "need": "reduce token",
+   "primary": [
+    "mksglu/context-mode",
+    "rtk-ai/rtk",
+    "ponytail"
+   ],
+   "acceptable": [
+    "juliusbrussee/caveman",
+    "reel:TokenEconomizer",
+    "reel:claude-usage",
+    "reel:Claude API skill",
+    "graphify"
+   ]
+  },
+  {
+   "id": "3d-model-generator",
+   "need": "3d model generator",
+   "primary": [
+    "wrong-nebula/sculta",
+    "ahujasid/mcp-for-blender",
+    "elithril/blender-kiln",
+    "reel:Hunyuan3D",
+    "reel:img2threejs"
+   ],
+   "acceptable": [
+    "build-3d-game-rooms",
+    "reel:MapAnything",
+    "reel:UniRig"
+   ]
+  },
+  {
+   "id": "chair-photo-web",
+   "need": "I took one photo of an old chair. Turn it into something people can spin around on my website, and keep it smooth on cheap phones.",
+   "primary": [
+    "reel:Hunyuan3D",
+    "reel:img2threejs",
+    "threejs-interaction",
+    "threejs-performance"
+   ],
+   "acceptable": [
+    "elithril/blender-kiln",
+    "cloudai-x/threejs-skills"
+   ]
+  },
+  {
+   "id": "own-voice-audiobook",
+   "need": "Read my blog posts out loud in my own voice without sending recordings to a company.",
+   "primary": [
+    "reel:VoiceStudio",
+    "reel:Voicebox"
+   ],
+   "acceptable": []
+  },
+  {
+   "id": "scanned-invoices",
+   "need": "A client sends 300 scanned invoices as PDFs every month. Pull supplier, date and total into a spreadsheet and flag duplicates.",
+   "primary": [
+    "firecrawl/anydoc"
+   ],
+   "acceptable": [
+    "reel:awesome-claude-skills (Composio)"
+   ]
+  },
+  {
+   "id": "payments-no-double-charge",
+   "need": "Take card payments in my Next.js shop, never charge twice when the payment company repeats a message, and have someone attack the design before I build it.",
+   "primary": [
+    "google/elephant-goldfish-model"
+   ],
+   "acceptable": [
+    "council",
+    "vercel",
+    "cloudflare/security-audit-skill"
+   ]
+  },
+  {
+   "id": "forgets-and-hits-limits",
+   "need": "My assistant forgets what we decided last week and I run out of my allowance before lunch.",
+   "primary": [
+    "claude-mem",
+    "mksglu/context-mode",
+    "rtk-ai/rtk"
+   ],
+   "acceptable": [
+    "ponytail",
+    "juliusbrussee/caveman",
+    "usage-detail",
+    "session-bar",
+    "reel:claude-usage",
+    "reel:TokenEconomizer"
+   ]
+  },
+  {
+   "id": "iphone-tapping-from-windows",
+   "need": "Have an agent really tap through my iPhone app to find bugs. I only own a Windows PC.",
+   "primary": [
+    "reel:Poki"
+   ],
+   "acceptable": [
+    "jfarcand/mirroir-mcp",
+    "xtool-org/xtool"
+   ]
+  },
+  {
+   "id": "no-match",
+   "need": "Calibrate a mass spectrometer before a lab run.",
+   "primary": [],
+   "acceptable": []
+  }
+ ]
+}
