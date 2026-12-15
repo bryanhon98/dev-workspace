@@ -1817,11 +1817,11 @@
       "audit_status": "custom",
       "hook_observations": {
         "codex": {
-          "observed_at": "2026-12-16T06:55:59+08:00",
+          "observed_at": "2026-12-16T07:12:01+08:00",
           "device_alias": "windows-local",
           "source": "scripts/skill_security_hook.py",
-          "sha256": "674e95284bfaff653b0f53c0ef3ac4e3b30ae5749a45817286a7ae05468bb4e4",
-          "verification": "Both hosts registered to the shared hook. Both rule files refreshed. Codex blocked the documented comment probe. 39 targeted tests passed. Claude live enforcement unverified."
+          "sha256": "d08aedfe1e155ff7c9343ade4fe3aca9863b38126220cd051645a424a544533d",
+          "verification": "Verified both registrations and 44 focused tests. Codex accepted the inventory and log write mentioning the hook. Claude live prompts unverified."
         }
       }
     },

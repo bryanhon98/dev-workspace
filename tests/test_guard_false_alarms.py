@@ -74,6 +74,48 @@ class FalseAlarmsAllowed(unittest.TestCase):
 
 
 class RealBlocksStay(unittest.TestCase):
+    def test_owner_file_mentions_are_not_write_targets(self):
+        for name in ('skill_security_hook.py', 'native_approval_mcp.py'):
+            p = 'scripts/' + name
+            for cmd in (
+                f"Get-FileHash {p}; Add-Content -Path audit.log -Value ok",
+                f"Get-Content '{p}' | Set-Content -LiteralPath 'C:/My Files/audit.log'",
+                f"Set-Content notes.txt '{p}'",
+                f"Copy-Item '{p}' -Destination backup.txt",
+                f"cp {p} backup.py",
+                f"cat {p}; echo ok >> audit.log",
+                f"git diff -- {p}; git add notes.md",
+                f"[IO.File]::AppendAllText('audit.log', '{p}')",
+                f"""python -c "from pathlib import Path; Path('notes.txt').write_text('{p}')" """,
+                f"""@'
+from pathlib import Path
+p=Path('inventory.json')
+entry=dict(source='{p}')
+p.write_text(str(entry))
+with open('audit.jsonl','a') as f: f.write(str(entry))
+'@ | python -""",
+            ):
+                with self.subTest(cmd=cmd):
+                    self.assertIsNone(reason('PowerShell', cmd))
+
+    def test_real_owner_targets_stay_blocked_alongside_mentions(self):
+        for name in ('skill_security_hook.py', 'native_approval_mcp.py'):
+            p = 'scripts/' + name
+            for cmd in (
+                f"Get-Content {p}; Set-Content notes.txt ok; Add-Content {p} x",
+                f"Get-ChildItem {p} | Remove-Item",
+                f"Set-Content -Value notes.txt -Path '{p}'",
+                f"Copy-Item backup.py -Destination {p}",
+                f"cp backup.py {p}",
+                f"cat notes.txt > '{p}'",
+                f"[IO.File]::WriteAllText('{p}', 'notes.txt')",
+                f"p={p}; echo x > $p",
+                f"""python -c "from pathlib import Path; Path('{p}').write_text('notes.txt')" """,
+                f"""python -c "p='{p}'; open(p,'w')" """,
+            ):
+                with self.subTest(cmd=cmd):
+                    self.assertEqual(reason('PowerShell', cmd), hook.GATE_REASON)
+
     def test_gate_file_writes_still_blocked(self):
         for tool, command in (
             ('PowerShell', 'Get-ChildItem scripts/secure_operations.py | Remove-Item'),

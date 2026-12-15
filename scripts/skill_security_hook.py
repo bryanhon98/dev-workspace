@@ -273,9 +273,66 @@ def _manifest(path):
     return ACTIVE.search(path) and MANIFEST.search(path)
 
 
+# Remove only write verbs with a known, unrelated literal destination.
+# Preserve the rest of the command so another write still triggers review.
+_LITERAL = r"""(?:'[\w ./:-]+'|"[\w ./:-]+"|[\w./:][\w./:-]*)"""
+_SHELL_DEST = re.compile(
+    rf'(?im)(?:^|[;|&\n])\s*(?P<verb>'
+    rf'(?:set-content|add-content|out-file)\s+(?:-(?:literalpath|path|filepath)\s+)?'
+    rf'|(?:copy-item|cp)\s+(?:-literalpath\s+|-path\s+)?{_LITERAL}\s+(?:-destination\s+)?)'
+    rf'(?P<dest>{_LITERAL})(?=[ \t]*(?:[;|&\n]|$)|[ \t]+(?:-value\s+)?{_LITERAL}[ \t]*(?:[;|&\n]|$))')
+_DOTNET_DEST = re.compile(
+    rf'(?i)(?P<verb>::(?:WriteAll\w*|AppendAll\w*)\s*\(\s*)(?P<dest>{_LITERAL})\s*,')
+_PY_DEST = re.compile(
+    r"""(?P<obj>\bPath\(\s*['"][\w ./:-]+['"]\s*\)|\b\w+)(?P<verb>\.write_(?:text|bytes)\s*\()""")
+_PY_LOG = re.compile(
+    r"""(?m)^[ \t]*with open\((?P<dest>['"][\w ./:-]+['"])\s*,\s*['"][aw]['"]"""
+    r"""(?:,\s*(?:encoding|newline)\s*=\s*['"][\w/-]*['"])*\) as (\w+):\s*\2\.write\(""")
+
+
+def _owner_write(command):
+    if len(command) > TEXT_LIMIT:
+        return _gate_write('Bash', {}, command)
+
+    def unrelated(dest):
+        return dest[0] != '-' and not OWNER_CODE.search(dest)
+
+    def mask(match):
+        if not unrelated(match['dest']):
+            return match[0]
+        if re.match(r'(?:cp|copy-item)\b', match['verb'], re.I):
+            if not re.match(r'[ \t]*(?:[;|&\n]|$)', command[match.end():]):
+                return match[0]
+            if not re.search(r'\.\w+[\x27"]?$', match['dest']):
+                return match[0]
+        i, j = match.span('verb')
+        return command[match.start():i] + 'SAFE ' + command[j:match.end()]
+
+    for pattern in (_SHELL_DEST, _DOTNET_DEST):
+        command = pattern.sub(mask, command)
+
+    def python_write(match):
+        dest = match['obj']
+        if '(' not in dest:
+            # Resolve only a single direct Path assignment before this call.
+            if match.start() and command[match.start() - 1] == '.':
+                return match[0]
+            name = re.escape(dest)
+            bindings = re.findall(rf"""(?m)^\s*{name}\s*=\s*Path\((['"][\w ./:-]+['"])\)\s*$""",
+                                  command[:match.start()])
+            if len(bindings) != 1 or len(re.findall(rf'\b{name}\s*=', command)) != 1:
+                return match[0]
+            dest = bindings[0]
+        return match['obj'] + '.SAFE(' if unrelated(dest) else match[0]
+
+    command = _PY_DEST.sub(python_write, command)
+    command = _PY_LOG.sub(lambda m: 'LOG(' if unrelated(m['dest']) else m[0], command)
+    return _gate_write('Bash', {}, command)
+
+
 def _shell_reason(command):
     command = _without_text(command.replace('\\', '/'))
-    if OWNER_CODE.search(command) and _gate_write('Bash', {}, command):
+    if OWNER_CODE.search(command) and _owner_write(command):
         return GATE_REASON
     # Keep quoted log values intact when classifying plugin updates.
     command = re.sub(
