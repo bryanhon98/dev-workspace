@@ -69,3 +69,27 @@ Conditional, with a budget. A small competitor-authored comparison found equal m
 **Limits:** Large skill: 671 files, about 25 MB. By default it offers to make a page once per conversation after complex answers; `[archify explainer: on-demand]` in the global rules turns that off. It contacts archify.si about once a day for an update notice (its README says no project data is sent) and does not update itself. The companion `archify-pr` is separate; skip it unless pull request diagrams are wanted. The reel gave the wrong owner name (`tt-all`); the official one is `tt-a1i`.
 
 [README](https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/README.md) · [Skill file](https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/SKILL.md)
+
+## [Sol Foreman](https://github.com/olsenbrands/sol-foreman)
+
+2026-12-16 · [v0.6.0](https://github.com/olsenbrands/sol-foreman/releases/tag/v0.6.0) · [Observed HEAD](https://github.com/olsenbrands/sol-foreman/tree/46d5c97c27b7a71a8123034074b598872fdace81) · MIT
+
+Sol plans a coding sprint and can build directly or delegate and check the result. Use one Foreman policy per run. Requires Codex and access to the chosen models. Overlaps Tool Advisor delegation and review. Catalog only. No installation, security assessment or runtime test.
+
+## [Astra Foreman](https://github.com/olsenbrands/astra-foreman)
+
+2026-12-16 · [v0.4.0](https://github.com/olsenbrands/astra-foreman/releases/tag/v0.4.0) · [Observed HEAD](https://github.com/olsenbrands/astra-foreman/tree/b2b2abf361b3e17335128ce6ae1a6fbeb3e5fae7) · MIT
+
+Astra or Sol sets the architecture, assigns implementation and checks the final result. The GitHub release is public. The separate website download requires a free account. Requires Codex and access to the chosen models. Overlaps Tool Advisor delegation and review. Catalog only. No installation, security assessment or runtime test.
+
+## [Fable Foreman](https://github.com/olsenbrands/fable-foreman)
+
+2026-12-16 · [v0.7.0](https://github.com/olsenbrands/fable-foreman/releases/tag/v0.7.0) · [Observed HEAD](https://github.com/olsenbrands/fable-foreman/tree/5e86baa2198b2b8cbc2f646c2c959d34b5ec3244) · MIT
+
+Fable or Opus assigns builds and independent verification. Full delegation needs the five named agent definitions alongside the skill. Requires Claude Code and access to the chosen models. Overlaps Tool Advisor delegation and review. Catalog only. No installation, security assessment or runtime test.
+
+## [Opus Foreman](https://github.com/olsenbrands/opus-foreman)
+
+2026-12-16 · [v0.2.0](https://github.com/olsenbrands/opus-foreman/releases/tag/v0.2.0) · [Observed HEAD](https://github.com/olsenbrands/opus-foreman/tree/440aadfb215601fd936f21ab0f7fd2751e44c798) · MIT
+
+Opus coordinates coding work, checks available workers and verifies delivery. Codex and Grok are optional. Requires Claude Code and access to the chosen models. Overlaps Tool Advisor delegation and review. Catalog only. No installation, security assessment or runtime test.

@@ -735,8 +735,8 @@
         "codex": {
           "version": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
           "source": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animation-performance",
-          "status": "installed-files-verified",
-          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+          "status": "disabled",
+          "observed_at": "2026-12-16T05:54:11+08:00"
         }
       }
     },
@@ -1784,8 +1784,8 @@
         "codex": {
           "version": "4.0.0+bryan.3",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer",
-          "status": "custom-payload-verified",
-          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+          "status": "disabled",
+          "observed_at": "2026-12-16T05:54:11+08:00"
         }
       }
     },
@@ -2667,6 +2667,14 @@
           "timestamp": "2026-12-14T20:27:27.971664+08:00",
           "status": "installed-files-verified",
           "verification": "Installed on Claude Code via install_safe after a full static scan; installed SKILL.md hash matches the saved copy."
+        }
+      },
+      "host_overrides": {
+        "codex": {
+          "version": "1.0.0",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/human-writer",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-16T05:54:11+08:00"
         }
       }
     }
