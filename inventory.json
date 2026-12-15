@@ -1226,7 +1226,7 @@
       "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "SKILL.md": "4c8a962fc7714124e135e454bf147fbc9ce2e44155d4d39ebeb43b9a8c736c4a",
-        "agents/openai.yaml": "06b3c88c0468e8fd2b8d422beac942b271eb164bb62ae123407eb7209788b38c",
+        "agents/openai.yaml": "0b46c76c5e67b3cb407b5ce9741ef35ee90c8146f29ae7de273aebbeb706a630",
         "references/discovery.md": "3d3dc9c8ed851e20e97679ae6f034e12e4180884630f334b7efd96d19960c3ae",
         "references/execution.md": "dd6513b5a7e85ce01179a0621cb61a1635b28c043cb11005afad97e0688fe50e",
         "references/ledger.md": "eb37ca5efa9125e2801a60205f687d25031101afea21c0d596ce86c8efab8f7d",
