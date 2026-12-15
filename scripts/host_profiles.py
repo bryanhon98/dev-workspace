@@ -49,6 +49,14 @@ RULES_VALUES = {
         'skills_dir': '~/.agents/skills/<name>/',
         'creator': '$skill-creator',
         'advisor': '$tool-advisor',
+        'advisor_request': ' or explicitly select the skill in the skills menu. Discussing or naming Tool Advisor alone does not invoke it',
+        'video_route': (
+            'For public videos and reels, try Codex Video Understanding first when it can access the file. '
+            'Use Watch as a fallback for inaccessible links, unsupported files or missing evidence, or when I explicitly request Watch. '
+            'Keep private videos and local-only requests entirely local, including transcription. Never upload them. '
+            'Verify tool names, links and commands as described below regardless of engine. Identify the evidence source.\n\n'
+            'When using Watch, follow these steps:'
+        ),
     },
     'claude': {
         'host': 'Claude Code',
@@ -56,6 +64,8 @@ RULES_VALUES = {
         'skills_dir': '~/.claude/skills/<name>/',
         'creator': '/skill-creator',
         'advisor': '/tool-advisor',
+        'advisor_request': ' or explicitly ask for it',
+        'video_route': 'When I share a video or reel, or use the `watch` skill:',
     },
 }
 
