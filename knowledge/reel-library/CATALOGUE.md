@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **456 entries**, 85 already saved in this repository and 371 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **458 entries**, 87 already saved in this repository and 371 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -11,7 +11,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - [Memory and second brain](#memory-and-second-brain) (17)
 - [Running many agents](#running-many-agents) (34)
 - [Claude Code mods and built-in features](#claude-code-mods-and-built-in-features) (31)
-- [Website design skills](#website-design-skills) (43)
+- [Website design skills](#website-design-skills) (45)
 - [UI components and inspiration](#ui-components-and-inspiration) (21)
 - [Web animation and 3D](#web-animation-and-3d) (22)
 - [Making video with code](#making-video-with-code) (21)
@@ -52,7 +52,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **I Have ADHD** — Puts the next action first, in short numbered steps, instead of long replies. Saved as `ayghri/i-have-adhd`. [reel](https://www.instagram.com/reel/Dfa0HnVJqUl/) +9
 - **Improve System (BuildPartner)** — Reads your saved Claude chats, finds repeated manual work and corrections, and writes skills for them. [reel](https://www.instagram.com/reel/DeAne_MjMoi/) +2
 - **Karpathy rules** — One rules file based on Andrej Karpathy's advice: think first, keep it simple, make only the edits asked for, work to a clear goal. [reel](https://www.instagram.com/reel/DfH96xeqX-9/) +7
-- **Matt Pocock's skills** — Interviews you (Grill Me) until the plan is clear, turns it into a spec and small tickets, builds each with a fresh agent, then reviews against the spec. Includes /tdd, which writes the test first. Saved as `mattpocock/skills`. [reel](https://www.instagram.com/reel/Dfa0HnVJqUl/) +9
+- **Matt Pocock's skills** — Interviews you (Grill Me) until the plan is clear, turns it into a spec and small tickets, builds each with a fresh agent, then reviews against the spec. Includes /tdd, which writes the test first. Saved as `mattpocock/skills`, `grill-me`. [reel](https://www.instagram.com/reel/Dfa0HnVJqUl/) +9
 - **Open Code Review (Alibaba)** — Reviews code with fixed rules (null errors, thread safety, XSS, SQL injection) plus an agent, and can block a merge on GitHub. [reel](https://www.instagram.com/reel/DeRmBnKArLJ/)
 - **Ponytail** — Makes Claude act like a lazy senior developer: reuse what exists and write only the code that is needed (one reel shows a date picker going from 400 lines to 23). Saved as `ponytail`. [reel](https://www.instagram.com/reel/Dfa0HnVJqUl/) +12
 - **pstack** — Lauren Tan's workflow: 23 playbooks for bug fixes, performance, pull requests and features, several models can compete on a fix, and the agent tests like a user with screenshots as proof. Saved as `cursor/plugins`. [reel](https://www.instagram.com/reel/DeOWWyHCofX/) +1
@@ -218,6 +218,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Oil UI** — Builds several design directions side by side so you can pick one. *Note: There is a separate paid Pro version.* Saved as `oil-oil/oil-ui`. [link shown](https://github.com/oil-oil/oil-ui) [reel](https://www.instagram.com/reel/DfhuN7yAX8P/)
 - **Open Design** — Makes websites, apps, decks and dashboards from design systems, using any coding agent or free model. [reel](https://www.instagram.com/reel/DcFr5UYNM7Y/) +1
 - **Paper** — A design canvas made for agents: capture a live site as editable layers and let Claude edit it. [reel](https://www.instagram.com/reel/DeRy5O9IIb6/)
+- **React Best Practices (Vercel)** — Vercel's performance rules for React and Next.js code. Saved as `vercel-react-best-practices`. [reel](https://www.instagram.com/reel/DeAQNq_J4_z/)
 - **Runable** — Builds and publishes an interactive page from a prompt. [reel](https://www.instagram.com/reel/DfBOvaHoT_B/)
 - **scroll world** — Helps Claude build an Apple-style scrolling site. [reel](https://www.instagram.com/reel/DcyugSio18y/)
 - **scroll-craft** — Scrolling-website repository for Claude. *Note: Named only in a list.* [reel](https://www.instagram.com/reel/De9wT1OhYOs/)
@@ -229,7 +230,8 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **UI UX Pro Max** — Large design library (styles, colours, fonts and rules) that Claude searches while building. Saved as `ui-ux-pro-max`. [link shown](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) [reel](https://www.instagram.com/reel/DfHs_zkB-zi/) +9
 - **Unslop** — Finds what makes a finished screen look AI-made and redesigns it. Saved as `heydamir/unslop`. [link shown](https://github.com/heydamir/unslop) [reel](https://www.instagram.com/reel/DfMB84QAtoL/) +3
 - **UX/UI Agent (Senior Design Architect)** — /design-code turns a rough idea into a page with tokens, reusable components and accessibility. *Note: Several reels use the same demo page.* [reel](https://www.instagram.com/p/DXhWr2agNnE/) +5
-- **Web Design Guidelines (Vercel)** — Checks code against Vercel's interface rules. Saved as `web-design-guidelines`. [reel](https://www.instagram.com/reel/DbD5zDoBGXM/) +3
+- **Vercel agent-skills collection** — Vercel's own set of skills for React, web design checks and deployment. Saved as `vercel-labs/agent-skills`. [reel](https://www.instagram.com/reel/De3S2C3P7yb/) +1
+- **Web Design Guidelines (Vercel)** — Checks code against Vercel's interface rules. Saved as `web-design-guidelines`. [reel](https://www.instagram.com/reel/DbD5zDoBGXM/) +1
 
 ## UI components and inspiration
 
@@ -333,7 +335,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Claude Academy** — Anthropic's free official courses with certificates. [reel](https://www.instagram.com/reel/DegpqGhPy7u/)
 - **Claude Code learning resources** — claude-code-best-practices, Understand Anything, Claude Code System Prompts and Awesome Claude Code. [reel](https://www.instagram.com/reel/DezlFWyivmy/)
 - **Claude tutor that retests what you missed** — Splits a subject into steps, quizzes you and repeats only what you got wrong. *Note: The caption does not name the repository.* [reel](https://www.instagram.com/reel/DfSlY7hDlGp/)
-- **Claude Video (/watch)** — Lets Claude watch a YouTube video through its transcript and screenshots, then answer or turn it into a skill. Saved as `watch`. [reel](https://www.instagram.com/reel/DfXcY28peC5/) +7
+- **Claude Video (/watch)** — Lets Claude watch a YouTube video through its transcript and screenshots, then answer or turn it into a skill. Saved as `watch`, `bradautomates/claude-video`. [reel](https://www.instagram.com/reel/DfXcY28peC5/) +7
 - **Doomscroller** — Turns your saved Instagram reels into workflows Claude can run. [reel](https://www.instagram.com/reel/Df7epBulaN6/) +1
 - **LearnHarness** — Teaches you instead of only giving the answer. [reel](https://www.instagram.com/reel/DfkBMFcsTkt/)
 - **Learning plugin for vibe coders** — A plugin so you learn while you build with AI. *Note: The caption does not name the plugin.* [reel](https://www.instagram.com/reel/DfOx_UIuO3D/)
@@ -349,7 +351,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Craft Anything** — Rebuilds a website, game or app in Rust and keeps comparing it with the original. *Note: Respect the original's copyright.* [reel](https://www.instagram.com/reel/Df2auq3Ecu8/) +2
 - **fast-anything** — Finds the slowest functions in an app and rewrites only those in Rust. [reel](https://www.instagram.com/reel/DgL6rAvImS3/)
 - **Floorplan** — Draws a plain-English map of your whole app and traces what happens step by step. *Note: Reel 166 describes the same thing without naming it.* [reel](https://www.instagram.com/reel/DfKC9sgoA6Z/) +2
-- **REA (Reverse Engineer Anything)** — Traces how an app or website works so you can understand it or rebuild a feature. *Note: Copying someone's design or code can break their terms or copyright.* Saved as `rea`. [reel](https://www.instagram.com/reel/DfxKTJVBoHh/) +4
+- **REA (Reverse Engineer Anything)** — Traces how an app or website works so you can understand it or rebuild a feature. *Note: Copying someone's design or code can break their terms or copyright.* Saved as `rea`, `reverse-engineer-anything`. [reel](https://www.instagram.com/reel/DfxKTJVBoHh/) +4
 - **Replica** — 11 skills that study an app you use, rank user complaints and rebuild the functions without copying its brand. Saved as `jakeschincariol/replica-skill`. [reel](https://www.instagram.com/reel/DfabJKwk2gw/) +4
 - **Reverse API Engineer** — Records the requests a website makes and writes an API client for it. *Note: Many sites forbid this in their terms.* [reel](https://www.instagram.com/reel/DeuPC8oPU8v/) +1
 - **rust-anything** — Rewrites a Python or Node app in Rust one piece at a time, teaching you Rust as it goes. [reel](https://www.instagram.com/reel/DgNo_lQsni8/) +1

@@ -272,7 +272,7 @@ def catalogue_page():
             if e.get('catch'):
                 parts.append(f"*Note: {e['catch']}*")
             if e.get('saved'):
-                parts.append(f"Saved as `{e['saved']}`.")
+                parts.append('Saved as ' + ', '.join(f'`{s}`' for s in [e['saved'], *e.get('also_saved', [])]) + '.')
             parts += [f'[link shown]({u})' for u in e.get('links', [])]
             parts.append(f'[reel]({sources[0]})' + (f' +{extra}' if extra > 0 else ''))
             lines.append('- ' + ' '.join(parts))

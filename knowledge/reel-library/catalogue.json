@@ -6,6 +6,7 @@
   "reels": "Imported batch reel IDs; the first is the most focused on this entry.",
   "old_entries": "IDs from the November import.",
   "saved": "Name of the same tool in knowledge.py tools; absent means it was only seen in reels.",
+  "also_saved": "Other names the same tool is saved under.",
   "catch": "A limit or risk, or what the caption leaves out.",
   "links": "Links written in a caption, unchecked."
  },
@@ -62,6 +63,9 @@
    "group": "Coding workflow and discipline",
    "does": "Interviews you (Grill Me) until the plan is clear, turns it into a spec and small tickets, builds each with a fresh agent, then reviews against the spec. Includes /tdd, which writes the test first.",
    "saved": "mattpocock/skills",
+   "also_saved": [
+    "grill-me"
+   ],
    "reels": [
     "Dfa0HnVJqUl",
     "Dfm0CG2iDRn",
@@ -1798,9 +1802,9 @@
    ],
    "reels": [
     "DfVFkDwtC92",
-    "DfPvzSav6s0",
     "DfVVhQ6gGC-",
     "DfVVBKWHeXG",
+    "DfPvzSav6s0",
     "DfhuN7yAX8P",
     "Dfk2uNxMGkp",
     "DfSrlfSEgPx",
@@ -1824,9 +1828,9 @@
     "DfhuN7yAX8P",
     "DfVFkDwtC92",
     "DgNJdLjB5Mq",
-    "DfPvzSav6s0",
     "DfVVhQ6gGC-",
     "DfVVBKWHeXG",
+    "DfPvzSav6s0",
     "DfkbSDuB04k",
     "Dfk2uNxMGkp",
     "DfSrlfSEgPx",
@@ -1988,9 +1992,30 @@
    "reels": [],
    "old_entries": [
     "web-design-guidelines",
-    "web-interface-guidelines",
+    "web-interface-guidelines"
+   ]
+  },
+  {
+   "id": "vercel-agent-skills-collection",
+   "name": "Vercel agent-skills collection",
+   "group": "Website design skills",
+   "does": "Vercel's own set of skills for React, web design checks and deployment.",
+   "saved": "vercel-labs/agent-skills",
+   "reels": [],
+   "old_entries": [
     "vercel-agent-skills",
     "vercel-labs-agent-skills"
+   ]
+  },
+  {
+   "id": "react-best-practices-vercel",
+   "name": "React Best Practices (Vercel)",
+   "group": "Website design skills",
+   "does": "Vercel's performance rules for React and Next.js code.",
+   "saved": "vercel-react-best-practices",
+   "reels": [],
+   "old_entries": [
+    "vercel-react-best-practices"
    ]
   },
   {
@@ -3236,9 +3261,9 @@
     "Dfrmq_GoRkP",
     "DfWuPg8p5Ho",
     "Dg61zlHJTWF",
+    "DfU2nIgt8XK",
     "Dfa2lDQpVBF",
-    "Dfa5nZSIMeS",
-    "DfU2nIgt8XK"
+    "Dfa5nZSIMeS"
    ],
    "old_entries": [
     "open-generative-ai",
@@ -3468,6 +3493,9 @@
    "group": "Reading and learning from video",
    "does": "Lets Claude watch a YouTube video through its transcript and screenshots, then answer or turn it into a skill.",
    "saved": "watch",
+   "also_saved": [
+    "bradautomates/claude-video"
+   ],
    "reels": [
     "DfXcY28peC5",
     "DgMWWMnSKFK"
@@ -3580,6 +3608,9 @@
    "does": "Traces how an app or website works so you can understand it or rebuild a feature.",
    "catch": "Copying someone's design or code can break their terms or copyright.",
    "saved": "rea",
+   "also_saved": [
+    "reverse-engineer-anything"
+   ],
    "reels": [
     "DfxKTJVBoHh",
     "DgCyDvchtP-"
@@ -3980,8 +4011,8 @@
    "saved": "microsoft/playwright",
    "reels": [
     "DfdVA14ShoG",
-    "DfciJ5tSxEz",
     "DfVVhQ6gGC-",
+    "DfciJ5tSxEz",
     "DfVVBKWHeXG"
    ],
    "old_entries": [
@@ -4285,8 +4316,8 @@
    "does": "Open-source booking page in place of Calendly.",
    "reels": [
     "Dfa2lDQpVBF",
-    "Dfa5nZSIMeS",
-    "DfU2nIgt8XK"
+    "DfU2nIgt8XK",
+    "Dfa5nZSIMeS"
    ],
    "old_entries": []
   },
@@ -5221,7 +5252,6 @@
     "skills-sh",
     "vercel-labs-skills",
     "vercel-labs",
-    "vercel-react-best-practices",
     "finder"
    ]
   },

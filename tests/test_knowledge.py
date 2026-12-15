@@ -147,6 +147,18 @@ class KnowledgeTests(unittest.TestCase):
         self.assertTrue(all('tool' in r for r in records
                             if r['collection'] == 'reel-catalogue' and r['triage'] == 'followed-up'))
 
+    def test_saved_labels_agree_with_earlier_follow_ups(self):
+        # A wrong label would say "already saved" about a different tool and stop research on it.
+        module = self.load_knowledge()
+        entries = module.catalogue()
+        with mock.patch.object(module, 'catalogue', lambda: []):
+            earlier = {r['id'][5:]: r['tool'] for r in module.search_records()
+                       if r['collection'] == 'reels' and r.get('tool')}
+        for e in entries:
+            for source in e['old_entries']:
+                if source in earlier:
+                    self.assertIn(earlier[source], [e.get('saved'), *e.get('also_saved', [])], (e['id'], source))
+
     def test_broken_catalogue_entries_are_rejected(self):
         module = self.load_knowledge()
         good = {'id': 'demo', 'name': 'Demo', 'group': 'G', 'does': 'Does it.', 'reels': [], 'old_entries': ['graphify']}
