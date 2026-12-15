@@ -35,6 +35,18 @@ If a skill is not installed or did not load, read `skills/custom/<name>/SKILL.md
 
 Use NVIDIA SkillSpector only. Scan staged, inactive payloads before activation; only complete LOW/SAFE results may install without my review, and I decide everything else with the host's own Allow/Deny prompt. The full procedure is in `skill-install-review` and [the security guide](https://github.com/bryanhon98/dev-workspace/blob/main/docs/SECURITY-HOOKS.md). Hooks do not cover manual terminals, plugin managers or disabled hooks; verify each live host before claiming protection.
 
+## Watching videos and reels
+
+When I share a video or reel, or use the `watch` skill:
+
+1. **Public video: Gemini first.** Run the Gemini engine once, with my question, and ask for on-screen names, links, commands and numbers with timestamps. Do not also read a full set of stills; that mostly repeats the work.
+2. **Check names and links.** Look up each tool I might use on its official page or GitHub, and compare the description with the video, because a wrong name can lead to someone else's project.
+3. **Fall back to local stills** (`--engine local --timestamps`, a few around that moment) when a repository or link does not exist or does not match, the extracted words make no sense, Gemini contradicts itself or calls text unreadable, or the video shows a command I might run. If that is not enough, or I say "check it fully", read one still per second; for long videos, only the relevant part. Trust readable on-screen text over Gemini or a speech transcript.
+4. **Private video, or I say "use local": local only.** Never send it to Google. Use one still per second (pass the seconds to `--timestamps`; the default picker can miss text) plus the local speech transcript.
+5. **Gemini unavailable or failing:** tell me, then use local in the same way. This is my standing approval for that switch.
+
+Say which parts come from Gemini and which you saw yourself. Saving a tool from a video stays catalog-only.
+
 ## Tool Advisor and task routing
 
 Tool Advisor is on demand in {host}: enter its workflow only when I run {advisor} or explicitly ask for it. Otherwise handle tasks normally and do not start the advisor flow, interview or discovery on your own; you may briefly suggest it once when a task looks substantial. When Tool Advisor is invoked, read knowledge/BUILD-FLOW.md in the configured research checkout for task routing and coordination. It is the authoritative policy for task depth, optional PRD/TRD, confirmation reuse, tracking and council/review. Every Tool Advisor invocation uses the Full route: all seven stages, including grilling and the two-pass local and external skill search, with no Direct or Focused shortcut, however small the task. Apply its explicit host overrides before the installed tool-advisor skill's general stage instructions. Load original selected skills when their stage is needed; do not claim a skipped or unavailable skill ran. If the checkout is inaccessible, disclose the gap; do not invent its current policy or let missing research prevent an otherwise authorized simple fix. Routing depends on the host loading these instructions, not a universal hook.
