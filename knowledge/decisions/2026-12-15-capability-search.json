@@ -98,15 +98,67 @@
     }
   },
   "limits": [
-    "Not blind: the same agent wrote the cases, the answers, the vocabulary and the code.",
+    "Applies to the measurements above, not to independent_check. Not blind: the same agent wrote the cases, the answers, the vocabulary and the code.",
     "The vocabulary was written knowing the tuning and held-out wording, which inflates those two word-search scores; the post-freeze set is the fairer check.",
     "The 0.25 coverage threshold was chosen after seeing post-freeze results (rule: lowest value keeping negatives empty).",
-    "Agent arms ran once with one Sonnet subagent; no repeated trials.",
+    "Applies to the measurements above, not to independent_check. Agent arms ran once with one Sonnet subagent; no repeated trials.",
     "Recall is measured only against saved tools; nothing here proves the search finds every relevant tool, and unchecked reel leads are not in the tool list."
   ],
   "reviews": [
     "Council of High Intelligence (architecture triad, 2-1 split for test-first)",
-    "Codex review: test first, canonical identity with parent links, evidence separate from readiness"
+    "Codex review: test first, canonical identity with parent links, evidence separate from readiness",
+    "Codex adversarial review of 56abf4c..a591321: needs-attention; two importer faults and the independent-cases request, all addressed"
   ],
-  "reproduce": "python scripts/search_eval.py"
+  "reproduce": "python scripts/search_eval.py (word search); python scripts/search_eval.py --picks (saved list-reading answers)",
+  "independent_check": {
+    "why": "Codex adversarial review: the earlier numbers supported improvement, not superiority, because one agent wrote the cases, answers and code.",
+    "cases": "20 searches with answers plus 5 that no saved tool fits, written by Codex from a copy of inventory.json and github-repos/ only; committed unedited (2f6e68b) before scoring. Never used for tuning.",
+    "new_word_search": {
+      "independent": [
+        0.475,
+        0.437
+      ],
+      "negatives_with_tools_returned": "3 of 5 (12, 2 and 1 tools)"
+    },
+    "agent_reads_tool_list_3_runs": {
+      "independent": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "post_freeze": [
+        [
+          1.0,
+          0.969
+        ],
+        [
+          1.0,
+          0.969
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "negatives_with_tools_returned": "0 of 11 in every run"
+    },
+    "conclusion": "Keep reading the whole list as the main step. Word search alone misses about half of everyday-sentence requests, so it only supplies records and reel leads.",
+    "raw_answers": "tests/fixtures/tool_list_picks.json",
+    "limits": [
+      "Codex saw the saved descriptions when it wrote the cases, so each answer is known to be in the list.",
+      "Three runs of one model (Sonnet), answering 47 needs in one batch; not a live Tool Advisor session.",
+      "Unchecked reel leads are reached only by word search, so relevant leads can still be missed.",
+      "The list was about 187 tools; recheck if it grows a lot."
+    ]
+  },
+  "importer_fixes": "Codex found that a non-text field could be saved and then break every search, and that a failed save could not be retried. Both fixed with tests in 3ae8d51."
 }

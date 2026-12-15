@@ -1,0 +1,505 @@
+{
+ "about": "Raw answers of three separate Claude Sonnet agents on 2026-12-15. Each was told to read only the `knowledge.py tools` list and 47 shuffled needs, pick at most 10 tools per need, and was not given the answers. Unedited. Score with: python scripts/search_eval.py --picks",
+ "tool_list_sha256": "821246d4ca6d2aa5f3737120fcef97e9238fc26cac79fbd7a8a25ead522b1c7e",
+ "runs": [
+  {
+   "Thousands of incoming messages only need a yes/no decision or one category; can a small model on my machine handle that without generating a paragraph each time?": [
+    "nandhakishorm/laya"
+   ],
+   "When Claude asks to run a terminal command, I need a short explanation of what it will touch and how risky it is before I decide.": [
+    "explain-commands"
+   ],
+   "control the apps on my desktop computer": [
+    "vercel-labs/agent-desktop"
+   ],
+   "deploy my next.js app to production": [
+    "deploy-to-vercel",
+    "vercel",
+    "vercel-cli-with-tokens",
+    "vercel-optimize"
+   ],
+   "use a cheaper model for simple chores and an expensive one for hard thinking": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute"
+   ],
+   "Convert my electronic circuit schematic into a routed PCB and export manufacturing Gerber files.": [],
+   "draft replies to comments on my instagram posts": [
+    "ig-reply",
+    "ig-comment",
+    "jakeschincariol/instagram-agent-skill"
+   ],
+   "I only have a Windows laptop. How can I compile my Swift project and try it on my own iPhone without buying a Mac?": [
+    "xtool-org/xtool"
+   ],
+   "Align these DNA sequencing reads to a reference genome and produce a variant-call file.": [],
+   "Turn my long blog article into several Instagram posts that I can review and publish myself.": [
+    "ig-repurpose",
+    "ig-carousel",
+    "ig-caption",
+    "jakeschincariol/instagram-agent-skill"
+   ],
+   "train for a marathon in twelve weeks": [],
+   "Calculate the correct prescription strength from my eye examination results.": [],
+   "My Obsidian notes should appear as a table filtered by their properties, and I also need a board connecting related notes without breaking the file formats.": [
+    "kepano/obsidian-skills"
+   ],
+   "keep notes the agent can recall next week": [
+    "claude-mem",
+    "remember-this"
+   ],
+   "cut down how much of my usage limit each session burns": [
+    "rtk-ai/rtk",
+    "mksglu/context-mode",
+    "juliusbrussee/caveman",
+    "ponytail",
+    "session-bar"
+   ],
+   "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
+    "flights-finder",
+    "roundtable-bot/cheap-flight-finder",
+    "api-anything"
+   ],
+   "I have a folder of Word files, slide decks and ebooks; turn their contents into plain readable files that my assistant can search locally.": [
+    "firecrawl/anydoc"
+   ],
+   "read a powerpoint deck as text": [
+    "firecrawl/anydoc"
+   ],
+   "I want to make something like this advert; explain how each scene was probably filmed or assembled and what I would need to reproduce the effect.": [
+    "juneyaooo/rea-video",
+    "bradautomates/claude-video",
+    "watch"
+   ],
+   "tax deduction rules for rental property": [],
+   "Use my telescope's guide camera to correct its tracking throughout tonight's exposure.": [],
+   "Before anyone builds this payment service, have reviewers who haven't seen our conversation challenge the written proposal for gaps.": [
+    "google/elephant-goldfish-model",
+    "council",
+    "chaseai-yt/claudex-loop"
+   ],
+   "bake sourdough bread at home": [],
+   "I found an old holiday photo with no location tag; can you use the hills and shop signs to work out where I took it?": [
+    "oldcircle/geo-sleuth"
+   ],
+   "see a visual graph of how my project's files depend on each other": [
+    "graphify",
+    "repo-flow-atlas"
+   ],
+   "Make a single handoff sheet for this existing button showing its measured gaps, corner sizes and how its parts line up; mark anything we cannot measure.": [
+    "enesozturk/dimensional-drawing"
+   ],
+   "People-search sites keep showing my home address; help me request its removal and keep track of which sites have answered.": [
+    "k7cfo/remove-your-data"
+   ],
+   "When one AI provider is unavailable or out of allowance, I want my coding client to try another account or provider automatically.": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute",
+    "tashfeenahmed/freellmapi"
+   ],
+   "click through my site automatically and take screenshots": [
+    "microsoft/playwright",
+    "chromedevtools/chrome-devtools-mcp"
+   ],
+   "After every release, automatically go through signup and checkout in Chrome, Firefox and Safari's browser engine so we catch broken steps.": [
+    "microsoft/playwright"
+   ],
+   "best pizza dough hydration": [],
+   "Can my spare Android handset sit beside my keyboard and show how hot or busy my PC is while my coding assistants work?": [
+    "phonebox"
+   ],
+   "edit my essay so it reads naturally": [
+    "humanizer",
+    "human-writer"
+   ],
+   "watch a screen recording and tell me what the presenter clicked": [
+    "watch",
+    "bradautomates/claude-video"
+   ],
+   "make illustrations for a chinese article": [
+    "ian-xiaohei-illustrations"
+   ],
+   "We have an old desktop program but none of its source; help me inspect the executable to understand what it does.": [
+    "reverse-engineer-anything",
+    "rea-agents",
+    "rea"
+   ],
+   "Recover my deleted family photos from an SD card by scanning its raw sectors.": [],
+   "knitting pattern for a wool sweater": [],
+   "My coding assistant fills the conversation with pages of successful build messages; keep the useful failures and cut down what it has to read.": [
+    "rtk-ai/rtk",
+    "mksglu/context-mode"
+   ],
+   "check whether a downloaded plugin is safe to activate": [
+    "skill-install-review",
+    "skillspector",
+    "skill_security"
+   ],
+   "I want to turn still pictures into moving clips using my own graphics card instead of paying a website for every attempt.": [
+    "deepbeepmeep/wangp"
+   ],
+   "give my startup website a distinctive visual identity": [
+    "fatihaydost/brand-identity-skill",
+    "leonxlnx/imagegen-skills",
+    "leonxlnx/taste-skill",
+    "design-taste-frontend",
+    "oil-oil/oil-ui"
+   ],
+   "fade and slide elements in as the user scrolls down the page": [
+    "gsap-scrolltrigger",
+    "gsap-core",
+    "emilkowalski/skills"
+   ],
+   "how to repot a monstera plant": [],
+   "I'm new to this Java service; show me which functions run after a request arrives and let me follow the explanation back to the code.": [
+    "repo-flow-atlas",
+    "graphify"
+   ],
+   "plan a big feature step by step before writing code": [
+    "writing-plans",
+    "brainstorming"
+   ],
+   "I need to change the same named layer in twenty PSD files on my computer while keeping the other layers editable.": [
+    "storytold/photocraft"
+   ]
+  },
+  {
+   "Thousands of incoming messages only need a yes/no decision or one category; can a small model on my machine handle that without generating a paragraph each time?": [
+    "nandhakishorm/laya"
+   ],
+   "When Claude asks to run a terminal command, I need a short explanation of what it will touch and how risky it is before I decide.": [
+    "explain-commands"
+   ],
+   "control the apps on my desktop computer": [
+    "vercel-labs/agent-desktop"
+   ],
+   "deploy my next.js app to production": [
+    "deploy-to-vercel",
+    "vercel",
+    "vercel-cli-with-tokens",
+    "vercel-optimize",
+    "vercel-react-best-practices"
+   ],
+   "use a cheaper model for simple chores and an expensive one for hard thinking": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute",
+    "tashfeenahmed/freellmapi"
+   ],
+   "Convert my electronic circuit schematic into a routed PCB and export manufacturing Gerber files.": [],
+   "draft replies to comments on my instagram posts": [
+    "ig-reply",
+    "ig-comment",
+    "jakeschincariol/instagram-agent-skill",
+    "ig-dm"
+   ],
+   "I only have a Windows laptop. How can I compile my Swift project and try it on my own iPhone without buying a Mac?": [
+    "xtool-org/xtool"
+   ],
+   "Align these DNA sequencing reads to a reference genome and produce a variant-call file.": [],
+   "Turn my long blog article into several Instagram posts that I can review and publish myself.": [
+    "ig-repurpose",
+    "ig-carousel",
+    "ig-caption",
+    "jakeschincariol/instagram-agent-skill",
+    "ig-reel"
+   ],
+   "train for a marathon in twelve weeks": [],
+   "Calculate the correct prescription strength from my eye examination results.": [],
+   "My Obsidian notes should appear as a table filtered by their properties, and I also need a board connecting related notes without breaking the file formats.": [
+    "kepano/obsidian-skills"
+   ],
+   "keep notes the agent can recall next week": [
+    "claude-mem",
+    "remember-this",
+    "mksglu/context-mode",
+    "nousresearch/hermes-agent"
+   ],
+   "cut down how much of my usage limit each session burns": [
+    "juliusbrussee/caveman",
+    "mksglu/context-mode",
+    "rtk-ai/rtk",
+    "ponytail",
+    "session-bar"
+   ],
+   "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
+    "flights-finder",
+    "roundtable-bot/cheap-flight-finder",
+    "api-anything"
+   ],
+   "I have a folder of Word files, slide decks and ebooks; turn their contents into plain readable files that my assistant can search locally.": [
+    "firecrawl/anydoc"
+   ],
+   "read a powerpoint deck as text": [
+    "firecrawl/anydoc"
+   ],
+   "I want to make something like this advert; explain how each scene was probably filmed or assembled and what I would need to reproduce the effect.": [
+    "juneyaooo/rea-video"
+   ],
+   "tax deduction rules for rental property": [],
+   "Use my telescope's guide camera to correct its tracking throughout tonight's exposure.": [],
+   "Before anyone builds this payment service, have reviewers who haven't seen our conversation challenge the written proposal for gaps.": [
+    "google/elephant-goldfish-model",
+    "chaseai-yt/claudex-loop",
+    "council"
+   ],
+   "bake sourdough bread at home": [],
+   "I found an old holiday photo with no location tag; can you use the hills and shop signs to work out where I took it?": [
+    "oldcircle/geo-sleuth"
+   ],
+   "see a visual graph of how my project's files depend on each other": [
+    "graphify",
+    "repo-flow-atlas"
+   ],
+   "Make a single handoff sheet for this existing button showing its measured gaps, corner sizes and how its parts line up; mark anything we cannot measure.": [
+    "enesozturk/dimensional-drawing"
+   ],
+   "People-search sites keep showing my home address; help me request its removal and keep track of which sites have answered.": [
+    "k7cfo/remove-your-data"
+   ],
+   "When one AI provider is unavailable or out of allowance, I want my coding client to try another account or provider automatically.": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute",
+    "tashfeenahmed/freellmapi"
+   ],
+   "click through my site automatically and take screenshots": [
+    "microsoft/playwright",
+    "chromedevtools/chrome-devtools-mcp"
+   ],
+   "After every release, automatically go through signup and checkout in Chrome, Firefox and Safari's browser engine so we catch broken steps.": [
+    "microsoft/playwright"
+   ],
+   "best pizza dough hydration": [],
+   "Can my spare Android handset sit beside my keyboard and show how hot or busy my PC is while my coding assistants work?": [
+    "phonebox",
+    "charonyuu/whatsmyagentdoing",
+    "myoffice"
+   ],
+   "edit my essay so it reads naturally": [
+    "humanizer",
+    "human-writer",
+    "writing-guidelines"
+   ],
+   "watch a screen recording and tell me what the presenter clicked": [
+    "watch",
+    "bradautomates/claude-video"
+   ],
+   "make illustrations for a chinese article": [
+    "ian-xiaohei-illustrations"
+   ],
+   "We have an old desktop program but none of its source; help me inspect the executable to understand what it does.": [
+    "reverse-engineer-anything",
+    "rea-agents",
+    "rea"
+   ],
+   "Recover my deleted family photos from an SD card by scanning its raw sectors.": [],
+   "knitting pattern for a wool sweater": [],
+   "My coding assistant fills the conversation with pages of successful build messages; keep the useful failures and cut down what it has to read.": [
+    "rtk-ai/rtk",
+    "mksglu/context-mode",
+    "juliusbrussee/caveman"
+   ],
+   "check whether a downloaded plugin is safe to activate": [
+    "skillspector",
+    "skill_security",
+    "skill-install-review",
+    "skill-approval-card"
+   ],
+   "I want to turn still pictures into moving clips using my own graphics card instead of paying a website for every attempt.": [
+    "deepbeepmeep/wangp"
+   ],
+   "give my startup website a distinctive visual identity": [
+    "fatihaydost/brand-identity-skill",
+    "leonxlnx/imagegen-skills",
+    "designly",
+    "design-taste-frontend",
+    "impeccable",
+    "ui-ux-pro-max",
+    "nutlope/hallmark"
+   ],
+   "fade and slide elements in as the user scrolls down the page": [
+    "gsap-scrolltrigger",
+    "gsap-core",
+    "emilkowalski/skills",
+    "animation-performance"
+   ],
+   "how to repot a monstera plant": [],
+   "I'm new to this Java service; show me which functions run after a request arrives and let me follow the explanation back to the code.": [
+    "repo-flow-atlas",
+    "graphify"
+   ],
+   "plan a big feature step by step before writing code": [
+    "writing-plans",
+    "brainstorming",
+    "executing-plans",
+    "tool-advisor"
+   ],
+   "I need to change the same named layer in twenty PSD files on my computer while keeping the other layers editable.": [
+    "storytold/photocraft"
+   ]
+  },
+  {
+   "Thousands of incoming messages only need a yes/no decision or one category; can a small model on my machine handle that without generating a paragraph each time?": [
+    "nandhakishorm/laya"
+   ],
+   "When Claude asks to run a terminal command, I need a short explanation of what it will touch and how risky it is before I decide.": [
+    "explain-commands"
+   ],
+   "control the apps on my desktop computer": [
+    "vercel-labs/agent-desktop"
+   ],
+   "deploy my next.js app to production": [
+    "deploy-to-vercel",
+    "vercel",
+    "vercel-cli-with-tokens",
+    "vercel-optimize"
+   ],
+   "use a cheaper model for simple chores and an expensive one for hard thinking": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute",
+    "tashfeenahmed/freellmapi"
+   ],
+   "Convert my electronic circuit schematic into a routed PCB and export manufacturing Gerber files.": [],
+   "draft replies to comments on my instagram posts": [
+    "ig-reply",
+    "ig-comment",
+    "jakeschincariol/instagram-agent-skill",
+    "ig-dm"
+   ],
+   "I only have a Windows laptop. How can I compile my Swift project and try it on my own iPhone without buying a Mac?": [
+    "xtool-org/xtool"
+   ],
+   "Align these DNA sequencing reads to a reference genome and produce a variant-call file.": [],
+   "Turn my long blog article into several Instagram posts that I can review and publish myself.": [
+    "ig-repurpose",
+    "ig-carousel",
+    "ig-caption",
+    "jakeschincariol/instagram-agent-skill",
+    "ig-reel"
+   ],
+   "train for a marathon in twelve weeks": [],
+   "Calculate the correct prescription strength from my eye examination results.": [],
+   "My Obsidian notes should appear as a table filtered by their properties, and I also need a board connecting related notes without breaking the file formats.": [
+    "kepano/obsidian-skills"
+   ],
+   "keep notes the agent can recall next week": [
+    "claude-mem",
+    "remember-this"
+   ],
+   "cut down how much of my usage limit each session burns": [
+    "mksglu/context-mode",
+    "juliusbrussee/caveman",
+    "rtk-ai/rtk",
+    "session-bar"
+   ],
+   "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
+    "flights-finder",
+    "roundtable-bot/cheap-flight-finder"
+   ],
+   "I have a folder of Word files, slide decks and ebooks; turn their contents into plain readable files that my assistant can search locally.": [
+    "firecrawl/anydoc"
+   ],
+   "read a powerpoint deck as text": [
+    "firecrawl/anydoc"
+   ],
+   "I want to make something like this advert; explain how each scene was probably filmed or assembled and what I would need to reproduce the effect.": [
+    "juneyaooo/rea-video",
+    "bradautomates/claude-video",
+    "watch"
+   ],
+   "tax deduction rules for rental property": [],
+   "Use my telescope's guide camera to correct its tracking throughout tonight's exposure.": [],
+   "Before anyone builds this payment service, have reviewers who haven't seen our conversation challenge the written proposal for gaps.": [
+    "google/elephant-goldfish-model",
+    "council",
+    "chaseai-yt/claudex-loop"
+   ],
+   "bake sourdough bread at home": [],
+   "I found an old holiday photo with no location tag; can you use the hills and shop signs to work out where I took it?": [
+    "oldcircle/geo-sleuth"
+   ],
+   "see a visual graph of how my project's files depend on each other": [
+    "graphify",
+    "repo-flow-atlas"
+   ],
+   "Make a single handoff sheet for this existing button showing its measured gaps, corner sizes and how its parts line up; mark anything we cannot measure.": [
+    "enesozturk/dimensional-drawing"
+   ],
+   "People-search sites keep showing my home address; help me request its removal and keep track of which sites have answered.": [
+    "k7cfo/remove-your-data"
+   ],
+   "When one AI provider is unavailable or out of allowance, I want my coding client to try another account or provider automatically.": [
+    "musistudio/claude-code-router",
+    "diegosouzapw/omniroute",
+    "tashfeenahmed/freellmapi"
+   ],
+   "click through my site automatically and take screenshots": [
+    "microsoft/playwright",
+    "chromedevtools/chrome-devtools-mcp"
+   ],
+   "After every release, automatically go through signup and checkout in Chrome, Firefox and Safari's browser engine so we catch broken steps.": [
+    "microsoft/playwright"
+   ],
+   "best pizza dough hydration": [],
+   "Can my spare Android handset sit beside my keyboard and show how hot or busy my PC is while my coding assistants work?": [
+    "phonebox",
+    "myoffice",
+    "charonyuu/whatsmyagentdoing"
+   ],
+   "edit my essay so it reads naturally": [
+    "humanizer",
+    "human-writer"
+   ],
+   "watch a screen recording and tell me what the presenter clicked": [
+    "watch",
+    "bradautomates/claude-video"
+   ],
+   "make illustrations for a chinese article": [
+    "ian-xiaohei-illustrations"
+   ],
+   "We have an old desktop program but none of its source; help me inspect the executable to understand what it does.": [
+    "reverse-engineer-anything",
+    "rea-agents",
+    "rea"
+   ],
+   "Recover my deleted family photos from an SD card by scanning its raw sectors.": [],
+   "knitting pattern for a wool sweater": [],
+   "My coding assistant fills the conversation with pages of successful build messages; keep the useful failures and cut down what it has to read.": [
+    "rtk-ai/rtk",
+    "mksglu/context-mode"
+   ],
+   "check whether a downloaded plugin is safe to activate": [
+    "skillspector",
+    "skill_security",
+    "skill-install-review"
+   ],
+   "I want to turn still pictures into moving clips using my own graphics card instead of paying a website for every attempt.": [
+    "deepbeepmeep/wangp"
+   ],
+   "give my startup website a distinctive visual identity": [
+    "fatihaydost/brand-identity-skill",
+    "leonxlnx/imagegen-skills",
+    "designly",
+    "design-taste-frontend",
+    "nutlope/hallmark"
+   ],
+   "fade and slide elements in as the user scrolls down the page": [
+    "gsap-scrolltrigger",
+    "gsap-core",
+    "emilkowalski/skills",
+    "animation-performance"
+   ],
+   "how to repot a monstera plant": [],
+   "I'm new to this Java service; show me which functions run after a request arrives and let me follow the explanation back to the code.": [
+    "repo-flow-atlas",
+    "graphify"
+   ],
+   "plan a big feature step by step before writing code": [
+    "writing-plans",
+    "brainstorming",
+    "executing-plans"
+   ],
+   "I need to change the same named layer in twenty PSD files on my computer while keeping the other layers editable.": [
+    "storytold/photocraft"
+   ]
+  }
+ ]
+}
