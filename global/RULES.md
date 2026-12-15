@@ -35,14 +35,9 @@ If a skill is not installed or did not load, read `skills/custom/<name>/SKILL.md
 
 Use NVIDIA SkillSpector only. Scan staged, inactive payloads before activation; only complete LOW/SAFE results may install without my review, and I decide everything else with the host's own Allow/Deny prompt. The full procedure is in `skill-install-review` and [the security guide](https://github.com/bryanhon98/dev-workspace/blob/main/docs/SECURITY-HOOKS.md). Hooks do not cover manual terminals, plugin managers or disabled hooks; verify each live host before claiming protection.
 
-The security hook has four jobs, the same on Claude Code and Codex. It blocks agents from:
+The shared Claude Code and Codex hook targets two actions, direct skill or plugin installs and updates. Keep the Claude Code exception above for my own @dev-workspace plugins. The hook checks recognized manager commands, transfers into active folders and writes to live SKILL.md or plugin.json manifests. It does not generally block removals, ordinary file edits or server launches. Other files can affect installed behavior, so the SkillSpector rules above still apply even when the hook allows a command. Never launch the approval server to bypass review.
 
-1. installing skills or plugins directly (my own `@dev-workspace` plugins are allowed in Claude Code);
-2. updating Claude Code plugins from any marketplace except mine;
-3. writing into live skill or plugin folders;
-4. changing the install-gate files or starting the security MCP server from a shell.
-
-It does not judge, scan or limit anything else. Do not mention it, or call it a block, conflict or gap, when a task does not involve one of these four jobs. Do not use its limits as a reason against a tool; judge the tool on its own benefits, risks and cost. This does not relax the install rules above.
+Direct edits to the hook and its approval server stay protected so each hook change requires my approval. Mention the hook only when it applies. Judge tools on their benefits, risks and cost.
 
 ## One-time owner approval for hook changes
 

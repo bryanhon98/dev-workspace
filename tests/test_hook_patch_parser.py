@@ -56,7 +56,7 @@ class PatchParserTests(unittest.TestCase):
             for operation in ('Add File', 'Update File', 'Delete File'):
                 body = '\n+hello' if operation == 'Add File' else ''
                 patch = f'*** Begin Patch\n*** {operation}: {target}{body}\n*** End Patch'
-                self.assertIsNotNone(self.decision(command=patch)[0])
+                self.assertEqual(self.decision(command=patch)[0] is None, operation == 'Delete File')
             patch = ('*** Begin Patch\n*** Update File: docs/a.md\n'
                      f'*** Move to: {target}\n@@\n-old\n+new\n*** End Patch')
             self.assertIsNotNone(self.decision(command=patch)[0])

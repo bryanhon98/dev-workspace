@@ -232,7 +232,7 @@ def _patch_decision(args):
                 can_move = operation == 'Update File'
             if path != path.strip() or re.search(r'[\x00-\x1f\x7f]', path):
                 return 'Malformed patch destination', None
-            targets.append(posixpath.normpath(path.replace('\\', '/')))
+            targets.append((operation, posixpath.normpath(path.replace('\\', '/'))))
             continue
         can_move = False
         if action == 'Add File' and line.startswith('+'):
@@ -244,92 +244,97 @@ def _patch_decision(args):
         return 'Malformed or unsupported patch content', None
     if not targets:
         return 'Missing patch destination', None
-    if any(ACTIVE.search(path) for path in targets):
-        return 'Direct patching of active skill/plugin directories is blocked', None
-    if any(GATE_FILE.search(path) for path in targets):
-        return GATE_REASON, None
+    for op, path in targets:
+        if OWNER_CODE.search(path):
+            return GATE_REASON, None
+        if op != 'Delete File' and _manifest(path):
+            return INSTALL_REASON, None
     return None, None
 
-# Codex plugin's own runner. Allowed only as one node call to the
-# installed companion script, with no chaining, substitution or redirect.
-CODEX_COMPANION = re.compile(
-    r'\A\s*node\s+(?P<q>"?)[^"\n]*/\.claude/plugins/cache/openai-codex/codex/'
-    r'[0-9][0-9.]*/scripts/codex-companion\.mjs(?P=q)\s+'
-    r'(?:task|task-resume-candidate|status|result|cancel)(?=\s|\Z)', re.I)
-QUOTED_TEXT = re.compile(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'')
+
+# The hook and the code that approves changes to it must stay owner-controlled.
+OWNER_CODE = re.compile(r'(?<![\w.-])(?:skill_security_hook|native_approval_mcp)\.py\b', re.I)
+GATE_REASON = 'Use edit_shared_hook_once for the shared hook. Its approval server is owner-only.'
+INSTALL_REASON = 'Direct skill/plugin install or update blocked. Use skill-install-review.'
+MANIFEST = re.compile(r'/(?:SKILL\.md|plugin\.json)(?=$|[\s"\x27;|&)])', re.I)
+MANAGER = re.compile(
+    r'\b(?:codex\s+plugins?\s+(?:add|install|update|upgrade)|'
+    r'claude\s+plugins?\s+(?:add|install)(?!\s+[\w-]+@dev-workspace\s*$)|'
+    r'(?:npx(?:\s+-y)?|bunx|pnpm(?:\s+dlx)?|yarn\s+dlx)\s+'
+    r'(?:@\S+/)?skills?(?:@\S+)?\s+(?:add|install|update|upgrade)|(?<![\w/.-])skills?\s+(?:add|install|update|upgrade))\b', re.I)
+TRANSFER = re.compile(
+    r'(?<![\w./-])(?:git\s+(?:clone|pull)|copy-item|move-item|copy|cp|mv|'
+    r'install|robocopy|xcopy|rsync|ln\s+-s)(?=\s)', re.I)
+WRITE = re.compile(r'\b(?:set-content|add-content|out-file|new-item|tee)\b|'
+                   r'>>?|\.(?:write_text|write_bytes|write)\s*\(|::WriteAll\w*', re.I)
 
 
-def _codex_companion_call(normalized):
-    """True only for a single, plain codex-companion.mjs call."""
-    if not CODEX_COMPANION.match(normalized):
-        return False
-    if '$(' in normalized or '`' in normalized:
-        return False
-    outside_quotes = QUOTED_TEXT.sub('', normalized)
-    return not re.search(r'[;&|<>\n]', outside_quotes)
+def _manifest(path):
+    return ACTIVE.search(path) and MANIFEST.search(path)
+
+
+def _shell_reason(command):
+    command = _without_text(command.replace('\\', '/'))
+    if OWNER_CODE.search(command) and _gate_write('Bash', {}, command):
+        return GATE_REASON
+    # Keep quoted log values intact when classifying plugin updates.
+    command = re.sub(
+        r'(?im)(^|[;&|])\s*(?:echo|write-host|write-output)\s+'
+        r'(?:\x27[^\x27]*\x27|"[^"$\x60]*")\s*(?=[;&|]|$)', r'\1', command)
+    if _foreign_plugin_update(command):
+        return INSTALL_REASON
+    for part in re.split(r'[;\r\n]|&&|\|\|', command):
+        part = part.strip()
+        if MANAGER.search(part):
+            return INSTALL_REASON
+        if not ACTIVE.search(part):
+            continue
+        if WRITE.search(part):
+            targets = re.split(r'>>?|\|', part)
+            if any(_manifest(t) for t in targets[1:]) or (
+                    _manifest(targets[0]) and WRITE.search(targets[0])):
+                return INSTALL_REASON
+        if re.search(r'\bgit\s+-C\s+.+?\s+pull\b', part, re.I):
+            return INSTALL_REASON
+        transfer = TRANSFER.search(part)
+        if transfer:
+            # A copy out to a staging directory is not an installation.
+            operands = re.findall(r'"[^"]*"|\x27[^\x27]*\x27|[^\s]+', part[transfer.end():].split('|')[0])
+            paths = [p for p in operands if not p.startswith('-')]
+            dest = re.search(r'-Destination\s+("[^"]*"|\x27[^\x27]*\x27|\S+)', part, re.I)
+            target = dest[1] if dest else (paths[-1] if paths else '')
+            if ACTIVE.search(target.rstrip(')')):
+                return INSTALL_REASON
+    return None
+
+
 def decide(payload):
-    """Return (block_reason, None); the second value is kept for compatibility."""
+    """Return (block_reason, None) for both hosts."""
     if not isinstance(payload, dict):
         return 'Invalid hook input', None
     if payload.get('hook_event_name') != 'PreToolUse':
         return None, None
-    tool = str(payload.get('tool_name') or '')
-    args = payload.get('tool_input')
-    guarded = ('Bash', 'PowerShell', 'Write', 'Edit', 'MultiEdit',
-               'NotebookEdit', 'apply_patch')
-    if tool in guarded and not isinstance(args, dict):
-        return 'Missing tool arguments', None
-    if not isinstance(args, dict):
+    tool = payload.get('tool_name')
+    edits = ('Write', 'Edit', 'MultiEdit', 'NotebookEdit')
+    if tool not in edits + ('Bash', 'PowerShell', 'apply_patch'):
         return None, None
+    args = payload.get('tool_input')
+    if not isinstance(args, dict):
+        return 'Missing tool arguments', None
     if tool == 'apply_patch':
         return _patch_decision(args)
-    raw_command = args.get('command') or args.get('shell_command') or args.get('cmd') or ''
-    if isinstance(raw_command, list):
-        raw_command = ' '.join(map(str, raw_command))
-    if _gate_write(tool, args, raw_command if isinstance(raw_command, str) else ''):
-        return GATE_REASON, None
-    if tool in ('Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'apply_patch'):
-        path = str(args.get('file_path') or args.get('path') or '')
-        if ACTIVE.search(path.replace('\\', '/')):
-            return 'Direct edits to active skill/plugin directories are blocked', None
-    command = args.get('command') or args.get('shell_command') or args.get('cmd') or ''
+    if tool in edits:
+        path = str(args.get('file_path') or args.get('notebook_path') or args.get('path') or '')
+        path = posixpath.normpath(path.replace('\\', '/'))
+        if OWNER_CODE.search(path):
+            return GATE_REASON, None
+        return (INSTALL_REASON if _manifest(path) else None), None
+    command = args.get('command') or args.get('shell_command') or args.get('cmd')
     if isinstance(command, list):
         command = ' '.join(map(str, command))
-    if tool in ('Bash', 'PowerShell') and not command:
+    if not isinstance(command, str) or not command:
         return 'Missing shell command', None
-    if isinstance(command, str) and command:
-        normalized = command.replace('\\', '/')
-        if tool == 'apply_patch' and ACTIVE.search(normalized):
-            return 'Direct patching of active skill/plugin directories is blocked', None
-        # The MCP server is an installation entrypoint, not a shell command.
-        # Host-native permission checks happen only on an MCP tool call.
-        # MCP registration itself remains allowed.
-        bounded_read = _bounded_file_read(normalized)
-        inspection = bounded_read or bool(re.fullmatch(
-            r'(?:Get-Content|cat|type)\s+[A-Za-z0-9_./-]+(?:\s+-TotalCount\s+\d+)?'
-            r'|git\s+show\s+[A-Za-z0-9_:./-]+'
-            r'|python\s+-m\s+unittest\s+discover\s+-s\s+tests'
-            r'(?:\s+-p\s+test_[A-Za-z0-9_]+\.py)?(?:\s+-[qv])?',
-            normalized.strip(), re.I))
-        if (tool in ('Bash', 'PowerShell') and not inspection and
-                _runs_security_server(_without_text(normalized)) and
-                not re.search(r'\b(?:codex|claude)\s+mcp\s+add\b', normalized, re.I)):
-            return ('The security MCP server must be invoked as an MCP tool, '
-                    'not directly from an agent shell command'), None
-        if any(p.search(normalized) for p in INSTALL):
-            return ('Direct skill/plugin manager install or update blocked; use '
-                    'secure_operations.py install --source <staged-dir> --name <skill-name> '
-                    '(add --update for an existing controlled skill)'), None
-        if _foreign_plugin_update(normalized):
-            return ('Plugin updates are allowed only as claude plugin update '
-                    '<name>@dev-workspace; ask Bryan to update other plugins himself'), None
-        if (ACTIVE.search(normalized) and MUTATE.search(normalized) and not bounded_read
-                and not _codex_companion_call(normalized)):
-            return 'Direct activation in agent skill/plugin directories is blocked', None
-    patch = str(args.get('patch') or '')
-    if tool in ('Write', 'Edit', 'MultiEdit', 'apply_patch') and ACTIVE.search(patch.replace('\\', '/')):
-        return 'Patching an active skill/plugin directory is blocked', None
-    return None, None
+    return _shell_reason(command), None
 
 def classify(payload):
     """Compatibility helper for tests: return blocking reason or None."""

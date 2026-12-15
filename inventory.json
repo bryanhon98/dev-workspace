@@ -1817,11 +1817,11 @@
       "audit_status": "custom",
       "hook_observations": {
         "codex": {
-          "observed_at": "2026-12-08T23:29:10.724786+08:00",
+          "observed_at": "2026-12-16T06:55:59+08:00",
           "device_alias": "windows-local",
           "source": "scripts/skill_security_hook.py",
-          "sha256": "61269f048f7b36f06de58599ace95ec0fe02f3e77cf7c4bf43ba12e91c3bd3c8",
-          "verification": "Owner applied the tested addition of .codex/skills to guarded paths. Live apply_patch probe was rejected before execution; nonexistent probe file remained absent. Claude path rules and marketplace exceptions unchanged. This does not extend the existing shell-command classifier or claim OS-level protection."
+          "sha256": "674e95284bfaff653b0f53c0ef3ac4e3b30ae5749a45817286a7ae05468bb4e4",
+          "verification": "Both hosts registered to the shared hook. Both rule files refreshed. Codex blocked the documented comment probe. 39 targeted tests passed. Claude live enforcement unverified."
         }
       }
     },

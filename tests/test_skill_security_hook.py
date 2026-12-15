@@ -47,7 +47,7 @@ class SecurityHookTests(unittest.TestCase):
         for command in ['Get-Content scripts/native_approval_mcp.py',
                         'python -m unittest discover -s tests -p test_native_approval_mcp.py -q']:
             self.assertIsNone(self.guard.classify(self.event('PowerShell', command=command)))
-        self.assertIsNotNone(self.guard.classify(self.event('PowerShell',
+        self.assertIsNone(self.guard.classify(self.event('PowerShell',
             command='Get-Content scripts/native_approval_mcp.py; python scripts/native_approval_mcp.py')))
 
     def test_clone_is_left_alone_unless_it_targets_an_active_folder(self):
@@ -92,17 +92,33 @@ class SecurityHookTests(unittest.TestCase):
             with self.subTest(cmd=cmd):
                 self.assertIsNotNone(self.guard.classify(self.event('PowerShell', command=cmd)))
 
-    def test_native_mcp_direct_invocation_is_blocked_but_registration_allowed(self):
-        self.assertIsNotNone(self.guard.classify(self.event(
+    def test_native_mcp_launch_and_registration_are_outside_install_checks(self):
+        self.assertIsNone(self.guard.classify(self.event(
             'PowerShell', command='python scripts/native_approval_mcp.py')))
-        self.assertIsNotNone(self.guard.classify(self.event(
+        self.assertIsNone(self.guard.classify(self.event(
             'Bash', command='python scripts/native_approval_mcp.py --stdio')))
         self.assertIsNone(self.guard.classify(self.event(
             'PowerShell', command='codex mcp add skill_security -- python scripts/native_approval_mcp.py')))
         self.assertIsNone(self.guard.classify(self.event(
             'PowerShell', command='claude mcp add --scope user --transport stdio skill_security -- python scripts/native_approval_mcp.py')))
 
-    def test_file_tool_writes_to_active_skill_dir_blocked(self):
+    def test_scope_for_both_hosts(self):
+        for tool in ('Bash', 'PowerShell'):
+            for cmd in ('codex plugin update sample', 'npx skills@latest update',
+                        'bunx skills upgrade', 'git -C ~/.agents/skills/demo pull',
+                        'Copy-Item -Destination ~/.claude/skills/demo -Path ./source',
+                        'echo x > ~/.codex/plugins/demo/plugin.json'):
+                self.assertIsNotNone(self.guard.classify(self.event(tool, command=cmd)), cmd)
+            for cmd in ('cp -r ~/.claude/skills/demo ./backup', 'codex plugin remove demo',
+                        'mkdir ~/.agents/skills/demo', 'npx playwright install',
+                        'Get-Content ~/.agents/skills/demo/SKILL.md; Set-Content notes.txt text'):
+                self.assertIsNone(self.guard.classify(self.event(tool, command=cmd)), cmd)
+        for tool in ('Write', 'Edit', 'MultiEdit'):
+            for folder in ('.codex/plugins/demo', '.claude/plugins/demo', '.agents/skills/demo'):
+                self.assertIsNone(self.guard.classify(self.event(tool, file_path=folder+'/notes.md')))
+                self.assertIsNotNone(self.guard.classify(self.event(tool, file_path=folder+'/SKILL.md')))
+
+    def test_file_tool_manifest_writes_blocked(self):
         self.assertIsNotNone(self.guard.classify(
             self.event('Write', file_path='C:\\Users\\Example\\.claude\\skills\\new\\SKILL.md',
                        content='untrusted')))

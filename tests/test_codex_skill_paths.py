@@ -27,10 +27,10 @@ class CodexSkillPathsTests(unittest.TestCase):
                 with self.subTest(path=path, tool=tool):
                     self.assertIsNotNone(self.reason(tool, file_path=path))
 
-    def test_patches_and_activation_blocked(self):
+    def test_manifest_install_and_update_blocked_but_deletion_allowed(self):
         for kind in ['Add', 'Update', 'Delete']:
             patch = f'*** Begin Patch\n*** {kind} File: C:/Users/Test/.codex/skills/demo/SKILL.md\n*** End Patch'
-            self.assertIsNotNone(self.reason('apply_patch', patch=patch))
+            self.assertEqual(self.reason('apply_patch', patch=patch) is None, kind == 'Delete')
         for command in ['cp -r staged ~/.codex/skills/demo',
                         'Copy-Item -Recurse staged C:/Users/Test/.codex/skills/demo',
                         'git clone https://example.com/demo ~/.codex/skills/demo']:

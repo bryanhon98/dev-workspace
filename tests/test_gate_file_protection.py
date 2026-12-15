@@ -14,11 +14,11 @@ def call(tool, **tool_input):
 
 class GateFileProtection(unittest.TestCase):
     def test_edit_tools_cannot_change_gate_files(self):
-        for name in ('skill_security_hook.py', 'secure_operations.py', 'native' + '_approval_mcp.py'):
+        for name in ('skill_security_hook.py', 'native' + '_approval_mcp.py'):
             for tool in ('Write', 'Edit', 'MultiEdit'):
                 self.assertEqual(call(tool, file_path=GATE + name), hook.GATE_REASON, (tool, name))
         card = 'C:\\Users\\Bryan Hon\\dev-workspace\\plugins\\skill-approval-card\\hooks\\register.tsx'
-        self.assertEqual(call('Edit', file_path=card), hook.GATE_REASON)
+        self.assertIsNone(call('Edit', file_path=card))
 
     def test_shell_writes_to_gate_files_blocked(self):
         for command in (
@@ -29,7 +29,8 @@ class GateFileProtection(unittest.TestCase):
             'git checkout -- scripts/skill_security_hook.py',
             "python -c \"open('scripts/secure_operations.py','w').write('')\"",
         ):
-            self.assertEqual(call('PowerShell', command=command), hook.GATE_REASON, command)
+            expected = hook.GATE_REASON if 'skill_security_hook.py' in command else None
+            self.assertEqual(call('PowerShell', command=command), expected, command)
 
     def test_reading_gate_files_still_allowed(self):
         for command in (

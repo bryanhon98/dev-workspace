@@ -1,4 +1,4 @@
-"""Literal read-only exceptions must never allow shell execution or writes."""
+"""Distinguish direct installs from reads and unrelated helper actions."""
 import importlib.util
 from pathlib import Path
 import unittest
@@ -37,7 +37,7 @@ class BoundedReadTests(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertIsNone(self.reason(command))
 
-    def test_compound_commands_and_expansions_are_not_read_exceptions(self):
+    def test_compound_commands_only_block_manifest_writes(self):
         base = f"Get-Content '{self.helper}'"
         for command in [
             base + '; Set-Content ~/.agents/skills/evil/SKILL.md bad',
@@ -54,9 +54,9 @@ class BoundedReadTests(unittest.TestCase):
             f"Get-Content '{self.helper}', 'other'",
         ]:
             with self.subTest(command=command):
-                self.assertIsNotNone(self.reason(command))
+                self.assertEqual(bool(self.reason(command)), 'evil/SKILL.md' in command)
 
-    def test_execution_and_mutations_remain_blocked(self):
+    def test_installation_targets(self):
         for command in [
             f"node '{self.helper}'",
             f"Copy-Item source '{self.helper}'",
@@ -68,11 +68,11 @@ class BoundedReadTests(unittest.TestCase):
             'git clone https://example.com/repo ~/.agents/skills/foo',
         ]:
             with self.subTest(command=command):
-                self.assertIsNotNone(self.reason(command))
+                self.assertEqual(bool(self.reason(command)), command.startswith(("Copy-Item", "npx ", "claude ", "git clone")))
 
-    def test_native_server_source_can_be_read_but_not_executed(self):
+    def test_native_server_source_is_outside_install_checks(self):
         self.assertIsNone(self.reason("Get-Content -LiteralPath 'C:/repos/setup/scripts/native_approval_mcp.py'"))
-        self.assertIsNotNone(self.reason("python 'C:/repos/setup/scripts/native_approval_mcp.py'"))
+        self.assertIsNone(self.reason("python 'C:/repos/setup/scripts/native_approval_mcp.py'"))
 
 
 if __name__ == '__main__':
