@@ -1226,43 +1226,53 @@
     },
     {
       "repo": "mksglu/context-mode",
-      "sha": "1a1bed139906ecc048233583bb2fd29290603b7a",
+      "sha": "62da56b3ffe76cf555e295e2c1f50d8774699c25",
       "category": "tools",
       "decision": "optional",
-      "purpose": "Reduce raw tool-output context through executable filtering, local indexing/search, and session-continuity hooks.",
-      "distinctive_value": "Potentially useful for repeated large logs, test output and browser snapshots. More substantial than a prompt-only brevity skill: local SQLite/FTS retrieval and routing mechanisms. Benchmark a representative Codex workload before accepting claimed savings or adding another always-running service.",
-      "compatibility": "Real Codex adapter and capability detection exist. Source gates PreToolUse updatedInput/additionalContext at codex-cli >=0.141.0, falling back on older builds. README caveats can lag source; the exact Mac Codex build and hook support still need validation. MCP-only usage is a narrower trial.",
+      "purpose": "Plugin (MCP server, hooks and three small skills) that keeps large tool output out of the context: it runs commands or reads files locally, stores the full output in a local SQLite index and returns only a short part.",
+      "distinctive_value": "Local full-text search over stored tool output, plus a small state block after compaction. Most useful for large logs, test output, JSON and browser snapshots.",
+      "compatibility": "Claude Code, Codex and nine other agents. Needs Node 24.15 or later, and Git for Windows on Windows. Latest release when checked: v2.2.20 (2026-12-13). Not run on any device.",
       "cost_license": "Elastic License 2.0, not a permissive MIT-style license; self-hosted use is available, but hosted/managed redistribution restrictions matter. Requires a local runtime and storage.",
-      "limitations": "The advertised 98% reduction is workload-dependent, not a demonstrated universal token, latency, or bill reduction. Retrieval can omit needed evidence; hooks add behavioral coupling. Indexed source/session content remains sensitive local state. Existing Codex tools already support selective command output, so added benefit must exceed maintenance cost.",
+      "limitations": "The 99.4% figure is the maintainer's own median over 36 test outputs of 10 KB or more; it is not a cut in total token use. No independent test of cost or answer quality was found. Tool results over 4,096 bytes, including file reads, are shortened and the limit is no longer adjustable, so long instructions can be missed. Issue 1526: in 2.2.20 a shortened read could be taken for the whole file; a fix (71862753) came after that release. Issue 1536: the maintainer reproduced prompt-hook times of about 3 to 9 seconds on Windows with Node 26 when very large outputs were stored. Session recall overlaps with claude-mem.",
       "evidence": [
         {
-          "url": "https://github.com/mksglu/context-mode/blob/1a1bed139906ecc048233583bb2fd29290603b7a/hooks/core/codex-caps.mjs",
-          "kind": "source",
-          "finding": "Version detection enables rewrite/context support at 0.141.0 and fails closed on detection errors."
-        },
-        {
-          "url": "https://github.com/mksglu/context-mode/blob/1a1bed139906ecc048233583bb2fd29290603b7a/src/adapters/codex/hooks.ts",
-          "kind": "source",
-          "finding": "Actual Codex hook adapter and matching constraints; newer support supersedes stale blanket incompatibility claims."
-        },
-        {
-          "url": "https://github.com/mksglu/context-mode/blob/1a1bed139906ecc048233583bb2fd29290603b7a/README.md",
+          "url": "https://github.com/mksglu/context-mode/blob/62da56b3ffe76cf555e295e2c1f50d8774699c25/README.md",
           "kind": "maintainer claims",
-          "finding": "Architecture, platform instructions and reduction examples; examples are not independent benchmarks."
+          "finding": "Install, benchmark rule, privacy and licence statements; the benchmarks are not independent."
+        },
+        {
+          "url": "https://github.com/mksglu/context-mode/blob/62da56b3ffe76cf555e295e2c1f50d8774699c25/src/core/contracts/constants.ts",
+          "kind": "source",
+          "finding": "REPLACE_TRIGGER_BYTES is 4096 and OUTPUT_CAP is 16384; the environment override for the trigger is retired."
+        },
+        {
+          "url": "https://github.com/mksglu/context-mode/blob/62da56b3ffe76cf555e295e2c1f50d8774699c25/src/core/policy/decide.ts",
+          "kind": "source",
+          "finding": "Rules that redirect WebFetch, curl, large reads and shell dumps to the ctx tools."
+        },
+        {
+          "url": "https://github.com/mksglu/context-mode/issues/1526",
+          "kind": "issue",
+          "finding": "Shortened file read could be mistaken for the whole file; reproduced by the maintainer."
+        },
+        {
+          "url": "https://github.com/mksglu/context-mode/issues/1536",
+          "kind": "issue",
+          "finding": "Slow prompt hook on Windows with Node 26; reproduced by the maintainer."
         },
         {
           "url": "https://github.com/mksglu/context-mode/blob/1a1bed139906ecc048233583bb2fd29290603b7a/LICENSE",
           "kind": "source",
-          "finding": "Elastic License 2.0 terms."
+          "finding": "Elastic License 2.0 terms, read in the October review."
         }
       ],
-      "review_depth": "Pinned adapter, capability source and README inspected. Independent issue API returned 410/issues disabled; no third-party savings benchmark verified. Not executed or installed.",
+      "review_depth": "README, two source files and selected issues read on 2026-12-16. Not scanned, run or installed. Earlier review: 2026-10-14 at 1a1bed139906ecc048233583bb2fd29290603b7a.",
       "review_group": "tools",
-      "reviewed_date": "2026-10-14",
+      "reviewed_date": "2026-12-16",
       "installation_status": "not-installed-by-this-review",
       "catalog_decision": "shortlisted-conditionally",
       "catalog_page": "mcp/context-and-images.md",
-      "selection_reason": "Optional for repeated large tool outputs: filter, index and retrieve relevant pieces instead of adding everything to context. Codex behavior is version-dependent; source includes newer hooks beyond stale README wording. Measure benefit against existing selective tools. Advertised 98% savings is not a universal bill reduction, and retrieval can omit evidence. Local indexes are not setup backups."
+      "selection_reason": "Optional, not now. Reasonable to try after the release that follows 2.2.20, comparing total tokens and answer quality on the same tasks. See knowledge/decisions/2026-12-16-context-mode.json."
     },
     {
       "repo": "msitarzewski/agency-agents",

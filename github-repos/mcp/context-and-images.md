@@ -6,13 +6,22 @@ Research options, not installation approvals. Use only the selected capability w
 
 ## [Context Mode](https://github.com/mksglu/context-mode)
 
-Optional for repeated large tool outputs: filter, index and retrieve relevant pieces instead of adding everything to context.
+**Type:** plugin (MCP server, hooks and three small skills) for Claude Code, Codex and other agents.
 
-Codex behavior is version-dependent; source includes newer hooks beyond stale README wording. Measure benefit against existing selective tools. Advertised 98% savings is not a universal bill reduction, and retrieval can omit evidence. Local indexes are not setup backups.
+**Status:** optional, not now; not installed. Reviewed 2026-12-16 at v2.2.20 and later source.
 
-**Cost and license:** Elastic License 2.0, not a permissive MIT-style license; self-hosted use is available, but hosted/managed redistribution restrictions matter. Requires a local runtime and storage.
+Keeps large tool output (logs, JSON, test output, web pages) out of the context. The full output stays in a local index, and the agent gets a short part and can search for the rest.
 
-[Reviewed snapshot](https://github.com/mksglu/context-mode/tree/1a1bed139906ecc048233583bb2fd29290603b7a) · [Source](https://github.com/mksglu/context-mode/blob/1a1bed139906ecc048233583bb2fd29290603b7a/hooks/core/codex-caps.mjs) · Independent outcome evidence is insufficient.
+- The advertised 99.4% is the maintainer's own median for outputs of 10 KB or more, not a cut in total token use.
+- Results over 4 KB are shortened, including file reads, so long instructions can be missed ([issue 1526](https://github.com/mksglu/context-mode/issues/1526)).
+- Prompts can be slow on Windows with Node 26 when very large outputs are stored ([issue 1536](https://github.com/mksglu/context-mode/issues/1536)).
+- Session recall overlaps with claude-mem.
+
+**Try it when:** the release after 2.2.20 is out. Compare total tokens and answer quality on the same tasks. [Decision record](../../knowledge/decisions/2026-12-16-context-mode.json).
+
+**Cost and license:** free plugin under Elastic License 2.0 (source-available, not MIT-style). The hosted Context Mode Gateway is a separate paid service. Needs Node 24.15 or later, and Git for Windows on Windows.
+
+[Reviewed snapshot](https://github.com/mksglu/context-mode/tree/62da56b3ffe76cf555e295e2c1f50d8774699c25) · [Source](https://github.com/mksglu/context-mode/blob/62da56b3ffe76cf555e295e2c1f50d8774699c25/src/core/policy/decide.ts) · Independent outcome evidence is insufficient.
 
 ## [PhotoCraft](https://github.com/storytold/photocraft)
 

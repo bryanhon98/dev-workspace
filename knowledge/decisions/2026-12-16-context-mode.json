@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-16-context-mode",
+  "recorded_at": "2026-12-15T21:39:03Z",
+  "task": "Decide whether to install Context Mode to reduce token use",
+  "constraints": [
+    "Evaluation only; nothing scanned, run or installed"
+  ],
+  "device_alias": "windows-local",
+  "candidates": [
+    {
+      "identity": "mksglu/context-mode",
+      "type": "plugin: MCP server, hooks and three skills",
+      "source": "https://github.com/mksglu/context-mode",
+      "skill_path": "skills/ (ctx-doctor, ctx-stats, ctx-upgrade)",
+      "observed_revision": "62da56b3ffe76cf555e295e2c1f50d8774699c25",
+      "upstream_revision": "62da56b3ffe76cf555e295e2c1f50d8774699c25",
+      "latest_release": "v2.2.20",
+      "checked": "2026-12-16",
+      "review_depth": "README, two source files, selected issues",
+      "fit": "Large logs, JSON, test output and web pages",
+      "overlap": "claude-mem for session recall; filtering output in the shell and reading parts of files",
+      "prerequisites": [
+        "Node 24.15 or later",
+        "Git for Windows on Windows"
+      ],
+      "costs": "Free plugin, Elastic License 2.0; the hosted Gateway is a separate paid service",
+      "uncertainties": [
+        "Total token saving",
+        "Effect on answer quality"
+      ]
+    }
+  ],
+  "decision": {
+    "outcome": "defer",
+    "status": "Optional, not now; not installed",
+    "reasons": [
+      "Results over 4 KB are shortened, including file reads, so long skill and rule files can be missed",
+      "Maintainer-reproduced slow prompts on Windows with Node 26",
+      "Total saving unproven and partly overlaps with claude-mem"
+    ],
+    "alternative": "Filter large logs and read only the needed parts of big files"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/mksglu/context-mode#benchmarks",
+      "finding": "99.4% is the maintainer's median over 36 outputs of 10 KB or more, not total token use"
+    },
+    {
+      "source": "Local transcripts, last 30 days, totals only",
+      "finding": "Results over 4 KB were 63% of tool-output bytes; roughly 9% of new input tokens, estimated at 4 bytes per token"
+    },
+    {
+      "source": "https://github.com/mksglu/context-mode/issues/1526",
+      "finding": "Shortened read could be taken for the whole file; fix 71862753 is newer than v2.2.20"
+    },
+    {
+      "source": "https://github.com/mksglu/context-mode/issues/1536",
+      "finding": "Prompt hook of about 3 to 9 seconds reproduced on Windows with Node 26 and very large stored outputs"
+    },
+    {
+      "source": "Web search, 2026-12-16",
+      "finding": "No independent benchmark found in one search"
+    },
+    {
+      "source": "Not performed",
+      "finding": "SkillSpector scan, live trial, before-and-after comparison"
+    }
+  ],
+  "feedback": [
+    {
+      "kind": "user-reported",
+      "text": "The security hook has four specific jobs and is not a reason against this plugin."
+    }
+  ],
+  "revisit_when": [
+    "A release after v2.2.20 includes the fixes for issues 1526 and 1536",
+    "Large tool outputs become a regular cost problem",
+    "An independent test of cost and answer quality appears"
+  ],
+  "supersedes": []
+}
