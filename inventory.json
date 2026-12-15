@@ -1225,22 +1225,22 @@
       ],
       "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
-        "SKILL.md": "9c512390f443b8fb725971da41758ef0deeb7aea7e555377e2651c28bf9f4d1d",
+        "SKILL.md": "4c8a962fc7714124e135e454bf147fbc9ce2e44155d4d39ebeb43b9a8c736c4a",
         "agents/openai.yaml": "06b3c88c0468e8fd2b8d422beac942b271eb164bb62ae123407eb7209788b38c",
-        "references/discovery.md": "666b2ef137273bcaf8ede1fc7448778e84d02902e6ac0cf7bb2286e342f45fb5",
-        "references/execution.md": "137ba4b469bc06ed61561f4d9f00925822d875dcd8f2c4b8d4337ff252a17f09",
+        "references/discovery.md": "3d3dc9c8ed851e20e97679ae6f034e12e4180884630f334b7efd96d19960c3ae",
+        "references/execution.md": "dd6513b5a7e85ce01179a0621cb61a1635b28c043cb11005afad97e0688fe50e",
         "references/ledger.md": "eb37ca5efa9125e2801a60205f687d25031101afea21c0d596ce86c8efab8f7d",
         "scripts/ledger.py": "a0f017f4d0be64d949cc175e956725f0c891735144cff0d8b2fb8fbbd8cc62e9"
       },
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-01T12:54:23.399751+08:00",
+          "timestamp": "2026-12-16T03:32:10.385556+08:00",
           "status": "installed-files-and-core-receipt-verified",
           "version": "1.0.0",
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
+      "note": "2026-12-16: search-flow update (da8993b) scanned and installed on Claude Code and Codex through the reviewed core install; installed files match the repository and check-advisor reports ready=true on both. New-session invocation is not established by these file checks."
     },
     {
       "name": "brainstorming",
