@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "imported_on": "2026-12-15",
+  "format": "reel-batch-v1",
+  "scope": "supplied-artifacts-only; reels and upstream tools not independently verified",
+  "files": [
+    {
+      "path": "batch.json",
+      "bytes": 413207,
+      "sha256": "72031548ccce7c67a39c03673a41fabd2798e9338733544298f65ad3799caae7"
+    }
+  ]
+}
