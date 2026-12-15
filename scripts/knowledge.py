@@ -621,6 +621,10 @@ def catalogue_records():
     for e in entries:
         captions = [[reels[r].get(k) for k in ('summary', 'caption', 'workflow_steps')] for r in e['reels']
                     if uses[r] <= 3 and len(reels[r].get('tools') or []) <= 3]
+        # What a reel says about this one tool is safe to use even when the reel lists many.
+        names = {' '.join(tokens(n)) for n in [e['name'], re.sub(r'\(.*?\)', '', e['name']), *e.get('aka', [])]} - {''}
+        notes = [[t.get('job'), t.get('claims')] for r in e['reels'] for t in reels[r].get('tools') or []
+                 if ' '.join(tokens(t['name'])) in names]
         insights = [i for i in wording[e['id']] if uses[i] <= 3]
         urls = [reels[r].get('url') for r in e['reels']] + sorted({old[o]['primary_url'] for o in e['old_entries']})
         urls += [r['url'] for r in repeats.get(e['id'], [])]
@@ -629,7 +633,7 @@ def catalogue_records():
                         'evidence_status': 'unverified-reel-claim', 'purpose': ' '.join(filter(None, [e['does'], e.get('catch')])),
                         'triage': 'followed-up' if e.get('saved') else 'lead', 'source': next(iter(e.get('links', [])), best),
                         'details': 'knowledge/reel-library/CATALOGUE.md', 'sources': e['reels'] + e['old_entries'],
-                        '_saved': e.get('saved'), '_body': [e.get('aka', []), captions, insights, urls]})
+                        '_saved': e.get('saved'), '_body': [e.get('aka', []), captions, notes, insights, urls]})
     return records
 
 
@@ -813,7 +817,8 @@ def search(query, limit, expand=True):
             leads.append({k: r[k] for k in ('id', 'name', 'retrieval_score', 'purpose', 'details') if k in r})
     tool_list = sorted(tools.values(), key=lambda t: (-t['score'], t['tool']))
     return {'query': query,
-            'notice': ('Word-match discovery over saved notes, not a suitability ranking. Read each tool\'s '
+            'notice': ('Word matching misses many tools that are described in other words: also read the whole '
+                       '`tools` and `reels` lists and pick by meaning. This is not a suitability ranking. Read each tool\'s '
                        'records and verify upstream before recommending. Evidence lists where a tool is '
                        'recorded; it is not proof that it is installed or working on this device.'),
             **({'matched_jobs': jobs, 'expanded_terms': sorted(extra)} if jobs else {}),

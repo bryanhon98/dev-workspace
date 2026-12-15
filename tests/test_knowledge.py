@@ -172,6 +172,10 @@ class KnowledgeTests(unittest.TestCase):
                                       if Path(p).name == 'catalogue.json' else real(p)):
                 module.catalogue()
 
+    def test_tool_from_a_long_list_reel_is_found_by_what_the_reel_says_about_it(self):
+        leads = self.run_cli('search', 'let Claude look up current information on the internet', '--limit', '30')['leads']
+        self.assertIn('reel-catalogue:perplexity-connector', [r['id'] for r in leads])
+
     def test_reel_list_leaves_out_saved_tools_unless_asked(self):
         listed = self.run_cli('reels')
         everything = self.run_cli('reels', '--all')
