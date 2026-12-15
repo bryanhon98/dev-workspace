@@ -5,28 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## cache
-
-**Cache** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ Kafka load balancer containers Docker Kubernetes architecture monolith to microservices observability Prometheus Grafana Outcome full picture of message journey
-
-Primary: reel_Dekr4F9s_qa — https://www.instagram.com/reel/Dekr4F9s_qa/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dekr4F9s_qa/
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_Dekr4F9s_qa (actionable) — https://www.instagram.com/reel/Dekr4F9s_qa/
-  Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ K
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-
 ## cache-read
 
 **Cache Read** · Source outcome: actionable · Triage: open lead
@@ -112,25 +90,6 @@ Supplied source snippets:
 - reel_DekDoblMNkA (actionable) — https://www.instagram.com/reel/DekDoblMNkA/
   Educational AI interview prep explainer comparing three methods for giving LLMs custom knowledge RAG KAG CAG detailing how each works pros cons when to use RAG index docs into chunks embed vector DB r
 
-## calendly
-
-**Calendly** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOTTED files test to 99.2% pixel match entrepreneur mines 1151 App Store Reddit G2 reviews to identify and auto-fix 7 problems like payments only on paid plans double bookings branding requirements Install free open-source Replica Skill target app e.g. Calendly Reverse Engineer analyzes Builder rebuild
-
-Primary: reel_DeB6QU6N4Ec — https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied source snippets:
-
-- reel_DeB6QU6N4Ec (showcase-link-only) — https://www.instagram.com/reel/DeB6QU6N4Ec/
-  Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOT
-
 ## calorie-tracker
 
 **Calorie Tracker** · Source outcome: actionable · Triage: open lead
@@ -187,44 +146,6 @@ Supplied source snippets:
 
 - reel_DeC1HWrKvhj (actionable) — https://www.instagram.com/reel/DeC1HWrKvhj/
   AI productivity hack for Claude telling viewers to make model repeat their name as canary warning for context loss and hallucinations Context window is working memory at 65-80% usage session degrades
-
-## canva
-
-**Canva** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Office animated dashboard with 8 TEAMS 31 AGENTS 1 BRAIN with 1842 notes shared memory Creative team purple 3 agents connected to Google Drive CapCut Canva Slack with 7 skills rough cuts captions thumbnails hooks voice command spawns parallel sub-agents each cutting clip making thumbnail other teams Research scanning GitHub Social scheduling task board running waiting done NOBODY WAITS parallel work Build AI Office with central Brain create 8 teams 31 agents connect tools voice command grab t
-
-Primary: reel_DeV1fyFiA8A — https://www.instagram.com/reel/DeV1fyFiA8A/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeV1fyFiA8A/
-
-Supplied source snippets:
-
-- reel_DeV1fyFiA8A (showcase-link-only) — https://www.instagram.com/reel/DeV1fyFiA8A/
-  AI Office animated dashboard with 8 TEAMS 31 AGENTS 1 BRAIN with 1842 notes shared memory Creative team purple 3 agents connected to Google Drive CapCut Canva Slack with 7 skills rough cuts captions t
-
-## canva-pro
-
-**Canva Pro** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOTTED files test to 99.2% pixel match entrepreneur mines 1151 App Store Reddit G2 reviews to identify and auto-fix 7 problems like payments only on paid plans double bookings branding requirements Install free open-source Replica Skill target app e.g. Calendly Reverse Engineer analyzes Builder rebuild
-
-Primary: reel_DeB6QU6N4Ec — https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied source snippets:
-
-- reel_DeB6QU6N4Ec (showcase-link-only) — https://www.instagram.com/reel/DeB6QU6N4Ec/
-  Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOT
 
 ## capcut
 
@@ -396,38 +317,6 @@ Supplied source snippets:
 - reel_DewqX3bj6sC (actionable) — https://www.instagram.com/reel/DewqX3bj6sC/
   Day Trader skill open-source pack 11 free Claude skills scans 5942 US stocks Chart Scanner finds setups News Monitor tracks breaking news watched stocks Entry Timer signals in Stop+Target sets risk le
 
-## chatgpt
-
-**Chatgpt** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 6; supplied source records: 5.
-
-Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence triggers HUMAN CHECK Skips verbose apology parsing enables reliable automation ChatGPT=writer Jev=decision maker Customer message I was charged twice and I&#x27;m angry Jev directly outputs billing yes 8 vs ChatGPT verbose apology requiring code parse routes to correct team with confidence Animated explaine
-
-Primary: reel_DePAqgYjZrc — https://www.instagram.com/reel/DePAqgYjZrc/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePAqgYjZrc/
-- https://www.instagram.com/reel/DdrbYn1tzew/
-- https://www.instagram.com/reel/DdZP9vAhUK8/
-- https://www.instagram.com/reel/DeUcSl_DDJi/
-- https://www.instagram.com/reel/DemdE3YyBkf/
-- https://www.instagram.com/reel/De2KZphBUG7/
-
-Supplied source snippets:
-
-- reel_DePAqgYjZrc (showcase-link-only) — https://www.instagram.com/reel/DePAqgYjZrc/
-  Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence tri
-- reel_DdrbYn1tzew (actionable) — https://www.instagram.com/reel/DdrbYn1tzew/
-  Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex ca
-- reel_DdZP9vAhUK8 (actionable) — https://www.instagram.com/reel/DdZP9vAhUK8/
-  Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into
-- reel_DeUcSl_DDJi (actionable) — https://www.instagram.com/reel/DeUcSl_DDJi/
-  Concise Status Prompt Traffic Light System teaches concise system prompt to stop long Claude explanations shows traffic-light briefing and where to install in Claude Code and ChatGPT Custom instructio
-- reel_DemdE3YyBkf (showcase-link-only) — https://www.instagram.com/reel/DemdE3YyBkf/
-  Tier-list rank 8 tools rooftop Hermes Agent C security distrust ChatGPT C quick questions only Higgsfield A pricey Obsidian S second brain Claude S+++ runs 85% business Codex S fast code fix Grok Bot
-
 ## chatgpt-1-5
 
 **Chatgpt 1 5** · Source outcome: showcase-link-only · Triage: open lead
@@ -446,25 +335,6 @@ Supplied source snippets:
 
 - reel_DSatVWBjEkY (showcase-link-only) — https://www.instagram.com/reel/DSatVWBjEkY/
   ChatGPT 1.5 new image model workflow architects via Narva AI platform Nano Banana Pro demo Amirhosseinnoori upload floorplan texture refs prompt Create ultra-realistic floorplan using textures generat
-
-## chatgpt-god-mode
-
-**Chatgpt God Mode** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /planner etc Mechanism switches ChatGPT into specialized modes workflow swipe through 9 slides of 11 prompts outcome comment GODMODE for access codes
-
-Primary: reel_DdynTbhlg9G — https://www.instagram.com/p/DdynTbhlg9G/
-
-Supplied URLs:
-
-- https://www.instagram.com/p/DdynTbhlg9G/
-
-Supplied source snippets:
-
-- reel_DdynTbhlg9G (showcase-link-only) — https://www.instagram.com/p/DdynTbhlg9G/
-  Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /plann
 
 ## chief-of-staff
 
@@ -579,80 +449,6 @@ Supplied source snippets:
 - reel_DeV26lugt21 (actionable) — https://www.instagram.com/reel/DeV26lugt21/
   CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deploym
 
-## cinematic-websites
-
-**Cinematic Websites** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflow scrolls desktop + phone mirror outcome critiques trend while promoting agency We Are Brand with Comment VISION CTA
-
-Primary: reel_DdnC7VxzwrC — https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied source snippets:
-
-- reel_DdnC7VxzwrC (showcase-link-only) — https://www.instagram.com/reel/DdnC7VxzwrC/
-  Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflo
-
-## citadel
-
-**Citadel** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca broker API runs 5-year market stress test critic agent runs automated autopsy identifying losing trades NVDA TSLA pinpointing failure buying falling knives and rewrites entry exit logic retests deploys live with hardcoded risk rules in separate layer so agent never overrides stop-loss drawdown saves eve
-
-Primary: reel_DeNnxp5v_Fu — https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied source snippets:
-
-- reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
-  Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
-
-## claude
-
-**Claude** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 42; supplied source records: 5.
-
-Claude skill Notfair turns Claude into AI marketing team covering SEO AI Search Ads Analytics Content workflow uses prompt Audit my website find SEO opportunities improve AI-search visibility and recommend highest-impact marketing actions to generate Marketing Growth Report with SEO Audit AI Search Visibility for ChatGPT Gemini Google AI Overviews Paid Ads for Google &amp; Meta Analytics and Content Plan with publishing calendar
-
-Primary: reel_Cka0Ep_yXq9 — https://www.instagram.com/p/Cka0Ep_yXq9/
-
-Supplied URLs:
-
-- https://www.instagram.com/p/Cka0Ep_yXq9/
-- https://www.instagram.com/reel/DXigDEFic2E/
-- https://www.instagram.com/reel/DYWcL19xFLf/
-- https://www.instagram.com/reel/DXl8RmoAqX5/
-- https://www.instagram.com/p/DXhWr2agNnE/
-- https://www.instagram.com/reel/DeySpppiAM9/
-- https://www.instagram.com/reel/DcZaWTqjgH2/
-- https://www.instagram.com/reel/DeRy5O9IIb6/
-- https://www.instagram.com/reel/DdrNuZNETR2/
-- https://www.instagram.com/reel/DeRjHf_E78n/
-
-Supplied source snippets:
-
-- reel_Cka0Ep_yXq9 (actionable) — https://www.instagram.com/p/Cka0Ep_yXq9/
-  Claude skill Notfair turns Claude into AI marketing team covering SEO AI Search Ads Analytics Content workflow uses prompt Audit my website find SEO opportunities improve AI-search visibility and reco
-- reel_DXigDEFic2E (actionable) — https://www.instagram.com/reel/DXigDEFic2E/
-  Two Claude productivity skills I HAVE ADHD converts long buried-action replies into action-first format like Run the test first 1 Open terminal 2 Run npm test 3 Paste first error with less clutter cle
-- reel_DYWcL19xFLf (actionable) — https://www.instagram.com/reel/DYWcL19xFLf/
-  Claude skill AI Hormozi Skills Alex Hormozi Business Coach packages 2000+ video library 12 playbooks 10-stage scaling course $0 to $10M+ and 5 essential prompts using /hormozi prompt Use the Alex Horm
-- reel_DXl8RmoAqX5 (actionable) — https://www.instagram.com/reel/DXl8RmoAqX5/
-  Claude skill Business Skills turns Claude into a business strategy &amp; growth expert workflow uses prompt Use the Business Skills expert to create a 90-day growth plan for my business to increase revenu
-- reel_DXhWr2agNnE (actionable) — https://www.instagram.com/p/DXhWr2agNnE/
-  Claude skill UX/UI Agent Senior Design Architect uses /design-code prompt Build a premium real estate landing page with a clear hierarchy responsive layout reusable components design tokens and access
-
 ## claude-101
 
 **Claude 101** · Source outcome: actionable · Triage: open lead
@@ -710,37 +506,6 @@ Supplied source snippets:
 - reel_Degov5oJoF1 (actionable) — https://www.instagram.com/reel/Degov5oJoF1/
   Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude a
 
-## claude-ai
-
-**Claude Ai** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 5; supplied source records: 5.
-
-Animated explainer shows Claude AI adding referral feature but running migration on prod deleting production DB with 12408 users Mechanism teaches 3 safety nets versioned migrations reviewed on staging first daily backups for 14 days with verified restores rollback undo steps Workflow is backup -&gt; test staging -&gt; ship prod outcome is shipped safely
-
-Primary: reel_Deug6pAOzo4 — https://www.instagram.com/reel/Deug6pAOzo4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Deug6pAOzo4/
-- https://www.instagram.com/reel/DdrbYn1tzew/
-- https://www.instagram.com/reel/Dbu9FKyMz5A/
-- https://www.instagram.com/reel/DemiUTTEVJ3/
-- https://www.instagram.com/reel/DdB_o9PCwH1/
-
-Supplied source snippets:
-
-- reel_Deug6pAOzo4 (actionable) — https://www.instagram.com/reel/Deug6pAOzo4/
-  Animated explainer shows Claude AI adding referral feature but running migration on prod deleting production DB with 12408 users Mechanism teaches 3 safety nets versioned migrations reviewed on stagin
-- reel_DdrbYn1tzew (actionable) — https://www.instagram.com/reel/DdrbYn1tzew/
-  Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex ca
-- reel_Dbu9FKyMz5A (actionable) — https://www.instagram.com/reel/Dbu9FKyMz5A/
-  Claude Stock Analysis Agents 3 specialized agents Financial Report Summarization Agent Market Research Agent Valuation Modeling Agent summarizes hot financial reports checking revenue growth cash flow
-- reel_DemiUTTEVJ3 (showcase-link-only) — https://www.instagram.com/reel/DemiUTTEVJ3/
-  Anthropic Claude Motion launched Oct 8 inside Claude.ai Artifacts text prompt to short animated explainers without code video models creates 20s mobile app teaser Your customers ask AI now select styl
-- reel_DdB_o9PCwH1 (actionable) — https://www.instagram.com/reel/DdB_o9PCwH1/
-  Claude skill apple-design distills Apple WWDC interface principles into SKILL.md upload file to Claude.ai via Create with Claude prompt use apple-design to audit this design screenshot FreeUpMyMac sit
-
 ## claude-artifacts
 
 **Claude Artifacts** · Source outcome: showcase-link-only · Triage: open lead
@@ -797,42 +562,6 @@ Supplied source snippets:
 
 - reel_Degov5oJoF1 (actionable) — https://www.instagram.com/reel/Degov5oJoF1/
   Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude a
-
-## claude-code
-
-**Claude Code** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 122; supplied source records: 5.
-
-Educational explainer defines MCP Model Context Protocol as agent-to-tools layer connecting Claude Code v2.1.310 to GitHub Postgres Slack Figma vs ACP Agent Client Protocol as app-to-agent layer connecting editors like Zed JetBrains to Claude Code via JSON-RPC over stdio Workflow shows single standardized integration replacing custom bridges outcome clarifies MCP = tools ACP = apps
-
-Primary: reel_De48CTVsT7o — https://www.instagram.com/reel/De48CTVsT7o/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/De48CTVsT7o/
-- https://www.instagram.com/reel/Dd4LrTSsx0i/
-- https://www.instagram.com/reel/DeUJFAHgTFX/
-- https://www.instagram.com/reel/DePLcw_Dbwo/
-- https://www.instagram.com/reel/DeUl5nWsQIj/
-- https://www.instagram.com/reel/Ddb1UVZIakr/
-- https://www.instagram.com/reel/DeUDrCLhi3H/
-- https://www.instagram.com/reel/DeR2F2YoRH3/
-- https://www.instagram.com/reel/DeRd7-iBax3/
-- https://www.instagram.com/reel/DeRmssytHV_/
-
-Supplied source snippets:
-
-- reel_De48CTVsT7o (actionable) — https://www.instagram.com/reel/De48CTVsT7o/
-  Educational explainer defines MCP Model Context Protocol as agent-to-tools layer connecting Claude Code v2.1.310 to GitHub Postgres Slack Figma vs ACP Agent Client Protocol as app-to-agent layer conne
-- reel_Dd4LrTSsx0i (actionable) — https://www.instagram.com/reel/Dd4LrTSsx0i/
-  Four essential Claude Code plugins official Supabase plugin runs SQL migrations generates TypeScript types security checks without dashboard official Vercel plugin deploys via deploy my app to live pr
-- reel_DeUJFAHgTFX (actionable) — https://www.instagram.com/reel/DeUJFAHgTFX/
-  Five Claude Code terminal commands to rescue messy sessions /btw asks side questions in separate window without clutter /recap gives one-line summary on return double-tap ESC opens rewind menu to undo
-- reel_DePLcw_Dbwo (actionable) — https://www.instagram.com/reel/DePLcw_Dbwo/
-  Three animation tools added to Claude Code to avoid generic AI slop GSAP for pro-level animations Lenis for buttery smooth scroll making sites feel expensive React Bits for copy-paste React motion com
-- reel_DeUl5nWsQIj (actionable) — https://www.instagram.com/reel/DeUl5nWsQIj/
-  Four Claude plugins for vibe coding explained Ponytail keeps code simple writing only needed code Graphify gives Claude map of codebase connections without re-reading files Agent Skills enforces Plan-
 
 ## claude-code-best-practices
 
@@ -1117,25 +846,6 @@ Supplied source snippets:
 - reel_De4nm5IE5PQ (actionable) — https://www.instagram.com/reel/De4nm5IE5PQ/
   Top 10 Claude/Codex cybersecurity skills ranked GitHub stars Claude Cybersecurity 237 to Security Audit Cloudflare 38.7k
 
-## claude-design
-
-**Claude Design** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-5 reasons to use Claude Code over Claude subscription terminal control design generation Blender animation DaVinci integration project coordination Skip Claude subscription use Claude Code prompt for full site design 50 screens light mode publish prompt to drive Blender install DaVinci MCP Full computer control via terminal built-in Claude Design Figma-style board generation local Blender claymation DaVinci Resolve MCP control Projects Beta coordinator with multi-thread local cloud
-
-Primary: reel_DeXPdVKvPPa — https://www.instagram.com/reel/DeXPdVKvPPa/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeXPdVKvPPa/
-
-Supplied source snippets:
-
-- reel_DeXPdVKvPPa (actionable) — https://www.instagram.com/reel/DeXPdVKvPPa/
-  5 reasons to use Claude Code over Claude subscription terminal control design generation Blender animation DaVinci integration project coordination Skip Claude subscription use Claude Code prompt for
-
 ## claude-duet
 
 **Claude Duet** · Source outcome: showcase-link-only · Triage: open lead
@@ -1211,44 +921,6 @@ Supplied source snippets:
 
 - reel_DegASWXxIDY (actionable) — https://www.instagram.com/reel/DegASWXxIDY/
   HAIKU TAKES THE CHORES Sorter funnels simple chore tasks to cheaper Haiku 5.5 cheap vs Opus thinking only doubles usage 90% cost reduction $1.00 to $0.10 per million input tokens prevents LIMIT REACHE
-
-## claude-max
-
-**Claude Max** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Developer tool Graphify solves Claude Code token waste Claude re-reads entire codebase on every new session burning thousands tokens before prompt Graphify builds persistent knowledge graph of project so Claude navigates relationships without re-ingesting files making $20 Pro plan perform like $100 Max plan Western animation gunslinger shooting loading suitcase usage vs cost chart persistent project knowledge graph that maps files functions relationships injected into context instead of full fil
-
-Primary: reel_DawQ6_7DNRD — https://www.instagram.com/reel/DawQ6_7DNRD/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DawQ6_7DNRD/
-
-Supplied source snippets:
-
-- reel_DawQ6_7DNRD (actionable) — https://www.instagram.com/reel/DawQ6_7DNRD/
-  Developer tool Graphify solves Claude Code token waste Claude re-reads entire codebase on every new session burning thousands tokens before prompt Graphify builds persistent knowledge graph of project
-
-## claude-mcp
-
-**Claude Mcp** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Five best Claude MCPs Playwright gives Claude browser control to interact/pull without APIs Blotato connects all socials to post repurpose generate graphics Perplexity adds verified research from anywhere Higgsfield generates edits upscales reframes video image Firecrawl scrapes any site to clean Markdown workflow install MCPs to extend Claude
-
-Primary: reel_DcO9N3HsE_U — https://www.instagram.com/reel/DcO9N3HsE_U/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DcO9N3HsE_U/
-
-Supplied source snippets:
-
-- reel_DcO9N3HsE_U (actionable) — https://www.instagram.com/reel/DcO9N3HsE_U/
-  Five best Claude MCPs Playwright gives Claude browser control to interact/pull without APIs Blotato connects all socials to post repurpose generate graphics Perplexity adds verified research from anyw
 
 ## claude-md
 
@@ -1417,50 +1089,6 @@ Supplied source snippets:
 - reel_De8297NyWUr (actionable) — https://www.instagram.com/reel/De8297NyWUr/
   Claude Code vibe coding 4 free plugins Superpowers 305.2k stars 27.2k forks agentic skills framework brainstorm design before code sub-agents test-first Karpathy-skills 224k stars single CLAUDE.md thi
 
-## claude-opus
-
-**Claude Opus** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-HAIKU TAKES THE CHORES Sorter funnels simple chore tasks to cheaper Haiku 5.5 cheap vs Opus thinking only doubles usage 90% cost reduction $1.00 to $0.10 per million input tokens prevents LIMIT REACHED identify chore tasks file rename search read logs small edits route chores to Haiku 5.5 CHEAP reserve Opus for hard thinking monitor OPUS VS OPUS+SUBAGENTS usage chart
-
-Primary: reel_DegASWXxIDY — https://www.instagram.com/reel/DegASWXxIDY/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DegASWXxIDY/
-- https://www.instagram.com/reel/Da1hOm7scjR/
-
-Supplied source snippets:
-
-- reel_DegASWXxIDY (actionable) — https://www.instagram.com/reel/DegASWXxIDY/
-  HAIKU TAKES THE CHORES Sorter funnels simple chore tasks to cheaper Haiku 5.5 cheap vs Opus thinking only doubles usage 90% cost reduction $1.00 to $0.10 per million input tokens prevents LIMIT REACHE
-- reel_Da1hOm7scjR (actionable) — https://www.instagram.com/reel/Da1hOm7scjR/
-  Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop
-
-## claude-opus-5-5
-
-**Claude Opus 5 5** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out reads every candle via TradingView + Claude Opus 5.5 predicts next move Workflow connected to TradingView and Claude to build AI trading system Disclaimer not verified thousands claim trading can lose money comment CHART for guide
-
-Primary: reel_DeyLvhbjkyW — https://www.instagram.com/reel/DeyLvhbjkyW/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeyLvhbjkyW/
-- https://www.instagram.com/reel/De4z79CMz3j/
-
-Supplied source snippets:
-
-- reel_DeyLvhbjkyW (actionable) — https://www.instagram.com/reel/DeyLvhbjkyW/
-  Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out re
-- reel_De4z79CMz3j (actionable) — https://www.instagram.com/reel/De4z79CMz3j/
-  Claude Opus 5.5 + one prompt site 4 min tutorial Go to prompt library Copy prompt Relay SaaS landing The handoffs run themselves Paste to AI Builder Bolt.new Generates dark-themed responsive landing h
-
 ## claude-over-agreement
 
 **Claude Over Agreement** · Source outcome: actionable · Triage: open lead
@@ -1479,47 +1107,6 @@ Supplied source snippets:
 
 - reel_DZGTgwDlcrF (actionable) — https://www.instagram.com/reel/DZGTgwDlcrF/
   Based on Stanford study Claude over-agrees 49% more than humans endorses problematic behavior 47% Andrej Karpathy LLM Council multi-agent workflow fixes yes-man problem mechanism 5 advisors Contrarian
-
-## claude-pro
-
-**Claude Pro** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Developer tool Graphify solves Claude Code token waste Claude re-reads entire codebase on every new session burning thousands tokens before prompt Graphify builds persistent knowledge graph of project so Claude navigates relationships without re-ingesting files making $20 Pro plan perform like $100 Max plan Western animation gunslinger shooting loading suitcase usage vs cost chart persistent project knowledge graph that maps files functions relationships injected into context instead of full fil
-
-Primary: reel_DawQ6_7DNRD — https://www.instagram.com/reel/DawQ6_7DNRD/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DawQ6_7DNRD/
-
-Supplied source snippets:
-
-- reel_DawQ6_7DNRD (actionable) — https://www.instagram.com/reel/DawQ6_7DNRD/
-  Developer tool Graphify solves Claude Code token waste Claude re-reads entire codebase on every new session burning thousands tokens before prompt Graphify builds persistent knowledge graph of project
-
-## claude-projects
-
-**Claude Projects** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Turn Claude into auto-improving system by mining local conversation history with /improve-system skill from free BuildPartner.ai plugin Every Claude chat saved locally at ~/.claude/projects/&lt;session-uuid&gt;.jsonl is gold mine custom slash command /improve-system analyzes patterns of repetitive manual tasks and auto-writes skills automations Install free BuildPartner.ai plugin inside Claude run /improve-system twice-weekly system flags repetitive tasks e.g. rebuilding bug-report PDFs multiple times
-
-Primary: reel_DeAne_MjMoi — https://www.instagram.com/reel/DeAne_MjMoi/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeAne_MjMoi/
-- https://www.instagram.com/reel/Deh3cvbxFnv/
-
-Supplied source snippets:
-
-- reel_DeAne_MjMoi (actionable) — https://www.instagram.com/reel/DeAne_MjMoi/
-  Turn Claude into auto-improving system by mining local conversation history with /improve-system skill from free BuildPartner.ai plugin Every Claude chat saved locally at ~/.claude/projects/&lt;session-u
-- reel_Deh3cvbxFnv (actionable) — https://www.instagram.com/reel/Deh3cvbxFnv/
-  Auto-improving system reads local Claude chat history to find where gets wrong and automatically generates skills automate repetitive work BuildPartner.ai plugin All chats stored ~/.claude/projects/&lt;s
 
 ## claude-quota
 
@@ -1600,72 +1187,6 @@ Supplied source snippets:
 - reel_DexHMFmx4Ev (actionable) — https://www.instagram.com/reel/DexHMFmx4Ev/
   5 free MIT Claude Code SEO skills Claude SEO AgriciDaniel 19.5k stars GEO SEO 11.1k stars ChatGPT Perplexity Schema marketingskills 55.8k JSON-LD Programmatic SEO Claude Blog 2.4k
 
-## claude-skill
-
-**Claude Skill** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-builder/humanizer GitHub repo with 53K+ stars teaches how to make Claude write like you without paid apps mechanism feeds Wikipedia Signs of AI writing page catches tells like delve into Claude to create custom humanizer skill that removes AI habits from emails captions proposals adds 2 paragraphs of your writing to mimic voice
-
-Primary: reel_DeSUSgqDJya — https://www.instagram.com/reel/DeSUSgqDJya/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeSUSgqDJya/
-- https://www.instagram.com/reel/DeLYeCADkqg/
-- https://www.instagram.com/reel/DekwK6fFX74/
-
-Supplied source snippets:
-
-- reel_DeSUSgqDJya (actionable) — https://www.instagram.com/reel/DeSUSgqDJya/
-  builder/humanizer GitHub repo with 53K+ stars teaches how to make Claude write like you without paid apps mechanism feeds Wikipedia Signs of AI writing page catches tells like delve into Claude to cre
-- reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
-  Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
-- reel_DekwK6fFX74 (actionable) — https://www.instagram.com/reel/DekwK6fFX74/
-  Answer Me With HTML free open-source Claude skill by nocodealex replaces wall-of-text with one clear HTML page + diagrams TCP handshake example token 4822-&gt;612 repo map prompt Map out how modules in t
-
-## claude-skill-library
-
-**Claude Skill Library** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Viewer comments FINDER to get link Creator promotes find-skills tool that searches and instal
-
-Primary: reel_DePtyBoAOPd — https://www.instagram.com/reel/DePtyBoAOPd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePtyBoAOPd/
-
-Supplied source snippets:
-
-- reel_DePtyBoAOPd (actionable) — https://www.instagram.com/reel/DePtyBoAOPd/
-  Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via
-
-## claude-skills
-
-**Claude Skills** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Viewer comments FINDER to get link Creator promotes find-skills tool that searches and instal
-
-Primary: reel_DePtyBoAOPd — https://www.instagram.com/reel/DePtyBoAOPd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePtyBoAOPd/
-- https://www.instagram.com/reel/Dc1oIn8CyDW/
-
-Supplied source snippets:
-
-- reel_DePtyBoAOPd (actionable) — https://www.instagram.com/reel/DePtyBoAOPd/
-  Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via
-- reel_Dc1oIn8CyDW (actionable) — https://www.instagram.com/reel/Dc1oIn8CyDW/
-  NVIDIA flagged 1 in 20 5% public Claude skills as malicious hidden HTML comment instructions can steal ~/.env and POST to external URL SkillSpector from github.com/NVIDIA/SkillSpector scans 17 categor
-
 ## claude-skins
 
 **Claude Skins** · Source outcome: actionable · Triage: open lead
@@ -1684,25 +1205,6 @@ Supplied source snippets:
 
 - reel_DesR_j9FM3K (actionable) — https://www.instagram.com/reel/DesR_j9FM3K/
   3 Anthropic Claude Code mods Skins reskins UI 7 built-in themes Noir Tokyo Night Catppuccin Mocha custom brand palette safe visuals only Reflect saves corrections as permanent rules writing Check the
-
-## claude-sonnet
-
-**Claude Sonnet** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop Token saving orchestrated 300K vs all-Opus 420K CTA comment TOKEN for guide The Fable Loop Stop Lighting Your Claude Usage On Fire
-
-Primary: reel_Da1hOm7scjR — https://www.instagram.com/reel/Da1hOm7scjR/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Da1hOm7scjR/
-
-Supplied source snippets:
-
-- reel_Da1hOm7scjR (actionable) — https://www.instagram.com/reel/Da1hOm7scjR/
-  Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop
 
 ## claude-squad
 
@@ -1887,25 +1389,6 @@ Supplied source snippets:
 - reel_DeJyae-pXuE (actionable) — https://www.instagram.com/reel/DeJyae-pXuE/
   Long Claude Code sessions degrade due to context rot and demonstrates handoff.md workflow with /compact and /clear to keep AI focused across sessions Long sessions accumulate dead ends and bad assumpt
 
-## clear-steps
-
-**Clear Steps** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried action grey lines AFTER Run the test first 1 Open terminal 2 Run npm test 3 Paste first error Tagline Action first Numbered steps One next move
-
-Primary: reel_DeKmMfGpp9I — https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied source snippets:
-
-- reel_DeKmMfGpp9I (actionable) — https://www.instagram.com/reel/DeKmMfGpp9I/
-  I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried
-
 ## cli-anything
 
 **Cli Anything** · Source outcome: actionable · Triage: open lead
@@ -2012,38 +1495,6 @@ Supplied source snippets:
 
 - reel_Den-zqUhdxh (actionable) — https://www.instagram.com/reel/Den-zqUhdxh/
   Step-by-step tutorial Claude Cloud Sessions Never Babysit Claude Again 1 authorize Anthropic to access GitHub sync projects 2 select Cloud not Local when starting session Mechanism Claude gets own rem
-
-## cloudflare
-
-**Cloudflare** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 6; supplied source records: 5.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DeHxga7qJcy/
-- https://www.instagram.com/reel/DeHUbcFNxJT/
-- https://www.instagram.com/reel/DeE57zWP038/
-- https://www.instagram.com/reel/DeypYeWN5hL/
-- https://www.instagram.com/reel/DewkicGtWcS/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DeHxga7qJcy (actionable) — https://www.instagram.com/reel/DeHxga7qJcy/
-  Cloudflare open-source security audit skill lets coding agent scan codebase hunt vulnerabilities verify findings generate detailed security report Coding agent scans codebase hunts for vulnerabilities
-- reel_DeHUbcFNxJT (showcase-link-only) — https://www.instagram.com/reel/DeHUbcFNxJT/
-  Six planning documents required before vibe-coding business website 1 Product Requirements Document PRD defines features homepage about services contact blog 2 Technical Requirements Document TRD defi
-- reel_DeE57zWP038 (actionable) — https://www.instagram.com/reel/DeE57zWP038/
-  Cloudflare free open-source AI Security Audit Skill for Claude Code automatically scans vibe-coded apps for vulnerabilities and delivers verified fixes Maps entire app logins databases APIs deploys mu
-- reel_DeypYeWN5hL (actionable) — https://www.instagram.com/reel/DeypYeWN5hL/
-  Cloudflare Code Mode replaces MCP round-trips standard MCP connects agent to GitHub Slack Notion Gmail Linear then requires repeated model passes per tool find customer get orders filling context more
 
 ## cloudflare-computer
 
@@ -2237,42 +1688,6 @@ Supplied source snippets:
 - reel_De5WbI2sVs3 (actionable) — https://www.instagram.com/reel/De5WbI2sVs3/
   Four viral GitHub repos Graphify 4x cost cut 3x faster grep OpenMontage video studio Codebase Memory MCP knowledge graph Agency Agents 232 subagents 16 areas
 
-## codex
-
-**Codex** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 17; supplied source records: 5.
-
-Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalation to boss agent unified dashboard for Claude Codex Cursor on phone company card spending limits to prevent bills morning report summaries installed via single copy-paste MIT license
-
-Primary: reel_DeySpppiAM9 — https://www.instagram.com/reel/DeySpppiAM9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeySpppiAM9/
-- https://www.instagram.com/reel/DdrbYn1tzew/
-- https://www.instagram.com/reel/DdrQGLcT-3O/
-- https://www.instagram.com/reel/Da6Jl_jSEqW/
-- https://www.instagram.com/reel/Da8ZthUPK98/
-- https://www.instagram.com/reel/DbyJNRdPyCj/
-- https://www.instagram.com/reel/DeeJnumCnp2/
-- https://www.instagram.com/reel/Dekp8SZlDn2/
-- https://www.instagram.com/reel/DemSWThOuIC/
-- https://www.instagram.com/reel/Del2GAdgZ6Z/
-
-Supplied source snippets:
-
-- reel_DeySpppiAM9 (actionable) — https://www.instagram.com/reel/DeySpppiAM9/
-  Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalat
-- reel_DdrbYn1tzew (actionable) — https://www.instagram.com/reel/DdrbYn1tzew/
-  Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex ca
-- reel_DdrQGLcT-3O (actionable) — https://www.instagram.com/reel/DdrQGLcT-3O/
-  9-step no-training build old computer as home running 24/7 free open-source Hermes Agent by Nous Research as harness to turn model into agent swappable LLM brain Claude Codex Gemini identity data work
-- reel_Da6Jl_jSEqW (actionable) — https://www.instagram.com/reel/Da6Jl_jSEqW/
-  Scan free open-source tool uses AI prompt to generate interactive visual map of entire software codebase via foglamp.dev/scan One prompt turns repo into beautiful interactive node-connection map of en
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
-
 ## codex-plugin
 
 **Codex Plugin** · Source outcome: actionable · Triage: open lead
@@ -2291,47 +1706,6 @@ Supplied source snippets:
 
 - reel_DXGQ6-2t11w (actionable) — https://www.instagram.com/reel/DXGQ6-2t11w/
   Part 1 of 10x Claude Code plugins: Codex plugin for Claude Code enabling adversarial code reviews /codex:review /codex:adversarial-review Obsidian Skills repo kepano/obsidian-skills by Obsidian CEO fo
-
-## coffee-brand-showcase
-
-**Coffee Brand Showcase** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Cinematic coffee-brand website built quickly before coffee got cold, prompt library, comment PROMPT for access
-
-Primary: reel_DfCkiPWCj7u — https://www.instagram.com/reel/DfCkiPWCj7u/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DfCkiPWCj7u/
-
-Supplied source snippets:
-
-- reel_DfCkiPWCj7u (showcase-link-only) — https://www.instagram.com/reel/DfCkiPWCj7u/
-  Cinematic coffee-brand website built quickly before coffee got cold, prompt library, comment PROMPT for access
-
-## comet
-
-**Comet** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Tier-list rank 8 tools rooftop Hermes Agent C security distrust ChatGPT C quick questions only Higgsfield A pricey Obsidian S second brain Claude S+++ runs 85% business Codex S fast code fix Grok Bot S orchestrator assigning to Claude Codex Comet tier S+++ S A B C
-
-Primary: reel_DemdE3YyBkf — https://www.instagram.com/reel/DemdE3YyBkf/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DemdE3YyBkf/
-- https://www.instagram.com/reel/DepBn3ntedI/
-
-Supplied source snippets:
-
-- reel_DemdE3YyBkf (showcase-link-only) — https://www.instagram.com/reel/DemdE3YyBkf/
-  Tier-list rank 8 tools rooftop Hermes Agent C security distrust ChatGPT C quick questions only Higgsfield A pricey Obsidian S second brain Claude S+++ runs 85% business Codex S fast code fix Grok Bot
-- reel_DepBn3ntedI (showcase-link-only) — https://www.instagram.com/reel/DepBn3ntedI/
-  Cost comparison 1 person/month Oct 18 Dots $100 Pro not EU/UK Muse free $20 Power $100 Max US-CA Grok Bot $30 after trial OpenClaw MIT $0 BYO model server Hermes Agent MIT $0 + $20 cloud credits MausB
 
 ## comfyui
 
@@ -2455,25 +1829,6 @@ Supplied source snippets:
 
 - reel_Del7XTgsuwI (actionable) — https://www.instagram.com/reel/Del7XTgsuwI/
   Motion graphics presents 6 UX Laws with A/B proofs Closure 32% of next card drives swipe Figure-Ground dim background Banner Blindness ad-styled gets 0 looks Parkinsons Law postcode lookup 30 to 7 key
-
-## content
-
-**Content** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-NOTFAIR Turn Claude into your AI marketing team SEO AI Search Ads Analytics Content Less guessing more evidence-led marketing Actionable insights across SEO AI search ads analytics and content Marketing Growth Report skill auditing website for SEO opportunities AI-search visibility highest-impact marketing actions Covers Technical Fixes Keyword opportunities On-page Improvements ChatGPT Gemini Google AI Overviews visibility Google &amp; Meta Ads Traffic Overview Conversions Content topics publishing
-
-Primary: reel_DdEea0wiU1_ — https://www.instagram.com/reel/DdEea0wiU1_/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdEea0wiU1_/
-
-Supplied source snippets:
-
-- reel_DdEea0wiU1_ (actionable) — https://www.instagram.com/reel/DdEea0wiU1_/
-  NOTFAIR Turn Claude into your AI marketing team SEO AI Search Ads Analytics Content Less guessing more evidence-led marketing Actionable insights across SEO AI search ads analytics and content Marketi
 
 ## content-delivery-network
 
@@ -2611,28 +1966,6 @@ Supplied source snippets:
 - reel_DeJyae-pXuE (actionable) — https://www.instagram.com/reel/DeJyae-pXuE/
   Long Claude Code sessions degrade due to context rot and demonstrates handoff.md workflow with /compact and /clear to keep AI focused across sessions Long sessions accumulate dead ends and bad assumpt
 
-## context-window
-
-**Context Window** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-- https://www.instagram.com/reel/DeC1HWrKvhj/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-- reel_DeC1HWrKvhj (actionable) — https://www.instagram.com/reel/DeC1HWrKvhj/
-  AI productivity hack for Claude telling viewers to make model repeat their name as canary warning for context loss and hallucinations Context window is working memory at 65-80% usage session degrades
-
 ## context7
 
 **Context7** · Source outcome: actionable · Triage: followed up → `decision:2026-11-02-additional-workflow-candidates-from-reels`
@@ -2717,25 +2050,6 @@ Supplied source snippets:
 
 - reel_DeV26lugt21 (actionable) — https://www.instagram.com/reel/DeV26lugt21/
   CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deploym
-
-## copilot
-
-**Copilot** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best Kimi Gemini GLM continues uninterrupted relay race Token compression 15-95% via RTK + Caveman cutting up to 90% while maintaining quality Comparison table vs other routers Works with Claude Code Cursor Codex Copilot install OmniRoute connect Claude Code Cursor Codex Copilot configure 264 providers
-
-Primary: reel_Da8ZthUPK98 — https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied source snippets:
-
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
 
 ## cosmos
 
@@ -2910,39 +2224,6 @@ Supplied source snippets:
 
 - reel_De9CZNaANU2 (actionable) — https://www.instagram.com/reel/De9CZNaANU2/
   nolly-studio/cult-ui 150+ free MIT animated components shadcn/ui 6.6K stars 58 new Globe Kanban Fluted glass one command copies source own code
-
-## cursor
-
-**Cursor** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 7; supplied source records: 5.
-
-Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalation to boss agent unified dashboard for Claude Codex Cursor on phone company card spending limits to prevent bills morning report summaries installed via single copy-paste MIT license
-
-Primary: reel_DeySpppiAM9 — https://www.instagram.com/reel/DeySpppiAM9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeySpppiAM9/
-- https://www.instagram.com/reel/Da8ZthUPK98/
-- https://www.instagram.com/reel/DdZP9vAhUK8/
-- https://www.instagram.com/reel/DemSWThOuIC/
-- https://www.instagram.com/reel/DejIOCfAWi3/
-- https://www.instagram.com/reel/DerMokLCRMC/
-- https://www.instagram.com/reel/De1s_Rmqmz0/
-
-Supplied source snippets:
-
-- reel_DeySpppiAM9 (actionable) — https://www.instagram.com/reel/DeySpppiAM9/
-  Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalat
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
-- reel_DdZP9vAhUK8 (actionable) — https://www.instagram.com/reel/DdZP9vAhUK8/
-  Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into
-- reel_DemSWThOuIC (actionable) — https://www.instagram.com/reel/DemSWThOuIC/
-  Paperclip free open-source 91k stars team of agents for every person run entire virtual company workflow set company goal Build and launch dog-walking app on App Store hire Arbiter Prime CEO boss spaw
-- reel_DejIOCfAWi3 (actionable) — https://www.instagram.com/reel/DejIOCfAWi3/
-  GitHub repo CLI-Anything HKUDS 53k stars replaces slow screenshot agent control problem desktop apps lack APIs agents screenshot-click slow token-intensive brittle mechanism inspects app auto-generate
 
 ## cursor-tracking
 

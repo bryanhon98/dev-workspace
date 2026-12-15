@@ -94,25 +94,6 @@ Supplied source snippets:
 - reel_DeFlARUDgpo (showcase-link-only) — https://www.instagram.com/reel/DeFlARUDgpo/
   Skit comparing Theory RAG ingest chunk embed vector DB retrieve pass to LLM vs Builder production RAG foundation data and retrieval requirements ingestion chunking embedding indexing retrieval ranking
 
-## railway-bridge
-
-**Railway Bridge** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indicating season mountain silhouette counts 17 pillars scans 27000 railway bridges to match geometry within 2 meters in Guangdong China Highlights privacy risks Give Claude this skill + photo with no signs plates AI analyzes bridges power lines seasonal vegetation mountain shapes Scans all railway bridg
-
-Primary: reel_DeLYeCADkqg — https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied source snippets:
-
-- reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
-  Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
-
 ## rankscale
 
 **Rankscale** · Source outcome: actionable · Triage: open lead
@@ -150,28 +131,6 @@ Supplied source snippets:
 
 - reel_DeeR2JyNrx- (showcase-link-only) — https://www.instagram.com/reel/DeeR2JyNrx-/
   No repo tool but comedic explainer on backend fundamentals that vibe coders miss Mechanism is rapidly growing on-screen list of Rate Limiting Caching Load Balancing Docker Kubernetes Circuit Breakers
-
-## raw
-
-**Raw** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for easy reference Output Claude saves creations AI second brain gets better with use Drop files into Raw Claude opens vault and understands everything transforms into structured Wiki references Wiki later saves outputs to Output folder persistent memory across sessions Creator demonstrates practical workf
-
-Primary: reel_DeNRkArmxXS — https://www.instagram.com/reel/DeNRkArmxXS/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNRkArmxXS/
-- https://www.instagram.com/reel/Dcn_65hFXOg/
-
-Supplied source snippets:
-
-- reel_DeNRkArmxXS (actionable) — https://www.instagram.com/reel/DeNRkArmxXS/
-  Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for eas
-- reel_Dcn_65hFXOg (actionable) — https://www.instagram.com/reel/Dcn_65hFXOg/
-  Obsidian + Claude Code as persistent second brain that gets smarter over time Obsidian free local vault folder Structure Raw for notes files data Wiki where Claude turns info into structured Wikipedia
 
 ## re-ranking
 
@@ -226,28 +185,6 @@ Supplied source snippets:
 - reel_De0LtiLO3TA (actionable) — https://www.instagram.com/reel/De0LtiLO3TA/
   Countdown Top 9 Free AI Tools Trending GitHub 1 REA reverse-engineering apps 2 Security Audit Cloudflare pre-launch reviews 3 VoiceStudio local voice cloning without ElevenLabs 4 HyperFrames converts
 
-## react
-
-**React** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DeHUbcFNxJT/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DeHUbcFNxJT (showcase-link-only) — https://www.instagram.com/reel/DeHUbcFNxJT/
-  Six planning documents required before vibe-coding business website 1 Product Requirements Document PRD defines features homepage about services contact blog 2 Technical Requirements Document TRD defi
-
 ## react-bits
 
 **React Bits** · Source outcome: actionable · Triage: open lead
@@ -272,25 +209,6 @@ Supplied source snippets:
   GitHub as design asset library 4 free libs Lenis Smooth Scroll velocity effect GSAP GreenSock animation text image SVG Vanta.js Three.js WebGL 3D backgrounds clouds birds waves React Bits 130+ copy-pa
 - reel_Dd0R75tmkG5 (actionable) — https://www.instagram.com/reel/Dd0R75tmkG5/
   5 free web-design resource sites Motion Sites 100+ AI prompts React Bits hundreds animated React Splash Cursor Uiverse 4000+ CSS Tailwind Anime.js 71.5k stars Aceternity UI 200+ advanced components 3D
-
-## read
-
-**Read** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model determines capability Harness turns LLM brain into agent via 5 layers TOOLS Read Grep Bash Edit THE LOOP Think-Act-Observe-Repeat CONTEXT manage summarize context window PERMISSIONS allow ask deny SUB-AGENTS split tasks with fresh context Same model +13.7 points higher on Terminal-Bench 2.0 with better
-
-Primary: reel_Dds27dKtVo6 — https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied source snippets:
-
-- reel_Dds27dKtVo6 (actionable) — https://www.instagram.com/reel/Dds27dKtVo6/
-  Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model dete
 
 ## read-replicas
 
@@ -465,25 +383,6 @@ Supplied source snippets:
 
 - reel_Dec1xW2ucNw (actionable) — https://www.instagram.com/reel/Dec1xW2ucNw/
   Five prompt cheat codes ELI5 explains like five-year-old trading card example for taxes law contracts coding Pre-mortem assume project failed 6 months later list why Steel man build strongest counter-
-
-## reddit
-
-**Reddit** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads reads public discussions that normal AI chat tools miss Install Agent Reach connect agent to 13 platforms Twitter X Reddit YouTube LinkedIn GitHub etc use search and public content retrieval tools aggregate transcripts and threads for agent context Creator demonstrates Agent Reach open-source GitHu
-
-Primary: reel_DeNfUP-DYhn — https://www.instagram.com/reel/DeNfUP-DYhn/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNfUP-DYhn/
-
-Supplied source snippets:
-
-- reel_DeNfUP-DYhn (actionable) — https://www.instagram.com/reel/DeNfUP-DYhn/
-  Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads
 
 ## redis
 
@@ -738,25 +637,6 @@ Supplied source snippets:
 - reel_DeoJIzdPaqO (actionable) — https://www.instagram.com/reel/DeoJIzdPaqO/
   Ranked 5 Claude Code GitHub repos handy to game-changing smtg-ai/claude-squad manage multiple terminal agents Claude Code OpenCode Amp in separate workspaces yamadashy/repomix packs entire repo into s
 
-## repose-residence
-
-**Repose Residence** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-2026-style websites showcase OHO energy drinks 3D cans ZERO BULLSHIT POMME RHUBARBE MOINS DE SUCRE Repose Residence luxury community aerials high-rise dusk Websites in 2026 iMac scrolling demo trivial to reproduce with Claude ChatGPT promptkura Vercel but unusable mobile fast-fashion CodePen
-
-Primary: reel_DewA-zWxBLu — https://www.instagram.com/reel/DewA-zWxBLu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DewA-zWxBLu/
-
-Supplied source snippets:
-
-- reel_DewA-zWxBLu (showcase-link-only) — https://www.instagram.com/reel/DewA-zWxBLu/
-  2026-style websites showcase OHO energy drinks 3D cans ZERO BULLSHIT POMME RHUBARBE MOINS DE SUCRE Repose Residence luxury community aerials high-rise dusk Websites in 2026 iMac scrolling demo trivial
-
 ## retrieval
 
 **Retrieval** · Source outcome: showcase-link-only · Triage: open lead
@@ -803,25 +683,6 @@ Supplied source snippets:
   RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 - reel_DejwGelj8Rm (actionable) — https://www.instagram.com/reel/DejwGelj8Rm/
   Static educational infographic compares standard RAG workflow vs enhanced Jev + RAG with reranking and gating Standard RAG Query+Data -&gt; Embedding Model -&gt; Vectors -&gt; Vector DB -&gt; Top-K Context -&gt; LLM
-
-## retriever
-
-**Retriever** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## reusable-components
 
@@ -926,25 +787,6 @@ Supplied source snippets:
 
 - reel_DeuPC8oPU8v (actionable) — https://www.instagram.com/reel/DeuPC8oPU8v/
   Reverse API Engineer free open-source repo kali0321/reverse-api-engineer site reverseapi.dev turns any website into its own API without scraping mechanism AI agent browses site captures network traffi
-
-## review
-
-**Review** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Tutorial 5 Claude Code slash commands /init creates CLAUDE.md project file /review auto code review /effort adjusts thinking depth /mcp connects Canva GDrive tools /memory saves project rules Workflow boosts efficiency 10x Offers 30 commands via comment instruction
-
-Primary: reel_DeoiuyDv57Y — https://www.instagram.com/reel/DeoiuyDv57Y/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeoiuyDv57Y/
-
-Supplied source snippets:
-
-- reel_DeoiuyDv57Y (actionable) — https://www.instagram.com/reel/DeoiuyDv57Y/
-  Tutorial 5 Claude Code slash commands /init creates CLAUDE.md project file /review auto code review /effort adjusts thinking depth /mcp connects Canva GDrive tools /memory saves project rules Workflow
 
 ## rewind-menu
 
@@ -1160,31 +1002,6 @@ Supplied source snippets:
 
 - reel_DfBOvaHoT_B (actionable) — https://www.instagram.com/reel/DfBOvaHoT_B/
   Build interactive CREATE DAILY hero page swimming koi fish Runable AI platform Agent mode Fable 5.1 model Figma to WebGL mesh animation background music fish counter sprite varieties one click publish
-
-## rust
-
-**Rust** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens native PSD with layers intact looks familiar at first glance but still early beta buggy missing AI deep typography with agent-ready CLI controllable architecture
-
-Primary: reel_DeQB4aDOA0x — https://www.instagram.com/reel/DeQB4aDOA0x/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeQB4aDOA0x/
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-- https://www.instagram.com/reel/DXWK5DnypZI/
-
-Supplied source snippets:
-
-- reel_DeQB4aDOA0x (actionable) — https://www.instagram.com/reel/DeQB4aDOA0x/
-  PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens nativ
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-- reel_DXWK5DnypZI (actionable) — https://www.instagram.com/reel/DXWK5DnypZI/
-  Claw Code free open-source Rust rewrite of Claude Code claimed 100x faster free open-source plug local models or free APIs to use Claude Code functionality free forever Open GitHub ultraWorkers/claw-c
 
 ## rust-office-clones
 

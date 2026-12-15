@@ -24,25 +24,6 @@ Supplied source snippets:
 - reel_DeT7eDXvFvB (actionable) — https://www.instagram.com/reel/DeT7eDXvFvB/
   3 trending GitHub AI repos July 4 2026 strix by usestrix Trending #1 35615 stars +1910 today open-source AI penetration testing agent finds fixes vulnerabilities agencies charge $5k+ audits alibaba/pa
 
-## paid-ads
-
-**Paid Ads** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Generates Marketing Growth Report GIVE CLAUDE THIS Audit website find SEO opportunities improve AI-search visibility recommend highest-impact marketing actions GET THIS Your Marketing Growth Report Actionable insights across SEO AI search ads analytics and content all in one place Cards SEO Audit Techn
-
-Primary: reel_DeMsUYIT2N4 — https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied source snippets:
-
-- reel_DeMsUYIT2N4 (actionable) — https://www.instagram.com/reel/DeMsUYIT2N4/
-  Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Gen
-
 ## paper
 
 **Paper** · Source outcome: actionable · Triage: open lead
@@ -162,47 +143,6 @@ Supplied source snippets:
 
 - reel_Del7XTgsuwI (actionable) — https://www.instagram.com/reel/Del7XTgsuwI/
   Motion graphics presents 6 UX Laws with A/B proofs Closure 32% of next card drives swipe Figure-Ground dim background Banner Blindness ad-styled gets 0 looks Parkinsons Law postcode lookup 30 to 7 key
-
-## parsing
-
-**Parsing** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-
-## pasqua-wines-showcase
-
-**Pasqua Wines Showcase** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Screen-recorded POV Pasqua Wines 3D website showcase OUR ROOTS OUR WINES OUR VISION immersive virtual rooms tiger statue vineyard, no workflow disclosed, pure showcase
-
-Primary: reel_Dd2OedsxLKh — https://www.instagram.com/reel/Dd2OedsxLKh/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dd2OedsxLKh/
-- https://www.instagram.com/reel/DfI3iQxOZn_/
-
-Supplied source snippets:
-
-- reel_Dd2OedsxLKh (showcase-link-only) — https://www.instagram.com/reel/Dd2OedsxLKh/
-  Screen-recorded POV Pasqua Wines 3D website showcase OUR ROOTS OUR WINES OUR VISION immersive virtual rooms tiger statue vineyard, no workflow disclosed, pure showcase
-- reel_DfI3iQxOZn_ (showcase-link-only) — https://www.instagram.com/reel/DfI3iQxOZn_/
-  Same as Pasqua showcase
 
 ## pear
 
@@ -409,31 +349,6 @@ Supplied source snippets:
 - reel_DeW9C7sRmHM (showcase-link-only) — https://www.instagram.com/reel/DeW9C7sRmHM/
   Weekly open-source countdown 6 drops #6 Tencent Hy-MT2 1.8B 440MB offline translator 33 langs beats Microsoft Translator #5 Alibaba Qwen Image 2.1 Turbo 2K gen edit 8 steps vs 40 #4 REA Reverse Engine
 
-## photoshop
-
-**Photoshop** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens native PSD with layers intact looks familiar at first glance but still early beta buggy missing AI deep typography with agent-ready CLI controllable architecture
-
-Primary: reel_DeQB4aDOA0x — https://www.instagram.com/reel/DeQB4aDOA0x/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeQB4aDOA0x/
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-- https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied source snippets:
-
-- reel_DeQB4aDOA0x (actionable) — https://www.instagram.com/reel/DeQB4aDOA0x/
-  PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens nativ
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-- reel_DeB6QU6N4Ec (showcase-link-only) — https://www.instagram.com/reel/DeB6QU6N4Ec/
-  Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOT
-
 ## pinokio
 
 **Pinokio** · Source outcome: actionable · Triage: open lead
@@ -471,25 +386,6 @@ Supplied source snippets:
 
 - reel_DbXFd74s91x (actionable) — https://www.instagram.com/reel/DbXFd74s91x/
   Top 3 inspiration sources for $10k websites Styles.refero.design curated examples Dala AI Motionsites.ai animated templates VisualStudio Galaxy Home Sentinel Pinterest glassmorphism moodboards bonuses
-
-## plan
-
-**Plan** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
-
-Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied source snippets:
-
-- reel_DdTtfemJXib (actionable) — https://www.instagram.com/reel/DdTtfemJXib/
-  18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-revie
 
 ## playwright
 
@@ -823,25 +719,6 @@ Supplied source snippets:
 - reel_DerMokLCRMC (actionable) — https://www.instagram.com/reel/DerMokLCRMC/
   Open-source workflow pstack by Lauren Tan poteto ex-Cursor acquired by SpaceX claims 1000+ PRs/month stop AI slop install via add-plugin pstack in Cursor Claude Code Codex ports setup-pstack choose mo
 
-## power-washing-website
-
-**Power Washing Website** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Interactive power-washing website demo Client paid $1650 showcase scroll-to-wash feature cleans dirty concrete driveway Straight lanes No stripes roof black streaks green algae pricing tool $725-$1235 Clean not damaged screen-recorded laptop promo custom web design services
-
-Primary: reel_DevX-_nzM_y — https://www.instagram.com/reel/DevX-_nzM_y/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DevX-_nzM_y/
-
-Supplied source snippets:
-
-- reel_DevX-_nzM_y (showcase-link-only) — https://www.instagram.com/reel/DevX-_nzM_y/
-  Interactive power-washing website demo Client paid $1650 showcase scroll-to-wash feature cleans dirty concrete driveway Straight lanes No stripes roof black streaks green algae pricing tool $725-$1235
-
 ## ppt-master
 
 **Ppt Master** · Source outcome: actionable · Triage: open lead
@@ -917,44 +794,6 @@ Supplied source snippets:
 
 - reel_Dec1xW2ucNw (actionable) — https://www.instagram.com/reel/Dec1xW2ucNw/
   Five prompt cheat codes ELI5 explains like five-year-old trading card example for taxes law contracts coding Pre-mortem assume project failed 6 months later list why Steel man build strongest counter-
-
-## premiere
-
-**Premiere** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraft Premiere LightCraft Lightroom Demonstrated as free alternative celebrating Adobe downfall Tweet stop decompiling games start decompiling software starting with Photoshop 3 days later ArtCraft project live Website with app list Demo using PhotoCraft and VectorCraft to edit image Adobe is fucked Sar
-
-Primary: reel_DeNQ8hfJ-f1 — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied source snippets:
-
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-
-## priority-tracking
-
-**Priority Tracking** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadlines and priorities Add this Use Task-Observer skill to monitor tasks across Google Calendar Gmail Notion and other connected tools Keep me updated what&#x27;s next what&#x27;s overdue and what I should focus on today Get this Here&#x27;s your task overview Today Upcoming Overdue All Tasks Finish client proposal T
-
-Primary: reel_DeL9rnPhrGU — https://www.instagram.com/reel/DeL9rnPhrGU/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeL9rnPhrGU/
-
-Supplied source snippets:
-
-- reel_DeL9rnPhrGU (actionable) — https://www.instagram.com/reel/DeL9rnPhrGU/
-  Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadl
 
 ## privacy-risk
 
@@ -1092,25 +931,6 @@ Supplied source snippets:
 - reel_De4LCMfMmH5 (actionable) — https://www.instagram.com/reel/De4LCMfMmH5/
   Prompt Motion prompt-motion.com AI kinetic-type tool browse template gallery customize Concept Typeface Palette Length 15s Tempo 120 BPM Size 1920x1080
 
-## prompt-template
-
-**Prompt Template** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-
 ## prospector-mod
 
 **Prospector Mod** · Source outcome: actionable · Triage: open lead
@@ -1129,25 +949,6 @@ Supplied source snippets:
 
 - reel_DeohAJhNMw1 (actionable) — https://www.instagram.com/reel/DeohAJhNMw1/
   Claude Mods v2.1.287 1 chain chats Prospector finding 40 gyms Outreach drafting emails via manager mod 2 optimize usage auto-select cheapest capable model Haiku Sonnet Opus Fable pricing 3 customizabl
-
-## psd
-
-**Psd** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens native PSD with layers intact looks familiar at first glance but still early beta buggy missing AI deep typography with agent-ready CLI controllable architecture
-
-Primary: reel_DeQB4aDOA0x — https://www.instagram.com/reel/DeQB4aDOA0x/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeQB4aDOA0x/
-
-Supplied source snippets:
-
-- reel_DeQB4aDOA0x (actionable) — https://www.instagram.com/reel/DeQB4aDOA0x/
-  PhotoCraft open-source free Rust-built Photoshop alternative from ArtCraft suite of seven Adobe replacements Photoshop Illustrator Premiere Pro Lightroom After Effects InDesign Acrobat Pro opens nativ
 
 ## pstack
 
@@ -1189,22 +990,3 @@ Supplied source snippets:
 
 - reel_DcbxXZnFYRh (actionable) — https://www.instagram.com/reel/DcbxXZnFYRh/
   5 popular GitHub repos worth $10000 FREE 900k combined free-for-dev 135K public-apis 469K EasySpider 44K awesome-mcp-servers 92K strix 57K Free tiers aggregator for hosting AI design DB 1400+ public A
-
-## python
-
-**Python** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca broker API runs 5-year market stress test critic agent runs automated autopsy identifying losing trades NVDA TSLA pinpointing failure buying falling knives and rewrites entry exit logic retests deploys live with hardcoded risk rules in separate layer so agent never overrides stop-loss drawdown saves eve
-
-Primary: reel_DeNnxp5v_Fu — https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied source snippets:
-
-- reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
-  Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok

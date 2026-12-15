@@ -5,28 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## fable
-
-**Fable** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-AI Engineering reel How a Model Cascade Works Mechanism routes queries by difficulty to cheap Haiku $0.60 Sonnet $4.00 Fable $18.00 per 1k naive router drops cost $18 to $3.60 but 19% wrong on misclassification true cascade checks confidence &lt;0.8 to escalate workflow results in $5.00 per 1k with 100% correctness
-
-Primary: reel_DdjUihCs77b — https://www.instagram.com/reel/DdjUihCs77b/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdjUihCs77b/
-- https://www.instagram.com/reel/Da1hOm7scjR/
-
-Supplied source snippets:
-
-- reel_DdjUihCs77b (actionable) — https://www.instagram.com/reel/DdjUihCs77b/
-  AI Engineering reel How a Model Cascade Works Mechanism routes queries by difficulty to cheap Haiku $0.60 Sonnet $4.00 Fable $18.00 per 1k naive router drops cost $18 to $3.60 but 19% wrong on misclas
-- reel_Da1hOm7scjR (actionable) — https://www.instagram.com/reel/Da1hOm7scjR/
-  Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop
-
 ## fable-5-1
 
 **Fable 5 1** · Source outcome: actionable · Triage: open lead
@@ -86,28 +64,6 @@ Supplied source snippets:
 
 - reel_DZdboxvTqnm (actionable) — https://www.instagram.com/reel/DZdboxvTqnm/
   Senior software engineer best Claude prompt is not for writing but deleting dead code after vibe-coding After finishing feature ask Claude to find dead code duplicate logic unused components unnecessa
-
-## figma
-
-**Figma** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-5 reasons to use Claude Code over Claude subscription terminal control design generation Blender animation DaVinci integration project coordination Skip Claude subscription use Claude Code prompt for full site design 50 screens light mode publish prompt to drive Blender install DaVinci MCP Full computer control via terminal built-in Claude Design Figma-style board generation local Blender claymation DaVinci Resolve MCP control Projects Beta coordinator with multi-thread local cloud
-
-Primary: reel_DeXPdVKvPPa — https://www.instagram.com/reel/DeXPdVKvPPa/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeXPdVKvPPa/
-- https://www.instagram.com/reel/DerzB9YO_Nu/
-
-Supplied source snippets:
-
-- reel_DeXPdVKvPPa (actionable) — https://www.instagram.com/reel/DeXPdVKvPPa/
-  5 reasons to use Claude Code over Claude subscription terminal control design generation Blender animation DaVinci integration project coordination Skip Claude subscription use Claude Code prompt for
-- reel_DerzB9YO_Nu (actionable) — https://www.instagram.com/reel/DerzB9YO_Nu/
-  5 Claude Code plugins for frontend Frontend Design Plugin Anthropic gives Claude design skills avoid generic UI Figma plugin design understanding Playwright Microsoft lets Claude test browser catch bu
 
 ## figure-ground
 
@@ -184,25 +140,6 @@ Supplied source snippets:
 
 - reel_DaSau01vxPj (actionable) — https://www.instagram.com/reel/DaSau01vxPj/
   Claude launching 10 new AI financial agents for stock investors three core functions financial analysis market research and model building Financial Analysis Agent extracts key points risks thesis fro
-
-## financial-planning-analysis
-
-**Financial Planning Analysis** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this Use Business Skills expert to create 90-day growth plan for business My goal is to increase revenue and improve customer retention Ask questions if needed Get this Your 90-Day Business Growth Plan sections 1 Business Overview 2 Strategy Marketing 3 Operations Systems 4 Financial Planning 5 Growth Roa
-
-Primary: reel_DeM12RXoD3e — https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied source snippets:
-
-- reel_DeM12RXoD3e (actionable) — https://www.instagram.com/reel/DeM12RXoD3e/
-  Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this U
 
 ## financial-report-summarization
 
@@ -451,25 +388,6 @@ Supplied source snippets:
 
 - reel_DfAtBw1iQj9 (actionable) — https://www.instagram.com/reel/DfAtBw1iQj9/
   Floorplan Claude Code plugin generates interactive maps of codebases non-technical vibe coders feel senior engineer double-click plain-language Health Check security vulnerabilities free no extra toke
-
-## flora
-
-**Flora** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Textura.agency Viral Website Prompts Part 1 carousel 5 prompts Kumo 01/05 animated skies Flora 02/05 privacy protocol dandelion Longplay 03/05 CRT nostalgia Aerra 04/05 luxury real-estate Artefakt 05/05 dark-mode puffer jackets getlayers.ai Copy-Rebuild-Remix-Ship
-
-Primary: reel_De4cg9VmZ3J — https://www.instagram.com/p/De4cg9VmZ3J/
-
-Supplied URLs:
-
-- https://www.instagram.com/p/De4cg9VmZ3J/
-
-Supplied source snippets:
-
-- reel_De4cg9VmZ3J (showcase-link-only) — https://www.instagram.com/p/De4cg9VmZ3J/
-  Textura.agency Viral Website Prompts Part 1 carousel 5 prompts Kumo 01/05 animated skies Flora 02/05 privacy protocol dandelion Longplay 03/05 CRT nostalgia Aerra 04/05 luxury real-estate Artefakt 05/
 
 ## flux
 

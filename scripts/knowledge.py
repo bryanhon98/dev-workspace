@@ -53,6 +53,63 @@ def triage_status(marks, entity_id):
     return marks.get(entity_id, {}).get('status', 'lead')
 
 
+def catalogue():
+    """Curated reel catalogue: one entry per tool or lesson, pointing at every reel that covers it.
+
+    The first reel listed has the best description. Sources must exist and must not also be skipped.
+    """
+    path = LIBRARY / 'catalogue.json'
+    if not path.exists():
+        return []
+    entries, marks, seen = read_json(path)['entries'], triage(), set()
+    old = {e['id'] for e in entities()}
+    reels = {r['reel_id'] for folder in batch_dirs() for r in read_json(folder / 'batch.json')['reels']}
+    for e in entries:
+        if not all(isinstance(e.get(k), str) and e[k].strip() for k in ('id', 'name', 'group', 'does')):
+            raise ValueError('Catalogue entry needs id, name, group and does: ' + str(e.get('id')))
+        if e['id'] in seen:
+            raise ValueError('Duplicate catalogue ID: ' + e['id'])
+        seen.add(e['id'])
+        if not e['reels'] and not e['old_entries']:
+            raise ValueError('Catalogue entry has no source: ' + e['id'])
+        for source, known in ((e['reels'], reels), (e['old_entries'], old)):
+            for s in source:
+                if s not in known:
+                    raise ValueError(f"Catalogue entry {e['id']} refers to unknown source: {s}")
+                if triage_status(marks, s) == 'skip':
+                    raise ValueError(f"Catalogue entry {e['id']} uses a skipped source: {s}")
+    return entries
+
+
+def repeat_reels(entries):
+    """November reels that are no entry's main source, mapped to every catalogue entry they name."""
+    owner = {o: e['id'] for e in entries for o in e['old_entries']}
+    main = {e['primary_source_id'] for e in entities()}
+    found = defaultdict(list)
+    for row in report_sources():
+        if row['source_id'] not in main and row['outcome'] not in ('skipped', 'blocked'):
+            for entry_id in dict.fromkeys(owner[n] for n in row['entities'].split(',') if n in owner):
+                found[entry_id].append(row)
+    return found
+
+
+def catalogue_coverage():
+    """Reels and old entries that are neither catalogued nor skipped, so nothing disappears silently."""
+    marks, entries = triage(), catalogue()
+    placed = {s for e in entries for s in e['reels'] + e['old_entries']}
+    repeats = {r['source_id'] for rows in repeat_reels(entries).values() for r in rows}
+    main = {e['primary_source_id'] for e in entities()}
+    unnamed = [r['source_id'] for r in report_sources() if r['outcome'] not in ('skipped', 'blocked')
+               and r['source_id'] not in main | repeats
+               and any(triage_status(marks, n) != 'skip' for n in r['entities'].split(','))]
+    open_ids = lambda ids: sorted(i for i in ids if i not in placed and triage_status(marks, i) != 'skip')
+    return {'catalogue_entries': len(entries), 'catalogue_already_saved': sum('saved' in e for e in entries),
+            'uncatalogued_reels': open_ids(r['reel_id'] for folder in batch_dirs()
+                                           for r in read_json(folder / 'batch.json')['reels']),
+            'uncatalogued_old_reels': unnamed,
+            'uncatalogued_old_entries': open_ids(e['id'] for e in entities() if e['outcome'] != 'skipped')}
+
+
 def report_sources():
     rows = []
     for number, line in enumerate((IMPORT / 'FULL_REPORT.md').read_text(encoding='utf-8').splitlines(), 1):
@@ -127,7 +184,7 @@ def verify():
     for path, expected in generated().items():
         if not path.exists() or path.read_text(encoding='utf-8') != expected:
             raise ValueError('Derived file missing or stale; run build: ' + str(path.relative_to(ROOT)))
-    return dict(result, archive_hashes_match=True, derived_files_match=True)
+    return dict(result, archive_hashes_match=True, derived_files_match=True, **catalogue_coverage())
 
 
 def generated():
@@ -136,11 +193,12 @@ def generated():
     items = [e for e in all_items if triage_status(marks, e['id']) != 'skip']
     counts = Counter(triage_status(marks, e['id']) for e in all_items)
     index = ['# Reel research index', '',
-             f"Generated from the {len(all_items):,} supplied entity records. {counts['skip']} off-topic records are hidden",
+             f"Generated from the {len(all_items):,} supplied entity records. {counts['skip']} records (off-topic, or stray words that are not tools) are hidden",
              '(see [triage.json](triage.json)); the archive under `imports/` is unchanged.',
              f"**{counts['followed-up']} followed up** (already saved, reviewed or installed) and **{counts['lead']} open leads**",
              '(unverified ideas, concepts and showcases; not a list of verified tools).',
              'Categories preserve the supplied index; uncategorized entries remain explicit.',
+             '**Start with the [reel catalogue](CATALOGUE.md): one entry per tool, merged from every import.** This page is the older raw list.',
              'Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).', '']
     heading = ['# Supplied entity details', '',
                'Generated without changing source wording. All descriptions below are **unverified reel claims**.',
@@ -172,10 +230,53 @@ def generated():
         index.append('')
     output = {LIBRARY / 'index.md': '\n'.join(index),
               LIBRARY / 'coverage.json': json.dumps(stats(), indent=2, ensure_ascii=False) + '\n'}
+    if catalogue():
+        output[LIBRARY / 'CATALOGUE.md'] = catalogue_page()
     output.update({LIBRARY / 'entities' / (letter + '.md'): '\n'.join(line.rstrip() for line in lines)
                    for letter, lines in catalogs.items()})
     return output
 
+
+def catalogue_page():
+    """Readable catalogue: one line per tool or lesson, grouped by job."""
+    reels = {r['reel_id']: r for folder in batch_dirs() for r in read_json(folder / 'batch.json')['reels']}
+    urls = {i: r.get('url') for i, r in reels.items()}
+    old = {e['id']: e['primary_url'] for e in entities()}
+    entries, marks = catalogue(), triage()
+    repeats = repeat_reels(entries)
+    saved = sum('saved' in e for e in entries)
+    groups = defaultdict(list)
+    for e in entries:
+        groups[e['group']].append(e)
+    lines = ['# Reel catalogue', '',
+             f'One entry per tool or lesson, merged from every reel import: **{len(entries)} entries**, '
+             f'{saved} already saved in this repository and {len(entries) - saved} still only seen in reels.', '',
+             'Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**',
+             'The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.',
+             'Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py build`. '
+             f"Hidden reels and words ({sum(m['status'] == 'skip' for m in marks.values())}) are listed with reasons in [triage.json](triage.json).", '']
+    for name, items in groups.items():
+        anchor = heading_anchor('## ' + name)
+        lines.append(f'- [{name}](#{anchor}) ({len(items)})')
+    for name, items in groups.items():
+        lines += ['', f'## {name}', '']
+        for e in sorted(items, key=lambda e: e['name'].casefold()):
+            sources = [urls[r] for r in e['reels']] + list(dict.fromkeys(old[o] for o in e['old_entries']))
+            again = repeats.get(e['id'], [])
+            if e['reels'] and len(reels[e['reels'][0]].get('tools') or []) > 5:
+                # Only a long list names it: prefer an older reel that is mostly about this entry.
+                sources = [r['url'] for r in again if len(r['entities'].split(',')) <= 3][:1] + sources
+            sources += [r['url'] for r in again]
+            extra = len(dict.fromkeys(sources)) - 1
+            parts = [f"**{e['name']}** — {e['does']}"]
+            if e.get('catch'):
+                parts.append(f"*Note: {e['catch']}*")
+            if e.get('saved'):
+                parts.append(f"Saved as `{e['saved']}`.")
+            parts += [f'[link shown]({u})' for u in e.get('links', [])]
+            parts.append(f'[reel]({sources[0]})' + (f' +{extra}' if extra > 0 else ''))
+            lines.append('- ' + ' '.join(parts))
+    return '\n'.join(lines) + '\n'
 
 
 def saved_github_records(library_dir):
@@ -412,8 +513,15 @@ def known_reel_ids(library=None):
     return ids
 
 
+# The repository is public: other people's full captions and Bryan's save dates stay on this device.
+LOCAL_ONLY = ('caption', 'call_to_action', 'saved_at')
+
+
 def import_batch(paths, name, library=None, dry_run=False, today=None):
-    """Check Meta reel-batch-v1 files, drop reels already in the library and save the rest unchanged."""
+    """Check Meta reel-batch-v1 files, drop reels already in the library and save the rest.
+
+    LOCAL_ONLY fields go to the Git-ignored .local folder instead of the published batch.
+    """
     library = library or LIBRARY
     if not re.fullmatch(r'[a-z0-9-]{1,40}', name):
         raise ValueError('--name must be lowercase letters, digits and hyphens')
@@ -447,7 +555,11 @@ def import_batch(paths, name, library=None, dry_run=False, today=None):
               'tools_named': sum(len(r.get('tools') or []) for r in unique), 'warnings': warnings,
               'saved': bool(unique) and not dry_run}
     if report['saved']:
-        save_batch(library, folder, sources, unique)
+        save_batch(library, folder, sources, [{k: v for k, v in r.items() if k not in LOCAL_ONLY} for r in unique])
+        private = library / '.local' / (folder.name + '.json')
+        private.parent.mkdir(exist_ok=True)
+        private.write_text(json.dumps({'reels': unique}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        report['full_captions_kept_locally'] = str(private)
     return report
 
 
@@ -496,12 +608,40 @@ def batch_records(library=None):
     return records
 
 
+def catalogue_records():
+    """One search record per catalogue entry, findable by the wording of any reel it merges."""
+    reels = {r['reel_id']: r for folder in batch_dirs() for r in read_json(folder / 'batch.json')['reels']}
+    old = {e['id']: e for e in entities()}
+    records, entries = [], catalogue()
+    # A list reel covers many tools, so its wording would match all of them: use it for at most three.
+    repeats = repeat_reels(entries)
+    wording = {e['id']: list(dict.fromkeys([old[o]['latest_insight'] for o in e['old_entries']] +
+                                           [r['insight'] for r in repeats.get(e['id'], [])])) for e in entries}
+    uses = Counter(s for e in entries for s in e['reels'] + wording[e['id']])
+    for e in entries:
+        captions = [[reels[r].get(k) for k in ('summary', 'caption', 'workflow_steps')] for r in e['reels']
+                    if uses[r] <= 3 and len(reels[r].get('tools') or []) <= 3]
+        insights = [i for i in wording[e['id']] if uses[i] <= 3]
+        urls = [reels[r].get('url') for r in e['reels']] + sorted({old[o]['primary_url'] for o in e['old_entries']})
+        urls += [r['url'] for r in repeats.get(e['id'], [])]
+        best = reels[e['reels'][0]].get('url') if e['reels'] else old[e['old_entries'][0]]['primary_url']
+        records.append({'id': 'reel-catalogue:' + e['id'], 'name': e['name'], 'collection': 'reel-catalogue',
+                        'evidence_status': 'unverified-reel-claim', 'purpose': ' '.join(filter(None, [e['does'], e.get('catch')])),
+                        'triage': 'followed-up' if e.get('saved') else 'lead', 'source': next(iter(e.get('links', [])), best),
+                        'details': 'knowledge/reel-library/CATALOGUE.md', 'sources': e['reels'] + e['old_entries'],
+                        '_saved': e.get('saved'), '_body': [e.get('aka', []), captions, insights, urls]})
+    return records
+
+
 def search_records():
-    records = []
+    records = catalogue_records()
     marks = triage()
+    placed = {s for r in records for s in r['sources']}
+    done = placed | {i for i, m in marks.items() if m['status'] == 'skip'}
+    open_reports = {e['primary_source_id'] for e in entities() if e['id'] not in done and e['outcome'] != 'skipped'}
     for e in entities():
         status = triage_status(marks, e['id'])
-        if e['outcome'] == 'skipped' or status == 'skip':
+        if e['outcome'] == 'skipped' or status == 'skip' or e['id'] in placed:
             continue
         records.append({'id': 'reel:' + e['id'], 'name': e['display_name'], 'collection': 'reels',
                         'evidence_status': 'unverified-reel-claim', 'triage': status,
@@ -524,7 +664,7 @@ def search_records():
                         'prior_decision': e.get('catalog_decision') or e.get('decision'), '_body': e})
     records.extend(saved_github_records(ROOT / 'github-repos'))
     for e in report_sources():
-        if e['outcome'] in {'skipped', 'blocked'}:
+        if e['outcome'] in {'skipped', 'blocked'} or (placed and e['source_id'] not in open_reports):
             continue
         records.append({'id': 'report:' + e['source_id'], 'name': e['source_id'], 'collection': 'report',
                         'evidence_status': 'unverified-reel-claim; truncated-report-insight',
@@ -532,7 +672,7 @@ def search_records():
                         'details': 'knowledge/reel-library/imports/2026-11-01-meta/FULL_REPORT.md',
                         'report_line': e['report_line'], '_body': e})
     records.extend(decision_records(ROOT / 'knowledge/decisions'))
-    records.extend(batch_records())
+    records.extend(r for r in batch_records() if r['id'].split(':')[1] not in placed)
     assign_identities(records)
     return records
 
@@ -571,6 +711,13 @@ def assign_identities(records):
             target = names.get('review:' + ref[7:])
         if target is not None:
             r['tool'], r['repo'] = target['tool'], target.get('repo')
+    known = {r['tool']: r for r in components} | {r['tool']: r for r in records if r['collection'] in ('reviews', 'saved-github')}
+    for r in records:
+        saved = r.pop('_saved', None)
+        if saved:
+            if saved not in known:
+                raise ValueError(f"Catalogue entry {r['id']} is marked saved as an unknown tool: {saved}")
+            r['tool'], r['repo'] = saved, known[saved].get('repo')
     # Tools named in imported reel batches join a known identity by GitHub link or exact name only.
     by_tool_repo = {}
     for r in records:
@@ -657,11 +804,12 @@ def search(query, limit, expand=True):
             note = {'reels': 'reel mention (unverified claim)', 'reviews': 'source review: ' + str(r.get('prior_decision')),
                     'saved-github': 'saved in github-repos catalog', 'decisions': 'decision note',
                     'reel-batch': 'reel batch mention (unverified claim)',
+                    'reel-catalogue': 'reel mention (unverified claim)',
                     'inventory': 'inventory: ' + r['evidence_status'] + ('; ' + r['install_status'] if r.get('install_status') else '')}[r['collection']]
             if note not in entry['evidence']:
                 entry['evidence'].append(note)
             entry.setdefault('purpose', r.get('purpose', '')[:300])
-        elif r['collection'] in ('reels', 'report', 'reel-batch'):
+        elif r['collection'] in ('reels', 'report', 'reel-batch', 'reel-catalogue'):
             leads.append({k: r[k] for k in ('id', 'name', 'retrieval_score', 'purpose', 'details') if k in r})
     tool_list = sorted(tools.values(), key=lambda t: (-t['score'], t['tool']))
     return {'query': query,
@@ -703,7 +851,37 @@ def tool_index():
             'tools': len(lines), 'lines': lines}
 
 
+def reel_list(group=None, everything=False):
+    """Catalogue as one line per entry; entries already saved are in the tools list, so they are left out."""
+    entries = [e for e in catalogue() if (everything or 'saved' not in e)
+               and (not group or group.casefold() in e['group'].casefold())]
+    if group and not entries:
+        raise ValueError('No catalogue group matches. Groups: ' + '; '.join(dict.fromkeys(e['group'] for e in catalogue())))
+    lines, current = [], None
+    for e in entries:
+        if e['group'] != current:
+            current = e['group']
+            lines.append('## ' + current)
+        lines.append(' | '.join(filter(None, [e['name'], e['does'], e.get('catch') and 'Note: ' + e['catch'],
+                                              e.get('saved') and 'saved: ' + e['saved']])))
+    return {'notice': ('Ideas seen only in reels: unverified claims, nothing checked or installed. Read by meaning, '
+                       'then use show reel-catalogue:ID for the sources. Already saved tools are in the tools list.'),
+            'entries': len(entries), 'lines': lines}
+
+
+def show_catalogue(entry_id):
+    entry = next((e for e in catalogue() if e['id'] == entry_id), None)
+    if entry is None:
+        raise ValueError('Unknown catalogue ID: ' + entry_id)
+    reels = {r['reel_id']: r for folder in batch_dirs() for r in read_json(folder / 'batch.json')['reels']}
+    return {'entry': entry, 'upstream_verified': False, 'reels': [reels[r] for r in entry['reels']],
+            'old_entries': [{k: e[k] for k in ('id', 'latest_insight', 'primary_url')}
+                            for e in entities() if e['id'] in entry['old_entries']]}
+
+
 def show(entity_id):
+    if entity_id.startswith('reel-catalogue:'):
+        return show_catalogue(entity_id.split(':', 1)[1])
     entity_id = entity_id.removeprefix('reel:')
     item = next((e for e in entities() if e['id'] == entity_id), None)
     if item is None:
@@ -777,6 +955,9 @@ def main():
     local = commands.add_parser('inspect')
     local.add_argument('--root', action='append', required=True)
     commands.add_parser('tools', help='List every saved tool identity with one purpose line')
+    reels = commands.add_parser('reels', help='List every reel-only idea, one line per tool or lesson')
+    reels.add_argument('--group', help='only groups whose name contains this text')
+    reels.add_argument('--all', action='store_true', help='include entries that are already saved')
     batch = commands.add_parser('import-batch', help='Check and save Meta reel-batch-v1 files as a new dated import')
     batch.add_argument('files', nargs='+')
     batch.add_argument('--name', required=True, help='short folder name, e.g. meta-december')
@@ -795,6 +976,8 @@ def main():
             result = inspect(args.root)
         elif args.command == 'tools':
             result = tool_index()
+        elif args.command == 'reels':
+            result = reel_list(args.group, args.all)
         elif args.command == 'import-batch':
             result = import_batch(args.files, args.name, dry_run=args.dry_run)
         elif args.command == 'verify':

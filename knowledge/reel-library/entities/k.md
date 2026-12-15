@@ -144,44 +144,6 @@ Supplied source snippets:
 - reel_DdgNt4EhcUA (actionable) — https://www.instagram.com/reel/DdgNt4EhcUA/
   Comedic POV skit where AI-built website fails Google indexing quizzes Search Console submission sitemap.xml keyword optimization and meta title description Workflow shows answering no to each SEO step
 
-## kie-ai
-
-**Kie Ai** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Top 3 Claude Code mods save money Cache Tax detects short-term cache going cold ~1 hour pauses next message showing $0.52 to send now vs $0.03 warm turn force recap Blast Radius Anthropic intercepts destructive rm -rf build listing 9 files 286KB not tracked by git Delete Cancel You Should Know runs second agent scanning long replies hidden implications e.g. Kling video via Kie AI 90 credits ~$0.45 per 5s clip buried in response surfacing YOU SHOULD KNOW card
-
-Primary: reel_Deu2y6rj40u — https://www.instagram.com/reel/Deu2y6rj40u/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Deu2y6rj40u/
-
-Supplied source snippets:
-
-- reel_Deu2y6rj40u (actionable) — https://www.instagram.com/reel/Deu2y6rj40u/
-  Top 3 Claude Code mods save money Cache Tax detects short-term cache going cold ~1 hour pauses next message showing $0.52 to send now vs $0.03 warm turn force recap Blast Radius Anthropic intercepts d
-
-## kimi
-
-**Kimi** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best Kimi Gemini GLM continues uninterrupted relay race Token compression 15-95% via RTK + Caveman cutting up to 90% while maintaining quality Comparison table vs other routers Works with Claude Code Cursor Codex Copilot install OmniRoute connect Claude Code Cursor Codex Copilot configure 264 providers
-
-Primary: reel_Da8ZthUPK98 — https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied source snippets:
-
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
-
 ## kimi-k2
 
 **Kimi K2** · Source outcome: actionable · Triage: open lead
@@ -228,28 +190,6 @@ Supplied source snippets:
   Weekly AI roundup 6 launches Kimi K3 2.78T param MoE runs CPU 8GB RAM via 176KB C99 engine streaming from 1.56TB checkpoint Kyutai Pocket TTS 100M param local voice clone 6x real-time 200ms latency pi
 - reel_DeriNt5ksia (actionable) — https://www.instagram.com/reel/DeriNt5ksia/
   AirLLM open-source runs huge models Kimi K2/K3 DeepSeek R1 Llama 405B locally on cheap laptops for free loading one layer at a time run then unload printer analogy Works M1-M4 Macs no GPU 1-3min laten
-
-## kling
-
-**Kling** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Top 3 Claude Code mods save money Cache Tax detects short-term cache going cold ~1 hour pauses next message showing $0.52 to send now vs $0.03 warm turn force recap Blast Radius Anthropic intercepts destructive rm -rf build listing 9 files 286KB not tracked by git Delete Cancel You Should Know runs second agent scanning long replies hidden implications e.g. Kling video via Kie AI 90 credits ~$0.45 per 5s clip buried in response surfacing YOU SHOULD KNOW card
-
-Primary: reel_Deu2y6rj40u — https://www.instagram.com/reel/Deu2y6rj40u/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Deu2y6rj40u/
-- https://www.instagram.com/reel/DeyQg57pIvw/
-
-Supplied source snippets:
-
-- reel_Deu2y6rj40u (actionable) — https://www.instagram.com/reel/Deu2y6rj40u/
-  Top 3 Claude Code mods save money Cache Tax detects short-term cache going cold ~1 hour pauses next message showing $0.52 to send now vs $0.03 warm turn force recap Blast Radius Anthropic intercepts d
-- reel_DeyQg57pIvw (actionable) — https://www.instagram.com/reel/DeyQg57pIvw/
-  huashu-motion GitHub repo MIT commercial-grade product launch films in one go Open-source alternative to paid Claude Motion Team Enterprise All graphics created with code JavaScript not paid video gen
 
 ## knip
 
@@ -348,44 +288,6 @@ Supplied source snippets:
 
 - reel_DeyLvhbjkyW (actionable) — https://www.instagram.com/reel/DeyLvhbjkyW/
   Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out re
-
-## kubernetes
-
-**Kubernetes** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-
-## kumo
-
-**Kumo** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Textura.agency Viral Website Prompts Part 1 carousel 5 prompts Kumo 01/05 animated skies Flora 02/05 privacy protocol dandelion Longplay 03/05 CRT nostalgia Aerra 04/05 luxury real-estate Artefakt 05/05 dark-mode puffer jackets getlayers.ai Copy-Rebuild-Remix-Ship
-
-Primary: reel_De4cg9VmZ3J — https://www.instagram.com/p/De4cg9VmZ3J/
-
-Supplied URLs:
-
-- https://www.instagram.com/p/De4cg9VmZ3J/
-
-Supplied source snippets:
-
-- reel_De4cg9VmZ3J (showcase-link-only) — https://www.instagram.com/p/De4cg9VmZ3J/
-  Textura.agency Viral Website Prompts Part 1 carousel 5 prompts Kumo 01/05 animated skies Flora 02/05 privacy protocol dandelion Longplay 03/05 CRT nostalgia Aerra 04/05 luxury real-estate Artefakt 05/
 
 ## kv-cache
 

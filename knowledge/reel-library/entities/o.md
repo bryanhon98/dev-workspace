@@ -144,25 +144,6 @@ Supplied source snippets:
 - reel_Dd4LrTSsx0i (actionable) — https://www.instagram.com/reel/Dd4LrTSsx0i/
   Four essential Claude Code plugins official Supabase plugin runs SQL migrations generates TypeScript types security checks without dashboard official Vercel plugin deploys via deploy my app to live pr
 
-## oho
-
-**Oho** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-2026-style websites showcase OHO energy drinks 3D cans ZERO BULLSHIT POMME RHUBARBE MOINS DE SUCRE Repose Residence luxury community aerials high-rise dusk Websites in 2026 iMac scrolling demo trivial to reproduce with Claude ChatGPT promptkura Vercel but unusable mobile fast-fashion CodePen
-
-Primary: reel_DewA-zWxBLu — https://www.instagram.com/reel/DewA-zWxBLu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DewA-zWxBLu/
-
-Supplied source snippets:
-
-- reel_DewA-zWxBLu (showcase-link-only) — https://www.instagram.com/reel/DewA-zWxBLu/
-  2026-style websites showcase OHO energy drinks 3D cans ZERO BULLSHIT POMME RHUBARBE MOINS DE SUCRE Repose Residence luxury community aerials high-rise dusk Websites in 2026 iMac scrolling demo trivial
-
 ## ollama
 
 **Ollama** · Source outcome: actionable · Triage: open lead
@@ -280,25 +261,6 @@ Supplied source snippets:
 
 - reel_Dec_uC2tRTg (actionable) — https://www.instagram.com/reel/Dec_uC2tRTg/
   One agent one playbook approach building many separate AI agents is ineffective promotes interview-based playbook defines start done escalation shared toolbox files scripts templates docs reused as si
-
-## one-next-action
-
-**One Next Action** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried action grey lines AFTER Run the test first 1 Open terminal 2 Run npm test 3 Paste first error Tagline Action first Numbered steps One next move
-
-Primary: reel_DeKmMfGpp9I — https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied source snippets:
-
-- reel_DeKmMfGpp9I (actionable) — https://www.instagram.com/reel/DeKmMfGpp9I/
-  I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried
 
 ## onetake
 
@@ -454,69 +416,6 @@ Supplied source snippets:
 
 - reel_Derv5JKxwPs (actionable) — https://www.instagram.com/reel/Derv5JKxwPs/
   9 free open-source GitHub repos replacing paid SaaS saving $3675/yr Open Higgsfield $19/mo replaces Higgsfield 8 image 30 video models VoiceStudio $22/mo replaces ElevenLabs local voice cloning 646 la
-
-## open-source
-
-**Open Source** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026 workflow asks comment ORBS for GitHub repo via DM
-
-Primary: reel_DdgPH-poGbJ — https://www.instagram.com/reel/DdgPH-poGbJ/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdgPH-poGbJ/
-- https://www.instagram.com/reel/DeNfUP-DYhn/
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied source snippets:
-
-- reel_DdgPH-poGbJ (actionable) — https://www.instagram.com/reel/DdgPH-poGbJ/
-  Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minim
-- reel_DeNfUP-DYhn (actionable) — https://www.instagram.com/reel/DeNfUP-DYhn/
-  Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-
-## open-terminal
-
-**Open Terminal** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried action grey lines AFTER Run the test first 1 Open terminal 2 Run npm test 3 Paste first error Tagline Action first Numbered steps One next move
-
-Primary: reel_DeKmMfGpp9I — https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied source snippets:
-
-- reel_DeKmMfGpp9I (actionable) — https://www.instagram.com/reel/DeKmMfGpp9I/
-  I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried
-
-## openai
-
-**Openai** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex can view shared Claude session with full context reverse via Codex Share button public link into Claude chat Hit Claude limit open Claude desktop app click Remote Control icon copy https://claude.ai/... URL navigate to Codex paste link asking to pick up where left off Codex references project e.g. Lov
-
-Primary: reel_DdrbYn1tzew — https://www.instagram.com/reel/DdrbYn1tzew/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdrbYn1tzew/
-
-Supplied source snippets:
-
-- reel_DdrbYn1tzew (actionable) — https://www.instagram.com/reel/DdrbYn1tzew/
-  Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex ca
 
 ## openchamber
 
@@ -734,47 +633,6 @@ Supplied source snippets:
 - reel_Derv5JKxwPs (actionable) — https://www.instagram.com/reel/Derv5JKxwPs/
   9 free open-source GitHub repos replacing paid SaaS saving $3675/yr Open Higgsfield $19/mo replaces Higgsfield 8 image 30 video models VoiceStudio $22/mo replaces ElevenLabs local voice cloning 646 la
 
-## operations-productivity-systems
-
-**Operations Productivity Systems** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this Use Business Skills expert to create 90-day growth plan for business My goal is to increase revenue and improve customer retention Ask questions if needed Get this Your 90-Day Business Growth Plan sections 1 Business Overview 2 Strategy Marketing 3 Operations Systems 4 Financial Planning 5 Growth Roa
-
-Primary: reel_DeM12RXoD3e — https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied source snippets:
-
-- reel_DeM12RXoD3e (actionable) — https://www.instagram.com/reel/DeM12RXoD3e/
-  Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this U
-
-## opus
-
-**Opus** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Claude Code Mods feature allows plain-language mod creation without coding enables inter-session messaging UI modification inside Claude Code app and model routing Mods feature allows plain-language mod creation without coding enables inter-session messaging UI modification inside Claude Code app and model routing Tell Claude in plain language what mod you want Mod intercepts 1 session-to-session communication plan build handoff 2 custom dashboard showing Research Writer Editor status and second
-
-Primary: reel_DeJ5MfTEjhe — https://www.instagram.com/reel/DeJ5MfTEjhe/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeJ5MfTEjhe/
-- https://www.instagram.com/reel/DeZKDvRJ2fy/
-
-Supplied source snippets:
-
-- reel_DeJ5MfTEjhe (actionable) — https://www.instagram.com/reel/DeJ5MfTEjhe/
-  Claude Code Mods feature allows plain-language mod creation without coding enables inter-session messaging UI modification inside Claude Code app and model routing Mods feature allows plain-language m
-- reel_DeZKDvRJ2fy (actionable) — https://www.instagram.com/reel/DeZKDvRJ2fy/
-  Claude Code settings Routing subagents to Haiku keeping Opus for hard thinking Hooks PreToolUse PostToolUse to run custom scripts auto-format block dangerous commands log custom slash commands via mar
-
 ## opus-4-8
 
 **Opus 4 8** · Source outcome: actionable · Triage: open lead
@@ -904,25 +762,6 @@ Supplied source snippets:
 - reel_De0LtiLO3TA (actionable) — https://www.instagram.com/reel/De0LtiLO3TA/
   Countdown Top 9 Free AI Tools Trending GitHub 1 REA reverse-engineering apps 2 Security Audit Cloudflare pre-launch reviews 3 VoiceStudio local voice cloning without ElevenLabs 4 HyperFrames converts
 
-## orchestrator
-
-**Orchestrator** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains progression where each adds one capability LLM prompt-&gt;answer using only training data RAG + retrieval answers from your docs AI Agent + tools in loop search code API iteratively until done Agentic AI + coordination with orchestrator managing multiple agents LLM prompt -&gt; model -&gt; answer RAG prompt +
-
-Primary: reel_DeDW9IfMFTM — https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied source snippets:
-
-- reel_DeDW9IfMFTM (showcase-link-only) — https://www.instagram.com/reel/DeDW9IfMFTM/
-  Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains pr
-
 ## originkit
 
 **Originkit** · Source outcome: actionable · Triage: open lead
@@ -998,28 +837,6 @@ Supplied source snippets:
 
 - reel_DeXhY3uja44 (actionable) — https://www.instagram.com/reel/DeXhY3uja44/
   Outbox Pattern explainer for e-commerce PAID NOT SHIPPED problem Mechanism writes ORDER and SHIP MSG into OUTBOX TABLE in ONE TRANSACTION both or neither and OUTBOX RELAY reads and publishes to MESSAG
-
-## output
-
-**Output** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for easy reference Output Claude saves creations AI second brain gets better with use Drop files into Raw Claude opens vault and understands everything transforms into structured Wiki references Wiki later saves outputs to Output folder persistent memory across sessions Creator demonstrates practical workf
-
-Primary: reel_DeNRkArmxXS — https://www.instagram.com/reel/DeNRkArmxXS/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNRkArmxXS/
-- https://www.instagram.com/reel/Dcn_65hFXOg/
-
-Supplied source snippets:
-
-- reel_DeNRkArmxXS (actionable) — https://www.instagram.com/reel/DeNRkArmxXS/
-  Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for eas
-- reel_Dcn_65hFXOg (actionable) — https://www.instagram.com/reel/Dcn_65hFXOg/
-  Obsidian + Claude Code as persistent second brain that gets smarter over time Obsidian free local vault folder Structure Raw for notes files data Wiki where Claude turns info into structured Wikipedia
 
 ## outreach-mod
 

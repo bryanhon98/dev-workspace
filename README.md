@@ -106,14 +106,17 @@ python scripts/advisor.py --project /path/to/project status
 
 ```sh
 python scripts/knowledge.py tools                           # every saved tool, one purpose line (read it whole)
+python scripts/knowledge.py reels                           # every idea seen only in reels, one line each (--group NAME)
 python scripts/knowledge.py search "design accessibility"   # reels, catalog, reviews, inventory and decisions
 python scripts/knowledge.py import-batch "reels-*.json" --name meta-batch   # add a Meta reel-batch-v1 export
-python scripts/knowledge.py show graphify                   # one reel entry in full
+python scripts/knowledge.py show reel-catalogue:insomnia    # one reel entry with all its sources
 python scripts/knowledge.py verify                          # check the reel archive and generated views
-python scripts/knowledge.py build                           # regenerate views after editing triage.json
+python scripts/knowledge.py build                           # regenerate views after editing catalogue.json or triage.json
 ```
 
-Reel results show a triage status: `followed-up` (already saved; points to where), `lead` (unchecked) or hidden (`skip`, off-topic). See [knowledge/reel-library/triage.json](knowledge/reel-library/triage.json).
+Start with the [reel catalogue](knowledge/reel-library/CATALOGUE.md): one entry per tool or lesson, merged from every reel about it. Its source is `catalogue.json`. Reels and words with nothing useful are hidden in [triage.json](knowledge/reel-library/triage.json), each with a reason; delete an entry there to bring it back. The saved imports are never changed. Because this repository is public, an import publishes only each reel's summary and tool notes; full captions and save dates stay on the importing device in `knowledge/reel-library/.local/`.
+
+After importing new reels, add each one to a catalogue entry (new or existing) or hide it with a reason. `verify` lists what is left as `uncatalogued_reels`, and the tests fail until that list is empty.
 
 ### Check for skill updates
 

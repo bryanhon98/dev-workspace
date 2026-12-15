@@ -1,0 +1,5961 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-15",
+ "about": "Curated reel catalogue: one entry per tool or lesson, merged by hand from every reel import. Descriptions restate reel claims; nothing here is verified, installed or approved. The archives under imports/ stay unchanged.",
+ "fields": {
+  "reels": "Imported batch reel IDs; the first is the most focused on this entry.",
+  "old_entries": "IDs from the November import.",
+  "saved": "Name of the same tool in knowledge.py tools; absent means it was only seen in reels.",
+  "catch": "A limit or risk, or what the caption leaves out.",
+  "links": "Links written in a caption, unchecked."
+ },
+ "entries": [
+  {
+   "id": "superpowers",
+   "name": "Superpowers",
+   "group": "Coding workflow and discipline",
+   "does": "Makes Claude brainstorm, plan, write tests first, build and review instead of jumping into code.",
+   "saved": "superpowers",
+   "reels": [
+    "DgNf0lJon20",
+    "DgGE2UPtCJL",
+    "DfUwa4xSTmX",
+    "Dfk2uNxMGkp",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "superpowers",
+    "superpowers-plugin"
+   ]
+  },
+  {
+   "id": "agent-skills-addy-osmani",
+   "name": "Agent Skills (Addy Osmani)",
+   "aka": [
+    "Agent Skills"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "24 engineering skills that walk Claude through define, plan, build, test, review and ship, and push back when tests are skipped.",
+   "saved": "addyosmani/agent-skills",
+   "reels": [
+    "DfSrlfSEgPx",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "agent-skills",
+    "addy-osmani",
+    "addy-osmani-skills",
+    "addyosmani-agent-skills",
+    "performance-optimization-skill",
+    "anthropic-claude"
+   ]
+  },
+  {
+   "id": "matt-pocock-s-skills",
+   "name": "Matt Pocock's skills",
+   "aka": [
+    "Matt Pocock Skills",
+    "Matt Pocock's engineering skills",
+    "Matt Pocock’s /tdd"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "Interviews you (Grill Me) until the plan is clear, turns it into a spec and small tickets, builds each with a fresh agent, then reviews against the spec. Includes /tdd, which writes the test first.",
+   "saved": "mattpocock/skills",
+   "reels": [
+    "Dfa0HnVJqUl",
+    "Dfm0CG2iDRn",
+    "Dfl5cRYgUOM",
+    "DfkbSDuB04k",
+    "Dfk2uNxMGkp",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "matt-pocock",
+    "mattpocock-skills",
+    "matt-pocock-skills",
+    "grill-me",
+    "grill-with-docs",
+    "total-typescript",
+    "skills-toolkit",
+    "agentic-engineering",
+    "agentic-workflow"
+   ]
+  },
+  {
+   "id": "ponytail",
+   "name": "Ponytail",
+   "group": "Coding workflow and discipline",
+   "does": "Makes Claude act like a lazy senior developer: reuse what exists and write only the code that is needed (one reel shows a date picker going from 400 lines to 23).",
+   "saved": "ponytail",
+   "reels": [
+    "Dfa0HnVJqUl",
+    "DfuzWxQEg1d",
+    "DfTB2aCiCd1",
+    "DfkbSDuB04k",
+    "Dfk2uNxMGkp",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "ponytail"
+   ]
+  },
+  {
+   "id": "karpathy-rules",
+   "name": "Karpathy rules",
+   "aka": [
+    "Karpathy Skills"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "One rules file based on Andrej Karpathy's advice: think first, keep it simple, make only the edits asked for, work to a clear goal.",
+   "reels": [
+    "DfH96xeqX-9",
+    "DfUwa4xSTmX",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "karpathy-behavioral-skill",
+    "karpathy-skills",
+    "behavioral-skills-claude-md",
+    "andrej-karpathy"
+   ]
+  },
+  {
+   "id": "i-have-adhd",
+   "name": "I Have ADHD",
+   "group": "Coding workflow and discipline",
+   "does": "Puts the next action first, in short numbered steps, instead of long replies.",
+   "saved": "ayghri/i-have-adhd",
+   "reels": [
+    "Dfa0HnVJqUl",
+    "DfUwa4xSTmX",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "i-have-adhd",
+    "adhd",
+    "adhd-productivity",
+    "action-first"
+   ]
+  },
+  {
+   "id": "ecc-everything-claude-code",
+   "name": "ECC (Everything Claude Code)",
+   "aka": [
+    "ECC",
+    "Everything Claude Code"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "A very large bundle of agents, skills, commands and a security scan for Claude Code.",
+   "catch": "Reels advise installing only a few pieces; star and hackathon claims were not verified.",
+   "saved": "affaan-m/ecc",
+   "reels": [
+    "DfKHFc9DaUN",
+    "DfkbSDuB04k",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "ecc",
+    "everything-claude-code",
+    "affaan-m-ecc"
+   ]
+  },
+  {
+   "id": "gstack",
+   "name": "gstack",
+   "group": "Coding workflow and discipline",
+   "does": "Turns Claude Code into a startup team with a CEO, a designer and a QA lead.",
+   "reels": [
+    "Dfry-L2Cvbk",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "pstack",
+   "name": "pstack",
+   "group": "Coding workflow and discipline",
+   "does": "Lauren Tan's workflow: 23 playbooks for bug fixes, performance, pull requests and features, several models can compete on a fix, and the agent tests like a user with screenshots as proof.",
+   "saved": "cursor/plugins",
+   "reels": [],
+   "old_entries": [
+    "pstack",
+    "lauren-tan",
+    "poteto-mode"
+   ]
+  },
+  {
+   "id": "gsd",
+   "name": "GSD",
+   "group": "Coding workflow and discipline",
+   "does": "Fixes quality loss in long chats by splitting work into research, planning and building phases.",
+   "reels": [
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "gsd-core"
+   ]
+  },
+  {
+   "id": "bmad-method",
+   "name": "BMAD Method",
+   "group": "Coding workflow and discipline",
+   "does": "A full agile method for AI-driven development.",
+   "reels": [
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "bmad-method"
+   ]
+  },
+  {
+   "id": "superclaude-framework",
+   "name": "SuperClaude Framework",
+   "group": "Coding workflow and discipline",
+   "does": "Adds 30 specialised commands, personas and methods to Claude Code.",
+   "reels": [],
+   "old_entries": [
+    "superclaude-framework"
+   ]
+  },
+  {
+   "id": "shadcn-improve",
+   "name": "shadcn improve",
+   "aka": [
+    "improve"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "Reads the whole project, finds what is broken, slow or not needed, and writes a plan for each fix.",
+   "saved": "shadcn/improve",
+   "reels": [
+    "DfnsqGEv-OA"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "untangle-codebase",
+   "name": "Untangle Codebase",
+   "group": "Coding workflow and discipline",
+   "does": "Cleans up messy code by finding duplicated logic, needless wrappers and temporary workarounds.",
+   "reels": [
+    "DfajoIxDy6c"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "elephant-goldfish-model",
+   "name": "Elephant-Goldfish Model",
+   "group": "Coding workflow and discipline",
+   "does": "Makes Claude defend its plan before it writes any code.",
+   "saved": "google/elephant-goldfish-model",
+   "links": [
+    "https://egm.dev"
+   ],
+   "reels": [
+    "DfgNcnAiV9b"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "vibewise",
+   "name": "VibeWise",
+   "group": "Coding workflow and discipline",
+   "does": "Locks the code until you understand the design, using checkpoints, explanations and diagrams.",
+   "reels": [],
+   "old_entries": [
+    "vibewise",
+    "vibe-wise"
+   ]
+  },
+  {
+   "id": "claudex-loop",
+   "name": "Claudex Loop",
+   "group": "Coding workflow and discipline",
+   "does": "Claude and Codex plan and build in a loop, checking each other.",
+   "saved": "chaseai-yt/claudex-loop",
+   "reels": [],
+   "old_entries": [
+    "claudex-loop"
+   ]
+  },
+  {
+   "id": "claude-octopus",
+   "name": "Claude Octopus",
+   "group": "Coding workflow and discipline",
+   "does": "Sends a task to up to 12 AI models so they cross-check the work.",
+   "saved": "nyldn/claude-octopus",
+   "reels": [
+    "DfUwa4xSTmX"
+   ],
+   "old_entries": [
+    "claude-octopus"
+   ]
+  },
+  {
+   "id": "codex-plugin-for-claude-code",
+   "name": "Codex plugin for Claude Code",
+   "group": "Coding workflow and discipline",
+   "does": "Lets Codex review Claude's work with /codex:review and /codex:adversarial-review.",
+   "reels": [],
+   "old_entries": [
+    "codex-plugin"
+   ]
+  },
+  {
+   "id": "open-code-review-alibaba",
+   "name": "Open Code Review (Alibaba)",
+   "group": "Coding workflow and discipline",
+   "does": "Reviews code with fixed rules (null errors, thread safety, XSS, SQL injection) plus an agent, and can block a merge on GitHub.",
+   "reels": [],
+   "old_entries": [
+    "open-code-review",
+    "open-code-review-ai"
+   ]
+  },
+  {
+   "id": "anthropic-code-review-plugin",
+   "name": "Anthropic Code Review plugin",
+   "group": "Coding workflow and discipline",
+   "does": "Four agents review a pull request and drop findings below 80 out of 100 confidence.",
+   "reels": [],
+   "old_entries": [
+    "code-review",
+    "code-reviewer",
+    "claude-code-code-review"
+   ]
+  },
+  {
+   "id": "context7",
+   "name": "Context7",
+   "group": "Coding workflow and discipline",
+   "does": "Gives Claude the current documentation for a library, so it stops writing code for old versions.",
+   "reels": [
+    "DgNf0lJon20",
+    "DgGE2UPtCJL"
+   ],
+   "old_entries": [
+    "context7",
+    "ctx7"
+   ]
+  },
+  {
+   "id": "improve-system-buildpartner",
+   "name": "Improve System (BuildPartner)",
+   "group": "Coding workflow and discipline",
+   "does": "Reads your saved Claude chats, finds repeated manual work and corrections, and writes skills for them.",
+   "reels": [],
+   "old_entries": [
+    "improve-system",
+    "buildpartner-ai",
+    "build-partner",
+    "auto-improving-system"
+   ]
+  },
+  {
+   "id": "skillopt-microsoft",
+   "name": "SkillOpt (Microsoft)",
+   "aka": [
+    "SkillOpt"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "Overnight, Claude practises tasks you keep repeating and drafts better instructions. A change is kept only if it passes held-back tests.",
+   "reels": [
+    "DfkTAvZkw9m"
+   ],
+   "old_entries": [
+    "skillopt",
+    "sleep-mode"
+   ]
+  },
+  {
+   "id": "harness-2-google-research",
+   "name": "Harness-2 (Google Research)",
+   "group": "Coding workflow and discipline",
+   "does": "A framework in which an agent tests and rewrites its own prompts, tools and skills, and keeps what scores better.",
+   "reels": [],
+   "old_entries": [
+    "harness-2",
+    "harness2",
+    "workbuddy-bench"
+   ]
+  },
+  {
+   "id": "task-observer",
+   "name": "Task Observer",
+   "group": "Coding workflow and discipline",
+   "does": "Watches your sessions and corrections in the background, then drafts new skills or updates old ones. Some reels instead show it as a daily task overview from Calendar, Gmail, Notion and Slack.",
+   "catch": "The two descriptions do not match; check the repository for what it really does.",
+   "saved": "rebelytics/one-skill-to-rule-them-all",
+   "reels": [
+    "Df0EQDniqx8"
+   ],
+   "old_entries": [
+    "task-observer",
+    "task-overview",
+    "monitor-connected-tools",
+    "personal-task-observer",
+    "text-observer"
+   ]
+  },
+  {
+   "id": "skill-distill",
+   "name": "skill-distill",
+   "group": "Coding workflow and discipline",
+   "does": "Turns a task Claude has done well into a skill that a cheap local model can repeat.",
+   "reels": [
+    "DgIr1xQjFmY"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-code-setup-official",
+   "name": "Claude Code Setup (official)",
+   "aka": [
+    "Claude Code Setup"
+   ],
+   "group": "Coding workflow and discipline",
+   "does": "Scans your project and recommends which skills, hooks, subagents and MCP servers to add.",
+   "reels": [
+    "Df0EQDniqx8",
+    "Dflkgq2oP0O"
+   ],
+   "old_entries": [
+    "claude-code-setup"
+   ]
+  },
+  {
+   "id": "claude-md-management-official",
+   "name": "CLAUDE.md Management (official)",
+   "group": "Coding workflow and discipline",
+   "does": "Updates CLAUDE.md with what was learned in a session.",
+   "reels": [],
+   "old_entries": [
+    "claude-md-management"
+   ]
+  },
+  {
+   "id": "hookify-official",
+   "name": "Hookify (official)",
+   "group": "Coding workflow and discipline",
+   "does": "Turns a plain-English rule such as \"warn me before deleting files\" into an active hook.",
+   "reels": [],
+   "old_entries": [
+    "hookify"
+   ]
+  },
+  {
+   "id": "website-legal-checklist-prompt",
+   "name": "Website legal checklist prompt",
+   "group": "Coding workflow and discipline",
+   "does": "A Claude prompt that checks a website for privacy, cookie, consent and accessibility problems.",
+   "catch": "Comment-only prompt; not legal advice.",
+   "reels": [
+    "DfTyMi_BefU"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "anthropic-ai-native-sdlc-playbook",
+   "name": "Anthropic AI-Native SDLC Playbook",
+   "group": "Coding workflow and discipline",
+   "does": "Six stages (plan, design, build, test, deploy, maintain). Each writes one file that feeds the next, and a person approves the deploy.",
+   "reels": [],
+   "old_entries": [
+    "ai-native-sdlc-playbook"
+   ]
+  },
+  {
+   "id": "expo-expo-go",
+   "name": "Expo + Expo Go",
+   "group": "Coding workflow and discipline",
+   "does": "Builds an iPhone and Android app, tests it on your phone by QR code, then builds it for the store.",
+   "catch": "Free plan has a monthly build limit; Apple's developer account costs $99 a year.",
+   "reels": [],
+   "old_entries": [
+    "expo",
+    "expo-go",
+    "calorie-tracker"
+   ]
+  },
+  {
+   "id": "caveman",
+   "name": "Caveman",
+   "group": "Saving tokens and usage limits",
+   "does": "Makes Claude reply in very few words, so replies use fewer tokens.",
+   "catch": "Claims range from 30% to 65%; one tester measured about 30-50%.",
+   "saved": "juliusbrussee/caveman",
+   "reels": [
+    "DfAGTK_twa5",
+    "DgNf0lJon20",
+    "DgGE2UPtCJL",
+    "Dfa0HnVJqUl",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "caveman",
+    "caveman-skill",
+    "claude-token-usage",
+    "cache-read"
+   ]
+  },
+  {
+   "id": "rtk",
+   "name": "rtk",
+   "group": "Saving tokens and usage limits",
+   "does": "Trims test and build output to what matters before Claude reads it.",
+   "saved": "rtk-ai/rtk",
+   "reels": [
+    "DfAGTK_twa5",
+    "DfuzWxQEg1d"
+   ],
+   "old_entries": [
+    "rtk"
+   ]
+  },
+  {
+   "id": "headroom",
+   "name": "Headroom",
+   "group": "Saving tokens and usage limits",
+   "does": "Compresses what the agent reads (logs, lock files) before it reaches Claude.",
+   "catch": "Claimed savings range from 20% to 50%.",
+   "reels": [
+    "Df0EQDniqx8",
+    "Dflkgq2oP0O",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "headroom"
+   ]
+  },
+  {
+   "id": "context-mode",
+   "name": "Context Mode",
+   "group": "Saving tokens and usage limits",
+   "does": "Keeps raw tool output out of the chat to save context.",
+   "saved": "mksglu/context-mode",
+   "reels": [],
+   "old_entries": [
+    "context-mode"
+   ]
+  },
+  {
+   "id": "graphify",
+   "name": "Graphify",
+   "group": "Saving tokens and usage limits",
+   "does": "Builds a saved map of your codebase so Claude does not re-read every file each session.",
+   "saved": "graphify",
+   "reels": [
+    "DfFYC7TCmuZ",
+    "DfuzWxQEg1d",
+    "Dfk2uNxMGkp",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "graphify",
+    "knowledge-graph"
+   ]
+  },
+  {
+   "id": "code-review-graph",
+   "name": "code-review-graph",
+   "group": "Saving tokens and usage limits",
+   "does": "Maps your project so Claude goes straight to the right files.",
+   "reels": [
+    "DfAGTK_twa5"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "codebase-memory-mcp",
+   "name": "Codebase Memory MCP",
+   "group": "Saving tokens and usage limits",
+   "does": "Loads a whole repository into a knowledge graph that the agent can query.",
+   "reels": [],
+   "old_entries": [
+    "codebase-memory-mcp"
+   ]
+  },
+  {
+   "id": "graft",
+   "name": "Graft",
+   "group": "Saving tokens and usage limits",
+   "does": "Maps the codebase so agents spend less (claimed about 4 times cheaper and 3 times faster).",
+   "reels": [],
+   "old_entries": [
+    "graft",
+    "graftv"
+   ]
+  },
+  {
+   "id": "tokeneconomizer",
+   "name": "TokenEconomizer",
+   "group": "Saving tokens and usage limits",
+   "does": "Learns from past sessions in a repository to make Claude Code cheaper.",
+   "reels": [
+    "Dg7soJiRXfL"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "repomix",
+   "name": "Repomix",
+   "group": "Saving tokens and usage limits",
+   "does": "Packs a whole repository into one AI-friendly file and scans it for passwords and tokens.",
+   "reels": [],
+   "old_entries": [
+    "repomix"
+   ]
+  },
+  {
+   "id": "billion-context",
+   "name": "Billion Context",
+   "group": "Saving tokens and usage limits",
+   "does": "Folds older parts of a long chat into detailed, searchable summaries instead of one generic summary.",
+   "reels": [
+    "DgNrjxSOUij"
+   ],
+   "old_entries": [
+    "billion-context"
+   ]
+  },
+  {
+   "id": "markitdown-microsoft",
+   "name": "MarkItDown (Microsoft)",
+   "aka": [
+    "MarkItDown"
+   ],
+   "group": "Saving tokens and usage limits",
+   "does": "Turns PDF, Word, slides and spreadsheets into clean text, so Claude does not pay for page images as well as text.",
+   "reels": [
+    "DfSMsi5jj9J"
+   ],
+   "old_entries": [
+    "markitdown"
+   ]
+  },
+  {
+   "id": "anydoc",
+   "name": "AnyDoc",
+   "group": "Saving tokens and usage limits",
+   "does": "Converts Word, Excel and PowerPoint files to Markdown to save tokens.",
+   "saved": "firecrawl/anydoc",
+   "reels": [],
+   "old_entries": [
+    "anydoc"
+   ]
+  },
+  {
+   "id": "book-to-skill",
+   "name": "book-to-skill",
+   "group": "Saving tokens and usage limits",
+   "does": "Turns a PDF, EPUB or document folder into a skill with chapter indexes that load only when needed.",
+   "reels": [],
+   "old_entries": [
+    "book-to-skill"
+   ]
+  },
+  {
+   "id": "answer-me-with-html",
+   "name": "Answer Me With HTML",
+   "group": "Saving tokens and usage limits",
+   "does": "Replaces a wall of text with one clear HTML page and diagrams.",
+   "reels": [],
+   "old_entries": [
+    "answer-me-with-html",
+    "repo-map"
+   ]
+  },
+  {
+   "id": "visual-explainer",
+   "name": "Visual Explainer",
+   "group": "Saving tokens and usage limits",
+   "does": "Turns terminal output into styled HTML pages.",
+   "links": [
+    "https://github.com/nicobailon/visual-explainer"
+   ],
+   "reels": [
+    "DfcFOcHiPgh"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "omniroute",
+   "name": "OmniRoute",
+   "aka": [
+    "OmniRoot"
+   ],
+   "group": "Saving tokens and usage limits",
+   "does": "One gateway to hundreds of AI models, many of them free, that switches model when a limit runs out.",
+   "catch": "Your prompts go through third-party providers.",
+   "saved": "diegosouzapw/omniroute",
+   "reels": [
+    "Df0EQDniqx8",
+    "Dflkgq2oP0O"
+   ],
+   "old_entries": [
+    "omniroute"
+   ]
+  },
+  {
+   "id": "freellmapi",
+   "name": "FreeLLMAPI",
+   "group": "Saving tokens and usage limits",
+   "does": "Pools free tiers from 600+ models and switches when one runs out, leaving a handoff note.",
+   "catch": "Your prompts go through third-party providers.",
+   "saved": "tashfeenahmed/freellmapi",
+   "reels": [
+    "DfTB2aCiCd1"
+   ],
+   "old_entries": [
+    "freellmapi",
+    "awesome-free-llm-apis"
+   ]
+  },
+  {
+   "id": "free-claude-code-proxy",
+   "name": "Free Claude Code proxy",
+   "group": "Saving tokens and usage limits",
+   "does": "Points Claude Code at free or local models such as DeepSeek, Kimi, GLM, NVIDIA NIM or Ollama.",
+   "catch": "Uses Claude Code with other models; quality claimed at 80-90%.",
+   "reels": [],
+   "old_entries": [
+    "claude-code-proxy"
+   ]
+  },
+  {
+   "id": "nvidia-free-inference-endpoints",
+   "name": "NVIDIA free inference endpoints",
+   "group": "Saving tokens and usage limits",
+   "does": "Free API key on build.nvidia.com for models such as GLM, Nemotron and DeepSeek.",
+   "reels": [],
+   "old_entries": [
+    "glm-5-2",
+    "nemotron-3-5-lightning"
+   ]
+  },
+  {
+   "id": "claude-code-usage-monitor",
+   "name": "Claude Code Usage Monitor",
+   "group": "Saving tokens and usage limits",
+   "does": "Shows a live bar of how fast you use your limit and warns you before you reach it.",
+   "reels": [
+    "DfAGTK_twa5"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-usage",
+   "name": "claude-usage",
+   "group": "Saving tokens and usage limits",
+   "does": "Shows which sessions used the most tokens.",
+   "reels": [
+    "DfAGTK_twa5"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "skill-doctor",
+   "name": "/skill-doctor",
+   "group": "Saving tokens and usage limits",
+   "does": "Built-in command that lists each skill, how often it is used and what it costs on every message.",
+   "reels": [
+    "DfcsW0YDlw3",
+    "Dg4FM7uhVK7"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-api-skill",
+   "name": "Claude API skill",
+   "group": "Saving tokens and usage limits",
+   "does": "Audits CLAUDE.md, skills and prompts for outdated rules that make newer models worse and dearer.",
+   "reels": [
+    "Dd15NcHvlNl"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "vercel-repo-that-cuts-agent-tokens-by-84",
+   "name": "Vercel repo that cuts agent tokens by 84%",
+   "group": "Saving tokens and usage limits",
+   "does": "Claimed to cut an agent's token cost by 84%.",
+   "catch": "The caption does not name the repository.",
+   "reels": [
+    "DfPX0wiu88a"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-mem",
+   "name": "claude-mem",
+   "group": "Memory and second brain",
+   "does": "Saves each session and loads the project context back automatically next time.",
+   "saved": "claude-mem",
+   "reels": [
+    "Df0EQDniqx8",
+    "Dflkgq2oP0O",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "claude-mem",
+    "cloudmem"
+   ]
+  },
+  {
+   "id": "mem-palace",
+   "name": "Mem Palace",
+   "group": "Memory and second brain",
+   "does": "Gives Claude permanent memory across sessions.",
+   "reels": [],
+   "old_entries": [
+    "mem-palace"
+   ]
+  },
+  {
+   "id": "agent-memory",
+   "name": "Agent Memory",
+   "group": "Memory and second brain",
+   "does": "Persistent memory across agent tasks.",
+   "reels": [],
+   "old_entries": [
+    "agent-memory"
+   ]
+  },
+  {
+   "id": "openviking",
+   "name": "OpenViking",
+   "group": "Memory and second brain",
+   "does": "A context database for agents.",
+   "catch": "Named only in a list of seven agent repositories.",
+   "reels": [],
+   "old_entries": [
+    "anthropic-cybersecurity-skills"
+   ]
+  },
+  {
+   "id": "search-sessions",
+   "name": "Search Sessions",
+   "group": "Memory and second brain",
+   "does": "Fast search over all your past Claude Code sessions.",
+   "reels": [],
+   "old_entries": [
+    "search-sessions"
+   ]
+  },
+  {
+   "id": "crew",
+   "name": "Crew",
+   "group": "Memory and second brain",
+   "does": "A shared logbook so Claude Code and Codex know what the other one did.",
+   "reels": [],
+   "old_entries": [
+    "crew",
+    "obsidian-second-brain"
+   ]
+  },
+  {
+   "id": "obsidian-as-a-second-brain",
+   "name": "Obsidian as a second brain",
+   "aka": [
+    "Obsidian"
+   ],
+   "group": "Memory and second brain",
+   "does": "Point Claude Code at an Obsidian vault with Raw, Wiki and Output folders. Claude turns raw notes into linked pages and reuses them later.",
+   "reels": [
+    "DfkiOlaNf2f",
+    "DfUkPW6JyHY"
+   ],
+   "old_entries": [
+    "obsidian-vault",
+    "obsidian",
+    "second-brain",
+    "ai-second-brain",
+    "content-os"
+   ]
+  },
+  {
+   "id": "claude-obsidian",
+   "name": "Claude Obsidian",
+   "group": "Memory and second brain",
+   "does": "Turns what you read into a linked second brain in Obsidian.",
+   "links": [
+    "https://github.com/AgriciDaniel/claude-obsidian"
+   ],
+   "reels": [
+    "DfTRiosCq6u"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "obsidian-skills",
+   "name": "Obsidian Skills",
+   "group": "Memory and second brain",
+   "does": "Teaches Claude Obsidian's real formats (links, Bases, Canvas) so notes do not come out broken.",
+   "catch": "One reel's install line says obsidianmd; the saved official repository is kepano/obsidian-skills.",
+   "saved": "kepano/obsidian-skills",
+   "reels": [
+    "DggoyxahUAa"
+   ],
+   "old_entries": [
+    "obsidian-skills"
+   ]
+  },
+  {
+   "id": "base",
+   "name": "Base",
+   "group": "Memory and second brain",
+   "does": "Builds a knowledge graph of your rules, behaviour and projects.",
+   "reels": [
+    "DcT55p0Rnhn"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "basemode",
+   "name": "Basemode",
+   "group": "Memory and second brain",
+   "does": "A memory system for Claude Code with rules, domains and a local dashboard.",
+   "reels": [],
+   "old_entries": [
+    "basemode"
+   ]
+  },
+  {
+   "id": "orbit-agents",
+   "name": "Orbit Agents",
+   "group": "Memory and second brain",
+   "does": "A memory layer with a 3D knowledge graph and pre-built agents.",
+   "catch": "Paid credits after a free amount.",
+   "reels": [],
+   "old_entries": [
+    "orbit-agents",
+    "orbitagents"
+   ]
+  },
+  {
+   "id": "honcho",
+   "name": "Honcho",
+   "group": "Memory and second brain",
+   "does": "Long-term memory for the Hermes agent.",
+   "reels": [],
+   "old_entries": [
+    "honcho"
+   ]
+  },
+  {
+   "id": "gbrain",
+   "name": "GBrain",
+   "group": "Memory and second brain",
+   "does": "Long-term memory of projects, people and meetings for Hermes.",
+   "reels": [],
+   "old_entries": [
+    "gbrain",
+    "skills-hub"
+   ]
+  },
+  {
+   "id": "notebooklm-with-claude",
+   "name": "NotebookLM with Claude",
+   "group": "Memory and second brain",
+   "does": "Saves each chat into NotebookLM and pulls it back later. notebooklm-py is an unofficial Python API for it.",
+   "reels": [],
+   "old_entries": [
+    "notebooklm",
+    "notebooklm-py",
+    "wrap-up-skill"
+   ]
+  },
+  {
+   "id": "youtube-to-notebooklm",
+   "name": "YouTube to NotebookLM",
+   "group": "Memory and second brain",
+   "does": "Chrome extension that sends whole YouTube channels into NotebookLM.",
+   "reels": [],
+   "old_entries": [
+    "youtube-to-notebooklm"
+   ]
+  },
+  {
+   "id": "shared-notion-base-for-agents",
+   "name": "Shared Notion base for agents",
+   "group": "Memory and second brain",
+   "does": "Claude Code and Codex read the same live Notion pages so they can work at the same time.",
+   "reels": [],
+   "old_entries": [
+    "ai-operating-system"
+   ]
+  },
+  {
+   "id": "agent-huddle",
+   "name": "Agent Huddle",
+   "group": "Running many agents",
+   "does": "A small corner widget showing every Claude Code agent you have running, with permission prompts.",
+   "reels": [
+    "Dfphrw3griE"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "myoffice",
+   "name": "myoffice",
+   "group": "Running many agents",
+   "does": "Shows each agent as a person in an office, so you can see who is done and who is waiting for you.",
+   "saved": "myoffice",
+   "links": [
+    "https://github.com/Charonyuu/whatsmyagentdoing"
+   ],
+   "reels": [
+    "DfVfbkVCB6d",
+    "DfVsJo7icSL"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "agent-standup",
+   "name": "Agent Standup",
+   "group": "Running many agents",
+   "does": "Shows Claude Code, Codex and Vibe sessions as a live team call, reading the session files at no token cost.",
+   "reels": [],
+   "old_entries": [
+    "agent-standup",
+    "mistral-vibe"
+   ]
+  },
+  {
+   "id": "t3-code",
+   "name": "T3 Code",
+   "group": "Running many agents",
+   "does": "Controls Claude Code and Codex from any computer or your phone.",
+   "reels": [
+    "DgNJdLjB5Mq"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "superset",
+   "name": "Superset",
+   "group": "Running many agents",
+   "does": "Desktop app that runs many coding agents in separate workspaces, with alerts and scheduling.",
+   "reels": [],
+   "old_entries": [
+    "superset"
+   ]
+  },
+  {
+   "id": "claude-squad",
+   "name": "Claude Squad",
+   "group": "Running many agents",
+   "does": "Manages several terminal agents in separate workspaces.",
+   "reels": [],
+   "old_entries": [
+    "claude-squad"
+   ]
+  },
+  {
+   "id": "opcode",
+   "name": "Opcode",
+   "group": "Running many agents",
+   "does": "A desktop window for Claude Code: resume sessions, custom agents, token costs and checkpoints.",
+   "reels": [],
+   "old_entries": [
+    "opcode"
+   ]
+  },
+  {
+   "id": "herdr",
+   "name": "HerdR",
+   "group": "Running many agents",
+   "does": "Terminal multiplexer for running several agents.",
+   "reels": [],
+   "old_entries": [
+    "herdr"
+   ]
+  },
+  {
+   "id": "orca",
+   "name": "Orca",
+   "group": "Running many agents",
+   "does": "An AI code editor for running agents, an alternative to VS Code.",
+   "reels": [],
+   "old_entries": [
+    "orca"
+   ]
+  },
+  {
+   "id": "openchamber",
+   "name": "OpenChamber",
+   "group": "Running many agents",
+   "does": "Workspace for OpenCode agents: set a goal, compare five models side by side and merge the results.",
+   "reels": [],
+   "old_entries": [
+    "openchamber"
+   ]
+  },
+  {
+   "id": "agency-agents",
+   "name": "Agency Agents",
+   "group": "Running many agents",
+   "does": "232 specialist agents across 16 areas in one repository.",
+   "saved": "msitarzewski/agency-agents",
+   "reels": [
+    "DfX1yFIh9XT"
+   ],
+   "old_entries": [
+    "agency-agents"
+   ]
+  },
+  {
+   "id": "wshobson-agents",
+   "name": "wshobson agents",
+   "group": "Running many agents",
+   "does": "Marketplace of specialised subagents.",
+   "saved": "wshobson/agents",
+   "reels": [],
+   "old_entries": [
+    "wshobson-agents"
+   ]
+  },
+  {
+   "id": "oh-my-claudecode",
+   "name": "oh-my-claudecode",
+   "group": "Running many agents",
+   "does": "19 specialised agents that work together through /team.",
+   "reels": [],
+   "old_entries": [
+    "oh-my-claudecode"
+   ]
+  },
+  {
+   "id": "ruflo",
+   "name": "RuFlo",
+   "group": "Running many agents",
+   "does": "Runs swarms of Claude agents under \"queen\" managers and sends simple tasks to cheaper models.",
+   "saved": "ruvnet/ruflo",
+   "reels": [],
+   "old_entries": [
+    "ruflo",
+    "ruflow",
+    "ruffo",
+    "ruvnet-ruffo",
+    "ruflo-agent-swarm-console",
+    "swarms",
+    "ai-orchestration"
+   ]
+  },
+  {
+   "id": "paperclip",
+   "name": "Paperclip",
+   "group": "Running many agents",
+   "does": "Set one company goal and hire AI agents with roles, budgets and shifts, all in one dashboard.",
+   "saved": "paperclipai/paperclip",
+   "reels": [],
+   "old_entries": [
+    "paperclip",
+    "virtual-company",
+    "arbiter-prime",
+    "ai-company-agents"
+   ]
+  },
+  {
+   "id": "claude-arena",
+   "name": "Claude Arena",
+   "group": "Running many agents",
+   "does": "Many Claude agents solve the same problem in a tournament and the survivor answers.",
+   "catch": "Uses a lot of tokens by design.",
+   "reels": [],
+   "old_entries": [
+    "arena-skill"
+   ]
+  },
+  {
+   "id": "chief-of-staff",
+   "name": "Chief of Staff",
+   "group": "Running many agents",
+   "does": "Runs a team of agents in the background for one big goal.",
+   "reels": [
+    "DfVABp6hald"
+   ],
+   "old_entries": [
+    "chief-of-staff"
+   ]
+  },
+  {
+   "id": "reason-network",
+   "name": "Reason Network",
+   "group": "Running many agents",
+   "does": "Encrypted messages between coding agents on different machines, for example Claude asking Codex for a review.",
+   "reels": [],
+   "old_entries": [
+    "reason-network"
+   ]
+  },
+  {
+   "id": "alook",
+   "name": "Alook",
+   "group": "Running many agents",
+   "does": "An open-source Discord-like chat for people and coding agents, run locally.",
+   "reels": [],
+   "old_entries": [
+    "alook"
+   ]
+  },
+  {
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "aka": [
+    "Hermes"
+   ],
+   "group": "Running many agents",
+   "does": "Open-source personal assistant that runs all the time, with its own memory, skills and chat apps; works with any model.",
+   "catch": "One reel puts it low for security trust; run it on a separate machine.",
+   "saved": "nousresearch/hermes-agent",
+   "reels": [
+    "Dcry4zypaOR"
+   ],
+   "old_entries": [
+    "hermes-agent",
+    "nous-research",
+    "nousresearch",
+    "hermes",
+    "nous-research-hermes-skills-hub"
+   ]
+  },
+  {
+   "id": "openclaw",
+   "name": "OpenClaw",
+   "group": "Running many agents",
+   "does": "Personal assistant that runs in the background and in WhatsApp or Telegram.",
+   "catch": "Runs commands without asking by default.",
+   "reels": [],
+   "old_entries": [
+    "openclaw",
+    "clawhub"
+   ]
+  },
+  {
+   "id": "mausbot",
+   "name": "MausBot",
+   "group": "Running many agents",
+   "does": "Free coordinator for your existing Claude Code, Codex and Grok plans, with approvals.",
+   "reels": [],
+   "old_entries": [
+    "mausbot",
+    "dots"
+   ]
+  },
+  {
+   "id": "cua-spaces",
+   "name": "Cua Spaces",
+   "group": "Running many agents",
+   "does": "Gives each agent job its own throwaway computer that you can watch and take over.",
+   "reels": [],
+   "old_entries": [
+    "cua-spaces",
+    "cua"
+   ]
+  },
+  {
+   "id": "openjarvis-stanford",
+   "name": "OpenJarvis (Stanford)",
+   "group": "Running many agents",
+   "does": "Personal AI that runs on your own computer, with a spoken morning digest.",
+   "reels": [],
+   "old_entries": [
+    "openjarvis"
+   ]
+  },
+  {
+   "id": "jarvis-for-claude-code",
+   "name": "Jarvis for Claude Code",
+   "group": "Running many agents",
+   "does": "Voice assistant with a glowing screen that reads your calendar, email and Slack aloud.",
+   "catch": "Needs an ElevenLabs key.",
+   "saved": "adewaskar/jarvis",
+   "reels": [],
+   "old_entries": [
+    "adewaskar-jarvis",
+    "jarvis",
+    "agentica-harness",
+    "kokoro-tts",
+    "iron-man",
+    "bobby",
+    "meta-mcp"
+   ]
+  },
+  {
+   "id": "deerflow-bytedance",
+   "name": "DeerFlow (ByteDance)",
+   "group": "Running many agents",
+   "does": "Turns one question into a finished project: research, code, charts and reports by helper agents.",
+   "reels": [],
+   "old_entries": [
+    "deerflow",
+    "bytedance"
+   ]
+  },
+  {
+   "id": "open-duet",
+   "name": "Open Duet",
+   "group": "Running many agents",
+   "does": "Create agents with memory, schedules and their own computer.",
+   "reels": [
+    "DfNECrty1vg"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-duet",
+   "name": "Claude Duet",
+   "group": "Running many agents",
+   "does": "Anthropic's separate agent app that works in the background and asks before sending, paying or deleting.",
+   "catch": "Waitlist, US Pro and Max only at the time of the reel.",
+   "reels": [],
+   "old_entries": [
+    "claude-duet"
+   ]
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "group": "Running many agents",
+   "does": "Open-source coding agent that works with many models.",
+   "reels": [
+    "DcFr5UYNM7Y",
+    "DfK2fn_OmkS"
+   ],
+   "old_entries": [
+    "opencode"
+   ]
+  },
+  {
+   "id": "claw-code",
+   "name": "Claw Code",
+   "group": "Running many agents",
+   "does": "A Rust rewrite of Claude Code that works with local models or free APIs.",
+   "catch": "\"100x faster\" is an unchecked claim.",
+   "saved": "ultraworkers/claw-code",
+   "reels": [],
+   "old_entries": [
+    "claw-code",
+    "ultraworkers"
+   ]
+  },
+  {
+   "id": "omarchy",
+   "name": "Omarchy",
+   "group": "Running many agents",
+   "does": "A Linux setup by DHH with coding agents built in.",
+   "catch": "Named only in a list.",
+   "reels": [],
+   "old_entries": [
+    "omarchy"
+   ]
+  },
+  {
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "group": "Running many agents",
+   "does": "Open-source, customisable agent harness.",
+   "catch": "Named only in a list.",
+   "reels": [],
+   "old_entries": [
+    "deepseek-harness"
+   ]
+  },
+  {
+   "id": "cloudflare-computer",
+   "name": "Cloudflare Computer",
+   "group": "Running many agents",
+   "does": "A saved file system for agents, so they know where they left off without a full Linux container.",
+   "catch": "Preview.",
+   "reels": [],
+   "old_entries": [
+    "cloudflare-computer"
+   ]
+  },
+  {
+   "id": "20-phone-app-tester",
+   "name": "20-phone app tester",
+   "group": "Running many agents",
+   "does": "A Claude skill that runs your app on 20 different phones at once, each acting as a different kind of user, then reports what broke.",
+   "catch": "The caption does not name the tool.",
+   "reels": [
+    "DgWD474RiMX"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-mods-the-feature",
+   "name": "Claude Mods (the feature)",
+   "aka": [
+    "Claude Mods"
+   ],
+   "group": "Claude Code mods and built-in features",
+   "does": "Describe a change in plain words and Claude Code builds it: sessions that message each other, custom dashboards, a guard that holds dangerous commands, or a router that sends easy jobs to a cheap model.",
+   "catch": "Install only mods you trust; a mod has full access to your machine.",
+   "reels": [
+    "DfPZc7_tB4-",
+    "DfToUOPIba0",
+    "Dfd2Ic8FTP5"
+   ],
+   "old_entries": [
+    "claude-mods",
+    "claude-code-mods",
+    "sessions-team-up",
+    "custom-dashboard",
+    "safety-layer",
+    "prospector-mod",
+    "outreach-mod",
+    "dashboard-mod"
+   ]
+  },
+  {
+   "id": "you-should-know",
+   "name": "You Should Know",
+   "group": "Claude Code mods and built-in features",
+   "does": "A second AI watches the session and flags skipped tests, unrun migrations and costs hidden in long replies.",
+   "reels": [
+    "Dfd2Ic8FTP5",
+    "DfS0h0Nqyi4"
+   ],
+   "old_entries": [
+    "you-should-know"
+   ]
+  },
+  {
+   "id": "auto-handoff",
+   "name": "Auto-handoff",
+   "group": "Claude Code mods and built-in features",
+   "does": "Writes a short brief before Claude compacts and continues in a fresh session.",
+   "reels": [
+    "Dfd2Ic8FTP5"
+   ],
+   "old_entries": [
+    "auto-handoff",
+    "claude-auto-handoff"
+   ]
+  },
+  {
+   "id": "cache-tax",
+   "name": "Cache Tax",
+   "group": "Claude Code mods and built-in features",
+   "does": "Warns when the prompt cache goes cold and can keep it warm, so one message does not re-read the whole chat.",
+   "reels": [],
+   "old_entries": [
+    "cache-tax",
+    "keepwarm",
+    "prompt-cache"
+   ]
+  },
+  {
+   "id": "blast-radius",
+   "name": "Blast Radius",
+   "group": "Claude Code mods and built-in features",
+   "does": "Stops a risky delete and lists the files it would remove, including ones Git does not track.",
+   "reels": [],
+   "old_entries": [
+    "blast-radius"
+   ]
+  },
+  {
+   "id": "prompt-master-mod",
+   "name": "Prompt Master mod",
+   "aka": [
+    "master prompt mod"
+   ],
+   "group": "Claude Code mods and built-in features",
+   "does": "Reads a rough idea, asks what is missing and rewrites it as a proper prompt.",
+   "reels": [
+    "DfkG9Q0B015",
+    "DgKpOY1R7FS"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "prompt-master",
+   "name": "Prompt Master",
+   "group": "Claude Code mods and built-in features",
+   "does": "Checks a prompt against 35 common failure points before Claude answers.",
+   "saved": "nidhinjs/prompt-master",
+   "reels": [],
+   "old_entries": [
+    "prompt-master"
+   ]
+  },
+  {
+   "id": "prismantis",
+   "name": "prismantis",
+   "group": "Claude Code mods and built-in features",
+   "does": "Shows charts, flowcharts and coloured tables instead of walls of text.",
+   "reels": [
+    "Dfc5R2dgdzu"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "mod-packs-hamza-yeonwoo-sung",
+   "name": "Mod packs (Hamza, Yeonwoo Sung)",
+   "aka": [
+    "Hamza’s mod pack",
+    "Yeonwoo Sung’s mod pack"
+   ],
+   "group": "Claude Code mods and built-in features",
+   "does": "Chat-full bar, delete guard, Spotify lyrics, sticky notes, timeline and a loop detective.",
+   "reels": [
+    "Dfc5R2dgdzu"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "lot-map",
+   "name": "lot-map",
+   "group": "Claude Code mods and built-in features",
+   "does": "A live map of what Claude Code is doing, in a pane beside the chat.",
+   "links": [
+    "https://github.com/alexeyw/lot-map"
+   ],
+   "reels": [
+    "DfquVj0y5VM"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-hud",
+   "name": "claude-hud",
+   "group": "Claude Code mods and built-in features",
+   "does": "Shows what Claude is doing live.",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "cctop",
+   "name": "cctop",
+   "group": "Claude Code mods and built-in features",
+   "does": "Task-manager view of context use, cache, rate limits and subagents.",
+   "reels": [],
+   "old_entries": [
+    "cctop"
+   ]
+  },
+  {
+   "id": "secret-redactor",
+   "name": "Secret Redactor",
+   "group": "Claude Code mods and built-in features",
+   "does": "Replaces API keys with [REDACTED] until a tool really needs them.",
+   "reels": [],
+   "old_entries": [
+    "secret-redactor"
+   ]
+  },
+  {
+   "id": "agent-flow",
+   "name": "Agent Flow",
+   "group": "Claude Code mods and built-in features",
+   "does": "Live tree of what each subagent is doing.",
+   "reels": [],
+   "old_entries": [
+    "agent-flow"
+   ]
+  },
+  {
+   "id": "context-lens",
+   "name": "Context Lens",
+   "group": "Claude Code mods and built-in features",
+   "does": "Shows context use and an estimate of turns left under the prompt.",
+   "reels": [],
+   "old_entries": [
+    "context-lens"
+   ]
+  },
+  {
+   "id": "cc-arcade",
+   "name": "CC Arcade",
+   "group": "Claude Code mods and built-in features",
+   "does": "Small games inside Claude Code.",
+   "reels": [],
+   "old_entries": [
+    "cc-arcade"
+   ]
+  },
+  {
+   "id": "claude-skins",
+   "name": "Claude Skins",
+   "group": "Claude Code mods and built-in features",
+   "does": "Themes for Claude Code: seven built in, or your own colours.",
+   "catch": "Looks only.",
+   "reels": [],
+   "old_entries": [
+    "claude-skins"
+   ]
+  },
+  {
+   "id": "reflect",
+   "name": "Reflect",
+   "group": "Claude Code mods and built-in features",
+   "does": "Saves your corrections as permanent rules in CLAUDE.md.",
+   "reels": [],
+   "old_entries": [
+    "reflect"
+   ]
+  },
+  {
+   "id": "terminal-browser",
+   "name": "Terminal Browser",
+   "group": "Claude Code mods and built-in features",
+   "does": "Opens a real browser panel beside the chat.",
+   "catch": "Mac and Linux only.",
+   "reels": [],
+   "old_entries": [
+    "terminal-browser"
+   ]
+  },
+  {
+   "id": "receipts",
+   "name": "Receipts",
+   "group": "Claude Code mods and built-in features",
+   "does": "Weekly usage receipt made from your session files.",
+   "reels": [],
+   "old_entries": [
+    "receipts-plugin"
+   ]
+  },
+  {
+   "id": "project-artifact",
+   "name": "Project Artifact",
+   "group": "Claude Code mods and built-in features",
+   "does": "A private status page that stays up to date for a project.",
+   "reels": [],
+   "old_entries": [
+    "project-artifact"
+   ]
+  },
+  {
+   "id": "chat-meter-that-turns-red",
+   "name": "Chat meter that turns red",
+   "group": "Claude Code mods and built-in features",
+   "does": "A prompt that adds a meter showing when to start a fresh chat.",
+   "reels": [
+    "DesVZumDFEx"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-apps",
+   "name": "Claude Apps",
+   "group": "Claude Code mods and built-in features",
+   "does": "Anything you build in Claude can be installed as a Mac or Windows app with its own window.",
+   "reels": [
+    "DgWYr7wuzeF",
+    "DgMJbHzBm3a"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "code-mode",
+   "name": "Code mode",
+   "group": "Claude Code mods and built-in features",
+   "does": "Claude writes one small script that makes many tool calls at once, instead of sending every call and result through the chat. Saves most when a tool has many actions.",
+   "reels": [
+    "Df5QaemDt53",
+    "DgMJbHzBm3a"
+   ],
+   "old_entries": [
+    "code-mode",
+    "direct-tool-calling"
+   ]
+  },
+  {
+   "id": "claude-upgrades-late-2026",
+   "name": "Claude upgrades, late 2026",
+   "aka": [
+    "MCP 2.0",
+    "/ship",
+    "Whiteboards",
+    "Sheets",
+    "Claude Data",
+    "Claude Meetings",
+    "Fable Advisor",
+    "Monthly Recap"
+   ],
+   "group": "Claude Code mods and built-in features",
+   "does": "Ten updates in one reel: Claude Apps, MCP 2.0, code mode, /ship, whiteboards, sheets, data dashboards, meeting notes, Fable Advisor and a monthly recap.",
+   "reels": [
+    "DgMJbHzBm3a"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-cloud-sessions",
+   "name": "Claude Cloud Sessions",
+   "group": "Claude Code mods and built-in features",
+   "does": "Claude works on its own remote computer, so jobs finish with the laptop closed.",
+   "catch": "Sessions start fresh, so skills and plugins must be saved in GitHub.",
+   "reels": [],
+   "old_entries": [
+    "cloud-sessions"
+   ]
+  },
+  {
+   "id": "claude-code-projects",
+   "name": "Claude Code Projects",
+   "group": "Claude Code mods and built-in features",
+   "does": "Paste a list of tasks and Claude runs each as a cloud thread on its own branch with a pull request.",
+   "reels": [],
+   "old_entries": [
+    "claude-code-projects"
+   ]
+  },
+  {
+   "id": "background-sessions",
+   "name": "Background sessions",
+   "group": "Claude Code mods and built-in features",
+   "does": "claude --bg starts a job, claude agents lists jobs, and attach or logs opens one.",
+   "reels": [],
+   "old_entries": [
+    "claude-bg",
+    "claude-agents"
+   ]
+  },
+  {
+   "id": "claude-motion-official",
+   "name": "Claude Motion (official)",
+   "group": "Claude Code mods and built-in features",
+   "does": "Type /motion with a document and Claude builds an editable animated explainer from code.",
+   "catch": "No generated footage of people.",
+   "reels": [],
+   "old_entries": [
+    "claude-motion",
+    "claude-artifacts"
+   ]
+  },
+  {
+   "id": "insomnia",
+   "name": "Insomnia",
+   "group": "Claude Code mods and built-in features",
+   "does": "Keeps a Mac awake with the lid closed while agents run.",
+   "catch": "macOS only.",
+   "reels": [
+    "DfMdnRpNuLJ"
+   ],
+   "old_entries": [
+    "insomnia"
+   ]
+  },
+  {
+   "id": "watcher-prompt",
+   "name": "Watcher prompt",
+   "aka": [
+    "Watcher"
+   ],
+   "group": "Claude Code mods and built-in features",
+   "does": "Checks regularly for changes in your AI tools so your setup stays current.",
+   "reels": [
+    "DgTRS-oNp1V"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "hallmark",
+   "name": "Hallmark",
+   "aka": [
+    "Hallmark 2.0"
+   ],
+   "group": "Website design skills",
+   "does": "Builds a page from a set of design themes, then checks it in a real browser for signs that it looks AI-made.",
+   "saved": "nutlope/hallmark",
+   "reels": [
+    "DfVFkDwtC92",
+    "DfZ4ybMlFru",
+    "Dgyt8olot9m",
+    "Dfm0CG2iDRn",
+    "DgNJdLjB5Mq",
+    "DfkbSDuB04k",
+    "DfNECrty1vg",
+    "Dfk2uNxMGkp"
+   ],
+   "old_entries": [
+    "hallmark"
+   ]
+  },
+  {
+   "id": "taste-skill",
+   "name": "Taste Skill",
+   "aka": [
+    "Taste"
+   ],
+   "group": "Website design skills",
+   "does": "Gives Claude an art direction and real photos, then checks its own screenshots and fixes the biggest problems.",
+   "saved": "leonxlnx/taste-skill",
+   "links": [
+    "https://github.com/Leonxlnx/taste-skill"
+   ],
+   "reels": [
+    "DfVFkDwtC92",
+    "DfPvzSav6s0",
+    "DfVVhQ6gGC-",
+    "DfVVBKWHeXG",
+    "DfhuN7yAX8P",
+    "Dfk2uNxMGkp",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "impeccable",
+   "name": "Impeccable",
+   "group": "Website design skills",
+   "does": "Design commands and anti-pattern rules that polish a page, with live editing in the browser.",
+   "saved": "impeccable",
+   "links": [
+    "https://github.com/pbakaus/impeccable"
+   ],
+   "reels": [
+    "DfhuN7yAX8P",
+    "DfVFkDwtC92",
+    "DgNJdLjB5Mq",
+    "DfPvzSav6s0",
+    "DfVVhQ6gGC-",
+    "DfVVBKWHeXG",
+    "DfkbSDuB04k",
+    "Dfk2uNxMGkp",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "impeccable"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "name": "UI UX Pro Max",
+   "group": "Website design skills",
+   "does": "Large design library (styles, colours, fonts and rules) that Claude searches while building.",
+   "saved": "ui-ux-pro-max",
+   "links": [
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+   ],
+   "reels": [
+    "DfHs_zkB-zi",
+    "DfSwAPyD3Sn",
+    "DfuzWxQEg1d",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "ui-ux-pro-max",
+    "ui-ux-pro-max-skill",
+    "ux-pro-max",
+    "magic-mcp",
+    "glassmorphism"
+   ]
+  },
+  {
+   "id": "unslop",
+   "name": "Unslop",
+   "group": "Website design skills",
+   "does": "Finds what makes a finished screen look AI-made and redesigns it.",
+   "saved": "heydamir/unslop",
+   "links": [
+    "https://github.com/heydamir/unslop"
+   ],
+   "reels": [
+    "DfMB84QAtoL",
+    "Dgyt8olot9m",
+    "DfVVhQ6gGC-",
+    "DfVVBKWHeXG"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "anti-slop",
+   "name": "Anti Slop",
+   "group": "Website design skills",
+   "does": "Stops an agent from shipping the AI default look, such as a sparkle logo, beta pill or fake terminal.",
+   "links": [
+    "https://github.com/miqdadbadjuber/anti-slop"
+   ],
+   "reels": [
+    "Devo6nQjeBt"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "frontend-design-official",
+   "name": "Frontend Design (official)",
+   "aka": [
+    "Frontend Design"
+   ],
+   "group": "Website design skills",
+   "does": "Helps Claude pick a visual direction that fits the product instead of purple gradients.",
+   "reels": [
+    "DfPvzSav6s0"
+   ],
+   "old_entries": [
+    "frontend-design",
+    "frontend-design-plugin"
+   ]
+  },
+  {
+   "id": "emil-kowalski-s-skills",
+   "name": "Emil Kowalski's skills",
+   "aka": [
+    "emil"
+   ],
+   "group": "Website design skills",
+   "does": "Rules for good interface animation, plus Apple-style interface principles (instant response, natural motion).",
+   "saved": "emilkowalski/skills",
+   "links": [
+    "https://github.com/emilkowalski/skills"
+   ],
+   "reels": [
+    "DfhuN7yAX8P",
+    "DfPvzSav6s0",
+    "DbQgCnwERZr"
+   ],
+   "old_entries": [
+    "emil-kowalski",
+    "emilkowalski-skills",
+    "emil-kowalski-design-skill"
+   ]
+  },
+  {
+   "id": "apple-design-skill",
+   "name": "Apple Design skill",
+   "aka": [
+    "Apple design"
+   ],
+   "group": "Website design skills",
+   "does": "Turns Apple's interface principles into rules Claude can audit and fix a page against.",
+   "saved": "apple-design",
+   "reels": [
+    "Dfl5cRYgUOM"
+   ],
+   "old_entries": [
+    "apple-design",
+    "apple-design-skill"
+   ]
+  },
+  {
+   "id": "jakubkrehel-design-skills",
+   "name": "jakubkrehel design skills",
+   "aka": [
+    "Better Interface",
+    "Explain Interface",
+    "Variant",
+    "Interface Review",
+    "Build Design",
+    "Better Accessibility"
+   ],
+   "group": "Website design skills",
+   "does": "Six skills: Better Interface (ranked review), Explain Interface (how a site was built), Variant (several versions), Interface Review, Build Design (Figma or image to UI) and Better Accessibility.",
+   "links": [
+    "https://github.com/jakubkrehel/skills"
+   ],
+   "reels": [
+    "DfVTwF2iVF_"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "make-interfaces-feel-better",
+   "name": "make-interfaces-feel-better",
+   "group": "Website design skills",
+   "does": "Teaches shadows, spacing and hover states that make a page feel finished.",
+   "reels": [],
+   "old_entries": [
+    "make-interfaces-feel-better"
+   ]
+  },
+  {
+   "id": "web-design-guidelines-vercel",
+   "name": "Web Design Guidelines (Vercel)",
+   "group": "Website design skills",
+   "does": "Checks code against Vercel's interface rules.",
+   "saved": "web-design-guidelines",
+   "reels": [],
+   "old_entries": [
+    "web-design-guidelines",
+    "web-interface-guidelines",
+    "vercel-agent-skills",
+    "vercel-labs-agent-skills"
+   ]
+  },
+  {
+   "id": "designer-skills-pack",
+   "name": "Designer Skills Pack",
+   "group": "Website design skills",
+   "does": "Works out what to make and how it should work before any visuals.",
+   "reels": [
+    "DfPvzSav6s0"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "skills-by-elaya",
+   "name": "Skills by Elaya",
+   "aka": [
+    "Skills"
+   ],
+   "group": "Website design skills",
+   "does": "Asks who the page is for, what they should do and why they are not buying yet, then builds the landing page.",
+   "reels": [
+    "DfOJxegPQmA",
+    "DfPvdQLtn_8"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "oil-ui",
+   "name": "Oil UI",
+   "group": "Website design skills",
+   "does": "Builds several design directions side by side so you can pick one.",
+   "catch": "There is a separate paid Pro version.",
+   "saved": "oil-oil/oil-ui",
+   "links": [
+    "https://github.com/oil-oil/oil-ui"
+   ],
+   "reels": [
+    "DfhuN7yAX8P"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "stageshow",
+   "name": "Stageshow",
+   "group": "Website design skills",
+   "does": "Makes animated product demos and bento grids for a landing page.",
+   "saved": "benjitaylor/skills",
+   "links": [
+    "https://benji.org/stageshow"
+   ],
+   "reels": [
+    "DfhuN7yAX8P"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "dimensional-drawing",
+   "name": "Dimensional Drawing",
+   "group": "Website design skills",
+   "does": "Draws components as technical spec sheets.",
+   "saved": "enesozturk/dimensional-drawing",
+   "links": [
+    "https://github.com/enesozturk/dimensional-drawing"
+   ],
+   "reels": [
+    "DfhuN7yAX8P"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "brand-identity",
+   "name": "Brand Identity",
+   "group": "Website design skills",
+   "does": "Designs a logo, fonts and colours together as one system.",
+   "saved": "fatihaydost/brand-identity-skill",
+   "links": [
+    "https://github.com/fatihaydost/brand-identity-skill"
+   ],
+   "reels": [
+    "DfhuN7yAX8P"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "brandkit",
+   "name": "Brandkit",
+   "group": "Website design skills",
+   "does": "Turns a rough idea into a full brand board.",
+   "reels": [],
+   "old_entries": [
+    "brandkit"
+   ]
+  },
+  {
+   "id": "awwwards-mcp",
+   "name": "Awwwards MCP",
+   "group": "Website design skills",
+   "does": "Lets the agent collect references from award-winning sites before it builds.",
+   "saved": "insane0777/awwwards-mcp",
+   "links": [
+    "https://github.com/INSANE0777/Awwwards-mcp"
+   ],
+   "reels": [
+    "DfhuN7yAX8P"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "design-extract",
+   "name": "Design Extract",
+   "group": "Website design skills",
+   "does": "Point at any website and reuse its colours, fonts and spacing.",
+   "reels": [
+    "DfVVhQ6gGC-",
+    "DfVVBKWHeXG"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "extract-design-system",
+   "name": "extract-design-system",
+   "group": "Website design skills",
+   "does": "Pulls colours, type and spacing from a site into design tokens.",
+   "saved": "arvindrk/extract-design-system",
+   "reels": [],
+   "old_entries": [
+    "extract-design-system"
+   ]
+  },
+  {
+   "id": "skill-ui",
+   "name": "Skill UI",
+   "group": "Website design skills",
+   "does": "Turns a website's design system into rules Claude can follow.",
+   "reels": [],
+   "old_entries": [
+    "skill-ui"
+   ]
+  },
+  {
+   "id": "design-dna",
+   "name": "Design DNA",
+   "group": "Website design skills",
+   "does": "Extracts a site's visual style and reusable design tokens.",
+   "reels": [
+    "DfLi28gJp7A"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "design-md-collections",
+   "name": "DESIGN.md collections",
+   "aka": [
+    "DESIGN.md"
+   ],
+   "group": "Website design skills",
+   "does": "Ready design systems (Apple, Stripe, Linear, Notion and others) as one file Claude can read. A Chrome extension can make one from any site.",
+   "saved": "voltagent/awesome-design-md",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": [
+    "design-md",
+    "awesome-design",
+    "awesome-design-md",
+    "getdesign-md",
+    "design-md-chrome",
+    "design-md-chrome-extension"
+   ]
+  },
+  {
+   "id": "awesome-claude-design",
+   "name": "Awesome Claude Design",
+   "group": "Website design skills",
+   "does": "68 ready-made design systems for Claude.",
+   "saved": "voltagent/awesome-claude-design",
+   "reels": [],
+   "old_entries": [
+    "awesome-claude-design"
+   ]
+  },
+  {
+   "id": "design-motion-principles",
+   "name": "Design Motion Principles",
+   "group": "Website design skills",
+   "does": "Adds sensible timing and easing to interface motion.",
+   "saved": "kylezantos/design-motion-principles",
+   "reels": [],
+   "old_entries": [
+    "design-motion-principles"
+   ]
+  },
+  {
+   "id": "ux-ui-agent-senior-design-architect",
+   "name": "UX/UI Agent (Senior Design Architect)",
+   "group": "Website design skills",
+   "does": "/design-code turns a rough idea into a page with tokens, reusable components and accessibility.",
+   "catch": "Several reels use the same demo page.",
+   "reels": [],
+   "old_entries": [
+    "ux-ui-agent",
+    "design-code",
+    "senior-design-architect",
+    "design-tokens",
+    "real-estate-landing",
+    "real-estate-landing-page",
+    "reusable-components",
+    "wcag-2-2",
+    "any-framework",
+    "hectora"
+   ]
+  },
+  {
+   "id": "genjutsu",
+   "name": "Genjutsu",
+   "group": "Website design skills",
+   "does": "Claude skill for interface motion and full landing pages.",
+   "reels": [],
+   "old_entries": [
+    "genjutsu",
+    "the-art-of-illusion",
+    "saas-landing-page",
+    "interactive-ui-components",
+    "beautiful-product-design"
+   ]
+  },
+  {
+   "id": "kestrel",
+   "name": "Kestrel",
+   "group": "Website design skills",
+   "does": "One command designs a portfolio in three concepts, builds it and tests it on desktop and mobile.",
+   "reels": [],
+   "old_entries": [
+    "kestrel"
+   ]
+  },
+  {
+   "id": "motionsites",
+   "name": "MotionSites",
+   "aka": [
+    "MotionSites Web Builder",
+    "MotionSites MCP"
+   ],
+   "group": "Website design skills",
+   "does": "Claude skill and web builder for cinematic landing pages, plus a library of animated templates and prompts.",
+   "links": [
+    "https://github.com/Motionsites-AI/claude-skill"
+   ],
+   "reels": [
+    "DfKuVtDBr2K"
+   ],
+   "old_entries": [
+    "motionsites-ai",
+    "motion-sites"
+   ]
+  },
+  {
+   "id": "spatial-sites",
+   "name": "Spatial Sites",
+   "group": "Website design skills",
+   "does": "Gallery of cinematic websites you can download.",
+   "reels": [
+    "Dg8GTrIhev_"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "scroll-world",
+   "name": "scroll world",
+   "group": "Website design skills",
+   "does": "Helps Claude build an Apple-style scrolling site.",
+   "reels": [
+    "DcyugSio18y"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "scroll-craft",
+   "name": "scroll-craft",
+   "group": "Website design skills",
+   "does": "Scrolling-website repository for Claude.",
+   "catch": "Named only in a list.",
+   "reels": [],
+   "old_entries": [
+    "scroll-craft"
+   ]
+  },
+  {
+   "id": "lexington-themes",
+   "name": "Lexington Themes",
+   "group": "Website design skills",
+   "does": "Tailwind and Astro themes with a design file you can give to Claude.",
+   "catch": "Paid bundle.",
+   "reels": [],
+   "old_entries": [
+    "lexington-themes"
+   ]
+  },
+  {
+   "id": "open-design",
+   "name": "Open Design",
+   "group": "Website design skills",
+   "does": "Makes websites, apps, decks and dashboards from design systems, using any coding agent or free model.",
+   "reels": [
+    "DcFr5UYNM7Y"
+   ],
+   "old_entries": [
+    "open-design"
+   ]
+  },
+  {
+   "id": "google-stitch",
+   "name": "Google Stitch",
+   "group": "Website design skills",
+   "does": "Describe an app, get the screens, then send the design to Claude Code through MCP.",
+   "reels": [],
+   "old_entries": [
+    "google-stitch",
+    "stitch"
+   ]
+  },
+  {
+   "id": "google-s-free-ai-tools",
+   "name": "Google's free AI tools",
+   "group": "Website design skills",
+   "does": "Pomelli (website to social posts), Opal (small AI apps), Antigravity (coding) and MixBoard (image boards).",
+   "reels": [],
+   "old_entries": [
+    "pomelli",
+    "google-opal",
+    "antigravity",
+    "mixboard"
+   ]
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "group": "Website design skills",
+   "does": "A design canvas made for agents: capture a live site as editable layers and let Claude edit it.",
+   "reels": [],
+   "old_entries": [
+    "paper",
+    "snapshot",
+    "shader-library"
+   ]
+  },
+  {
+   "id": "runable",
+   "name": "Runable",
+   "group": "Website design skills",
+   "does": "Builds and publishes an interactive page from a prompt.",
+   "reels": [],
+   "old_entries": [
+    "runable-ai"
+   ]
+  },
+  {
+   "id": "astryx-meta-design-library",
+   "name": "Astryx (Meta design library)",
+   "group": "Website design skills",
+   "does": "Meta's open-source component library, claimed to be used in 13,000 internal apps.",
+   "catch": "The caption does not name it; matched to the saved entry by its description.",
+   "saved": "meta/astryx",
+   "reels": [
+    "DfhvvymIsTj",
+    "Dgyt8olot9m"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "better-than-default-website-recipe",
+   "name": "Better-than-default website recipe",
+   "group": "Website design skills",
+   "does": "Start from pictures, get several designs, pick one and refine it. Another reel (Tracewood) starts from a flat first build and improves it in a repeated loop.",
+   "reels": [
+    "DghwwgUBuPk",
+    "DfUkZ3-FIm-"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "five-tools-for-polishing-ai-made-pages",
+   "name": "Five tools for polishing AI-made pages",
+   "group": "Website design skills",
+   "does": "Design reference, rules, interface checks, image to code and browser screenshots.",
+   "catch": "The tool names are only on screen.",
+   "reels": [
+    "DflqFezBi7N"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "21-design-resource-sites",
+   "name": "21 design resource sites",
+   "aka": [
+    "Minimal Gallery",
+    "Kage",
+    "AppShot Gallery",
+    "Component Gallery",
+    "Refero Styles",
+    "Jiro",
+    "VibePrompt",
+    "Magic UI",
+    "Motion Primitives",
+    "Kinetics",
+    "MicroKit UI",
+    "mapcn",
+    "Liquid Glass",
+    "Kitbitz",
+    "3dicons"
+   ],
+   "group": "UI components and inspiration",
+   "does": "One reel lists 21 sites: Minimal Gallery, Kage, AppShot Gallery, Component Gallery, Refero Styles, Jiro, VibePrompt, Aceternity UI, Magic UI, Motion Primitives, Kinetics, MicroKit UI, Uiverse, mapcn, Liquid Glass, Kitbitz, 3dicons and others.",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": [
+    "styles-refero-design",
+    "pinterest"
+   ]
+  },
+  {
+   "id": "shadcn-ui",
+   "name": "shadcn/ui",
+   "group": "UI components and inspiration",
+   "does": "Clean components you copy into your project and own. An MCP server lets Claude add them.",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": [
+    "shadcn",
+    "shadcn-mcp"
+   ]
+  },
+  {
+   "id": "21st-dev",
+   "name": "21st.dev",
+   "group": "UI components and inspiration",
+   "does": "Components your agent can search and install through Magic MCP.",
+   "saved": "21st-dev/magic-mcp",
+   "reels": [
+    "DfSwAPyD3Sn",
+    "Dgyt8olot9m",
+    "DeTdabkG7hK"
+   ],
+   "old_entries": [
+    "21st-dev"
+   ]
+  },
+  {
+   "id": "react-bits",
+   "name": "React Bits",
+   "group": "UI components and inspiration",
+   "does": "Copy-paste animated React components and backgrounds.",
+   "reels": [],
+   "old_entries": [
+    "react-bits"
+   ]
+  },
+  {
+   "id": "aceternity-ui",
+   "name": "Aceternity UI",
+   "group": "UI components and inspiration",
+   "does": "200+ animated parts for landing pages.",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "uiverse",
+   "name": "Uiverse",
+   "group": "UI components and inspiration",
+   "does": "Thousands of community-made interface elements to copy.",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "cult-ui",
+   "name": "Cult UI",
+   "group": "UI components and inspiration",
+   "does": "150+ free animated shadcn components.",
+   "reels": [],
+   "old_entries": [
+    "cult-ui"
+   ]
+  },
+  {
+   "id": "react-vibe",
+   "name": "React Vibe",
+   "group": "UI components and inspiration",
+   "does": "Motion-first React components you copy in.",
+   "reels": [
+    "DfKX6GzI_Zr"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "vengeance-ui",
+   "name": "Vengeance UI",
+   "group": "UI components and inspiration",
+   "does": "Animated sections and landing pages, free.",
+   "reels": [],
+   "old_entries": [
+    "vengeance-ui"
+   ]
+  },
+  {
+   "id": "skiper-ui",
+   "name": "Skiper UI",
+   "group": "UI components and inspiration",
+   "does": "Uncommon animated components.",
+   "catch": "Part free, part paid once.",
+   "reels": [],
+   "old_entries": [
+    "skiper-ui"
+   ]
+  },
+  {
+   "id": "coconut-ui-and-bklit-ui",
+   "name": "Coconut UI and Bklit UI",
+   "group": "UI components and inspiration",
+   "does": "Ready transitions, and fully animated dashboard charts.",
+   "reels": [],
+   "old_entries": [
+    "coconut-ui",
+    "bklit-ui"
+   ]
+  },
+  {
+   "id": "tweakcn",
+   "name": "tweakcn",
+   "group": "UI components and inspiration",
+   "does": "Visual theme editor for Tailwind and shadcn.",
+   "reels": [],
+   "old_entries": [
+    "tweakcn"
+   ]
+  },
+  {
+   "id": "originkit",
+   "name": "OriginKit",
+   "group": "UI components and inspiration",
+   "does": "Customisable animated 3D web components.",
+   "reels": [],
+   "old_entries": [
+    "originkit"
+   ]
+  },
+  {
+   "id": "thinking-orbs",
+   "name": "Thinking Orbs",
+   "group": "UI components and inspiration",
+   "does": "Nine small loading animations for AI states such as thinking or searching.",
+   "reels": [],
+   "old_entries": [
+    "thinking-orbs",
+    "jakub-antalik",
+    "loading-animations",
+    "ai-ui"
+   ]
+  },
+  {
+   "id": "transitions-dev",
+   "name": "transitions.dev",
+   "group": "UI components and inspiration",
+   "does": "Polished transitions for modals and dropdowns.",
+   "reels": [],
+   "old_entries": [
+    "transitions-dev"
+   ]
+  },
+  {
+   "id": "vanta-js",
+   "name": "Vanta.js",
+   "group": "UI components and inspiration",
+   "does": "Animated 3D backgrounds such as clouds and waves.",
+   "reels": [],
+   "old_entries": [
+    "vanta"
+   ]
+  },
+  {
+   "id": "navbar-footer-and-section-galleries",
+   "name": "Navbar, footer and section galleries",
+   "group": "UI components and inspiration",
+   "does": "Galleries for single page parts: navbar.gallery, footer.design, cta.gallery, 404s.design, unsection.com, bentogrids.com and 60fps.design.",
+   "reels": [],
+   "old_entries": [
+    "navbar-gallery",
+    "footer-design"
+   ]
+  },
+  {
+   "id": "getlayers",
+   "name": "Getlayers",
+   "group": "UI components and inspiration",
+   "does": "Library of website templates with prompts to paste into an AI builder.",
+   "reels": [],
+   "old_entries": [
+    "getlayers",
+    "opus-5",
+    "fromzero",
+    "lumea",
+    "textura-agency"
+   ]
+  },
+  {
+   "id": "prompt-libraries-for-websites",
+   "name": "Prompt libraries for websites",
+   "group": "UI components and inspiration",
+   "does": "Copy-paste website prompts: SceneAI, Scrolltide, cast.ai and Relay.",
+   "reels": [],
+   "old_entries": [
+    "sceneai",
+    "scrolltide",
+    "cast-ai-3d-components",
+    "relay"
+   ]
+  },
+  {
+   "id": "sites-with-strong-motion",
+   "name": "Sites with strong motion",
+   "group": "UI components and inspiration",
+   "does": "pear.no, cosmos.so, inkwell.linch and igloo.inc, plus portfolio sites, for ideas.",
+   "reels": [],
+   "old_entries": [
+    "pear",
+    "inkwell",
+    "cosmos",
+    "portfolio-websites"
+   ]
+  },
+  {
+   "id": "mobbin-with-firebase-revenuecat-and-stripe-mcps",
+   "name": "Mobbin with Firebase, RevenueCat and Stripe MCPs",
+   "group": "UI components and inspiration",
+   "does": "Real app screens for reference, then the database and subscriptions handled through MCP.",
+   "reels": [],
+   "old_entries": [
+    "mobbin",
+    "firebase",
+    "firestore",
+    "stripe",
+    "revenuecat"
+   ]
+  },
+  {
+   "id": "gsap",
+   "name": "GSAP",
+   "group": "Web animation and 3D",
+   "does": "Advanced timelines and scroll animation; official skills teach Claude to use it.",
+   "saved": "gsap-core",
+   "reels": [
+    "DfLi28gJp7A",
+    "DbQgCnwERZr"
+   ],
+   "old_entries": [
+    "gsap",
+    "gsap-skills"
+   ]
+  },
+  {
+   "id": "three-js",
+   "name": "Three.js",
+   "group": "Web animation and 3D",
+   "does": "3D scenes in the browser, including interactive 3D dashboards from real shop data.",
+   "saved": "cloudai-x/threejs-skills",
+   "reels": [
+    "Dgg5M5SOyV7",
+    "DfLi28gJp7A"
+   ],
+   "old_entries": [
+    "three-js",
+    "threejs"
+   ]
+  },
+  {
+   "id": "anime-js",
+   "name": "Anime.js",
+   "group": "Web animation and 3D",
+   "does": "One light library for most web animation.",
+   "reels": [
+    "DeTdabkG7hK"
+   ],
+   "old_entries": [
+    "anime-js"
+   ]
+  },
+  {
+   "id": "motion-formerly-framer-motion",
+   "name": "Motion (formerly Framer Motion)",
+   "aka": [
+    "Framer Motion"
+   ],
+   "group": "Web animation and 3D",
+   "does": "Easy animations for React websites.",
+   "reels": [
+    "DfSwAPyD3Sn"
+   ],
+   "old_entries": [
+    "framer-motion",
+    "motion",
+    "motion-dev"
+   ]
+  },
+  {
+   "id": "lenis",
+   "name": "Lenis",
+   "group": "Web animation and 3D",
+   "does": "Very smooth page scrolling.",
+   "reels": [],
+   "old_entries": [
+    "lenis"
+   ]
+  },
+  {
+   "id": "stringtune",
+   "name": "StringTune",
+   "group": "Web animation and 3D",
+   "does": "Scroll animations for a website, set up through Claude Code.",
+   "reels": [
+    "Dd30poYhlfP"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "motion-design-and-animate-skills",
+   "name": "Motion Design and Animate skills",
+   "aka": [
+    "Motion Design",
+    "Animate"
+   ],
+   "group": "Web animation and 3D",
+   "does": "Skills that improve timing, easing and animation flow.",
+   "reels": [
+    "DfLi28gJp7A"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "hairline",
+   "name": "Hairline",
+   "group": "Web animation and 3D",
+   "does": "Creates clean line-drawn isometric animations from a prompt, as one HTML file.",
+   "catch": "Reels 260 and 277 describe a similar skill without naming it.",
+   "saved": "lucasmarkes/hairline",
+   "reels": [
+    "Dgyt8olot9m",
+    "DfK-gMYpJ22",
+    "DfK2fn_OmkS"
+   ],
+   "old_entries": [
+    "hairline"
+   ]
+  },
+  {
+   "id": "prompt-motion",
+   "name": "Prompt Motion",
+   "group": "Web animation and 3D",
+   "does": "Collection of animations with the exact prompt behind each one.",
+   "reels": [
+    "DfSMsi5jj9J"
+   ],
+   "old_entries": [
+    "prompt-motion"
+   ]
+  },
+  {
+   "id": "animos",
+   "name": "Animos",
+   "group": "Web animation and 3D",
+   "does": "Web animation templates made in the browser.",
+   "reels": [],
+   "old_entries": [
+    "animos"
+   ]
+  },
+  {
+   "id": "animation-reverse-engineering-skill",
+   "name": "Animation reverse-engineering skill",
+   "group": "Web animation and 3D",
+   "does": "Takes apart any animation, rebuilds it in your own code, films the copy and compares it frame by frame.",
+   "catch": "The caption does not name the tool.",
+   "reels": [
+    "DgDeUtvsTqo"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "cursor-following-3d-character",
+   "name": "Cursor-following 3D character",
+   "group": "Web animation and 3D",
+   "does": "A recipe: image, then video, then a Framer component that follows the cursor.",
+   "reels": [],
+   "old_entries": [
+    "framer",
+    "google-flow",
+    "cursor-tracking"
+   ]
+  },
+  {
+   "id": "teardown",
+   "name": "Teardown",
+   "group": "Web animation and 3D",
+   "does": "Turns one photo of a machine into a 3D model you can spin and take apart in the browser.",
+   "saved": "elvarofficial/teardown",
+   "reels": [
+    "DfLmQwWp5E8",
+    "DfnsqGEv-OA"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "img2threejs",
+   "name": "img2threejs",
+   "group": "Web animation and 3D",
+   "does": "Turns one photo into an interactive 3D model made of code.",
+   "reels": [],
+   "old_entries": [
+    "img2threejs"
+   ]
+  },
+  {
+   "id": "mapanything",
+   "name": "MapAnything",
+   "group": "Web animation and 3D",
+   "does": "Turns a few photos or a video into a full 3D scene.",
+   "reels": [
+    "Dgz9N6Mhup0"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "hunyuan3d",
+   "name": "Hunyuan3D",
+   "group": "Web animation and 3D",
+   "does": "Turns one photo into a detailed 3D model.",
+   "reels": [
+    "Dgz9N6Mhup0"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "unirig",
+   "name": "UniRig",
+   "group": "Web animation and 3D",
+   "does": "Adds a skeleton to a model so it can be posed and animated.",
+   "reels": [
+    "Dgz9N6Mhup0"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "poly-haven",
+   "name": "Poly Haven",
+   "group": "Web animation and 3D",
+   "does": "Free library of textures, materials and lighting.",
+   "reels": [
+    "Dgz9N6Mhup0"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "blender-mcp",
+   "name": "Blender MCP",
+   "group": "Web animation and 3D",
+   "does": "Lets Claude control Blender to build scenes, characters and animation.",
+   "saved": "ahujasid/mcp-for-blender",
+   "reels": [
+    "Dgz9N6Mhup0"
+   ],
+   "old_entries": [
+    "blender"
+   ]
+  },
+  {
+   "id": "room-photos-to-3d-dollhouse",
+   "name": "Room photos to 3D dollhouse",
+   "group": "Web animation and 3D",
+   "does": "Give Claude photos of your room and it builds a 3D room you can rearrange in the browser.",
+   "catch": "The caption does not name the tool.",
+   "reels": [
+    "De0E_SykTnW"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "narva-ai-for-architects",
+   "name": "Narva AI for architects",
+   "group": "Web animation and 3D",
+   "does": "Turns a floor plan and textures into realistic room views with different lighting.",
+   "reels": [],
+   "old_entries": [
+    "narva-ai",
+    "nano-banana-pro",
+    "chatgpt-1-5"
+   ]
+  },
+  {
+   "id": "gather-be-of-dao-com",
+   "name": "Gather (be-of-dao.com)",
+   "group": "Web animation and 3D",
+   "does": "Browser playground that turns photos into particles that react to sound.",
+   "catch": "No export.",
+   "reels": [],
+   "old_entries": [
+    "be-of-dao",
+    "gather"
+   ]
+  },
+  {
+   "id": "hyperframes",
+   "name": "HyperFrames",
+   "aka": [
+    "HeyGen"
+   ],
+   "group": "Making video with code",
+   "does": "HeyGen's open-source video engine: writes the script, designs the scenes and renders motion graphics on your own computer.",
+   "saved": "heygen-com/hyperframes",
+   "reels": [
+    "DfdNBt1iN0C",
+    "DgBVPFEOaA3",
+    "DfciJ5tSxEz",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "hyperframes",
+    "heygen"
+   ]
+  },
+  {
+   "id": "remotion",
+   "name": "Remotion",
+   "aka": [
+    "Remotion Skills"
+   ],
+   "group": "Making video with code",
+   "does": "Builds full videos in React, with official skills for Claude.",
+   "reels": [
+    "Dgg5M5SOyV7",
+    "DbQgCnwERZr"
+   ],
+   "old_entries": [
+    "remotion"
+   ]
+  },
+  {
+   "id": "motion-studio-stack",
+   "name": "Motion studio stack",
+   "aka": [
+    "React Postprocessing",
+    "Tone.js",
+    "FFmpeg"
+   ],
+   "group": "Making video with code",
+   "does": "20 repositories for a full animation pipeline in Claude Code: Remotion, Motion Canvas, GSAP, Rive, Three.js, React Postprocessing, Tone.js and FFmpeg.",
+   "reels": [
+    "Dgg5M5SOyV7"
+   ],
+   "old_entries": [
+    "motion-canvas"
+   ]
+  },
+  {
+   "id": "lemo-opuscar",
+   "name": "Lemo-Opuscar",
+   "group": "Making video with code",
+   "does": "Makes animated films entirely from code in dozens of styles.",
+   "saved": "lemo-opuscar",
+   "reels": [
+    "DfcLoDvEgMg",
+    "Dfl5cRYgUOM",
+    "DfTB2aCiCd1"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "motionmaxxing",
+   "name": "motionmaxxing",
+   "group": "Making video with code",
+   "does": "Agent skill that turns rough AI motion graphics into designer-looking films with staged checks.",
+   "reels": [
+    "Dgw_REyM9Op"
+   ],
+   "old_entries": [
+    "motionmaxxing"
+   ]
+  },
+  {
+   "id": "huashu-motion",
+   "name": "huashu-motion",
+   "group": "Making video with code",
+   "does": "Lets agents make product launch films from code, with music and a browser editor.",
+   "reels": [
+    "DfSxvIbCltc"
+   ],
+   "old_entries": [
+    "huashu-motion"
+   ]
+  },
+  {
+   "id": "raea",
+   "name": "raea",
+   "group": "Making video with code",
+   "does": "Lets Claude Code make videos, 3D and games on your own graphics card.",
+   "reels": [
+    "DfnnQVCACfm"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "openmontage",
+   "name": "OpenMontage",
+   "group": "Making video with code",
+   "does": "Open-source video studio run by agents: shoots, cuts and exports.",
+   "saved": "calesthio/openmontage",
+   "reels": [
+    "DfX1yFIh9XT",
+    "DfSrlfSEgPx",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "openmontage"
+   ]
+  },
+  {
+   "id": "onetake",
+   "name": "onetake",
+   "group": "Making video with code",
+   "does": "Makes one continuous camera move. The same reel lists Collage B-roll and Claude Animation Base.",
+   "reels": [],
+   "old_entries": [
+    "onetake"
+   ]
+  },
+  {
+   "id": "claude-animated-shorts",
+   "name": "Claude Animated Shorts",
+   "group": "Making video with code",
+   "does": "Makes 55-70 second vertical cartoon shorts on your own PC.",
+   "links": [
+    "https://github.com/mromidev/claude-animated-shorts"
+   ],
+   "reels": [
+    "DfWWhmLHIO_"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "awesome-opus-5-5-videos",
+   "name": "Awesome Opus 5.5 Videos",
+   "group": "Making video with code",
+   "does": "About 500 motion clips made by Claude, with the prompts behind them.",
+   "reels": [
+    "DfuwbgzOL6s"
+   ],
+   "old_entries": [
+    "awesome-opus-5-5-videos"
+   ]
+  },
+  {
+   "id": "rea-video",
+   "name": "rea-video",
+   "group": "Making video with code",
+   "does": "Breaks a video down shot by shot and tells you how to remake it.",
+   "saved": "juneyaooo/rea-video",
+   "reels": [
+    "DfnsqGEv-OA"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "reelmimic",
+   "name": "ReelMimic",
+   "group": "Making video with code",
+   "does": "Studies a reference video and makes a new one with the same shot lengths, beat and colours.",
+   "catch": "Takes 1-3.5 hours per 30-60 seconds.",
+   "reels": [],
+   "old_entries": [
+    "reelmimic"
+   ]
+  },
+  {
+   "id": "hypit",
+   "name": "Hypit",
+   "group": "Making video with code",
+   "does": "Rebuilds the format of a trending reel (captions, b-roll, effects) so you can swap the host, hook or product.",
+   "catch": "You pay the model costs.",
+   "reels": [],
+   "old_entries": [
+    "hypit",
+    "hypit-ai"
+   ]
+  },
+  {
+   "id": "motion-so-connector",
+   "name": "Motion.so connector",
+   "group": "Making video with code",
+   "does": "Connects Claude to a service that makes promo videos.",
+   "reels": [],
+   "old_entries": [
+    "motion-so"
+   ]
+  },
+  {
+   "id": "paper-lab",
+   "name": "Paper Lab",
+   "group": "Making video with code",
+   "does": "12 agents turned 64 research papers into playable simulations, with other agents checking them against the papers.",
+   "reels": [],
+   "old_entries": [
+    "paper-lab",
+    "boris-cherny"
+   ]
+  },
+  {
+   "id": "stack-diagram",
+   "name": "Stack Diagram",
+   "group": "Making video with code",
+   "does": "Turns one sentence about your tech stack into an architecture diagram with official logos.",
+   "links": [
+    "https://github.com/caru-ini/stack-diagram"
+   ],
+   "reels": [
+    "DfRPWLOkZm-"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "diagram-design",
+   "name": "Diagram Design",
+   "aka": [
+    "Diagram design skill"
+   ],
+   "group": "Making video with code",
+   "does": "Clean diagram templates for Claude Code.",
+   "reels": [
+    "Dfk2uNxMGkp",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "diagram-design"
+   ]
+  },
+  {
+   "id": "annotated-illustrations-ian",
+   "name": "Annotated Illustrations (Ian)",
+   "group": "Making video with code",
+   "does": "Explores a codebase and draws a simple hand-drawn map of how it works.",
+   "saved": "ian-xiaohei-illustrations",
+   "reels": [],
+   "old_entries": [
+    "annotated-illustrations",
+    "vibe-coded-systems"
+   ]
+  },
+  {
+   "id": "archify",
+   "name": "Archify",
+   "group": "Making video with code",
+   "does": "Turns one sentence, or a codebase, into an interactive architecture diagram you can click through, showing services, databases and how files depend on each other.",
+   "reels": [
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "archify"
+   ]
+  },
+  {
+   "id": "anatomy",
+   "name": "Anatomy",
+   "group": "Making video with code",
+   "does": "Turns a flat image or an idea into a layered 3D or interactive diagram that explains how something works.",
+   "reels": [
+    "DfVABp6hald",
+    "Dfm0CG2iDRn",
+    "DfkbSDuB04k",
+    "Dfk2uNxMGkp"
+   ],
+   "old_entries": [
+    "anatomy"
+   ]
+  },
+  {
+   "id": "wan-2-2-with-comfyui",
+   "name": "Wan 2.2 with ComfyUI",
+   "aka": [
+    "Wan 2.2",
+    "ComfyUI"
+   ],
+   "group": "AI video, image and voice",
+   "does": "Claude Code drives a free video model on your own graphics card.",
+   "catch": "Runs on your own graphics card.",
+   "reels": [
+    "Dg8TO5mBwvl"
+   ],
+   "old_entries": [
+    "comfyui"
+   ]
+  },
+  {
+   "id": "hunyuan-video",
+   "name": "Hunyuan Video",
+   "group": "AI video, image and voice",
+   "does": "Open-source image-to-video model you can run locally.",
+   "catch": "One reel notes about 60 GB of memory for local use.",
+   "reels": [],
+   "old_entries": [
+    "hunyuan-video",
+    "pinokio"
+   ]
+  },
+  {
+   "id": "ltx-2-5",
+   "name": "LTX 2.5",
+   "group": "AI video, image and voice",
+   "does": "Open-source video model by Lightricks that runs on your own computer and keeps characters consistent.",
+   "reels": [],
+   "old_entries": [
+    "ltx-2-5",
+    "ltx-2",
+    "lightricks",
+    "hugging-face"
+   ]
+  },
+  {
+   "id": "open-generative-ai-formerly-open-higgsfield",
+   "name": "Open Generative AI (formerly Open Higgsfield)",
+   "aka": [
+    "Open Generative AI",
+    "Open Higgsfield"
+   ],
+   "group": "AI video, image and voice",
+   "does": "One open-source studio for around 200 image, video and lip-sync models.",
+   "catch": "The app is free, but generation needs a paid MuAPI key.",
+   "reels": [
+    "DfcZ-awsIXj",
+    "Dfrmq_GoRkP",
+    "DfWuPg8p5Ho",
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": [
+    "open-generative-ai",
+    "open-higgsfield",
+    "muapi",
+    "flux",
+    "midjourney"
+   ]
+  },
+  {
+   "id": "generate-skill",
+   "name": "Generate skill",
+   "group": "AI video, image and voice",
+   "does": "Claude picks the image or video model, finds the cheapest provider and saves the results, with spending limits.",
+   "reels": [],
+   "old_entries": [
+    "generate",
+    "claude-code-skill",
+    "seedream",
+    "nano-banana"
+   ]
+  },
+  {
+   "id": "higgsfield",
+   "name": "Higgsfield",
+   "group": "AI video, image and voice",
+   "does": "Paid platform that generates and edits images and video; connects to Claude.",
+   "catch": "Paid; \"unlimited\" offers are promotions.",
+   "reels": [
+    "DbFGx85MQpa",
+    "Dg8TO5mBwvl"
+   ],
+   "old_entries": [
+    "higgsfield",
+    "higgsfield-mcp"
+   ]
+  },
+  {
+   "id": "openjutsu",
+   "name": "Openjutsu",
+   "group": "AI video, image and voice",
+   "does": "Swaps the person in a video for your character.",
+   "catch": "Use only with the person's consent.",
+   "reels": [
+    "DfYzkbVkiQz"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "character-swap-tool-higgsfield-style",
+   "name": "Character swap tool (Higgsfield-style)",
+   "group": "AI video, image and voice",
+   "does": "Free GitHub tool that swaps the person in a clip for a new character and keeps the scene and sound.",
+   "catch": "The caption does not name the tool. Use only with the person's consent.",
+   "reels": [
+    "DgN5IJwKPap"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "voicestudio",
+   "name": "VoiceStudio",
+   "group": "AI video, image and voice",
+   "does": "Clones or designs a voice, dubs video, transcribes and narrates audiobooks on your own computer.",
+   "catch": "Clone only voices you have permission to use.",
+   "reels": [
+    "DfSXw02oCz4",
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": [
+    "voicestudio",
+    "voice-studio"
+   ]
+  },
+  {
+   "id": "voicebox",
+   "name": "Voicebox",
+   "group": "AI video, image and voice",
+   "does": "Local voice studio: clone a voice, dictate with a hotkey, and an MCP server for agents.",
+   "catch": "Clone only voices you have permission to use.",
+   "reels": [],
+   "old_entries": [
+    "voicebox",
+    "jamiepine-voicebox",
+    "qwen3-tts"
+   ]
+  },
+  {
+   "id": "weekly-ai-launch-roundup",
+   "name": "Weekly AI launch roundup",
+   "group": "AI video, image and voice",
+   "does": "Six launches, including Kyutai Pocket TTS (small voice model for a normal processor), Grok Imagine 2, Muse Code and Qwen3.8-Max.",
+   "catch": "News, not one tool.",
+   "reels": [],
+   "old_entries": [
+    "kyutai-pocket-tts",
+    "grok-imagine-2",
+    "meta-muse-code",
+    "qwen3-8-max"
+   ]
+  },
+  {
+   "id": "handy",
+   "name": "Handy",
+   "group": "AI video, image and voice",
+   "does": "Free offline speech-to-text for Mac.",
+   "reels": [],
+   "old_entries": [
+    "handy",
+    "whisper"
+   ]
+  },
+  {
+   "id": "openwhispr",
+   "name": "OpenWhispr",
+   "group": "AI video, image and voice",
+   "does": "Hold a hotkey and talk, and it types for you, even offline. Replaces Wispr Flow.",
+   "reels": [
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": [
+    "openwhispr"
+   ]
+  },
+  {
+   "id": "coucou",
+   "name": "Coucou",
+   "group": "AI video, image and voice",
+   "does": "Free dictation and a note-taker for calls.",
+   "reels": [
+    "Dfa5nZSIMeS"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "openverse",
+   "name": "Openverse",
+   "group": "AI video, image and voice",
+   "does": "Claude searches and downloads from 5 million openly licensed audio clips.",
+   "catch": "Check each clip's licence.",
+   "reels": [
+    "Df4YHpkDppm",
+    "DfjWHLJxOlv"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "real-sfx",
+   "name": "Real SFX",
+   "group": "AI video, image and voice",
+   "does": "Looks at your footage, finds where sound is needed and adds clips from your own library.",
+   "reels": [
+    "Df4YHpkDppm"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "earshot",
+   "name": "Earshot",
+   "group": "AI video, image and voice",
+   "does": "Creates a fitting sound effect with code.",
+   "reels": [
+    "Df4YHpkDppm"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "weekly-ai-news-sana-wm-and-others",
+   "name": "Weekly AI news (SANA-WM and others)",
+   "group": "AI video, image and voice",
+   "does": "Names SANA-WM, PentAGI, Reflection Beam, Gemini 4 Argon, Locally Uncensored and DeepSeek V4.1-Flash.",
+   "catch": "News, not one tool.",
+   "reels": [],
+   "old_entries": [
+    "sana-wm",
+    "pentagi",
+    "reflection-beam",
+    "gemini-4-argon",
+    "locally-uncensored",
+    "deepseek-v4-1-flash"
+   ]
+  },
+  {
+   "id": "weekly-open-source-roundup",
+   "name": "Weekly open-source roundup",
+   "group": "AI video, image and voice",
+   "does": "Names Tencent Hy-MT2 (offline translator), Qwen Image 2.1 Turbo and Xiaomi MiMo.",
+   "catch": "News, not one tool.",
+   "reels": [],
+   "old_entries": [
+    "xiaomi-mimo-v2-6-pro",
+    "qwen-image-2-1-turbo",
+    "tencent-hy-mt2"
+   ]
+  },
+  {
+   "id": "omni-flash-timelapse-prompt",
+   "name": "Omni Flash timelapse prompt",
+   "group": "AI video, image and voice",
+   "does": "Prompt for a 10-second building timelapse. Reel 244 does the same with Seedance and a reference image.",
+   "reels": [
+    "DdrdBZLo08N"
+   ],
+   "old_entries": [
+    "omni-flash"
+   ]
+  },
+  {
+   "id": "uniface",
+   "name": "UniFace",
+   "group": "AI video, image and voice",
+   "does": "Python library that finds faces and landmarks and estimates age, emotion and gaze.",
+   "catch": "Privacy risk; the EU bans emotion recognition in schools and workplaces.",
+   "reels": [],
+   "old_entries": [
+    "uniface"
+   ]
+  },
+  {
+   "id": "claude-video-watch",
+   "name": "Claude Video (/watch)",
+   "group": "Reading and learning from video",
+   "does": "Lets Claude watch a YouTube video through its transcript and screenshots, then answer or turn it into a skill.",
+   "saved": "watch",
+   "reels": [
+    "DfXcY28peC5",
+    "DgMWWMnSKFK"
+   ],
+   "old_entries": [
+    "claude-video",
+    "watch-skill",
+    "bradautomates",
+    "gemini-api",
+    "watch-video-skill"
+   ]
+  },
+  {
+   "id": "doomscroller",
+   "name": "Doomscroller",
+   "group": "Reading and learning from video",
+   "does": "Turns your saved Instagram reels into workflows Claude can run.",
+   "reels": [
+    "Df7epBulaN6",
+    "Dff1PjJKxGU"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "teach",
+   "name": "Teach",
+   "group": "Reading and learning from video",
+   "does": "Builds lessons and cheat sheets and tracks your progress.",
+   "reels": [
+    "DfVABp6hald"
+   ],
+   "old_entries": [
+    "teach"
+   ]
+  },
+  {
+   "id": "learnharness",
+   "name": "LearnHarness",
+   "group": "Reading and learning from video",
+   "does": "Teaches you instead of only giving the answer.",
+   "reels": [
+    "DfkBMFcsTkt"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "learning-plugin-for-vibe-coders",
+   "name": "Learning plugin for vibe coders",
+   "group": "Reading and learning from video",
+   "does": "A plugin so you learn while you build with AI.",
+   "catch": "The caption does not name the plugin.",
+   "reels": [
+    "DfOx_UIuO3D"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-tutor-that-retests-what-you-missed",
+   "name": "Claude tutor that retests what you missed",
+   "group": "Reading and learning from video",
+   "does": "Splits a subject into steps, quizzes you and repeats only what you got wrong.",
+   "catch": "The caption does not name the repository.",
+   "reels": [
+    "DfSlY7hDlGp"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-academy",
+   "name": "Claude Academy",
+   "group": "Reading and learning from video",
+   "does": "Anthropic's free official courses with certificates.",
+   "reels": [],
+   "old_entries": [
+    "claude-academy",
+    "claude-101",
+    "ai-fluency"
+   ]
+  },
+  {
+   "id": "claude-code-learning-resources",
+   "name": "Claude Code learning resources",
+   "group": "Reading and learning from video",
+   "does": "claude-code-best-practices, Understand Anything, Claude Code System Prompts and Awesome Claude Code.",
+   "reels": [],
+   "old_entries": [
+    "claude-code-best-practices",
+    "awesome-claude-code"
+   ]
+  },
+  {
+   "id": "understand-anything",
+   "name": "Understand Anything",
+   "group": "Reading and learning from video",
+   "does": "Turns a codebase into an interactive knowledge graph you can ask questions.",
+   "reels": [
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "understand-anything"
+   ]
+  },
+  {
+   "id": "rea-reverse-engineer-anything",
+   "name": "REA (Reverse Engineer Anything)",
+   "aka": [
+    "REA"
+   ],
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Traces how an app or website works so you can understand it or rebuild a feature.",
+   "catch": "Copying someone's design or code can break their terms or copyright.",
+   "saved": "rea",
+   "reels": [
+    "DfxKTJVBoHh",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "rea",
+    "morluto-rea",
+    "reverse-engineer-anything",
+    "morluto"
+   ]
+  },
+  {
+   "id": "reverse-api-engineer",
+   "name": "Reverse API Engineer",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Records the requests a website makes and writes an API client for it.",
+   "catch": "Many sites forbid this in their terms.",
+   "reels": [],
+   "old_entries": [
+    "reverse-api-engineer",
+    "reverseapi-dev",
+    "rae"
+   ]
+  },
+  {
+   "id": "api-anything",
+   "name": "API Anything",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Turns what you do on a website into direct API calls, so agents do not need a browser.",
+   "saved": "api-anything",
+   "reels": [],
+   "old_entries": [
+    "api-anything",
+    "goodnight000-api-anything"
+   ]
+  },
+  {
+   "id": "cli-anything",
+   "name": "CLI-Anything",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Creates a command-line tool for desktop apps such as Blender or OBS, so Claude can control them without screenshots.",
+   "reels": [
+    "Dg5RXMJAXeW"
+   ],
+   "old_entries": [
+    "cli-anything",
+    "cli-anything-hub",
+    "cli-hub",
+    "libreoffice",
+    "obs",
+    "hkuds"
+   ]
+  },
+  {
+   "id": "ask-the-agent-to-build-a-cli",
+   "name": "Ask the agent to build a CLI",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "When a tool has no MCP server, tell the agent to build itself a command-line tool for it.",
+   "reels": [],
+   "old_entries": [
+    "custom-cli",
+    "daw"
+   ]
+  },
+  {
+   "id": "rust-anything",
+   "name": "rust-anything",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Rewrites a Python or Node app in Rust one piece at a time, teaching you Rust as it goes.",
+   "reels": [
+    "DgNo_lQsni8",
+    "Dgars0fgaa9"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "fast-anything",
+   "name": "fast-anything",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Finds the slowest functions in an app and rewrites only those in Rust.",
+   "reels": [
+    "DgL6rAvImS3"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "craft-anything",
+   "name": "Craft Anything",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Rebuilds a website, game or app in Rust and keeps comparing it with the original.",
+   "catch": "Respect the original's copyright.",
+   "reels": [
+    "Df2auq3Ecu8",
+    "DgLDZUfxldP",
+    "Dfbl-FZhi8U"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "replica",
+   "name": "Replica",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "11 skills that study an app you use, rank user complaints and rebuild the functions without copying its brand.",
+   "saved": "jakeschincariol/replica-skill",
+   "reels": [
+    "DfabJKwk2gw"
+   ],
+   "old_entries": [
+    "replica",
+    "replica-skill",
+    "recon",
+    "entrepreneur"
+   ]
+  },
+  {
+   "id": "artcraft-suite",
+   "name": "ArtCraft suite",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Free Rust versions of Photoshop (PhotoCraft), Word, Excel, PowerPoint and other Adobe apps.",
+   "catch": "Early beta; features are missing.",
+   "saved": "storytold/photocraft",
+   "reels": [],
+   "old_entries": [
+    "photocraft",
+    "artcraft",
+    "vectorcraft",
+    "filmcraft",
+    "lightcraft",
+    "getartcraft",
+    "wordcraft",
+    "gridcraft",
+    "deckcraft",
+    "rust-office-clones",
+    "microsoft-365"
+   ]
+  },
+  {
+   "id": "floorplan",
+   "name": "Floorplan",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "Draws a plain-English map of your whole app and traces what happens step by step.",
+   "catch": "Reel 166 describes the same thing without naming it.",
+   "reels": [
+    "DfKC9sgoA6Z",
+    "DfavMO2AKte"
+   ],
+   "old_entries": [
+    "floorplan",
+    "claude-code-floorplan"
+   ]
+  },
+  {
+   "id": "scan-foglamp-dev",
+   "name": "Scan (foglamp.dev)",
+   "group": "Rebuilding and reverse-engineering software",
+   "does": "One prompt turns a repository into an interactive map.",
+   "reels": [],
+   "old_entries": [
+    "scan",
+    "foglamp-dev",
+    "heyimgustavo"
+   ]
+  },
+  {
+   "id": "skillspector-nvidia",
+   "name": "SkillSpector (NVIDIA)",
+   "aka": [
+    "SkillSpector",
+    "NVIDIA SkillSpector"
+   ],
+   "group": "Security and privacy",
+   "does": "Scans a skill for prompt injection, data theft and malicious code before you install it.",
+   "saved": "skillspector",
+   "reels": [
+    "DfMtnDUyef_",
+    "DfTB2aCiCd1"
+   ],
+   "old_entries": [
+    "skillspector",
+    "lead-generation-md"
+   ]
+  },
+  {
+   "id": "cloudflare-security-audit-skill",
+   "name": "Cloudflare Security Audit skill",
+   "aka": [
+    "cloudflare security-audit skill",
+    "Cloudflare audit skill",
+    "Cloudflare's Security Audit"
+   ],
+   "group": "Security and privacy",
+   "does": "Maps an app, sends agents to hunt for holes, then a sceptic agent tries to disprove each finding.",
+   "saved": "cloudflare/security-audit-skill",
+   "reels": [
+    "DfgXrSDNn8b",
+    "DgNJdLjB5Mq",
+    "DgBVPFEOaA3",
+    "DfkbSDuB04k",
+    "Dfk2uNxMGkp"
+   ],
+   "old_entries": [
+    "security-audit-skill",
+    "cloudflare-security-audit-skill",
+    "ai-security-audit-skill",
+    "vibe-coded-apps",
+    "security-audit"
+   ]
+  },
+  {
+   "id": "strix",
+   "name": "Strix",
+   "group": "Security and privacy",
+   "does": "AI agents attack your own running app and show working proof of each hole.",
+   "catch": "Use only on systems you own or may test.",
+   "reels": [
+    "Dfgg5UnN6xQ"
+   ],
+   "old_entries": [
+    "strix",
+    "penetration-testing",
+    "usestrix"
+   ]
+  },
+  {
+   "id": "security-guidance-official",
+   "name": "Security Guidance (official)",
+   "group": "Security and privacy",
+   "does": "A second Claude checks each change for risky code.",
+   "reels": [],
+   "old_entries": [
+    "security-guidance",
+    "claude-security"
+   ]
+  },
+  {
+   "id": "trufflehog",
+   "name": "trufflehog",
+   "group": "Security and privacy",
+   "does": "Finds leaked API keys and passwords in code.",
+   "reels": [
+    "DfgXrSDNn8b"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "bla",
+   "name": "bla",
+   "group": "Security and privacy",
+   "does": "Feeds false trails to an AI that tries to reverse-engineer your app.",
+   "reels": [
+    "DfgXrSDNn8b"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "cybersecurity-skill-lists",
+   "name": "Cybersecurity skill lists",
+   "group": "Security and privacy",
+   "does": "Ranked list: Claude Cybersecurity, OWASP Skill, AgentGuard, BugHunter, Trail of Bits skills and others.",
+   "reels": [],
+   "old_entries": [
+    "claude-cybersecurity",
+    "owasp-skill",
+    "agentguard",
+    "bughunter",
+    "cybersecurity-skills"
+   ]
+  },
+  {
+   "id": "claude-red",
+   "name": "Claude-Red",
+   "group": "Security and privacy",
+   "does": "78 security-testing skills loaded on demand.",
+   "catch": "Authorised testing only.",
+   "reels": [],
+   "old_entries": [
+    "claude-red",
+    "snailsploit"
+   ]
+  },
+  {
+   "id": "claude-bug-hunter-skill-pack",
+   "name": "Claude bug hunter skill pack",
+   "group": "Security and privacy",
+   "does": "Built from 681 real bug reports, for bug bounty work.",
+   "catch": "The caption does not name the repository. Authorised targets only.",
+   "reels": [
+    "DgGW7g2DDEX"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "security-check-prompts",
+   "name": "Security check prompts",
+   "group": "Security and privacy",
+   "does": "Two prompts that test a vibe-coded app for common holes; one lists 20 real attacks.",
+   "reels": [
+    "DfzvrBasat7",
+    "DfXr20Dv2tX"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "remove-your-data",
+   "name": "remove-your-data",
+   "group": "Security and privacy",
+   "does": "Files opt-outs and deletion requests with people-search sites and checks again weekly.",
+   "saved": "k7cfo/remove-your-data",
+   "links": [
+    "https://github.com/k7cfo/remove-your-data"
+   ],
+   "reels": [
+    "DgT-ZT6sWLb"
+   ],
+   "old_entries": [
+    "spokeo",
+    "truepeoplesearch",
+    "whitepages"
+   ]
+  },
+  {
+   "id": "watermarks-remover",
+   "name": "watermarks-remover",
+   "group": "Security and privacy",
+   "does": "Finds and removes hidden data and invisible characters that mark a file as AI-made.",
+   "saved": "watermarks-remover",
+   "reels": [
+    "DfmkQTJt7lZ"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "geo-sleuth",
+   "name": "Geo Sleuth",
+   "group": "Security and privacy",
+   "does": "Works out where a photo was taken from bridges, mountains and plants.",
+   "catch": "Privacy risk; do not use it to locate private people.",
+   "saved": "oldcircle/geo-sleuth",
+   "reels": [],
+   "old_entries": [
+    "geo-sleuth",
+    "geolocation",
+    "osint",
+    "privacy-risk"
+   ]
+  },
+  {
+   "id": "ruview",
+   "name": "RuView",
+   "group": "Security and privacy",
+   "does": "Detects presence and movement from changes in Wi-Fi signals, without a camera.",
+   "catch": "Privacy risk in shared homes.",
+   "reels": [
+    "DgJjsG2OOfD"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "agent-reach",
+   "name": "Agent Reach",
+   "group": "Web access, browsers and connectors",
+   "does": "Lets Claude read YouTube, Reddit, X, Instagram and other platforms without API keys.",
+   "catch": "Check each platform's terms.",
+   "saved": "panniantong/agent-reach",
+   "reels": [
+    "DfSMsi5jj9J",
+    "DfTB2aCiCd1",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "agent-reach",
+    "instagram-reels",
+    "claude-code-scraper",
+    "social-platforms"
+   ]
+  },
+  {
+   "id": "firecrawl",
+   "name": "Firecrawl",
+   "group": "Web access, browsers and connectors",
+   "does": "Reads any website as clean text, including brand colours and competitor pages.",
+   "saved": "firecrawl/firecrawl",
+   "reels": [
+    "DfdVA14ShoG",
+    "DfciJ5tSxEz"
+   ],
+   "old_entries": [
+    "firecrawl",
+    "firecrawl-mcp",
+    "firecrawl-mcp-server"
+   ]
+  },
+  {
+   "id": "playwright",
+   "name": "Playwright",
+   "group": "Web access, browsers and connectors",
+   "does": "Lets Claude control a browser, fill forms, take screenshots and test an app. Available as a CLI and an MCP server.",
+   "saved": "microsoft/playwright",
+   "reels": [
+    "DfdVA14ShoG",
+    "DfciJ5tSxEz",
+    "DfVVhQ6gGC-",
+    "DfVVBKWHeXG"
+   ],
+   "old_entries": [
+    "playwright",
+    "playwright-cli",
+    "playwright-mcp"
+   ]
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "name": "Chrome DevTools MCP",
+   "group": "Web access, browsers and connectors",
+   "does": "Lets Claude see console errors, network requests and the page in Chrome.",
+   "saved": "chromedevtools/chrome-devtools-mcp",
+   "reels": [],
+   "old_entries": [
+    "chrome-devtools-mcp"
+   ]
+  },
+  {
+   "id": "chrome-mcp",
+   "name": "Chrome MCP",
+   "group": "Web access, browsers and connectors",
+   "does": "Connects Claude to your open Chrome tabs.",
+   "reels": [
+    "DfciJ5tSxEz"
+   ],
+   "old_entries": [
+    "chrome-mcp"
+   ]
+  },
+  {
+   "id": "perplexity-connector",
+   "name": "Perplexity connector",
+   "aka": [
+    "Perplexity"
+   ],
+   "group": "Web access, browsers and connectors",
+   "does": "Live web research inside Claude.",
+   "reels": [
+    "DfdVA14ShoG",
+    "DfciJ5tSxEz",
+    "DfM2BbGDmM5"
+   ],
+   "old_entries": [
+    "perplexity",
+    "perplexity-mcp",
+    "perplexity-connector"
+   ]
+  },
+  {
+   "id": "composio",
+   "name": "Composio",
+   "group": "Web access, browsers and connectors",
+   "does": "Connects Claude to 1,500+ apps at once.",
+   "reels": [
+    "DfdVA14ShoG"
+   ],
+   "old_entries": [
+    "composio"
+   ]
+  },
+  {
+   "id": "posthog",
+   "name": "PostHog",
+   "group": "Web access, browsers and connectors",
+   "does": "Finds bugs and where customers drop off.",
+   "reels": [
+    "DfdVA14ShoG"
+   ],
+   "old_entries": [
+    "posthog",
+    "claude-connectors"
+   ]
+  },
+  {
+   "id": "free-connector-pack",
+   "name": "Free connector pack",
+   "group": "Web access, browsers and connectors",
+   "does": "Research, scraping, debugging, browser testing and app sync in five free connectors.",
+   "catch": "Unnamed in the caption; it matches the list in reel 142.",
+   "reels": [
+    "DffPjOBk31p"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "browser-use",
+   "name": "Browser Use",
+   "group": "Web access, browsers and connectors",
+   "does": "Browser agent that opens pages, clicks and fills forms.",
+   "reels": [],
+   "old_entries": [
+    "browser-use"
+   ]
+  },
+  {
+   "id": "agent-browser-vercel",
+   "name": "agent-browser (Vercel)",
+   "aka": [
+    "agent-browser"
+   ],
+   "group": "Web access, browsers and connectors",
+   "does": "Drives a real browser for Claude.",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "browser-made-for-ai-agents",
+   "name": "Browser made for AI agents",
+   "group": "Web access, browsers and connectors",
+   "does": "Open-source browser built for machines instead of people.",
+   "catch": "The caption does not name the project.",
+   "reels": [
+    "DfOnojTRLbF"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "page-agent-alibaba",
+   "name": "Page Agent (Alibaba)",
+   "group": "Web access, browsers and connectors",
+   "does": "An agent inside your web page that users control in plain language.",
+   "reels": [],
+   "old_entries": [
+    "page-agent"
+   ]
+  },
+  {
+   "id": "jev-and-jev-ultrafast",
+   "name": "Jev and Jev Ultrafast",
+   "group": "Web access, browsers and connectors",
+   "does": "A model that returns decisions (category, urgency, score) with a confidence level instead of text. A browser-agent version is claimed to be far faster and cheaper than Claude.",
+   "catch": "Benchmarks come from the reels only.",
+   "reels": [],
+   "old_entries": [
+    "jev",
+    "jev-ultrafast",
+    "typesafe-ai",
+    "structured-decisions",
+    "decision-maker",
+    "browser-agent"
+   ]
+  },
+  {
+   "id": "laya",
+   "name": "Laya",
+   "group": "Web access, browsers and connectors",
+   "does": "A free local alternative to Jev for small decisions such as lead scoring.",
+   "saved": "nandhakishorm/laya",
+   "reels": [],
+   "old_entries": [
+    "laya",
+    "nandhakishorm-laya"
+   ]
+  },
+  {
+   "id": "scrapling",
+   "name": "Scrapling",
+   "group": "Web access, browsers and connectors",
+   "does": "Scraper that survives page redesigns and mimics browsers.",
+   "catch": "Getting past bot checks can break a site's terms.",
+   "reels": [],
+   "old_entries": [
+    "scrapling",
+    "cloudflare-workflows"
+   ]
+  },
+  {
+   "id": "easyspider",
+   "name": "EasySpider",
+   "group": "Web access, browsers and connectors",
+   "does": "Click-to-scrape tool with no code.",
+   "reels": [],
+   "old_entries": [
+    "easyspider"
+   ]
+  },
+  {
+   "id": "n8n-with-claude",
+   "name": "n8n with Claude",
+   "group": "Web access, browsers and connectors",
+   "does": "n8n MCP gives Claude knowledge of 2,000+ n8n nodes. Another reel builds a workflow from example JSON files.",
+   "reels": [],
+   "old_entries": [
+    "n8n-mcp",
+    "n8n",
+    "sonnet-4-5",
+    "veo-3"
+   ]
+  },
+  {
+   "id": "google-workspace-cli",
+   "name": "Google Workspace CLI",
+   "group": "Web access, browsers and connectors",
+   "does": "Controls Google Workspace from the terminal.",
+   "reels": [],
+   "old_entries": [
+    "google-workspace-cli",
+    "google-workspace",
+    "gws"
+   ]
+  },
+  {
+   "id": "x402",
+   "name": "x402",
+   "group": "Web access, browsers and connectors",
+   "does": "Lets an AI pay for services by itself.",
+   "catch": "Real money with no person in the loop; set strict limits.",
+   "reels": [
+    "DfbFmcdPSRg"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "openseo",
+   "name": "OpenSEO",
+   "group": "Free replacements for paid apps",
+   "does": "Keyword, rank and backlink tracking in place of Semrush.",
+   "catch": "Data is pay-as-you-go.",
+   "reels": [
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "DfNMuHKtDn5",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": [
+    "openseo"
+   ]
+  },
+  {
+   "id": "chatwoot",
+   "name": "Chatwoot",
+   "group": "Free replacements for paid apps",
+   "does": "Site chat and WhatsApp in one inbox, in place of Intercom.",
+   "reels": [
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "cap",
+   "name": "Cap",
+   "group": "Free replacements for paid apps",
+   "does": "Screen recording, in place of Loom.",
+   "reels": [
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "recordly",
+   "name": "Recordly",
+   "group": "Free replacements for paid apps",
+   "does": "Turns raw screen recordings into polished demos with automatic zooms, in place of Screen Studio.",
+   "reels": [],
+   "old_entries": [
+    "recordly"
+   ]
+  },
+  {
+   "id": "appflowy",
+   "name": "AppFlowy",
+   "group": "Free replacements for paid apps",
+   "does": "Open-source Notion alternative where you keep your data.",
+   "reels": [
+    "Dg61zlHJTWF",
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "weknora",
+   "name": "WeKnora",
+   "group": "Free replacements for paid apps",
+   "does": "Replaces Notion AI using a local model.",
+   "reels": [],
+   "old_entries": [
+    "weknora"
+   ]
+  },
+  {
+   "id": "cal-diy-cal-com",
+   "name": "Cal.diy / Cal.com",
+   "aka": [
+    "Cal.diy",
+    "Cal.com"
+   ],
+   "group": "Free replacements for paid apps",
+   "does": "Open-source booking page in place of Calendly.",
+   "reels": [
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "openproject",
+   "name": "OpenProject",
+   "group": "Free replacements for paid apps",
+   "does": "Project management in place of Asana.",
+   "reels": [
+    "Dfa2lDQpVBF",
+    "Dfa5nZSIMeS",
+    "DfU2nIgt8XK"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "opencut",
+   "name": "OpenCut",
+   "group": "Free replacements for paid apps",
+   "does": "Free video editor in place of CapCut, in the browser or on your computer.",
+   "reels": [],
+   "old_entries": [
+    "opencut",
+    "opencut-app",
+    "capcut"
+   ]
+  },
+  {
+   "id": "concat",
+   "name": "Concat",
+   "group": "Free replacements for paid apps",
+   "does": "Free offline video editor with captions and background removal.",
+   "reels": [],
+   "old_entries": [
+    "concat"
+   ]
+  },
+  {
+   "id": "evolution-api",
+   "name": "Evolution API",
+   "group": "Free replacements for paid apps",
+   "does": "Free WhatsApp API for your own app.",
+   "catch": "Uses WhatsApp Web, so the number can be banned; use a spare number.",
+   "reels": [],
+   "old_entries": [
+    "evolution-api",
+    "whatsapp-api"
+   ]
+  },
+  {
+   "id": "wacrm",
+   "name": "wacrm",
+   "group": "Free replacements for paid apps",
+   "does": "Shared WhatsApp team inbox with AI replies, contacts and a sales pipeline.",
+   "reels": [
+    "Dg1_8QUB8Ob"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "meetily",
+   "name": "Meetily",
+   "group": "Free replacements for paid apps",
+   "does": "Meeting notes made fully on your own machine.",
+   "reels": [],
+   "old_entries": [
+    "meetily"
+   ]
+  },
+  {
+   "id": "cicada",
+   "name": "Cicada",
+   "group": "Free replacements for paid apps",
+   "does": "Translates a live call so each person hears their own language, then writes the notes.",
+   "reels": [
+    "DgFw8w-xrJD",
+    "DgNRt43tKPJ"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "twin",
+   "name": "twin",
+   "group": "Free replacements for paid apps",
+   "does": "One mouse and keyboard across Windows, Mac and Linux, with a shared clipboard.",
+   "reels": [
+    "DggHtP9TVQF"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "argus",
+   "name": "Argus",
+   "group": "Free replacements for paid apps",
+   "does": "Shows and records what your PC is doing, so you can find the app that slowed it down.",
+   "links": [
+    "https://github.com/Ray-lea/Argus"
+   ],
+   "reels": [
+    "Dg4y_K1RoFU"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "onyx",
+   "name": "Onyx",
+   "group": "Free replacements for paid apps",
+   "does": "Self-hosted AI chat.",
+   "catch": "Named only in a list.",
+   "reels": [],
+   "old_entries": [
+    "onyx"
+   ]
+  },
+  {
+   "id": "indra-ocr",
+   "name": "Indra OCR",
+   "group": "Free replacements for paid apps",
+   "does": "Turns scanned PDFs and tables into text offline in seconds.",
+   "catch": "Weak on handwriting; free for personal use only.",
+   "reels": [],
+   "old_entries": [
+    "indra-ocr",
+    "datalab"
+   ]
+  },
+  {
+   "id": "free-for-dev-and-public-apis",
+   "name": "free-for-dev and public-apis",
+   "group": "Free replacements for paid apps",
+   "does": "Lists of free hosting tiers and 1,400+ public APIs.",
+   "reels": [
+    "Dgcc5bDInnl",
+    "DfWP7fmNbMs"
+   ],
+   "old_entries": [
+    "free-for-dev",
+    "public-apis",
+    "awesome-mcp-servers"
+   ]
+  },
+  {
+   "id": "ppt-master",
+   "name": "PPT Master",
+   "group": "Free replacements for paid apps",
+   "does": "Turns Word or PDF into an animated PowerPoint.",
+   "reels": [
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "ppt-master"
+   ]
+  },
+  {
+   "id": "colibri",
+   "name": "Colibri",
+   "aka": [
+    "Calibri"
+   ],
+   "group": "Local AI models and hardware",
+   "does": "Runs very large AI models on a home PC by streaming only the active part into memory.",
+   "catch": "Slow compared with a hosted model.",
+   "reels": [
+    "DgP1_cKMV9w",
+    "DfWxxYrBgFp",
+    "DdKwlcgoX8O"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "airllm",
+   "name": "AirLLM",
+   "group": "Local AI models and hardware",
+   "does": "Runs 70B and larger models on a 4 GB graphics card by loading one layer at a time.",
+   "catch": "Slow (minutes per answer) and needs a lot of disk space.",
+   "reels": [],
+   "old_entries": [
+    "airllm",
+    "kimi-k3",
+    "70b-llm",
+    "70b-model",
+    "kimi-k2",
+    "deepseek-r1",
+    "llama-405b"
+   ]
+  },
+  {
+   "id": "mesh-llm",
+   "name": "Mesh LLM",
+   "group": "Local AI models and hardware",
+   "does": "Splits a large model across several computers you own.",
+   "reels": [
+    "DfNECrty1vg"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "webai",
+   "name": "WebAI",
+   "aka": [
+    "Gemma"
+   ],
+   "group": "Local AI models and hardware",
+   "does": "Runs open models inside your browser.",
+   "reels": [
+    "DfNECrty1vg"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "nanbeige",
+   "name": "Nanbeige",
+   "group": "Local AI models and hardware",
+   "does": "Free open model for coding and agent work.",
+   "reels": [
+    "DfNECrty1vg"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "lm-studio-ollama-and-bionic",
+   "name": "LM Studio, Ollama and Bionic",
+   "group": "Local AI models and hardware",
+   "does": "Run private models on your own computer; pick one that fits your memory.",
+   "reels": [],
+   "old_entries": [
+    "ollama",
+    "lm-studio",
+    "bionic",
+    "bonsai-27b-mlx-1-bit"
+   ]
+  },
+  {
+   "id": "ajax",
+   "name": "Ajax",
+   "aka": [
+    "Heretic"
+   ],
+   "group": "Local AI models and hardware",
+   "does": "PewDiePie's uncensored model, a tune of Qwen 3.5 with refusals reduced.",
+   "catch": "Fewer safety limits.",
+   "reels": [
+    "DeMob02jVEy"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "gpu-unlock",
+   "name": "GPU Unlock",
+   "group": "Local AI models and hardware",
+   "does": "Removes the half-speed limit on AI cores in GeForce cards, so AI work runs faster.",
+   "catch": "Changes how the driver behaves; read the risks first.",
+   "reels": [
+    "Dfkj_pkibT1",
+    "DgR9Lqlo1ug",
+    "DgF6AaNkluy"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "free-frame-generation-for-old-graphics-cards",
+   "name": "Free frame generation for old graphics cards",
+   "group": "Local AI models and hardware",
+   "does": "Smoother games on older cards.",
+   "catch": "The caption does not name the tool.",
+   "reels": [
+    "Dfw-Tx7DMld"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "old-phone-as-a-home-server",
+   "name": "Old phone as a home server",
+   "group": "Local AI models and hardware",
+   "does": "Use free open-source software to turn an old Android phone into a small server.",
+   "catch": "The caption does not name the software.",
+   "reels": [
+    "DgZPZaxtT2Y"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "wi-fi-fix-prompt",
+   "name": "Wi-Fi fix prompt",
+   "group": "Local AI models and hardware",
+   "does": "Claude runs a speed test, finds what is using the connection and checks the router. You type the router password yourself.",
+   "reels": [
+    "DgJavFHs_lN",
+    "Df20-MkzpTT"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "marketing-skills-corey-haines",
+   "name": "Marketing Skills (Corey Haines)",
+   "aka": [
+    "Marketing Skills",
+    "Corey Haines' marketing skills"
+   ],
+   "group": "Marketing, SEO and social media",
+   "does": "50+ skills for copy, SEO, ads and email.",
+   "saved": "coreyhaines31/marketingskills",
+   "reels": [
+    "Dfl5cRYgUOM",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "marketing-skills"
+   ]
+  },
+  {
+   "id": "claude-seo",
+   "name": "Claude SEO",
+   "group": "Marketing, SEO and social media",
+   "does": "Full technical SEO audit; pairs with Google Search Console.",
+   "saved": "agricidaniel/claude-seo",
+   "reels": [
+    "DgBVPFEOaA3"
+   ],
+   "old_entries": [
+    "claude-seo",
+    "geo-seo",
+    "rankscale"
+   ]
+  },
+  {
+   "id": "notfair",
+   "name": "Notfair",
+   "group": "Marketing, SEO and social media",
+   "does": "Audits a website and produces a marketing report covering SEO, AI search, ads and content.",
+   "reels": [],
+   "old_entries": [
+    "notfair",
+    "ai-marketing-team",
+    "ai-search-visibility",
+    "seo-audit",
+    "ai-search",
+    "marketing-growth-report",
+    "seo-keywords",
+    "ai-search-geo",
+    "content-plan"
+   ]
+  },
+  {
+   "id": "seo-basics-after-an-ai-build",
+   "name": "SEO basics after an AI build",
+   "group": "Marketing, SEO and social media",
+   "does": "Submit the site in Search Console, add a sitemap, keywords and page titles; an AI-built site is not indexed by itself.",
+   "reels": [],
+   "old_entries": [
+    "seo",
+    "google-search-console",
+    "sitemap-xml",
+    "keyword-optimization",
+    "meta-tags"
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "/ads",
+   "group": "Marketing, SEO and social media",
+   "does": "Researches competitors' ads and rewrites yours.",
+   "reels": [
+    "DfcqHdVBrOD"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "meta-ad-library-with-claude",
+   "name": "Meta Ad Library with Claude",
+   "aka": [
+    "Meta Ad Library"
+   ],
+   "group": "Marketing, SEO and social media",
+   "does": "Study which competitor ads run longest, then adapt the idea to your brand.",
+   "reels": [
+    "DfcqHdVBrOD"
+   ],
+   "old_entries": [
+    "meta-ad-library",
+    "meta-ads-mcp"
+   ]
+  },
+  {
+   "id": "eight-ad-format-skills",
+   "name": "Eight ad-format skills",
+   "group": "Marketing, SEO and social media",
+   "does": "Skills that write prompts for claymation, paper, singing and other ad styles.",
+   "catch": "Comment-only.",
+   "reels": [
+    "DfQJgSXOaKT"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "instagram-agent-skill",
+   "name": "Instagram agent skill",
+   "aka": [
+    "Instagram on autopilot"
+   ],
+   "group": "Marketing, SEO and social media",
+   "does": "13 skills that plan, write, caption, reply to and audit Instagram posts.",
+   "saved": "jakeschincariol/instagram-agent-skill",
+   "reels": [
+    "DgBVPFEOaA3"
+   ],
+   "old_entries": [
+    "instagram-agent-skill",
+    "ig-viral",
+    "ig-reel",
+    "ig-comment",
+    "ig-reply",
+    "ig-plan",
+    "ig-human"
+   ]
+  },
+  {
+   "id": "reel-radar",
+   "name": "Reel Radar",
+   "group": "Marketing, SEO and social media",
+   "does": "Finds reels in your niche that beat the creator's normal numbers.",
+   "reels": [
+    "DgUdZh-Tqqp"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "content-principles",
+   "name": "Content Principles",
+   "group": "Marketing, SEO and social media",
+   "does": "Reviews a reel script against short-form research and points at the weak line.",
+   "reels": [],
+   "old_entries": [
+    "content-principles"
+   ]
+  },
+  {
+   "id": "youtube-agent-and-virality-skills",
+   "name": "YouTube agent and virality skills",
+   "aka": [
+    "youtube agent skill",
+    "virality skill"
+   ],
+   "group": "Marketing, SEO and social media",
+   "does": "Help run a channel and rewrite viral ideas for your audience.",
+   "reels": [
+    "DgFKz76yf7L"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "social-media-skills",
+   "name": "social-media-skills",
+   "group": "Marketing, SEO and social media",
+   "does": "One creator's own pack of social media skills.",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "marketing-psychology",
+   "name": "Marketing Psychology",
+   "group": "Marketing, SEO and social media",
+   "does": "Applies 70+ principles such as loss aversion and charm pricing.",
+   "reels": [
+    "DfVABp6hald"
+   ],
+   "old_entries": [
+    "marketing-psychology"
+   ]
+  },
+  {
+   "id": "humanizer",
+   "name": "Humanizer",
+   "group": "Marketing, SEO and social media",
+   "does": "Finds signs of AI writing and rewrites the text without changing the facts.",
+   "saved": "humanizer",
+   "reels": [
+    "DgN7BUkBFhB",
+    "Dfl5cRYgUOM",
+    "DfSrlfSEgPx",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "humanizer",
+    "blader-humanizer",
+    "builder-humanizer",
+    "wikipedia-signs-of-ai-writing"
+   ]
+  },
+  {
+   "id": "blotato",
+   "name": "Blotato",
+   "group": "Marketing, SEO and social media",
+   "does": "Connects Claude to your social accounts for posting.",
+   "catch": "Paid service.",
+   "reels": [],
+   "old_entries": [
+    "blotato"
+   ]
+  },
+  {
+   "id": "kapso",
+   "name": "Kapso",
+   "group": "Marketing, SEO and social media",
+   "does": "Connects Claude to WhatsApp's official API to answer messages and book appointments.",
+   "catch": "Reply windows, opt-in and templates apply.",
+   "reels": [
+    "DgKFD6PoBut"
+   ],
+   "old_entries": [
+    "kapso",
+    "whatsapp-cloud-api"
+   ]
+  },
+  {
+   "id": "harvey",
+   "name": "Harvey",
+   "group": "Marketing, SEO and social media",
+   "does": "Finds business leads, writes a cold email and two follow-ups, and waits for your approval.",
+   "catch": "Follow anti-spam rules.",
+   "reels": [],
+   "old_entries": [
+    "harvey"
+   ]
+  },
+  {
+   "id": "last30days",
+   "name": "last30days",
+   "group": "Business, research and decisions",
+   "does": "Checks Reddit, X, YouTube and Hacker News for what people are saying now.",
+   "saved": "mvanhorn/last30days-skill",
+   "reels": [
+    "DfSMsi5jj9J",
+    "DfVABp6hald",
+    "DbQgCnwERZr",
+    "DgCyDvchtP-"
+   ],
+   "old_entries": [
+    "last30days-skill",
+    "last-30-days",
+    "last-30-days-skill"
+   ]
+  },
+  {
+   "id": "mirofish",
+   "name": "MiroFish",
+   "group": "Business, research and decisions",
+   "does": "Simulates a crowd of customers to predict how people will react to a launch.",
+   "catch": "A simulation, not real customers.",
+   "reels": [
+    "DdriJi7gDwp",
+    "DfOUSo-SpE6"
+   ],
+   "old_entries": [
+    "mirofish",
+    "ai-customer-personas"
+   ]
+  },
+  {
+   "id": "founder-skills",
+   "name": "Founder Skills",
+   "group": "Business, research and decisions",
+   "does": "11 skills for researching an idea, competitors, pricing and planning.",
+   "reels": [
+    "DfpE0rBvEwT"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "business-skills",
+   "name": "Business Skills",
+   "group": "Business, research and decisions",
+   "does": "Creates a 90-day growth plan with marketing, operations and finance sections.",
+   "reels": [],
+   "old_entries": [
+    "business-skills",
+    "business-strategy-frameworks",
+    "90-day-business-growth-plan",
+    "business-strategy"
+   ]
+  },
+  {
+   "id": "hormozi-skills",
+   "name": "Hormozi skills",
+   "group": "Business, research and decisions",
+   "does": "Business advice based on Alex Hormozi's public videos and playbooks.",
+   "reels": [],
+   "old_entries": [
+    "ai-hormozi-skills",
+    "hormozi",
+    "alex-hormozi",
+    "alex-hormozi-business-coach",
+    "business-coach",
+    "ai-hormed-brain"
+   ]
+  },
+  {
+   "id": "roast-room",
+   "name": "Roast Room",
+   "group": "Business, research and decisions",
+   "does": "A simulated board of business figures debates your decision and votes.",
+   "catch": "Imitations, not the real people.",
+   "reels": [],
+   "old_entries": [
+    "roast-room",
+    "jeff-bezos"
+   ]
+  },
+  {
+   "id": "llm-council",
+   "name": "LLM Council",
+   "group": "Business, research and decisions",
+   "does": "Five advisers with different views and a chairman, to stop Claude just agreeing with you.",
+   "saved": "karpathy/llm-council",
+   "reels": [],
+   "old_entries": [
+    "llm-council",
+    "claude-over-agreement"
+   ]
+  },
+  {
+   "id": "12-juror-court-skill",
+   "name": "12-juror court skill",
+   "group": "Business, research and decisions",
+   "does": "Twelve Claude \"jurors\" review an idea from different angles and argue against it.",
+   "catch": "The caption does not name the repository.",
+   "reels": [
+    "DfcGHQFvmOb",
+    "DfThjw5JDNk"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "ambition",
+   "name": "Ambition",
+   "group": "Business, research and decisions",
+   "does": "Asks for a bigger, better version of the request and finds the goal behind it.",
+   "reels": [
+    "DfU_DgPij6F",
+    "DfPlQxhgCMw"
+   ],
+   "old_entries": [
+    "be-ambitious"
+   ]
+  },
+  {
+   "id": "research-paper-loop",
+   "name": "Research paper loop",
+   "group": "Business, research and decisions",
+   "does": "Claude reviews your paper and code overnight and improves it in rounds.",
+   "catch": "The caption does not name the repository.",
+   "reels": [
+    "DfS59iqk6yP"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "autoresearch-karpathy",
+   "name": "AutoResearch (Karpathy)",
+   "group": "Business, research and decisions",
+   "does": "Claude runs many small experiments by itself and keeps the improvements.",
+   "reels": [],
+   "old_entries": [
+    "autoresearch"
+   ]
+  },
+  {
+   "id": "scientific-agent-skills",
+   "name": "Scientific Agent Skills",
+   "group": "Business, research and decisions",
+   "does": "160+ skills for research work.",
+   "reels": [],
+   "old_entries": [
+    "scientific-agent-skills"
+   ]
+  },
+  {
+   "id": "career-ops",
+   "name": "Career Ops",
+   "group": "Business, research and decisions",
+   "does": "Listed with the research plugins; no reel says what it does.",
+   "catch": "Purpose unknown.",
+   "reels": [
+    "DgCyDvchtP-",
+    "DfSrlfSEgPx"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-for-financial-services",
+   "name": "Claude for Financial Services",
+   "group": "Business, research and decisions",
+   "does": "Anthropic's example agents for pitch decks, valuation and month-end work.",
+   "catch": "Data connectors are paid services.",
+   "reels": [],
+   "old_entries": [
+    "claude-for-financial-services"
+   ]
+  },
+  {
+   "id": "claude-connectors-for-daily-work",
+   "name": "Claude connectors for daily work",
+   "group": "Business, research and decisions",
+   "does": "Connect Claude to calendar, email, Slack and Notion for a daily overview.",
+   "reels": [],
+   "old_entries": [
+    "ai-office",
+    "google-drive"
+   ]
+  },
+  {
+   "id": "open-financial-and-map-dashboard-god-s-eye-view",
+   "name": "Open financial and map dashboard (God's Eye View)",
+   "group": "Business, research and decisions",
+   "does": "Live map of flights and ships.",
+   "reels": [],
+   "old_entries": [
+    "gods-eye-view",
+    "geospatial-intelligence"
+   ]
+  },
+  {
+   "id": "xtool",
+   "name": "xtool",
+   "group": "Phones and mobile apps",
+   "does": "Builds, signs and installs an iPhone app from Windows or Linux, without a Mac.",
+   "catch": "Apple sign-in uses private methods; a spare Apple ID is advised.",
+   "saved": "xtool-org/xtool",
+   "reels": [
+    "DgwsJwIilfd"
+   ],
+   "old_entries": [
+    "xtool"
+   ]
+  },
+  {
+   "id": "terminal-phone",
+   "name": "Terminal Phone",
+   "group": "Phones and mobile apps",
+   "does": "Shows a simulator or real iPhone in the terminal so Claude can test an app.",
+   "reels": [
+    "DgLwEzGu7t9"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "mirroir-mcp",
+   "name": "mirroir-mcp",
+   "group": "Phones and mobile apps",
+   "does": "Lets Claude Code see an iPhone screen and tap, swipe and type.",
+   "saved": "jfarcand/mirroir-mcp",
+   "reels": [
+    "DgTe_fsgg79"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "android-control-from-google",
+   "name": "Android control from Google",
+   "group": "Phones and mobile apps",
+   "does": "Plain English becomes real phone automation on an Android device.",
+   "catch": "The caption gives only the keyword ARTEMIS, not the repository.",
+   "reels": [
+    "DfQIC9zj2Oj"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "poki-iphone-agent",
+   "name": "Poki iPhone agent",
+   "group": "Phones and mobile apps",
+   "does": "Installed once with a prompt in Claude Code, then runs on the iPhone.",
+   "catch": "The caption gives only the keyword POKI.",
+   "reels": [
+    "DgN5-o_SG1C"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "bird-claude-calls-your-phone",
+   "name": "Bird (Claude calls your phone)",
+   "group": "Phones and mobile apps",
+   "does": "Claude Code phones you.",
+   "catch": "Sponsored post with no details.",
+   "reels": [
+    "DfeFZ70O_Lv"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "tradingview-mcp",
+   "name": "TradingView MCP",
+   "group": "Trading (information only, high risk)",
+   "does": "Connects Claude Code to TradingView to read and draw charts.",
+   "catch": "You can lose money; nothing here is advice.",
+   "reels": [
+    "DexhQTzAoJc"
+   ],
+   "old_entries": [
+    "tradingview"
+   ]
+  },
+  {
+   "id": "trader-skill-pack",
+   "name": "Trader skill pack",
+   "aka": [
+    "trader skill"
+   ],
+   "group": "Trading (information only, high risk)",
+   "does": "11 skills that scan charts, track news, set exits and replay past sessions.",
+   "catch": "Paper trading by default; its own odds are near a coin flip.",
+   "reels": [
+    "DgjzIgKt3lK"
+   ],
+   "old_entries": [
+    "trader-skill-pack",
+    "day-trader-skill",
+    "chart-scanner"
+   ]
+  },
+  {
+   "id": "awesome-claude-trading",
+   "name": "awesome-claude-trading",
+   "group": "Trading (information only, high risk)",
+   "does": "Teaches quantitative trading with Claude as a tutor, with strategies and backtests.",
+   "reels": [
+    "DgwHrSbJNLL"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "tradingagents",
+   "name": "TradingAgents",
+   "group": "Trading (information only, high risk)",
+   "does": "Simulated trading firm in which agents argue for and against a trade.",
+   "catch": "Use a demo account.",
+   "reels": [],
+   "old_entries": [
+    "trading-agents"
+   ]
+  },
+  {
+   "id": "kronos",
+   "name": "Kronos",
+   "group": "Trading (information only, high risk)",
+   "does": "Open model trained on price candles that predicts the next move.",
+   "catch": "Predictions are unproven.",
+   "reels": [],
+   "old_entries": [
+    "kronos"
+   ]
+  },
+  {
+   "id": "liquid-and-quiver-quant",
+   "name": "Liquid and Quiver Quant",
+   "group": "Trading (information only, high risk)",
+   "does": "Market data plus politicians' and insiders' disclosed trades.",
+   "catch": "Paper-trade first.",
+   "reels": [],
+   "old_entries": [
+    "liquid",
+    "quiver-quant",
+    "claude-trades",
+    "trading-agent",
+    "paper-trading"
+   ]
+  },
+  {
+   "id": "self-improving-trading-agent",
+   "name": "Self-improving trading agent",
+   "group": "Trading (information only, high risk)",
+   "does": "Turns plain-English rules into code, tests them on five years of data and studies the losing trades.",
+   "catch": "Good backtests do not mean future profit.",
+   "reels": [],
+   "old_entries": [
+    "alpaca"
+   ]
+  },
+  {
+   "id": "stock-research-agents",
+   "name": "Stock research agents",
+   "group": "Trading (information only, high risk)",
+   "does": "Three agents summarise reports, research the market and help with valuation.",
+   "reels": [],
+   "old_entries": [
+    "market-research-agent",
+    "stock-analysis-agent",
+    "financial-report-summarization",
+    "financial-analysis-agent",
+    "model-building-agent"
+   ]
+  },
+  {
+   "id": "trading-bot-success-stories",
+   "name": "Trading-bot success stories",
+   "group": "Trading (information only, high risk)",
+   "does": "Grok on Robinhood or Polymarket, and an arbitrage bot.",
+   "catch": "Extreme profit claims with no proof; treat as hype.",
+   "reels": [],
+   "old_entries": [
+    "grok-bot",
+    "stocktrader",
+    "robinhood",
+    "crypto-arbitrage-bot",
+    "binance",
+    "trading-bot",
+    "polymarket"
+   ]
+  },
+  {
+   "id": "find-skills-vercel",
+   "name": "find-skills (Vercel)",
+   "aka": [
+    "find-skills"
+   ],
+   "group": "Where to find more skills",
+   "does": "Describe what you need and it searches the skills.sh directory.",
+   "catch": "Scan anything it suggests before installing.",
+   "saved": "find-skills",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": [
+    "find-skills",
+    "find-skill",
+    "skill-finder",
+    "skills-sh",
+    "vercel-labs-skills",
+    "vercel-labs",
+    "vercel-react-best-practices",
+    "finder"
+   ]
+  },
+  {
+   "id": "skill-creator-anthropic",
+   "name": "Skill Creator (Anthropic)",
+   "aka": [
+    "skill-creator"
+   ],
+   "group": "Where to find more skills",
+   "does": "Builds and tests your own skills.",
+   "saved": "anthropic-skill-creator",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": [
+    "skill-creator"
+   ]
+  },
+  {
+   "id": "anthropic-skills-and-plugin-marketplace",
+   "name": "Anthropic Skills and plugin marketplace",
+   "aka": [
+    "Anthropic Skills",
+    "Anthropic's skills library"
+   ],
+   "group": "Where to find more skills",
+   "does": "Official example skills and reviewed plugins.",
+   "saved": "anthropics/skills",
+   "reels": [
+    "DgCyDvchtP-",
+    "DfSrlfSEgPx"
+   ],
+   "old_entries": [
+    "anthropic-skills-repo",
+    "plugin-marketplace"
+   ]
+  },
+  {
+   "id": "star-ranked-skill-lists",
+   "name": "Star-ranked skill lists",
+   "group": "Where to find more skills",
+   "does": "Top-ten lists, best one first. They repeat the same names: Ponytail, Matt Pocock, Superpowers, Impeccable, Hallmark.",
+   "catch": "Stars do not show quality or safety.",
+   "reels": [
+    "Dfk2uNxMGkp",
+    "DgNJdLjB5Mq",
+    "DgGx7aQlOwt",
+    "DgBVPFEOaA3",
+    "Dfwd0vkDLUq",
+    "Dfm0CG2iDRn",
+    "DfkbSDuB04k"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "30-plugin-list",
+   "name": "30-plugin list",
+   "group": "Where to find more skills",
+   "does": "Longest list of plugins by name; most have their own entry here.",
+   "catch": "Names only, no descriptions.",
+   "reels": [
+    "DgCyDvchtP-",
+    "Dg3h1OvOj5Q",
+    "DfSrlfSEgPx"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "22-skill-list",
+   "name": "22-skill list",
+   "group": "Where to find more skills",
+   "does": "A short line on each skill, from gstack to social-media-skills.",
+   "reels": [
+    "DbQgCnwERZr"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "awesome-claude-skills-composio",
+   "name": "awesome-claude-skills (Composio)",
+   "group": "Where to find more skills",
+   "does": "Collection with a file organiser, invoice organiser and meeting analyser.",
+   "reels": [],
+   "old_entries": [
+    "file-organizer"
+   ]
+  },
+  {
+   "id": "awesome-harness-engineering",
+   "name": "awesome-harness-engineering",
+   "group": "Where to find more skills",
+   "does": "Reading list on building agent harnesses.",
+   "reels": [],
+   "old_entries": [
+    "awesome-harness-engineering"
+   ]
+  },
+  {
+   "id": "12-repositories-for-ai-engineers",
+   "name": "12 repositories for AI engineers",
+   "group": "Where to find more skills",
+   "does": "OpenClaw, n8n, Ollama, Langflow, Dify, LangChain, Open WebUI, RAGFlow, CrewAI and others.",
+   "reels": [],
+   "old_entries": [
+    "langflow",
+    "dify",
+    "langchain",
+    "crewai",
+    "langgraph"
+   ]
+  },
+  {
+   "id": "choosing-a-model",
+   "name": "Choosing a model",
+   "group": "Know-how: getting more from Claude",
+   "does": "Opus for coding and hard thinking, Sonnet on medium for writing and routine work, Haiku for bulk jobs, research and file work.",
+   "catch": "Model names change often.",
+   "reels": [
+    "Dfmi1XJkoBX",
+    "Df4Wr4PjCoa"
+   ],
+   "old_entries": [
+    "haiku",
+    "haiku-takes-the-chores",
+    "claude-haiku-5-5",
+    "model-cascade",
+    "llm-routing",
+    "confidence-escalation",
+    "claude-quota"
+   ]
+  },
+  {
+   "id": "start-cheap-check-then-escalate",
+   "name": "Start cheap, check, then escalate",
+   "group": "Know-how: getting more from Claude",
+   "does": "Tests of six tasks: the cheapest model first with a check was about 10 times cheaper than always using the top model. A router that learns was cheaper still.",
+   "catch": "One creator's small test.",
+   "reels": [],
+   "old_entries": [
+    "ai-levels",
+    "goat-router",
+    "opus-5-5",
+    "fable-5-1",
+    "sonnet-5-5"
+   ]
+  },
+  {
+   "id": "advisor-and-effort-settings",
+   "name": "Advisor and effort settings",
+   "group": "Know-how: getting more from Claude",
+   "does": "Run on Sonnet with Opus as adviser, lower /effort for simple jobs, and use /usage to see what costs most.",
+   "reels": [
+    "DfQ5Iq1gyIj"
+   ],
+   "old_entries": [
+    "advisor",
+    "effort",
+    "effort-levels"
+   ]
+  },
+  {
+   "id": "plan-with-the-big-model-build-with-a-cheap-one",
+   "name": "Plan with the big model, build with a cheap one",
+   "group": "Know-how: getting more from Claude",
+   "does": "The top model writes the plan and reviews; cheaper models do the work.",
+   "reels": [],
+   "old_entries": [
+    "claude-fable-5",
+    "opus-4-8",
+    "loop-system",
+    "fable-loop"
+   ]
+  },
+  {
+   "id": "compacting-and-fresh-chats",
+   "name": "Compacting and fresh chats",
+   "group": "Know-how: getting more from Claude",
+   "does": "Auto-compact makes summaries of summaries. Keep permanent rules in CLAUDE.md, write a handoff file, and use /clear for a new topic.",
+   "reels": [
+    "Df5Mzn1lCdn"
+   ],
+   "old_entries": [
+    "autocompact",
+    "handoff-md",
+    "context-rot",
+    "compact",
+    "clear",
+    "pnpm"
+   ]
+  },
+  {
+   "id": "name-check-for-lost-context",
+   "name": "Name check for lost context",
+   "group": "Know-how: getting more from Claude",
+   "does": "Ask Claude to start every reply with your name. When it stops, the chat has lost early instructions.",
+   "catch": "A rough signal, not proof.",
+   "reels": [],
+   "old_entries": [
+    "canary",
+    "canary-pattern"
+   ]
+  },
+  {
+   "id": "useful-commands",
+   "name": "Useful commands",
+   "group": "Know-how: getting more from Claude",
+   "does": "/btw for a side question, /recap, double Esc or /rewind to undo, /branch to try another way, Ctrl+S to keep a prompt, /init, /memory, /mcp and /review.",
+   "reels": [
+    "DfVHCFZOMx5"
+   ],
+   "old_entries": [
+    "btw",
+    "recap",
+    "rewind-menu",
+    "branch",
+    "claude-commands",
+    "init",
+    "memory",
+    "slash-commands"
+   ]
+  },
+  {
+   "id": "prompting-newer-models",
+   "name": "Prompting newer models",
+   "aka": [
+    "Fable 5.2"
+   ],
+   "group": "Know-how: getting more from Claude",
+   "does": "Ten changes from Anthropic's guide: old prompts for older models can make new ones worse.",
+   "reels": [
+    "DfnNdhBj5yA"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "claude-md-and-gotcha-md",
+   "name": "CLAUDE.md and GOTCHA.md",
+   "group": "Know-how: getting more from Claude",
+   "does": "CLAUDE.md says how the project should behave; GOTCHA.md lists things that look normal but break. Keep CLAUDE.md under about 200 lines.",
+   "reels": [],
+   "old_entries": [
+    "claude-md",
+    "gotcha-md"
+   ]
+  },
+  {
+   "id": "five-layers-of-claude-code",
+   "name": "Five layers of Claude Code",
+   "group": "Know-how: getting more from Claude",
+   "does": "CLAUDE.md for memory, skills for knowledge, hooks for guardrails, subagents for delegation, plugins for sharing.",
+   "reels": [],
+   "old_entries": [
+    "skills",
+    "hooks",
+    "subagents",
+    "plugins",
+    "agent-teams",
+    "claude-code-plugin"
+   ]
+  },
+  {
+   "id": "one-claude-with-a-skill-per-job",
+   "name": "One Claude with a skill per job",
+   "group": "Know-how: getting more from Claude",
+   "does": "Write a skill for each repeated task instead of building many agents; interview first, then keep one playbook with proof checks.",
+   "reels": [
+    "DfUR5AcAvZG"
+   ],
+   "old_entries": [
+    "one-agent-one-playbook",
+    "ai-delegation-loop"
+   ]
+  },
+  {
+   "id": "files-before-agents",
+   "name": "Files before agents",
+   "group": "Know-how: getting more from Claude",
+   "does": "Give an agent a folder structure first: role, knowledge, evals, handover and logs, so it does not forget.",
+   "reels": [
+    "Db7Vx2Hhf9c"
+   ],
+   "old_entries": [
+    "prompt-md",
+    "knowledge-md",
+    "evals",
+    "handover",
+    "self-improvement"
+   ]
+  },
+  {
+   "id": "planning-files-before-coding",
+   "name": "Planning files before coding",
+   "group": "Know-how: getting more from Claude",
+   "does": "Six to eight short files: requirements, tech stack, app flow, UI, database, plan.",
+   "reels": [
+    "DfM3SYdBpAg"
+   ],
+   "old_entries": [
+    "prd",
+    "trd",
+    "app-flow",
+    "prd-md",
+    "design-system-md",
+    "architecture-md",
+    "agents-md",
+    "vibe-coding"
+   ]
+  },
+  {
+   "id": "loop-with-a-stop-rule",
+   "name": "Loop with a stop rule",
+   "aka": [
+    "Ultracode"
+   ],
+   "group": "Know-how: getting more from Claude",
+   "does": "Set the goal, a score to reach and a maximum number of rounds, then let Claude build, check and fix.",
+   "reels": [
+    "DfS0h0Nqyi4"
+   ],
+   "old_entries": [
+    "loop-engineering",
+    "goal"
+   ]
+  },
+  {
+   "id": "delete-code-with-claude",
+   "name": "Delete code with Claude",
+   "group": "Know-how: getting more from Claude",
+   "does": "After a feature, ask Claude for dead code, duplicates and unused routes. Commit first and protect webhooks and scheduled jobs.",
+   "reels": [],
+   "old_entries": [
+    "claude-code-delete-prompts",
+    "modawallabs",
+    "simplify-command",
+    "dead-code",
+    "knip",
+    "fallow",
+    "sonarqube"
+   ]
+  },
+  {
+   "id": "prompt-shortcuts",
+   "name": "Prompt shortcuts",
+   "group": "Know-how: getting more from Claude",
+   "does": "ELI5, pre-mortem, steel man, red team and first principles.",
+   "reels": [],
+   "old_entries": [
+    "eli5",
+    "pre-mortem",
+    "steel-man",
+    "red-team",
+    "first-principles"
+   ]
+  },
+  {
+   "id": "three-line-status-replies",
+   "name": "Three-line status replies",
+   "group": "Know-how: getting more from Claude",
+   "does": "Green for verified, yellow for untested, red for guessed, plus one next step.",
+   "reels": [],
+   "old_entries": [
+    "traffic-light-system"
+   ]
+  },
+  {
+   "id": "seven-agent-types",
+   "name": "Seven agent types",
+   "group": "Know-how: getting more from Claude",
+   "does": "Tool, skills, sequential, parallel, router and human-approval agents, and when to use each.",
+   "reels": [],
+   "old_entries": [
+    "tool-agent",
+    "skills-agent",
+    "sequential-agents",
+    "parallel-agents",
+    "router-agent",
+    "human-in-the-loop"
+   ]
+  },
+  {
+   "id": "claude-to-codex-handover",
+   "name": "Claude to Codex handover",
+   "group": "Know-how: getting more from Claude",
+   "does": "Share the session link so the other agent can continue when a limit runs out.",
+   "catch": "Anyone with a shared link may see the chat.",
+   "reels": [],
+   "old_entries": [
+    "lovable"
+   ]
+  },
+  {
+   "id": "start-the-usage-window-early",
+   "name": "Start the usage window early",
+   "group": "Know-how: getting more from Claude",
+   "does": "Schedule a small message at 6 AM so the five-hour limit resets earlier in your workday.",
+   "reels": [],
+   "old_entries": [
+    "claude-usage-hack",
+    "haiku-scheduling"
+   ]
+  },
+  {
+   "id": "ai-stacks-by-type-of-user",
+   "name": "AI stacks by type of user",
+   "group": "Know-how: getting more from Claude",
+   "does": "Five small sets: one tool to think, one to make and one to run things.",
+   "reels": [
+    "DfM2BbGDmM5"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "what-a-harness-is",
+   "name": "What a harness is",
+   "group": "Know-how: getting more from Claude",
+   "does": "Tools, a loop, context, permissions and subagents around the model. The same model scores differently in different harnesses.",
+   "reels": [],
+   "old_entries": [
+    "ai-harness",
+    "terminal-bench-2-0",
+    "liquidai",
+    "lfm2-5-2-6b",
+    "mini-swe-agent"
+   ]
+  },
+  {
+   "id": "mcp-and-acp",
+   "name": "MCP and ACP",
+   "group": "Know-how: getting more from Claude",
+   "does": "MCP connects an agent to tools; ACP connects an editor to an agent.",
+   "reels": [],
+   "old_entries": [
+    "mcp",
+    "model-context-protocol",
+    "acp",
+    "agent-client-protocol"
+   ]
+  },
+  {
+   "id": "why-anthropic-built-its-own-version-control",
+   "name": "Why Anthropic built its own version control",
+   "group": "Know-how: getting more from Claude",
+   "does": "Coding agents made so many merges that Git slowed down. git-ai is an open copy of the idea.",
+   "reels": [],
+   "old_entries": [
+    "scion",
+    "git-ai"
+   ]
+  },
+  {
+   "id": "rag-explained",
+   "name": "RAG explained",
+   "group": "Know-how: software and design basics",
+   "does": "Split documents, turn them into vectors, search, then answer from the best pieces. Real systems also need ranking, updates and measurement.",
+   "reels": [],
+   "old_entries": [
+    "rag",
+    "retrieval-augmented-generation",
+    "rag-pipeline",
+    "chunking",
+    "embedding",
+    "vector-database",
+    "re-ranking",
+    "retrieval",
+    "agentic-ai"
+   ]
+  },
+  {
+   "id": "rag-kag-or-cag",
+   "name": "RAG, KAG or CAG",
+   "group": "Know-how: software and design basics",
+   "does": "Search documents, use a knowledge graph, or load everything into a long context; when each fits.",
+   "reels": [],
+   "old_entries": [
+    "kag",
+    "cag",
+    "kv-cache"
+   ]
+  },
+  {
+   "id": "how-a-company-ai-grows",
+   "name": "How a company AI grows",
+   "group": "Know-how: software and design basics",
+   "does": "Starts as one API call, then adds a prompt, RAG, tools, permissions, guardrails, cache and monitoring as things break.",
+   "reels": [
+    "DfOcoq2hovW",
+    "DfMcUogBqzb"
+   ],
+   "old_entries": [
+    "ai-application-architecture"
+   ]
+  },
+  {
+   "id": "scaling-a-database",
+   "name": "Scaling a database",
+   "group": "Know-how: software and design basics",
+   "does": "Faster queries and indexes first, then a cache, read replicas, splitting and more servers.",
+   "reels": [],
+   "old_entries": [
+    "database-scaling",
+    "read-replicas",
+    "redis",
+    "redis-caching",
+    "caching",
+    "vertical-scaling",
+    "indexing"
+   ]
+  },
+  {
+   "id": "redis-uses",
+   "name": "Redis uses",
+   "aka": [
+    "Redis",
+    "Kafka"
+   ],
+   "group": "Know-how: software and design basics",
+   "does": "Cache, leaderboards, rate limits and short-lived data; Kafka for events you must keep.",
+   "reels": [
+    "DfylCPNoZpy"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "n-1-queries",
+   "name": "N+1 queries",
+   "group": "Know-how: software and design basics",
+   "does": "One query per row makes a page slow; use one join or a batch. Fail a test when the query count jumps.",
+   "reels": [],
+   "old_entries": [
+    "n-plus-one-query",
+    "sql-join",
+    "batch-query",
+    "scaling",
+    "database-performance"
+   ]
+  },
+  {
+   "id": "safe-database-changes",
+   "name": "Safe database changes",
+   "group": "Know-how: software and design basics",
+   "does": "Test migrations on staging, keep tested backups, and have undo steps before touching production.",
+   "reels": [],
+   "old_entries": [
+    "database-migration",
+    "production-database",
+    "backup-strategy",
+    "rollback"
+   ]
+  },
+  {
+   "id": "race-conditions",
+   "name": "Race conditions",
+   "group": "Know-how: software and design basics",
+   "does": "Two buyers, one seat: lock the row, update only if available, and add a unique rule.",
+   "reels": [],
+   "old_entries": [
+    "race-condition",
+    "database-concurrency",
+    "pessimistic-locking",
+    "atomic-update",
+    "unique-constraint"
+   ]
+  },
+  {
+   "id": "outbox-pattern",
+   "name": "Outbox pattern",
+   "group": "Know-how: software and design basics",
+   "does": "Save the order and the message in one transaction so nothing is paid but not shipped.",
+   "reels": [],
+   "old_entries": [
+    "outbox-pattern",
+    "distributed-transactions",
+    "message-broker",
+    "outbox-relay",
+    "idempotency"
+   ]
+  },
+  {
+   "id": "login-attacks",
+   "name": "Login attacks",
+   "group": "Know-how: software and design basics",
+   "does": "Check risk before the slow password check, so bots cannot overload the login.",
+   "reels": [],
+   "old_entries": [
+    "credential-stuffing",
+    "bcrypt",
+    "login-api",
+    "bot-attack",
+    "tls-fingerprint"
+   ]
+  },
+  {
+   "id": "backend-path-of-one-message",
+   "name": "Backend path of one message",
+   "group": "Know-how: software and design basics",
+   "does": "API, database, cache, live updates, queue, load balancer, containers and monitoring.",
+   "reels": [],
+   "old_entries": [
+    "backend-roadmap",
+    "backend-engineering",
+    "rate-limiting",
+    "distributed-systems",
+    "message-queue",
+    "websockets"
+   ]
+  },
+  {
+   "id": "cdn",
+   "name": "CDN",
+   "group": "Know-how: software and design basics",
+   "does": "Copies content to servers near the user so it loads faster.",
+   "reels": [],
+   "old_entries": [
+    "cdn",
+    "content-delivery-network",
+    "edge-server"
+   ]
+  },
+  {
+   "id": "bloom-filter",
+   "name": "Bloom filter",
+   "group": "Know-how: software and design basics",
+   "does": "Checks quickly whether a username might be taken, using little memory.",
+   "reels": [],
+   "old_entries": [
+    "bloom-filter",
+    "username-check",
+    "hash-functions",
+    "redisbloom"
+   ]
+  },
+  {
+   "id": "https",
+   "name": "HTTPS",
+   "group": "Know-how: software and design basics",
+   "does": "One method proves identity; a faster one encrypts the data.",
+   "reels": [],
+   "old_entries": [
+    "https",
+    "tls",
+    "asymmetric-cryptography",
+    "symmetric-aead",
+    "forward-secrecy"
+   ]
+  },
+  {
+   "id": "ci-cd",
+   "name": "CI/CD",
+   "group": "Know-how: software and design basics",
+   "does": "Test every change automatically; release with approval, or release automatically.",
+   "reels": [],
+   "old_entries": [
+    "cicd",
+    "continuous-integration",
+    "continuous-delivery",
+    "continuous-deployment"
+   ]
+  },
+  {
+   "id": "supabase-or-your-own-postgres",
+   "name": "Supabase or your own Postgres",
+   "group": "Know-how: software and design basics",
+   "does": "Supabase is managed Postgres with logins and storage; running your own means doing the backups and updates.",
+   "reels": [],
+   "old_entries": [
+    "supabase",
+    "postgres",
+    "postgresql"
+   ]
+  },
+  {
+   "id": "ux-laws",
+   "name": "UX laws",
+   "group": "Know-how: software and design basics",
+   "does": "Closure, figure and ground, banner blindness, Parkinson's law, connectedness and choice overload, with examples.",
+   "reels": [],
+   "old_entries": [
+    "ux-laws",
+    "closure-principle",
+    "figure-ground",
+    "banner-blindness",
+    "parkinsons-law",
+    "connectedness"
+   ]
+  },
+  {
+   "id": "20-graphic-design-styles",
+   "name": "20 graphic design styles",
+   "group": "Know-how: software and design basics",
+   "does": "Names and examples from minimalism to handwritten.",
+   "reels": [],
+   "old_entries": [
+    "graphic-design-styles",
+    "minimalism",
+    "maximalism",
+    "gobird"
+   ]
+  },
+  {
+   "id": "website-animation-ideas",
+   "name": "Website animation ideas",
+   "group": "Know-how: software and design basics",
+   "does": "Hover effects, loaders, 3D motion, entrance reveals, small interactions and parallax.",
+   "reels": [],
+   "old_entries": [
+    "website-animations",
+    "hover-effects",
+    "smooth-loader",
+    "3d-motion",
+    "entrance-reveal"
+   ]
+  },
+  {
+   "id": "app-performance-prompts",
+   "name": "App performance prompts",
+   "group": "Know-how: software and design basics",
+   "does": "Prompts for testing and speeding up a slow AI-built app.",
+   "catch": "Comment-only.",
+   "reels": [
+    "DfMYnLZyQOE"
+   ],
+   "old_entries": []
+  },
+  {
+   "id": "free-app-launch-stack",
+   "name": "Free app launch stack",
+   "group": "Know-how: software and design basics",
+   "does": "Tools for launching an app at no cost.",
+   "catch": "Shown only on screen.",
+   "reels": [
+    "DfK9eIYReiS"
+   ],
+   "old_entries": []
+  }
+ ]
+}

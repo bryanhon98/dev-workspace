@@ -46,25 +46,6 @@ Supplied source snippets:
 - reel_DeO_jPfFvBB (showcase-link-only) — https://www.instagram.com/reel/DeO_jPfFvBB/
   Claude Code Mods Plugins that change how Claude Code looks + works built just by prompting Three uses 1 Sessions Team Up Session B spawned from Session A one plans ship launch page while other builds
 
-## sam-altman
-
-**Sam Altman** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /planner etc Mechanism switches ChatGPT into specialized modes workflow swipe through 9 slides of 11 prompts outcome comment GODMODE for access codes
-
-Primary: reel_DdynTbhlg9G — https://www.instagram.com/p/DdynTbhlg9G/
-
-Supplied URLs:
-
-- https://www.instagram.com/p/DdynTbhlg9G/
-
-Supplied source snippets:
-
-- reel_DdynTbhlg9G (showcase-link-only) — https://www.instagram.com/p/DdynTbhlg9G/
-  Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /plann
-
 ## sana-wm
 
 **Sana Wm** · Source outcome: showcase-link-only · Triage: open lead
@@ -83,25 +64,6 @@ Supplied source snippets:
 
 - reel_Deo925ayzJ9 (showcase-link-only) — https://www.instagram.com/reel/Deo925ayzJ9/
   Weekly AI news top 6 countdown NVIDIA SANA-WM 2.6B 60s 720p world model image+camera path PentAGI autonomous pentest multi-agent nmap Metasploit Docker Reflection Beam 501B coding agent 80% Terminal-B
-
-## sarah
-
-**Sarah** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-agent system with specialized agents Bobby Eva Jarvis Sarah Scout Tom coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Ask Jarvis to pull Slack Sarah customer support agent receives email about missing copy confirmation escal
-
-Primary: reel_DZC-H3tRH7C — https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied source snippets:
-
-- reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
-  Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
 
 ## scaling
 
@@ -206,25 +168,6 @@ Supplied source snippets:
 
 - reel_DeoXYcovvum (showcase-link-only) — https://www.instagram.com/reel/DeoXYcovvum/
   Why Anthropic abandoned Git 100GB monorepo merges exploded 2.5k/day to 30k/day in 4 months from AI coding agents Built internal Scion VCS 7-person team not general-purpose not for sale Open-source clo
-
-## scout
-
-**Scout** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-agent system with specialized agents Bobby Eva Jarvis Sarah Scout Tom coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Ask Jarvis to pull Slack Sarah customer support agent receives email about missing copy confirmation escal
-
-Primary: reel_DZC-H3tRH7C — https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied source snippets:
-
-- reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
-  Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
 
 ## scrapling
 
@@ -424,25 +367,6 @@ Supplied source snippets:
 - reel_De4jJeINfWc (actionable) — https://www.instagram.com/reel/De4jJeINfWc/
   5 limitations Claude Code 5 plugins fix Security Guidance Anthropic second Claude reviews security holes each turn Frontend Design Anthropic enforces real design direction not generic gradients Agent
 
-## security-sweep
-
-**Security Sweep** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-10 Claude Code Plugins Fast tutorial listing 1 Text Observer learns how you work via Training Claude spreadsheet 2 Security Sweep catches vulnerabilities automatically SQL injection parameterized fix 3 Caveman short outputs Tokyo capital 4 Context Mode 98% less context 100C answer 5 OmniRoute unlimited free AI tokens Tokens used 0 Kyoto travel 6 Claude Video watches YouTube terminal 7 Headroom cut token costs half ~45% saving multi-turn email to one turn Others include Manif etc Presenter at des
-
-Primary: reel_DdXp8kCPveW — https://www.instagram.com/reel/DdXp8kCPveW/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdXp8kCPveW/
-
-Supplied source snippets:
-
-- reel_DdXp8kCPveW (showcase-link-only) — https://www.instagram.com/reel/DdXp8kCPveW/
-  10 Claude Code Plugins Fast tutorial listing 1 Text Observer learns how you work via Training Claude spreadsheet 2 Security Sweep catches vulnerabilities automatically SQL injection parameterized fix
-
 ## seedream
 
 **Seedream** · Source outcome: actionable · Triage: open lead
@@ -600,44 +524,6 @@ Supplied source snippets:
 - reel_DeP9kTAFBZZ (actionable) — https://www.instagram.com/reel/DeP9kTAFBZZ/
   Tutorial on seven AI agent types to build in Claude Tool agent via MCP Gmail Notion HubSpot Skills agent for repeatable processes Sequential agents chaining design→software→marketing Parallel agents r
 
-## server
-
-**Server** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ Kafka load balancer containers Docker Kubernetes architecture monolith to microservices observability Prometheus Grafana Outcome full picture of message journey
-
-Primary: reel_Dekr4F9s_qa — https://www.instagram.com/reel/Dekr4F9s_qa/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dekr4F9s_qa/
-
-Supplied source snippets:
-
-- reel_Dekr4F9s_qa (actionable) — https://www.instagram.com/reel/Dekr4F9s_qa/
-  Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ K
-
-## server-tests
-
-**Server Tests** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact workflow including typecheck build lint server tests database tests Pauses and asks approval for edge-case correction rounds Linear ticket ST-248 Add studio room bookings automated workflow generates docs tests code in parallel dashboard visualizes stages independent code review documentation review
-
-Primary: reel_DeM25JOq2Yd — https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied source snippets:
-
-- reel_DeM25JOq2Yd (actionable) — https://www.instagram.com/reel/DeM25JOq2Yd/
-  Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact w
-
 ## sessions-team-up
 
 **Sessions Team Up** · Source outcome: showcase-link-only · Triage: open lead
@@ -714,25 +600,6 @@ Supplied source snippets:
 - reel_DeRy5O9IIb6 (actionable) — https://www.instagram.com/reel/DeRy5O9IIb6/
   Paper AI-native design canvas built for agents Snapshot captures live websites like Spotify as editable layers not static screenshots MCP connection lets Claude read imported layout live-edit code dar
 
-## shopify
-
-**Shopify** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude builds interactive 3D dashboards look like thousands using Three.js Shopify Square data 3-step workflow Connect data Shopify orders Square cafe sales into Claude Prompt turn store into 3D world clickable products delivery events Build with Three.js contrasts flat 2D bar chart vs animated 3D retail world every object animates reveals live revenue visitors transactions
-
-Primary: reel_De5Olvzj_72 — https://www.instagram.com/reel/De5Olvzj_72/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/De5Olvzj_72/
-
-Supplied source snippets:
-
-- reel_De5Olvzj_72 (actionable) — https://www.instagram.com/reel/De5Olvzj_72/
-  Claude builds interactive 3D dashboards look like thousands using Three.js Shopify Square data 3-step workflow Connect data Shopify orders Square cafe sales into Claude Prompt turn store into 3D world
-
 ## simplify-command
 
 **Simplify Command** · Source outcome: actionable · Triage: open lead
@@ -808,25 +675,6 @@ Supplied source snippets:
 
 - reel_DexmErBop6C (actionable) — https://www.instagram.com/reel/DexmErBop6C/
   Skill Finder ultimate Claude skill built by Vercel engineer hunts down every other skill taps massive skills directory SKILLS THE OPEN AGENT SKILLS ECOSYSTEM vercel-labs/skills find-skills ~700k possi
-
-## skill-md
-
-**Skill Md** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-9 advanced Claude maximization techniques 1 custom instructions bullet replies 2 Whisper Flow voice prompting vs typing 3 CLAUDE.md memory file persistent rules British spelling across sessions 4 SKILL.md reusable skills /weekly-review 5 compaction hooks auto-save notes before compression 6 automatic model routing easy-&gt;small hard-&gt;big 7 cross-session agent messaging 8 multi-agent orchestration split PR review 9 build landing with responsive code pipeline
-
-Primary: reel_Dek0df2sAfI — https://www.instagram.com/reel/Dek0df2sAfI/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dek0df2sAfI/
-
-Supplied source snippets:
-
-- reel_Dek0df2sAfI (actionable) — https://www.instagram.com/reel/Dek0df2sAfI/
-  9 advanced Claude maximization techniques 1 custom instructions bullet replies 2 Whisper Flow voice prompting vs typing 3 CLAUDE.md memory file persistent rules British spelling across sessions 4 SKIL
 
 ## skill-ui
 
@@ -1008,37 +856,6 @@ Supplied source snippets:
 - reel_Dex8Hu5S-O0 (actionable) — https://www.instagram.com/reel/Dex8Hu5S-O0/
   Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no s
 
-## slack
-
-**Slack** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 5; supplied source records: 5.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DeL9rnPhrGU/
-- https://www.instagram.com/reel/DdrQGLcT-3O/
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-- https://www.instagram.com/reel/DeV1fyFiA8A/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DeL9rnPhrGU (actionable) — https://www.instagram.com/reel/DeL9rnPhrGU/
-  Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadl
-- reel_DdrQGLcT-3O (actionable) — https://www.instagram.com/reel/DdrQGLcT-3O/
-  9-step no-training build old computer as home running 24/7 free open-source Hermes Agent by Nous Research as harness to turn model into agent swappable LLM brain Claude Codex Gemini identity data work
-- reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
-  Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
-- reel_DeV1fyFiA8A (showcase-link-only) — https://www.instagram.com/reel/DeV1fyFiA8A/
-  AI Office animated dashboard with 8 TEAMS 31 AGENTS 1 BRAIN with 1842 notes shared memory Creative team purple 3 agents connected to Google Drive CapCut Canva Slack with 7 skills rough cuts captions t
-
 ## slash-commands
 
 **Slash Commands** · Source outcome: showcase-link-only · Triage: open lead
@@ -1134,25 +951,6 @@ Supplied source snippets:
 - reel_DeRy5O9IIb6 (actionable) — https://www.instagram.com/reel/DeRy5O9IIb6/
   Paper AI-native design canvas built for agents Snapshot captures live websites like Spotify as editable layers not static screenshots MCP connection lets Claude read imported layout live-edit code dar
 
-## snug-wrld
-
-**Snug Wrld** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Snug Wrld concept clothing store website walkthrough streetwear Crimson Memory LS Shirt blood-splatter handprint Its Us Never Them Tee portfolio demo laptop dark room
-
-Primary: reel_Dew7qV-M5lN — https://www.instagram.com/reel/Dew7qV-M5lN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dew7qV-M5lN/
-
-Supplied source snippets:
-
-- reel_Dew7qV-M5lN (showcase-link-only) — https://www.instagram.com/reel/Dew7qV-M5lN/
-  Snug Wrld concept clothing store website walkthrough streetwear Crimson Memory LS Shirt blood-splatter handprint Its Us Never Them Tee portfolio demo laptop dark room
-
 ## social-platforms
 
 **Social Platforms** · Source outcome: actionable · Triage: open lead
@@ -1190,28 +988,6 @@ Supplied source snippets:
 
 - reel_DZdboxvTqnm (actionable) — https://www.instagram.com/reel/DZdboxvTqnm/
   Senior software engineer best Claude prompt is not for writing but deleting dead code after vibe-coding After finishing feature ask Claude to find dead code duplicate logic unused components unnecessa
-
-## sonnet
-
-**Sonnet** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-AI Engineering reel How a Model Cascade Works Mechanism routes queries by difficulty to cheap Haiku $0.60 Sonnet $4.00 Fable $18.00 per 1k naive router drops cost $18 to $3.60 but 19% wrong on misclassification true cascade checks confidence &lt;0.8 to escalate workflow results in $5.00 per 1k with 100% correctness
-
-Primary: reel_DdjUihCs77b — https://www.instagram.com/reel/DdjUihCs77b/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdjUihCs77b/
-- https://www.instagram.com/reel/DabiEB1vHU0/
-
-Supplied source snippets:
-
-- reel_DdjUihCs77b (actionable) — https://www.instagram.com/reel/DdjUihCs77b/
-  AI Engineering reel How a Model Cascade Works Mechanism routes queries by difficulty to cheap Haiku $0.60 Sonnet $4.00 Fable $18.00 per 1k naive router drops cost $18 to $3.60 but 19% wrong on misclas
-- reel_DabiEB1vHU0 (actionable) — https://www.instagram.com/reel/DabiEB1vHU0/
-  Loop system bypasses Claude Fable 5 Opus 4.8 limits top premium model writes plan in planner.md and reviews final result cheap models Haiku or Sonnet execute via executor.md workflow uses commands /go
 
 ## sonnet-4-5
 
@@ -1251,47 +1027,6 @@ Supplied source snippets:
 - reel_DeRctg5MSs7 (actionable) — https://www.instagram.com/reel/DeRctg5MSs7/
   AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest
 
-## spacex
-
-**Spacex** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Grok Bot x Robinhood StockTrader Grok Bot cloud worker checks markets 6:21 AM 11:21 AM plugged into X reacts to posts that move stocks treats rumors as leads not facts Robinhood API separate agent account $1000 cash-only limit orders connect apps search Robinhood authenticate fund $1000 turn on trade approvals off by default set rules trade only SpaceX SPCX max $1000 limit orders cash-only buy low sell high log decisions Day1 Hold medium confidence no trade Friday report card vs holding
-
-Primary: reel_DefZBu2APrH — https://www.instagram.com/reel/DefZBu2APrH/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DefZBu2APrH/
-- https://www.instagram.com/reel/DelfHi1goDZ/
-
-Supplied source snippets:
-
-- reel_DefZBu2APrH (actionable) — https://www.instagram.com/reel/DefZBu2APrH/
-  Grok Bot x Robinhood StockTrader Grok Bot cloud worker checks markets 6:21 AM 11:21 AM plugged into X reacts to posts that move stocks treats rumors as leads not facts Robinhood API separate agent acc
-- reel_DelfHi1goDZ (skipped) — https://www.instagram.com/reel/DelfHi1goDZ/
-  Part 2 Grok bot stock trading experiment $1000 -&gt; $967 -$33 after firing strategy BFLY swing hit 6% stop-loss -$21.56 Canceled stop-loss replaced 4625-word rulebook with simple beliefs buy dips hold S
-
-## spcx
-
-**Spcx** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Grok Bot x Robinhood StockTrader Grok Bot cloud worker checks markets 6:21 AM 11:21 AM plugged into X reacts to posts that move stocks treats rumors as leads not facts Robinhood API separate agent account $1000 cash-only limit orders connect apps search Robinhood authenticate fund $1000 turn on trade approvals off by default set rules trade only SpaceX SPCX max $1000 limit orders cash-only buy low sell high log decisions Day1 Hold medium confidence no trade Friday report card vs holding
-
-Primary: reel_DefZBu2APrH — https://www.instagram.com/reel/DefZBu2APrH/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DefZBu2APrH/
-
-Supplied source snippets:
-
-- reel_DefZBu2APrH (actionable) — https://www.instagram.com/reel/DefZBu2APrH/
-  Grok Bot x Robinhood StockTrader Grok Bot cloud worker checks markets 6:21 AM 11:21 AM plugged into X reacts to posts that move stocks treats rumors as leads not facts Robinhood API separate agent acc
-
 ## spokeo
 
 **Spokeo** · Source outcome: actionable · Triage: open lead
@@ -1310,25 +1045,6 @@ Supplied source snippets:
 
 - reel_DeaZPqHq5kd (actionable) — https://www.instagram.com/reel/DeaZPqHq5kd/
   Claude data broker opt-out workflow Claude Opus 4.5 lists every data broker showing personal info displays address phone email drafts tailored opt-out messages connects to Google Chrome via Customize
-
-## spotify
-
-**Spotify** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOTTED files test to 99.2% pixel match entrepreneur mines 1151 App Store Reddit G2 reviews to identify and auto-fix 7 problems like payments only on paid plans double bookings branding requirements Install free open-source Replica Skill target app e.g. Calendly Reverse Engineer analyzes Builder rebuild
-
-Primary: reel_DeB6QU6N4Ec — https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeB6QU6N4Ec/
-
-Supplied source snippets:
-
-- reel_DeB6QU6N4Ec (showcase-link-only) — https://www.instagram.com/reel/DeB6QU6N4Ec/
-  Replica Skill 11 specialized AI agents Reverse Engineer Architect Designer Builder Backend Engineer QA Tester Inspector Entrepreneur Tech Lead Deployer reverse-engineer any web mobile app rebuild SLOT
 
 ## sql-join
 
@@ -1351,63 +1067,6 @@ Supplied source snippets:
   Educational short on N+1 Queries one loop creates thousands of SELECTs 1 + 100 = 101 Mechanism shows app-&gt;DB chatter fast locally but slow in prod fixes are ONE JOIN and BATCH IT with WHERE id IN Work
 - reel_DeukQOYseNV (actionable) — https://www.instagram.com/reel/DeukQOYseNV/
   Blueprint-style explainer on N+1 query anti-pattern when app scales to 1000 users mechanism 1 query for list 500 orders + 1 per row for customer names = 501 remote trips at ~20ms = 10s latency Workflo
-
-## square
-
-**Square** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude builds interactive 3D dashboards look like thousands using Three.js Shopify Square data 3-step workflow Connect data Shopify orders Square cafe sales into Claude Prompt turn store into 3D world clickable products delivery events Build with Three.js contrasts flat 2D bar chart vs animated 3D retail world every object animates reveals live revenue visitors transactions
-
-Primary: reel_De5Olvzj_72 — https://www.instagram.com/reel/De5Olvzj_72/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/De5Olvzj_72/
-
-Supplied source snippets:
-
-- reel_De5Olvzj_72 (actionable) — https://www.instagram.com/reel/De5Olvzj_72/
-  Claude builds interactive 3D dashboards look like thousands using Three.js Shopify Square data 3-step workflow Connect data Shopify orders Square cafe sales into Claude Prompt turn store into 3D world
-
-## st-248
-
-**St 248** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact workflow including typecheck build lint server tests database tests Pauses and asks approval for edge-case correction rounds Linear ticket ST-248 Add studio room bookings automated workflow generates docs tests code in parallel dashboard visualizes stages independent code review documentation review
-
-Primary: reel_DeM25JOq2Yd — https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied source snippets:
-
-- reel_DeM25JOq2Yd (actionable) — https://www.instagram.com/reel/DeM25JOq2Yd/
-  Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact w
-
-## stanford
-
-**Stanford** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jarvis AI Assistant Build Jarvis AI personal assistant with Claude Code using Playwright MCP Kokoro TTS RevenueCat and Meta Ads MCP to report app metrics 2459 downloads $4289 revenue Stanford open-source on GitHub Dashboard designed in Claude then image-to-code 5-10 min voice on agent harness with per-reply credits Kokoro TTS free speech Playwright MCP lets Claude view browser RevenueCat integration for downloads revenue Meta Ads MCP for ad spend ROAS analyzes best vs worst creatives street-inte
-
-Primary: reel_DbBPiy4vcz4 — https://www.instagram.com/reel/DbBPiy4vcz4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DbBPiy4vcz4/
-
-Supplied source snippets:
-
-- reel_DbBPiy4vcz4 (actionable) — https://www.instagram.com/reel/DbBPiy4vcz4/
-  Jarvis AI Assistant Build Jarvis AI personal assistant with Claude Code using Playwright MCP Kokoro TTS RevenueCat and Meta Ads MCP to report app metrics 2459 downloads $4289 revenue Stanford open-sou
 
 ## steel-man
 
@@ -1485,25 +1144,6 @@ Supplied source snippets:
 - reel_DefZBu2APrH (actionable) — https://www.instagram.com/reel/DefZBu2APrH/
   Grok Bot x Robinhood StockTrader Grok Bot cloud worker checks markets 6:21 AM 11:21 AM plugged into X reacts to posts that move stocks treats rumors as leads not facts Robinhood API separate agent acc
 
-## streamlit
-
-**Streamlit** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-
 ## stripe
 
 **Stripe** · Source outcome: actionable · Triage: open lead
@@ -1573,25 +1213,6 @@ Supplied source snippets:
 
 - reel_DePAqgYjZrc (showcase-link-only) — https://www.instagram.com/reel/DePAqgYjZrc/
   Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence tri
-
-## studio-room-bookings
-
-**Studio Room Bookings** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact workflow including typecheck build lint server tests database tests Pauses and asks approval for edge-case correction rounds Linear ticket ST-248 Add studio room bookings automated workflow generates docs tests code in parallel dashboard visualizes stages independent code review documentation review
-
-Primary: reel_DeM25JOq2Yd — https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied source snippets:
-
-- reel_DeM25JOq2Yd (actionable) — https://www.instagram.com/reel/DeM25JOq2Yd/
-  Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact w
 
 ## styles-refero-design
 
@@ -1767,44 +1388,6 @@ Supplied source snippets:
 
 - reel_Deffz7nReN9 (actionable) — https://www.instagram.com/reel/Deffz7nReN9/
   RUFLO open-source mod harness for Claude Code RUFLO AGENT SWARM CONSOLE v0.44.2 grid UI MISSION CONTROL INTELLIGENCE SAFETY &amp; OPS NETWORK &amp; EXTEND TOOLS hive-mind SWARMS queen dispatches workers intra
-
-## swift
-
-**Swift** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-xtool xtool-org/xtool free open-source CLI 13k+ stars replaces Xcode lets Claude write Swift build sign install iPhone app via USB without Mac xtool new setup dev plugs iPhone builds signs installs Windows Linux macOS no Mac needed swaps Xcode build terminal commands login paid Apple Developer Program API key vs free Apple ID password private Apple APIs docs recommend spare Apple ID encrypted
-
-Primary: reel_De4uosXIUw8 — https://www.instagram.com/reel/De4uosXIUw8/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/De4uosXIUw8/
-
-Supplied source snippets:
-
-- reel_De4uosXIUw8 (actionable) — https://www.instagram.com/reel/De4uosXIUw8/
-  xtool xtool-org/xtool free open-source CLI 13k+ stars replaces Xcode lets Claude write Swift build sign install iPhone app via USB without Mac xtool new setup dev plugs iPhone builds signs installs Wi
-
-## swot
-
-**Swot** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this Use Business Skills expert to create 90-day growth plan for business My goal is to increase revenue and improve customer retention Ask questions if needed Get this Your 90-Day Business Growth Plan sections 1 Business Overview 2 Strategy Marketing 3 Operations Systems 4 Financial Planning 5 Growth Roa
-
-Primary: reel_DeM12RXoD3e — https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied source snippets:
-
-- reel_DeM12RXoD3e (actionable) — https://www.instagram.com/reel/DeM12RXoD3e/
-  Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this U
 
 ## symmetric-aead
 

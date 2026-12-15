@@ -5,25 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## aapl
-
-**Aapl** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader agent decides risk-team manager approval Use open-source TradingAgents on demo paper account $100k fake money real prices NVDA AAPL GOOGL agents analyze debate decide avoid real loss follow comment TRADE for setup guide
-
-Primary: reel_DeXbYPXxYGM — https://www.instagram.com/reel/DeXbYPXxYGM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeXbYPXxYGM/
-
-Supplied source snippets:
-
-- reel_DeXbYPXxYGM (actionable) — https://www.instagram.com/reel/DeXbYPXxYGM/
-  TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader a
-
 ## acp
 
 **Acp** · Source outcome: actionable · Triage: open lead
@@ -179,47 +160,6 @@ Supplied source snippets:
 - reel_DXigDEFic2E (actionable) — https://www.instagram.com/reel/DXigDEFic2E/
   Two Claude productivity skills I HAVE ADHD converts long buried-action replies into action-first format like Run the test first 1 Open terminal 2 Run npm test 3 Paste first error with less clutter cle
 
-## adobe
-
-**Adobe** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraft Premiere LightCraft Lightroom Demonstrated as free alternative celebrating Adobe downfall Tweet stop decompiling games start decompiling software starting with Photoshop 3 days later ArtCraft project live Website with app list Demo using PhotoCraft and VectorCraft to edit image Adobe is fucked Sar
-
-Primary: reel_DeNQ8hfJ-f1 — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-- https://www.instagram.com/reel/DeeVb2vGtw8/
-
-Supplied source snippets:
-
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-- reel_DeeVb2vGtw8 (actionable) — https://www.instagram.com/reel/DeeVb2vGtw8/
-  ArtCraft clean-room reverse engineering Rust to replicate Adobe Creative Cloud Microsoft Office Autodesk as thirteen native open-source Craft apps without subscription lock-in browse ArtCraft site Thi
-
-## ads
-
-**Ads** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-NOTFAIR Turn Claude into your AI marketing team SEO AI Search Ads Analytics Content Less guessing more evidence-led marketing Actionable insights across SEO AI search ads analytics and content Marketing Growth Report skill auditing website for SEO opportunities AI-search visibility highest-impact marketing actions Covers Technical Fixes Keyword opportunities On-page Improvements ChatGPT Gemini Google AI Overviews visibility Google &amp; Meta Ads Traffic Overview Conversions Content topics publishing
-
-Primary: reel_DdEea0wiU1_ — https://www.instagram.com/reel/DdEea0wiU1_/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdEea0wiU1_/
-
-Supplied source snippets:
-
-- reel_DdEea0wiU1_ (actionable) — https://www.instagram.com/reel/DdEea0wiU1_/
-  NOTFAIR Turn Claude into your AI marketing team SEO AI Search Ads Analytics Content Less guessing more evidence-led marketing Actionable insights across SEO AI search ads analytics and content Marketi
-
 ## advisor
 
 **Advisor** · Source outcome: actionable · Triage: open lead
@@ -357,25 +297,6 @@ Supplied source snippets:
   Seven under-discussed GitHub repositories that can save developers months when building AI agents Browser Use AI browser agent that opens real browser runs workflows navigating pages clicking buttons
 - reel_DeqmrMLulD0 (actionable) — https://www.instagram.com/reel/DeqmrMLulD0/
   7 under-discussed GitHub repos save months building agents Browser Use real browser automation AgentMemory persistent memory Scientific Agent Skills 160+ skills Diagram Design templates Anthropic Cybe
-
-## agent-os
-
-**Agent Os** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Superset free desktop app orchestrates 100+ AI coding agents like Claude Code and Codex simultaneously each isolated workspace single-screen monitoring output comparison completion alerts overnight scheduling works with existing AI subscriptions install free desktop app give each agent isolated job workspace monitor all agents from one screen compare outputs when running two agents same task receive alerts when finishes schedule jobs overnight
-
-Primary: reel_DeeJnumCnp2 — https://www.instagram.com/reel/DeeJnumCnp2/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeeJnumCnp2/
-
-Supplied source snippets:
-
-- reel_DeeJnumCnp2 (actionable) — https://www.instagram.com/reel/DeeJnumCnp2/
-  Superset free desktop app orchestrates 100+ AI coding agents like Claude Code and Codex simultaneously each isolated workspace single-screen monitoring output comparison completion alerts overnight sc
 
 ## agent-reach
 
@@ -579,28 +500,6 @@ Supplied source snippets:
 - reel_DZ5H6F1Rz1S (actionable) — https://www.instagram.com/reel/DZ5H6F1Rz1S/
   Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer servic
 
-## agents
-
-**Agents** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
-
-Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdTtfemJXib/
-- https://www.instagram.com/reel/Degn-o-pGsS/
-
-Supplied source snippets:
-
-- reel_DdTtfemJXib (actionable) — https://www.instagram.com/reel/DdTtfemJXib/
-  18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-revie
-- reel_Degn-o-pGsS (actionable) — https://www.instagram.com/reel/Degn-o-pGsS/
-  Instructional reel explaining Claude Code plugin is bundle containing skills agents hooks MCP servers walking viewers through discovering scoping and cost checking before installing with warning about
-
 ## agents-md
 
 **Agents Md** · Source outcome: actionable · Triage: open lead
@@ -619,47 +518,6 @@ Supplied source snippets:
 
 - reel_DeVSOAuNkua (actionable) — https://www.instagram.com/reel/DeVSOAuNkua/
   Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow
-
-## ai-agent
-
-**Ai Agent** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains progression where each adds one capability LLM prompt-&gt;answer using only training data RAG + retrieval answers from your docs AI Agent + tools in loop search code API iteratively until done Agentic AI + coordination with orchestrator managing multiple agents LLM prompt -&gt; model -&gt; answer RAG prompt +
-
-Primary: reel_DeDW9IfMFTM — https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied source snippets:
-
-- reel_DeDW9IfMFTM (showcase-link-only) — https://www.instagram.com/reel/DeDW9IfMFTM/
-  Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains pr
-
-## ai-agents
-
-**Ai Agents** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalation to boss agent unified dashboard for Claude Codex Cursor on phone company card spending limits to prevent bills morning report summaries installed via single copy-paste MIT license
-
-Primary: reel_DeySpppiAM9 — https://www.instagram.com/reel/DeySpppiAM9/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeySpppiAM9/
-- https://www.instagram.com/reel/DblTPmfPCpB/
-
-Supplied source snippets:
-
-- reel_DeySpppiAM9 (actionable) — https://www.instagram.com/reel/DeySpppiAM9/
-  Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalat
-- reel_DblTPmfPCpB (actionable) — https://www.instagram.com/reel/DblTPmfPCpB/
-  Strix free open-source AI penetration testing tool with 45000+ GitHub stars deploys autonomous AI agents to actively hack vibe-coded apps like real attacker It runs app live exploits weak password pol
 
 ## ai-application-architecture
 
@@ -1138,66 +996,6 @@ Supplied source snippets:
 - reel_DYWcL19xFLf (actionable) — https://www.instagram.com/reel/DYWcL19xFLf/
   Claude skill AI Hormozi Skills Alex Hormozi Business Coach packages 2000+ video library 12 playbooks 10-stage scaling course $0 to $10M+ and 5 essential prompts using /hormozi prompt Use the Alex Horm
 
-## alibaba
-
-**Alibaba** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-3 trending GitHub AI repos July 4 2026 strix by usestrix Trending #1 35615 stars +1910 today open-source AI penetration testing agent finds fixes vulnerabilities agencies charge $5k+ audits alibaba/page-agent Trending #2 22814 stars +1110 in-page GUI agent controlling web with natural language for onboarding forms demos support meetily by Zackriya-Solutions Trending #3 14653 stars +607 privacy-first local meeting assistant running fully on-machine with no cloud
-
-Primary: reel_DeT7eDXvFvB — https://www.instagram.com/reel/DeT7eDXvFvB/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeT7eDXvFvB/
-- https://www.instagram.com/reel/DeRmBnKArLJ/
-
-Supplied source snippets:
-
-- reel_DeT7eDXvFvB (actionable) — https://www.instagram.com/reel/DeT7eDXvFvB/
-  3 trending GitHub AI repos July 4 2026 strix by usestrix Trending #1 35615 stars +1910 today open-source AI penetration testing agent finds fixes vulnerabilities agencies charge $5k+ audits alibaba/pa
-- reel_DeRmBnKArLJ (actionable) — https://www.instagram.com/reel/DeRmBnKArLJ/
-  Alibaba open-source AI code review tool open-code-review.ai npm install -g @alibaba-group/open-code-review 40K GitHub stars in one week uses deterministic pipeline File selection skipping images Bundl
-
-## all-star-burgers
-
-**All Star Burgers** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflow scrolls desktop + phone mirror outcome critiques trend while promoting agency We Are Brand with Comment VISION CTA
-
-Primary: reel_DdnC7VxzwrC — https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied source snippets:
-
-- reel_DdnC7VxzwrC (showcase-link-only) — https://www.instagram.com/reel/DdnC7VxzwrC/
-  Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflo
-
-## alo-yoga
-
-**Alo Yoga** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find brand e.g. Alo Yoga connect Claude to Facebook Ad Library via custom connector URL ask Claude analyze winning strategy best formats longevity &gt;60 days adapt to own brand guidelines connect Claude to Higgsfield generate static images + UGC videos ending call comment for full guide
-
-Primary: reel_DbGJQFJSxcp — https://www.instagram.com/reel/DbGJQFJSxcp/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DbGJQFJSxcp/
-
-Supplied source snippets:
-
-- reel_DbGJQFJSxcp (actionable) — https://www.instagram.com/reel/DbGJQFJSxcp/
-  Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find
-
 ## alook
 
 **Alook** · Source outcome: showcase-link-only · Triage: open lead
@@ -1235,47 +1033,6 @@ Supplied source snippets:
 
 - reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
   Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
-
-## analytics
-
-**Analytics** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Generates Marketing Growth Report GIVE CLAUDE THIS Audit website find SEO opportunities improve AI-search visibility recommend highest-impact marketing actions GET THIS Your Marketing Growth Report Actionable insights across SEO AI search ads analytics and content all in one place Cards SEO Audit Techn
-
-Primary: reel_DeMsUYIT2N4 — https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeMsUYIT2N4/
-- https://www.instagram.com/reel/DdEea0wiU1_/
-
-Supplied source snippets:
-
-- reel_DeMsUYIT2N4 (actionable) — https://www.instagram.com/reel/DeMsUYIT2N4/
-  Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Gen
-- reel_DdEea0wiU1_ (actionable) — https://www.instagram.com/reel/DdEea0wiU1_/
-  NOTFAIR Turn Claude into your AI marketing team SEO AI Search Ads Analytics Content Less guessing more evidence-led marketing Actionable insights across SEO AI search ads analytics and content Marketi
-
-## analytics-content
-
-**Analytics Content** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Generates Marketing Growth Report GIVE CLAUDE THIS Audit website find SEO opportunities improve AI-search visibility recommend highest-impact marketing actions GET THIS Your Marketing Growth Report Actionable insights across SEO AI search ads analytics and content all in one place Cards SEO Audit Techn
-
-Primary: reel_DeMsUYIT2N4 — https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied source snippets:
-
-- reel_DeMsUYIT2N4 (actionable) — https://www.instagram.com/reel/DeMsUYIT2N4/
-  Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Gen
 
 ## anatomy
 
@@ -1400,42 +1157,6 @@ Supplied source snippets:
 - reel_DekwK6fFX74 (actionable) — https://www.instagram.com/reel/DekwK6fFX74/
   Answer Me With HTML free open-source Claude skill by nocodealex replaces wall-of-text with one clear HTML page + diagrams TCP handshake example token 4822-&gt;612 repo map prompt Map out how modules in t
 
-## anthropic
-
-**Anthropic** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 16; supplied source records: 5.
-
-Claude Motion Anthropic new code-based doc-to-video tool attach Q3-report.pdf type /motion with prompt like Turn this quarterly report into 30-second explainer and Claude builds editable animation as code scenes titles numbers bars animating +0% to +18% not generative video so no fake footage people and you can edit one word number timing without regenerating everything
-
-Primary: reel_DeRjHf_E78n — https://www.instagram.com/reel/DeRjHf_E78n/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeRjHf_E78n/
-- https://www.instagram.com/reel/DdrbYn1tzew/
-- https://www.instagram.com/reel/DeJ5MfTEjhe/
-- https://www.instagram.com/reel/DdyauoHzFTa/
-- https://www.instagram.com/reel/Dbu9FKyMz5A/
-- https://www.instagram.com/reel/DaSau01vxPj/
-- https://www.instagram.com/reel/DeYHyOAOirx/
-- https://www.instagram.com/reel/DecQ0rOAtzu/
-- https://www.instagram.com/reel/DeaZPqHq5kd/
-- https://www.instagram.com/reel/Dec_uC2tRTg/
-
-Supplied source snippets:
-
-- reel_DeRjHf_E78n (actionable) — https://www.instagram.com/reel/DeRjHf_E78n/
-  Claude Motion Anthropic new code-based doc-to-video tool attach Q3-report.pdf type /motion with prompt like Turn this quarterly report into 30-second explainer and Claude builds editable animation as
-- reel_DdrbYn1tzew (actionable) — https://www.instagram.com/reel/DdrbYn1tzew/
-  Claude-to-Codex session transfer Copies active session URL via Claude Remote Control icon to transfer context paste into Codex ChatGPT prompt to continue work when hitting weekly usage limits Codex ca
-- reel_DeJ5MfTEjhe (actionable) — https://www.instagram.com/reel/DeJ5MfTEjhe/
-  Claude Code Mods feature allows plain-language mod creation without coding enables inter-session messaging UI modification inside Claude Code app and model routing Mods feature allows plain-language m
-- reel_DdyauoHzFTa (actionable) — https://www.instagram.com/reel/DdyauoHzFTa/
-  Anthropic AI-Native SDLC Playbook 6-stage continuous loop replaces human-speed bottleneck each stage outputs one file feeding next guardrails via Skills followed most of time Claude can review but not
-- reel_Dbu9FKyMz5A (actionable) — https://www.instagram.com/reel/Dbu9FKyMz5A/
-  Claude Stock Analysis Agents 3 specialized agents Financial Report Summarization Agent Market Research Agent Valuation Modeling Agent summarizes hot financial reports checking revenue growth cash flow
-
 ## anthropic-claude
 
 **Anthropic Claude** · Source outcome: actionable · Triage: open lead
@@ -1555,25 +1276,6 @@ Supplied source snippets:
   Five free Claude Code plugins claude-mem Claude Code Setup AnyDoc Find Skills Agent Skills claiming they 10x setup Plugins extend Claude persistent memory across sessions codebase scan to recommend Ho
 - reel_Dcw20sWpLgs (showcase-link-only) — https://www.instagram.com/reel/Dcw20sWpLgs/
   Top 10 NEW Github Repos for Claude Users DeepSeek Harness open-source agent harness built on Cordis customizable Omarchy Linux by DHH AI coding agents first-class launchers Claude Code OpenCode Gemini
-
-## api
-
-**Api** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ Kafka load balancer containers Docker Kubernetes architecture monolith to microservices observability Prometheus Grafana Outcome full picture of message journey
-
-Primary: reel_Dekr4F9s_qa — https://www.instagram.com/reel/Dekr4F9s_qa/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dekr4F9s_qa/
-
-Supplied source snippets:
-
-- reel_Dekr4F9s_qa (actionable) — https://www.instagram.com/reel/Dekr4F9s_qa/
-  Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ K
 
 ## api-anything
 
@@ -1701,25 +1403,6 @@ Supplied source snippets:
 - reel_De6hmHyDS4Z (actionable) — https://www.instagram.com/reel/De6hmHyDS4Z/
   Archify tt-all/archify 88,909 stars #1 trending weekly turns one sentence into interactive app architecture diagram Claude Code npx skills add tt-all/archify -g prompt Browser -&gt; API -&gt; Redis -&gt; Postg
 
-## architect
-
-**Architect** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like bugs pricing Brand Launch Deploy Rebuilds functionality without copying code logos wording and blocks deployment if original branding detected Open new folder paste GitHub install command run /replica-recon with target URL test on scheduling app mapped 23 screens and 10 flows estimates full rebuild
-
-Primary: reel_DeIQ1ACRcd5 — https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied source snippets:
-
-- reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
-  Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
-
 ## architecture-md
 
 **Architecture Md** · Source outcome: actionable · Triage: open lead
@@ -1785,25 +1468,6 @@ Supplied source snippets:
   ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones W
 - reel_DeeVb2vGtw8 (actionable) — https://www.instagram.com/reel/DeeVb2vGtw8/
   ArtCraft clean-room reverse engineering Rust to replicate Adobe Creative Cloud Microsoft Office Autodesk as thirteen native open-source Craft apps without subscription lock-in browse ArtCraft site Thi
-
-## astro
-
-**Astro** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Lexington Themes anti vibe-coded design Astro Tailwind CSS themes crafted with taste GERSTNER SWISS DESIGN luxury car Workflow buy single bundle apply directly or send AI agent Argon design.md theme rules file transfer style across apps
-
-Primary: reel_Dez5qiDD3kp — https://www.instagram.com/reel/Dez5qiDD3kp/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dez5qiDD3kp/
-
-Supplied source snippets:
-
-- reel_Dez5qiDD3kp (actionable) — https://www.instagram.com/reel/Dez5qiDD3kp/
-  Lexington Themes anti vibe-coded design Astro Tailwind CSS themes crafted with taste GERSTNER SWISS DESIGN luxury car Workflow buy single bundle apply directly or send AI agent Argon design.md theme r
 
 ## asymmetric-cryptography
 

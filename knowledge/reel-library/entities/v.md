@@ -5,28 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## valyu
-
-**Valyu** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Find-skill Search the web find the right information and get best results all in one go Claude Skill that takes /find prompt to retrieve ranked best Claude skills tools links and info fast Add this /find best Claude skills on internet that are highly valuable in 2026 Get this Ranked list 1 Frontend Design Production-grade UI generation 2 Browser Use live web and browser automation 3 Code Reviewer automated quality and simplification 4 Remotion React-based programmatic video creation 5 Google Wor
-
-Primary: reel_DeCZn6JMmYf — https://www.instagram.com/reel/DeCZn6JMmYf/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeCZn6JMmYf/
-- https://www.instagram.com/reel/DecBuB0lNOp/
-
-Supplied source snippets:
-
-- reel_DeCZn6JMmYf (actionable) — https://www.instagram.com/reel/DeCZn6JMmYf/
-  Find-skill Search the web find the right information and get best results all in one go Claude Skill that takes /find prompt to retrieve ranked best Claude skills tools links and info fast Add this /f
-- reel_DecBuB0lNOp (actionable) — https://www.instagram.com/reel/DecBuB0lNOp/
-  Find Skill Claude Skill searches web to find right information tools links and info fast Prompt example /find best Claude skills on internet that are highly valuable in 2026 Returns ranked list Fronte
-
 ## vanta
 
 **Vanta** · Source outcome: actionable · Triage: open lead
@@ -45,28 +23,6 @@ Supplied source snippets:
 
 - reel_Ddh2J6Zppgb (actionable) — https://www.instagram.com/reel/Ddh2J6Zppgb/
   GitHub as design asset library 4 free libs Lenis Smooth Scroll velocity effect GSAP GreenSock animation text image SVG Vanta.js Three.js WebGL 3D backgrounds clouds birds waves React Bits 130+ copy-pa
-
-## vault
-
-**Vault** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for easy reference Output Claude saves creations AI second brain gets better with use Drop files into Raw Claude opens vault and understands everything transforms into structured Wiki references Wiki later saves outputs to Output folder persistent memory across sessions Creator demonstrates practical workf
-
-Primary: reel_DeNRkArmxXS — https://www.instagram.com/reel/DeNRkArmxXS/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNRkArmxXS/
-- https://www.instagram.com/reel/Dcn_65hFXOg/
-
-Supplied source snippets:
-
-- reel_DeNRkArmxXS (actionable) — https://www.instagram.com/reel/DeNRkArmxXS/
-  Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for eas
-- reel_Dcn_65hFXOg (actionable) — https://www.instagram.com/reel/Dcn_65hFXOg/
-  Obsidian + Claude Code as persistent second brain that gets smarter over time Obsidian free local vault folder Structure Raw for notes files data Wiki where Claude turns info into structured Wikipedia
 
 ## vector-database
 
@@ -89,28 +45,6 @@ Supplied source snippets:
   RAG explainer for answering from private 600-page handbook without retraining Mechanism is 5-step CHUNK into cards EMBED to 768-dim vectors stored in vector index SEARCH by embedding question for top
 - reel_DeFlARUDgpo (showcase-link-only) — https://www.instagram.com/reel/DeFlARUDgpo/
   Skit comparing Theory RAG ingest chunk embed vector DB retrieve pass to LLM vs Builder production RAG foundation data and retrieval requirements ingestion chunking embedding indexing retrieval ranking
-
-## vector-db
-
-**Vector Db** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
 
 ## vectorcraft
 
@@ -168,31 +102,6 @@ Supplied source snippets:
 
 - reel_Ddywk19IfND (actionable) — https://www.instagram.com/reel/Ddywk19IfND/
   Automate Everything Claude + n8n 6-step workflow 1 open Claude desktop app 2 open Projects 3 create new project n8n Workflows 4 paste instructions tell Claude reference n8n repo before building 5 uplo
-
-## vercel
-
-**Vercel** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-Four essential Claude Code plugins official Supabase plugin runs SQL migrations generates TypeScript types security checks without dashboard official Vercel plugin deploys via deploy my app to live preview oh-my-claudecode transforms Claude into 19 specialized agents collaborating via /team Chrome DevTools MCP by Google gives Claude eyes reading console errors network screenshots
-
-Primary: reel_Dd4LrTSsx0i — https://www.instagram.com/reel/Dd4LrTSsx0i/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dd4LrTSsx0i/
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DeHUbcFNxJT/
-
-Supplied source snippets:
-
-- reel_Dd4LrTSsx0i (actionable) — https://www.instagram.com/reel/Dd4LrTSsx0i/
-  Four essential Claude Code plugins official Supabase plugin runs SQL migrations generates TypeScript types security checks without dashboard official Vercel plugin deploys via deploy my app to live pr
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DeHUbcFNxJT (showcase-link-only) — https://www.instagram.com/reel/DeHUbcFNxJT/
-  Six planning documents required before vibe-coding business website 1 Product Requirements Document PRD defines features homepage about services contact blog 2 Technical Requirements Document TRD defi
 
 ## vercel-agent-skills
 
@@ -434,25 +343,6 @@ Supplied source snippets:
 
 - reel_DeySpppiAM9 (actionable) — https://www.instagram.com/reel/DeySpppiAM9/
   Paperclip free open-source GitHub repo with over 100k stars orchestrates AI agents as virtual company Mechanism set one top-level goal hire agent roles CEO to ad writer agents work shifts with escalat
-
-## visible-progress
-
-**Visible Progress** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried action grey lines AFTER Run the test first 1 Open terminal 2 Run npm test 3 Paste first error Tagline Action first Numbered steps One next move
-
-Primary: reel_DeKmMfGpp9I — https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKmMfGpp9I/
-
-Supplied source snippets:
-
-- reel_DeKmMfGpp9I (actionable) — https://www.instagram.com/reel/DeKmMfGpp9I/
-  I have ADHD Makes Claude easier to act on for ADHD Reformats long explanation buried action into action first numbered steps one next move less clutter visible progress BEFORE Long explanation buried
 
 ## voice-studio
 

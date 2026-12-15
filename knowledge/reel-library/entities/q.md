@@ -5,44 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## qdrant
-
-**Qdrant** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-
-## query-optimization
-
-**Query Optimization** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Animated explainer on scaling a database from hundreds to 1000000 users debunking bigger db.xxl server myth Mechanism is 5-step bottleneck workflow 1 faster queries with indexes and EXPLAIN ANALYZE 2 Redis caching 95% hit 3 read replicas split 90% reads 10% writes 4 partitioning sharding across DBs 5 scale out app horizontally behind load balancer to reach find-fix-scale cycle
-
-Primary: reel_DdrQDsas4Kk — https://www.instagram.com/reel/DdrQDsas4Kk/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdrQDsas4Kk/
-
-Supplied source snippets:
-
-- reel_DdrQDsas4Kk (actionable) — https://www.instagram.com/reel/DdrQDsas4Kk/
-  Animated explainer on scaling a database from hundreds to 1000000 users debunking bigger db.xxl server myth Mechanism is 5-step bottleneck workflow 1 faster queries with indexes and EXPLAIN ANALYZE 2
-
 ## quiver-quant
 
 **Quiver Quant** · Source outcome: actionable · Triage: open lead

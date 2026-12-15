@@ -147,22 +147,3 @@ Supplied source snippets:
 
 - reel_DdmCAkmi7ct (showcase-link-only) — https://www.instagram.com/reel/DdmCAkmi7ct/
   Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches ch
-
-## jsonl
-
-**Jsonl** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Turn Claude into auto-improving system by mining local conversation history with /improve-system skill from free BuildPartner.ai plugin Every Claude chat saved locally at ~/.claude/projects/&lt;session-uuid&gt;.jsonl is gold mine custom slash command /improve-system analyzes patterns of repetitive manual tasks and auto-writes skills automations Install free BuildPartner.ai plugin inside Claude run /improve-system twice-weekly system flags repetitive tasks e.g. rebuilding bug-report PDFs multiple times
-
-Primary: reel_DeAne_MjMoi — https://www.instagram.com/reel/DeAne_MjMoi/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeAne_MjMoi/
-
-Supplied source snippets:
-
-- reel_DeAne_MjMoi (actionable) — https://www.instagram.com/reel/DeAne_MjMoi/
-  Turn Claude into auto-improving system by mining local conversation history with /improve-system skill from free BuildPartner.ai plugin Every Claude chat saved locally at ~/.claude/projects/&lt;session-u

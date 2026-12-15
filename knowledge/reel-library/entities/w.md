@@ -62,44 +62,6 @@ Supplied source snippets:
 - reel_DeMaiHZvq3b (actionable) — https://www.instagram.com/reel/DeMaiHZvq3b/
   UX/UI Agent Senior Design Architect skill that converts /design-code prompt into production-ready UI with clear hierarchy responsive layout reusable components design tokens and accessible interaction
 
-## we-are-brand
-
-**We Are Brand** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflow scrolls desktop + phone mirror outcome critiques trend while promoting agency We Are Brand with Comment VISION CTA
-
-Primary: reel_DdnC7VxzwrC — https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied source snippets:
-
-- reel_DdnC7VxzwrC (showcase-link-only) — https://www.instagram.com/reel/DdnC7VxzwrC/
-  Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflo
-
-## web-design-2026
-
-**Web Design 2026** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflow scrolls desktop + phone mirror outcome critiques trend while promoting agency We Are Brand with Comment VISION CTA
-
-Primary: reel_DdnC7VxzwrC — https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdnC7VxzwrC/
-
-Supplied source snippets:
-
-- reel_DdnC7VxzwrC (showcase-link-only) — https://www.instagram.com/reel/DdnC7VxzwrC/
-  Commentary reel Websites in 2026 scrolling three hyper-stylized sites All Star Burgers luxury pear brand architecture firm Mechanism is cinematic large photography heavy visuals over usability workflo
-
 ## web-design-guidelines
 
 **Web Design Guidelines** · Source outcome: actionable · Triage: followed up → `inventory:web-design-guidelines`
@@ -198,28 +160,6 @@ Supplied source snippets:
 - reel_Derv5JKxwPs (actionable) — https://www.instagram.com/reel/Derv5JKxwPs/
   9 free open-source GitHub repos replacing paid SaaS saving $3675/yr Open Higgsfield $19/mo replaces Higgsfield 8 image 30 video models VoiceStudio $22/mo replaces ElevenLabs local voice cloning 646 la
 
-## whatsapp
-
-**Whatsapp** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-BUILD YOUR OWN JARVIS 9-step system 1 Home cheap 24/7 server 2 Harness free open-source Hermes Agent NousResearch/hermes-agent 3 Brain plug in ChatGPT Claude open-source 4 Interview about business goals 5 Memory persistent business clients projects 6 Skills Inbox Content Sales Finance Research 7 Tools connect Email Calendar Tasks 8 Chat via Telegram WhatsApp 9 Dashboard command center
-
-Primary: reel_DePELl1spGg — https://www.instagram.com/reel/DePELl1spGg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePELl1spGg/
-- https://www.instagram.com/reel/DerkzxhDJVD/
-
-Supplied source snippets:
-
-- reel_DePELl1spGg (actionable) — https://www.instagram.com/reel/DePELl1spGg/
-  BUILD YOUR OWN JARVIS 9-step system 1 Home cheap 24/7 server 2 Harness free open-source Hermes Agent NousResearch/hermes-agent 3 Brain plug in ChatGPT Claude open-source 4 Interview about business goa
-- reel_DerkzxhDJVD (actionable) — https://www.instagram.com/reel/DerkzxhDJVD/
-  Kapso tool connects Claude AI to WhatsApp official API 2000 free msgs/month workflow Get number create free Kapso account connect WhatsApp Cloud API number Add skills npx skills add gokapso/agent-skil
-
 ## whatsapp-api
 
 **Whatsapp Api** · Source outcome: actionable · Triage: open lead
@@ -277,25 +217,6 @@ Supplied source snippets:
 - reel_DfIM7fyIZXI (actionable) — https://www.instagram.com/reel/DfIM7fyIZXI/
   Handy free open-source Mac speech-to-text app GitHub 30k+ stars Whisper-based offline DMG drag to Applications onboarding languages speed vs accuracy TextEdit If this works then it&#x27;s a fact Ngozi Open
 
-## whisper-flow
-
-**Whisper Flow** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-9 advanced Claude maximization techniques 1 custom instructions bullet replies 2 Whisper Flow voice prompting vs typing 3 CLAUDE.md memory file persistent rules British spelling across sessions 4 SKILL.md reusable skills /weekly-review 5 compaction hooks auto-save notes before compression 6 automatic model routing easy-&gt;small hard-&gt;big 7 cross-session agent messaging 8 multi-agent orchestration split PR review 9 build landing with responsive code pipeline
-
-Primary: reel_Dek0df2sAfI — https://www.instagram.com/reel/Dek0df2sAfI/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dek0df2sAfI/
-
-Supplied source snippets:
-
-- reel_Dek0df2sAfI (actionable) — https://www.instagram.com/reel/Dek0df2sAfI/
-  9 advanced Claude maximization techniques 1 custom instructions bullet replies 2 Whisper Flow voice prompting vs typing 3 CLAUDE.md memory file persistent rules British spelling across sessions 4 SKIL
-
 ## whitepages
 
 **Whitepages** · Source outcome: actionable · Triage: open lead
@@ -314,28 +235,6 @@ Supplied source snippets:
 
 - reel_DeaZPqHq5kd (actionable) — https://www.instagram.com/reel/DeaZPqHq5kd/
   Claude data broker opt-out workflow Claude Opus 4.5 lists every data broker showing personal info displays address phone email drafts tailored opt-out messages connects to Google Chrome via Customize
-
-## wiki
-
-**Wiki** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for easy reference Output Claude saves creations AI second brain gets better with use Drop files into Raw Claude opens vault and understands everything transforms into structured Wiki references Wiki later saves outputs to Output folder persistent memory across sessions Creator demonstrates practical workf
-
-Primary: reel_DeNRkArmxXS — https://www.instagram.com/reel/DeNRkArmxXS/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNRkArmxXS/
-- https://www.instagram.com/reel/Dcn_65hFXOg/
-
-Supplied source snippets:
-
-- reel_DeNRkArmxXS (actionable) — https://www.instagram.com/reel/DeNRkArmxXS/
-  Obsidian Vault free folder called vault gives Claude Code persistent project memory Three-folder structure Raw drop notes ideas Wiki Claude turns info into structured Wikipedia-style knowledge for eas
-- reel_Dcn_65hFXOg (actionable) — https://www.instagram.com/reel/Dcn_65hFXOg/
-  Obsidian + Claude Code as persistent second brain that gets smarter over time Obsidian free local vault folder Structure Raw for notes files data Wiki where Claude turns info into structured Wikipedia
 
 ## wikipedia-signs-of-ai-writing
 

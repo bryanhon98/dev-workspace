@@ -5,25 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## hackproduct
-
-**Hackproduct** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains progression where each adds one capability LLM prompt-&gt;answer using only training data RAG + retrieval answers from your docs AI Agent + tools in loop search code API iteratively until done Agentic AI + coordination with orchestrator managing multiple agents LLM prompt -&gt; model -&gt; answer RAG prompt +
-
-Primary: reel_DeDW9IfMFTM — https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeDW9IfMFTM/
-
-Supplied source snippets:
-
-- reel_DeDW9IfMFTM (showcase-link-only) — https://www.instagram.com/reel/DeDW9IfMFTM/
-  Educational animated infographic explains incremental capabilities from LLM to RAG to AI Agent to Agentic AI emphasizing each adds one feature and most products are just RAG with better UI Explains pr
-
 ## haiku
 
 **Haiku** · Source outcome: actionable · Triage: open lead
@@ -136,25 +117,6 @@ Supplied source snippets:
   5 Claude Code design skills to stop AI-looking sites UI UX Pro Max nextlevelbuilder 138.3k stars style colors fonts Hallmark Nuttlope 30.5k anti-AI slop Emil Kowalski skills emilkowski 48.3k animation
 - reel_De_CCtFxzex (actionable) — https://www.instagram.com/reel/De_CCtFxzex/
   Hallmark nutlope/hallmark #1 GitHub 36k stars anti-AI-slop design skill 48 themes hero first real browser responsiveness /hallmark redesign
-
-## hallucination
-
-**Hallucination** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## handoff-md
 
@@ -514,25 +476,6 @@ Supplied source snippets:
 - reel_Dclo7W4jjQj (actionable) — https://www.instagram.com/reel/Dclo7W4jjQj/
   Five MCP servers extend Claude Code Perplexity MCP real-time web search in terminal Playwright MCP full browser control open pages click fill test Firecrawl MCP pulls website content as clean data Hig
 
-## high
-
-**High** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debugging edge cases Extra High orange for multi-file refactors migrations Max red for unsupervised Find every security hole back in an hour set via /effort command and S lasts session only
-
-Primary: reel_DeRd7-iBax3 — https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied source snippets:
-
-- reel_DeRd7-iBax3 (actionable) — https://www.instagram.com/reel/DeRd7-iBax3/
-  Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debu
-
 ## hkuds
 
 **Hkuds** · Source outcome: actionable · Triage: open lead
@@ -793,25 +736,6 @@ Supplied source snippets:
 
 - reel_DeuI4iMgq9l (actionable) — https://www.instagram.com/reel/DeuI4iMgq9l/
   Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinok
-
-## hybrid-search
-
-**Hybrid Search** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## hyperframes
 

@@ -1,13 +1,45 @@
 {
   "schema_version": 1,
   "updated": "2026-12-15",
-  "about": "Triage overlay for the archived reel import. The archive stays unchanged; this file marks what to hide or what was already followed up. Entities not listed are open leads.",
+  "about": "Triage overlay for every reel import. The archives stay unchanged; this file marks what to hide or what was already followed up. Delete an entry to bring the item back.",
   "statuses": {
-    "skip": "Off-topic; hidden from generated views and search.",
+    "skip": "Hidden from generated views and search; reason says why (off-topic, no usable content, or a stray word that is not a tool).",
     "followed-up": "Already saved, reviewed, decided or installed; ref names where.",
     "lead": "Default for unlisted entities: an unverified idea not yet checked."
   },
   "entries": {
+    "10-stage-scaling-course": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "10x-workflow": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "12-playbooks": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "193x-cheaper": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "2000-video-library": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "21st-dev": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev"
+    },
+    "444x-faster": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "5-essential-prompts": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "50-year-history": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
@@ -15,6 +47,10 @@
     "500g-platter": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "aapl": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "addyosmani-agent-skills": {
       "status": "followed-up",
@@ -24,6 +60,14 @@
       "status": "followed-up",
       "ref": "review:adewaskar/jarvis"
     },
+    "adobe": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "ads": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "affaan-m-ecc": {
       "status": "followed-up",
       "ref": "review:affaan-m/ECC"
@@ -32,13 +76,61 @@
       "status": "followed-up",
       "ref": "review:msitarzewski/agency-agents"
     },
+    "agent-os": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "agent-reach": {
       "status": "followed-up",
       "ref": "review:Panniantong/Agent-Reach"
     },
+    "agents": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "ai-agent": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "ai-agents": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "alibaba": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "all-star-burgers": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "alo-yoga": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "analytics": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "analytics-content": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "anthropic": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "anydoc": {
       "status": "followed-up",
       "ref": "review:firecrawl/anydoc"
+    },
+    "api": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "api-anything": {
+      "status": "followed-up",
+      "ref": "installed:skills/external/goodnight000/api-anything"
     },
     "apple-design": {
       "status": "followed-up",
@@ -48,6 +140,14 @@
       "status": "followed-up",
       "ref": "decision:2026-11-01-design-skill-overlap-book-showcase"
     },
+    "architect": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "astro": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "awesome-claude-design": {
       "status": "followed-up",
       "ref": "review:VoltAgent/awesome-claude-design"
@@ -55,6 +155,22 @@
     "awesome-design-md": {
       "status": "followed-up",
       "ref": "review:VoltAgent/awesome-design-md"
+    },
+    "backend": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "background": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "bash": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "batch": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "beard-brothers-bbq": {
       "status": "skip",
@@ -76,9 +192,37 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "bilawal-sidhu": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "billing": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "blackstone": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "blader-humanizer": {
       "status": "followed-up",
       "ref": "review:blader/humanizer"
+    },
+    "bluehost": {
+      "status": "skip",
+      "reason": "sponsored hosting advert"
+    },
+    "bolt-new": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "brand": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "bridgewater": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "brisket": {
       "status": "skip",
@@ -88,13 +232,77 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "build": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "builder-skills-distill-video": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "cache": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "calendly": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "canva": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "canva-pro": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "caveman": {
       "status": "followed-up",
       "ref": "review:JuliusBrussee/caveman"
     },
+    "chatgpt": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "chatgpt-god-mode": {
+      "status": "skip",
+      "reason": "advert for a prompt list"
+    },
     "chrome-devtools-mcp": {
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#ChromeDevTools/chrome-devtools-mcp"
+    },
+    "cinematic-websites": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "citadel": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-ai": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-code": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-design": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-max": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-mcp": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "claude-mem": {
       "status": "followed-up",
@@ -104,9 +312,41 @@
       "status": "followed-up",
       "ref": "review:nyldn/claude-octopus"
     },
+    "claude-opus": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-opus-5-5": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-pro": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-projects": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "claude-seo": {
       "status": "followed-up",
       "ref": "review:AgriciDaniel/claude-seo"
+    },
+    "claude-skill": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-skill-library": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-skills": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "claude-sonnet": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "claude-video": {
       "status": "followed-up",
@@ -124,25 +364,381 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "clear-steps": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "cloudflare": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "cloudflare-security-audit-skill": {
       "status": "followed-up",
       "ref": "review:cloudflare/security-audit-skill"
+    },
+    "codex": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "coffee-brand-showcase": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "comet": {
+      "status": "skip",
+      "reason": "one person's tier list"
+    },
+    "content": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "context-mode": {
       "status": "followed-up",
       "ref": "review:mksglu/context-mode"
     },
+    "context-window": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "context7": {
       "status": "followed-up",
       "ref": "decision:2026-11-02-additional-workflow-candidates-from-reels"
+    },
+    "copilot": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "cursor": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "cygnet": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "dan": {
+      "status": "skip",
+      "reason": "jailbreak prompt; not used"
+    },
+    "database": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "database-optimization": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "database-tests": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "databricks": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "davinci-resolve": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "Dcn3KY8A9Wa": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DdhZhYYONA1": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DdO1UioAHAS": {
+      "status": "skip",
+      "reason": "list of 40 repositories sent only by comment; names none"
+    },
+    "DdrKWKDGhy3": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DdT_OwyFeoj": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "De_9aWJhCx8": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "deadline-tracking": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "deepseek": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "deploy": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "DeSbT_lEZGL": {
+      "status": "skip",
+      "reason": "sponsored post with no content"
+    },
+    "design": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "design-motion-principles": {
       "status": "followed-up",
       "ref": "review:kylezantos/design-motion-principles"
+    },
+    "devops": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "Df2XMIroqK_": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dfa9NqcxkGZ": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfaaI9aBqRH": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfaBNAXojMT": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfaKC58sBsb": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfaNcY1FdlE": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfbIFWitQzT": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfbnAnwRY4B": {
+      "status": "skip",
+      "reason": "names none of its 3 repositories; the design tools it describes are in the catalogue"
+    },
+    "DfbqqTCu7mw": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfCCXfaB-Eq": {
+      "status": "skip",
+      "reason": "list of 10 tools sent only by comment; names none"
+    },
+    "DfCgEzdhgQ_": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfDHUtgyrE_": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DffXgiyomlR": {
+      "status": "skip",
+      "reason": "advert for Klap AI"
+    },
+    "DfHrlUXM_ll": {
+      "status": "skip",
+      "reason": "joke; no method"
+    },
+    "Dfi5MuWjxOq": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfIn3QfTcKh": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "DfjicM-y5VZ": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfLO6vHsmHq": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfLS9JbFFi6": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DflW8HqiHoj": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfM3vmrmdMR": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfMcWLZjz6c": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfNp46PToDX": {
+      "status": "skip",
+      "reason": "advert for a web-design service"
+    },
+    "DfNQ6qWiBK8": {
+      "status": "skip",
+      "reason": "names none of its 7 repositories"
+    },
+    "DfnrgQnP9xy": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dfpft-xO0GU": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfPRKluPCGy": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfQqbIkNxSg": {
+      "status": "skip",
+      "reason": "waitlist advert for a course"
+    },
+    "DfSszDdIZIn": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfT2jHpE5OH": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfT7lHRNZpI": {
+      "status": "skip",
+      "reason": "joke; no method"
+    },
+    "DfTN0yoN2R0": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfTuzilxZL3": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfUt3OAtVVm": {
+      "status": "skip",
+      "reason": "off-topic; caption is empty"
+    },
+    "DfVd6BJjumf": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfVEGmvgIm_": {
+      "status": "skip",
+      "reason": "off-topic; caption has no content"
+    },
+    "DfWy0LqMaYI": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DfxtGR8SXTm": {
+      "status": "skip",
+      "reason": "names none of its plugins"
+    },
+    "DfZPTbGy_4v": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dg0NAUJohQm": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dg7WSvWy7Fn": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgA1N4CEzOk": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgbeKYPgGa_": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgC-dp6gtXU": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgD59E1NHCi": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgdHVLmujGV": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dgdi_ALy6EM": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgDVK5gB_Ul": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgeGxItKpBF": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dgfw1I3hKXL": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgG5KATR7bc": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgGZyeEE1yb": {
+      "status": "skip",
+      "reason": "list of skills sent only by comment; names none"
+    },
+    "Dgi3bKOBrhS": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "Dgjp6LLTM6y": {
+      "status": "skip",
+      "reason": "advert for a paid course"
+    },
+    "DgOY-7gCRHp": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgQ6NLcRYFn": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgS-GIaSB0z": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgSgySCoIiJ": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgvHtwCI-Dr": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "DgxfwEiIAED": {
+      "status": "skip",
+      "reason": "caption names no tool and gives no method; the content is only on screen or behind a comment"
+    },
+    "diff": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "docker": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "dont-tell-mama-pj": {
       "status": "skip",
@@ -152,17 +748,61 @@
       "status": "followed-up",
       "ref": "review:affaan-m/ECC"
     },
+    "edit": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "elevenlabs": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "elon-musk": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "embeddings": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "emilkowalski-skills": {
       "status": "followed-up",
       "ref": "review:emilkowalski/skills"
+    },
+    "eva": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "evaluation": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "expert-advice": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "extra-high": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "extract-design-system": {
       "status": "followed-up",
       "ref": "review:arvindrk/extract-design-system"
     },
+    "fable": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "family-restaurant": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "figma": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "financial-planning-analysis": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "find-skills": {
       "status": "followed-up",
@@ -172,25 +812,121 @@
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#firecrawl/firecrawl"
     },
+    "flora": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
     "freellmapi": {
       "status": "followed-up",
       "ref": "review:tashfeenahmed/freellmapi"
+    },
+    "gemini": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "geo-sleuth": {
       "status": "followed-up",
       "ref": "review:Oldcircle/geo-sleuth"
     },
+    "geoguessr": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "git": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "github": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "github-trending": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "glm": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "gmail": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "goodnight000-api-anything": {
+      "status": "followed-up",
+      "ref": "installed:skills/external/goodnight000/api-anything"
+    },
+    "googl": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google-ads": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google-ai-studio": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google-calendar": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google-flights": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "google-gemini": {
+      "status": "skip",
+      "reason": "plugin list; each plugin has its own catalogue entry"
+    },
+    "google-research": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "gpt": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "graphify": {
       "status": "followed-up",
       "ref": "inventory:graphify"
+    },
+    "grep": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "grill-me": {
       "status": "followed-up",
       "ref": "inventory:grill-me"
     },
+    "grok": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "grounding": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "gsap-skills": {
       "status": "followed-up",
       "ref": "decision:2026-11-01-scroll-book-shirt-showcase"
+    },
+    "guangdong": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "hackproduct": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "hairline": {
+      "status": "followed-up",
+      "ref": "catalog:github-repos/skills/design.md#hairline--lucas-markes"
     },
     "hakka-pork-rib": {
       "status": "skip",
@@ -204,13 +940,25 @@
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#Nutlope/hallmark"
     },
+    "hallucination": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "hermes-agent": {
       "status": "followed-up",
       "ref": "review:NousResearch/hermes-agent"
     },
+    "high": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "humanizer": {
       "status": "followed-up",
       "ref": "inventory:humanizer"
+    },
+    "hybrid-search": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "hyperframes": {
       "status": "followed-up",
@@ -219,6 +967,10 @@
     "i-have-adhd": {
       "status": "followed-up",
       "ref": "review:ayghri/i-have-adhd"
+    },
+    "illustrator": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "impeccable": {
       "status": "followed-up",
@@ -232,6 +984,10 @@
       "status": "followed-up",
       "ref": "review:adewaskar/jarvis"
     },
+    "jsonl": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "julia-1": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
@@ -240,49 +996,237 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "kie-ai": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "kimi": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "klang": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "kling": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "kuala-lumpur": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "kubernetes": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "kumo": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "langfuse": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "last30days-skill": {
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#mvanhorn/last30days-skill"
+    },
+    "launch": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "laya": {
       "status": "followed-up",
       "ref": "review:NandhaKishorM/laya"
     },
+    "less-clutter": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "lightroom": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "linear": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "linkedin": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "lint": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "llama": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "llm": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "llm-council": {
       "status": "followed-up",
       "ref": "review:karpathy/llm-council"
+    },
+    "longliveai": {
+      "status": "skip",
+      "reason": "advert for a prompt list"
+    },
+    "loop": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "low": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "manus-ai": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "marketing-sales-guidance": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mastra": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "mattpocock-skills": {
       "status": "followed-up",
       "ref": "review:mattpocock/skills"
     },
+    "max": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mcp-server": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mcp-servers": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "medium": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "meta-ads": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "microsoft": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "microsoft-excel": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "microsoft-powerpoint": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "microsoft-word": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mit-license": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "morningstar": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mountain-silhouette": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "mrbeast": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "multi-agent": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "nandhakishorm-laya": {
       "status": "followed-up",
       "ref": "review:NandhaKishorM/laya"
+    },
+    "netflix": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "nextjs": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "nimble": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "nocturno-experience": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "nodejs": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "notion": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "npm-test": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "nvda": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "nvidia": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "obsidian-skills": {
       "status": "followed-up",
       "ref": "review:kepano/obsidian-skills"
+    },
+    "oho": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
     },
     "omniroute": {
       "status": "followed-up",
       "ref": "review:diegosouzapw/OmniRoute"
     },
+    "one-next-action": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "open-code-review": {
       "status": "followed-up",
       "ref": "decision:2026-11-02-reviewer-skills-from-reels"
+    },
+    "open-source": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "open-terminal": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "openai": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "openjarvis": {
       "status": "followed-up",
@@ -292,9 +1236,37 @@
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-agency-agents-openmontage.md#calesthio/OpenMontage"
     },
+    "operations-productivity-systems": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "opus": {
+      "status": "skip",
+      "reason": "model name; the reel is covered by the Claude Mods entry"
+    },
+    "orchestrator": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "output": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "paid-ads": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "paperclip": {
       "status": "followed-up",
       "ref": "catalog:github-repos/tools/agent-orchestration.md#paperclipai/paperclip"
+    },
+    "parsing": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "pasqua-wines-showcase": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
     },
     "peng-heong": {
       "status": "skip",
@@ -308,6 +1280,14 @@
       "status": "followed-up",
       "ref": "review:storytold/photocraft"
     },
+    "photoshop": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "plan": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "playwright": {
       "status": "followed-up",
       "ref": "catalog:github-repos/research/2026-11-08-nine-projects.md#microsoft/playwright"
@@ -320,25 +1300,89 @@
       "status": "followed-up",
       "ref": "inventory:ponytail"
     },
+    "power-washing-website": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "premiere": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "priority-tracking": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "prompt-master": {
       "status": "followed-up",
       "ref": "review:nidhinjs/prompt-master"
+    },
+    "prompt-template": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "psd": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "python": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "qdrant": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "query-optimization": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "qwen": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "railway-bridge": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "raw": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "rea": {
       "status": "followed-up",
       "ref": "inventory:rea"
+    },
+    "react": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "read": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "reddit": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "replica-skill": {
       "status": "followed-up",
       "ref": "review:Jakeschincariol/replica-skill"
     },
+    "repose-residence": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "retriever": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "reverse-engineer-anything": {
       "status": "followed-up",
       "ref": "inventory:reverse-engineer-anything"
+    },
+    "review": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "rtk": {
       "status": "followed-up",
@@ -348,17 +1392,97 @@
       "status": "followed-up",
       "ref": "review:ruvnet/ruflo"
     },
+    "rust": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "sam-altman": {
+      "status": "skip",
+      "reason": "advert for a prompt list"
+    },
+    "sarah": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "scout": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "security-audit-skill": {
       "status": "followed-up",
       "ref": "review:cloudflare/security-audit-skill"
+    },
+    "security-sweep": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "server": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "server-tests": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "shopify": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "skill-md": {
+      "status": "skip",
+      "reason": "tip list; the tips are in the know-how groups"
     },
     "skillspector": {
       "status": "followed-up",
       "ref": "inventory:skillspector"
     },
+    "slack": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "snug-wrld": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "sonnet": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "spacex": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "spcx": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "spotify": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "square": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "st-248": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "stanford": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "steak": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "streamlit": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "studio-room-bookings": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "superpowers": {
       "status": "followed-up",
@@ -368,17 +1492,49 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "swift": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "swoodsmokehouse": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "swot": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "tailwind-css": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "taste-skill": {
       "status": "followed-up",
       "ref": "review:Leonxlnx/taste-skill"
     },
+    "tcp-handshake": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "telegram": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "test": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "texas-bbq": {
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
+    },
+    "tokenization": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "tom": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "tomahawk-steak": {
       "status": "skip",
@@ -388,6 +1544,26 @@
       "status": "skip",
       "reason": "off-topic (food promotion, trading or closed-source model ad); source marked skipped"
     },
+    "top-k": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "tsla": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "twitter": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "typecheck": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "typescript": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
     "ui-ux-pro-max": {
       "status": "followed-up",
       "ref": "inventory:ui-ux-pro-max"
@@ -395,6 +1571,22 @@
     "ui-ux-pro-max-skill": {
       "status": "followed-up",
       "ref": "review:nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "valyu": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "vault": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "vector-db": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "vercel": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "vercel-agent-skills": {
       "status": "followed-up",
@@ -412,9 +1604,33 @@
       "status": "followed-up",
       "ref": "inventory:vercel-react-best-practices"
     },
+    "visible-progress": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "we-are-brand": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
+    "web-design-2026": {
+      "status": "skip",
+      "reason": "website showcase; no method or tool to reuse"
+    },
     "web-design-guidelines": {
       "status": "followed-up",
       "ref": "inventory:web-design-guidelines"
+    },
+    "whatsapp": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "whisper-flow": {
+      "status": "skip",
+      "reason": "tip list; the tips are in the know-how groups"
+    },
+    "wiki": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "winnow-12b": {
       "status": "skip",
@@ -424,25 +1640,25 @@
       "status": "followed-up",
       "ref": "review:wshobson/agents"
     },
-    "goodnight000-api-anything": {
-      "status": "followed-up",
-      "ref": "installed:skills/external/goodnight000/api-anything"
+    "x": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
-    "api-anything": {
-      "status": "followed-up",
-      "ref": "installed:skills/external/goodnight000/api-anything"
+    "xcode": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
     "xtool": {
       "status": "followed-up",
       "ref": "catalog:github-repos/tools/ios-development.md#xtool"
     },
-    "hairline": {
-      "status": "followed-up",
-      "ref": "catalog:github-repos/skills/design.md#hairline--lucas-markes"
+    "youtube": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     },
-    "21st-dev": {
-      "status": "followed-up",
-      "ref": "catalog:github-repos/mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev"
+    "yt-dlp": {
+      "status": "skip",
+      "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
     }
   }
 }

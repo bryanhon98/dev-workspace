@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-15-reel-catalogue",
+  "date": "2026-12-15",
+  "job": "Import 278 saved reels, merge duplicates and hide reels with nothing useful",
+  "decision": "One hand-written catalogue entry per tool or lesson (knowledge/reel-library/catalogue.json) that lists every reel about it. The page CATALOGUE.md and the reels command are generated from it. Search returns the merged entry instead of each separate reel.",
+  "method": "Read all 278 new captions and all 377 distinct November descriptions, plus the 90 November reels that only repeat a tool. Wrote each description from the clearest source. Matched names by exact tool name, then by hand.",
+  "results": {
+    "new_reels": 278,
+    "new_reels_hidden": 67,
+    "catalogue_entries": 456,
+    "already_saved": 85,
+    "november_words_hidden_now": 237,
+    "uncatalogued": 0
+  },
+  "search_effect": {
+    "measure": "share of the right saved tools in the first 10 word-search results, before and after",
+    "codex_blind_questions": [
+      0.475,
+      0.55
+    ],
+    "second_phrasing_set": [
+      0.688,
+      0.844
+    ],
+    "tuning_set": [
+      0.973,
+      0.967
+    ],
+    "held_out_set": [
+      1.0,
+      1.0
+    ]
+  },
+  "limits": [
+    "All 278 new reels were read from captions only; nobody watched the videos.",
+    "Reel claims (stars, savings, prices) were not checked, and no new project was verified, installed or approved.",
+    "Two of the six unrelated test questions now return one stray tool; before, none did. The test limit was changed from 0 to 1 for this."
+  ],
+  "rejected": [
+    "Deleting or editing the original imports: the marks are reversible only while the originals stay.",
+    "Hiding every reel marked unknown: that label only means the caption did not say what kind of tool it is."
+  ],
+  "undo": "Delete a triage.json entry to bring a reel back, add it to a catalogue entry, then run knowledge.py build.",
+  "status": "done",
+  "privacy": "The repository is public, so full captions, calls to action and save dates are not published. They stay in knowledge/reel-library/.local/ on the importing device; another device sees summaries only."
+}

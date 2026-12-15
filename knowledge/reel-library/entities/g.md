@@ -43,31 +43,6 @@ Supplied source snippets:
 - reel_DertHe1RiL5 (actionable) — https://www.instagram.com/reel/DertHe1RiL5/
   Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity fi
 
-## gemini
-
-**Gemini** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DdrQGLcT-3O/
-- https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DdrQGLcT-3O (actionable) — https://www.instagram.com/reel/DdrQGLcT-3O/
-  9-step no-training build old computer as home running 24/7 free open-source Hermes Agent by Nous Research as harness to turn model into agent swappable LLM brain Claude Codex Gemini identity data work
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
-
 ## gemini-4-argon
 
 **Gemini 4 Argon** · Source outcome: showcase-link-only · Triage: open lead
@@ -201,25 +176,6 @@ Supplied source snippets:
 - reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
   Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
 
-## geoguessr
-
-**Geoguessr** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indicating season mountain silhouette counts 17 pillars scans 27000 railway bridges to match geometry within 2 meters in Guangdong China Highlights privacy risks Give Claude this skill + photo with no signs plates AI analyzes bridges power lines seasonal vegetation mountain shapes Scans all railway bridg
-
-Primary: reel_DeLYeCADkqg — https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied source snippets:
-
-- reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
-  Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
-
 ## geolocation
 
 **Geolocation** · Source outcome: actionable · Triage: open lead
@@ -324,25 +280,6 @@ Supplied source snippets:
 - reel_Dbte7_1OPU6 (showcase-link-only) — https://www.instagram.com/reel/Dbte7_1OPU6/
   Getlayers Prompts Library + Claude Opus 5 Template Fromzero futuristic animated websites 5 minutes copy prompt paste into Claude builder particle effects glowing orbs
 
-## git
-
-**Git** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Why Anthropic abandoned Git 100GB monorepo merges exploded 2.5k/day to 30k/day in 4 months from AI coding agents Built internal Scion VCS 7-person team not general-purpose not for sale Open-source clones like git-ai appeared in 2 days wraps Git partial file fetch server history query no merge queue LLM conflict resolve
-
-Primary: reel_DeoXYcovvum — https://www.instagram.com/reel/DeoXYcovvum/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeoXYcovvum/
-
-Supplied source snippets:
-
-- reel_DeoXYcovvum (showcase-link-only) — https://www.instagram.com/reel/DeoXYcovvum/
-  Why Anthropic abandoned Git 100GB monorepo merges exploded 2.5k/day to 30k/day in 4 months from AI coding agents Built internal Scion VCS 7-person team not general-purpose not for sale Open-source clo
-
 ## git-ai
 
 **Git Ai** · Source outcome: showcase-link-only · Triage: open lead
@@ -362,61 +299,6 @@ Supplied source snippets:
 - reel_DeoXYcovvum (showcase-link-only) — https://www.instagram.com/reel/DeoXYcovvum/
   Why Anthropic abandoned Git 100GB monorepo merges exploded 2.5k/day to 30k/day in 4 months from AI coding agents Built internal Scion VCS 7-person team not general-purpose not for sale Open-source clo
 
-## github
-
-**Github** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 16; supplied source records: 5.
-
-Agent Reach open-source scraper with close to 100000 stars trending months on GitHub provides channel files twitter.py youtube.py github.py reddit.py facebook.py instagram.py linkedin.py etc mechanism lets AI agent access entire internet without API keys to generate leads from all channels
-
-Primary: reel_DeT7pTtvjIX — https://www.instagram.com/reel/DeT7pTtvjIX/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeT7pTtvjIX/
-- https://www.instagram.com/reel/DeR2F2YoRH3/
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-- https://www.instagram.com/reel/DeNfUP-DYhn/
-- https://www.instagram.com/reel/DeMEIRIBTiW/
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-- https://www.instagram.com/reel/Dc1oIn8CyDW/
-- https://www.instagram.com/reel/DdoV5mik0DU/
-- https://www.instagram.com/reel/DcAOVBqMq4F/
-- https://www.instagram.com/reel/DeV1fyFiA8A/
-
-Supplied source snippets:
-
-- reel_DeT7pTtvjIX (actionable) — https://www.instagram.com/reel/DeT7pTtvjIX/
-  Agent Reach open-source scraper with close to 100000 stars trending months on GitHub provides channel files twitter.py youtube.py github.py reddit.py facebook.py instagram.py linkedin.py etc mechanism
-- reel_DeR2F2YoRH3 (actionable) — https://www.instagram.com/reel/DeR2F2YoRH3/
-  Open-source Jarvis assistant from github.com/adewaskar/jarvis.git installed into Claude Code terminal then ElevenLabs voice API key added to connect calendar email Slack Drive Notion GitHub for daily
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-- reel_DeNfUP-DYhn (actionable) — https://www.instagram.com/reel/DeNfUP-DYhn/
-  Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads
-- reel_DeMEIRIBTiW (actionable) — https://www.instagram.com/reel/DeMEIRIBTiW/
-  Graft Agency Agents Codebase Memory MCP OpenMontage trending GitHub AI agent tools Graft open-source context layer maps AI automation folder into visual map so Claude Code can find bugs 4x cheaper 3x
-
-## github-trending
-
-**Github Trending** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Bilawal Sidhu God&#x27;s Eye View geospatial intelligence tool open-sourced and hit #1 on GitHub Trending framed as Palantir Google Maps on steroids Mechanism dashboard with rotating globe maps data panels to track live flights military flights ships globally showcased Product Hunt feature and Brendan Eich praise outcome promises walkthrough for non-coder setup and full function demo
-
-Primary: reel_DdEoYyrPTbF — https://www.instagram.com/reel/DdEoYyrPTbF/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdEoYyrPTbF/
-
-Supplied source snippets:
-
-- reel_DdEoYyrPTbF (actionable) — https://www.instagram.com/reel/DdEoYyrPTbF/
-  Bilawal Sidhu God&#x27;s Eye View geospatial intelligence tool open-sourced and hit #1 on GitHub Trending framed as Palantir Google Maps on steroids Mechanism dashboard with rotating globe maps data panels
-
 ## glassmorphism
 
 **Glassmorphism** · Source outcome: actionable · Triage: open lead
@@ -435,25 +317,6 @@ Supplied source snippets:
 
 - reel_DeDZk7oDqYu (actionable) — https://www.instagram.com/reel/DeDZk7oDqYu/
   Step-by-step workflow installing UI UX Pro Max skill and 21st.dev Magic MCP server inside Claude Code to help it generate more polished professionally designed websites from text prompt UI UX Pro Max
-
-## glm
-
-**Glm** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best Kimi Gemini GLM continues uninterrupted relay race Token compression 15-95% via RTK + Caveman cutting up to 90% while maintaining quality Comparison table vs other routers Works with Claude Code Cursor Codex Copilot install OmniRoute connect Claude Code Cursor Codex Copilot configure 264 providers
-
-Primary: reel_Da8ZthUPK98 — https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Da8ZthUPK98/
-
-Supplied source snippets:
-
-- reel_Da8ZthUPK98 (actionable) — https://www.instagram.com/reel/Da8ZthUPK98/
-  OmniRoute free AI gateway free GitHub tool that links Claude Code to 200+ AI providers 264 providers 90+ free with 1.6B free tokens monthly auto model switching when Claude limit runs out to next best
 
 ## glm-5-2
 
@@ -476,37 +339,6 @@ Supplied source snippets:
   NVIDIA free inference endpoints to run Chinese AI models like DeepSeek and GLM inside open-source Hermes Agent for building AI workflows NVIDIA build.nvidia.com Use Inference Endpoints lists Z-ai glm-
 - reel_DezL8gIMcoU (showcase-link-only) — https://www.instagram.com/reel/DezL8gIMcoU/
   Open-source AI coding model GLM 5.2 from China pitched as Claude Code rival claims 10x more capable 1M token context persistent memory long projects local-run no API tokens Install via curl opencode.a
-
-## gmail
-
-**Gmail** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 5; supplied source records: 5.
-
-Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadlines and priorities Add this Use Task-Observer skill to monitor tasks across Google Calendar Gmail Notion and other connected tools Keep me updated what&#x27;s next what&#x27;s overdue and what I should focus on today Get this Here&#x27;s your task overview Today Upcoming Overdue All Tasks Finish client proposal T
-
-Primary: reel_DeL9rnPhrGU — https://www.instagram.com/reel/DeL9rnPhrGU/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeL9rnPhrGU/
-- https://www.instagram.com/reel/DdMCUhWAwjg/
-- https://www.instagram.com/reel/DePGXHGtniA/
-- https://www.instagram.com/reel/Dc9ozo1BKnd/
-- https://www.instagram.com/p/DdzoZ18ES3r/
-
-Supplied source snippets:
-
-- reel_DeL9rnPhrGU (actionable) — https://www.instagram.com/reel/DeL9rnPhrGU/
-  Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadl
-- reel_DdMCUhWAwjg (actionable) — https://www.instagram.com/reel/DdMCUhWAwjg/
-  Turn your computer into free real-life JARVIS-style AI assistant using open-source GitHub project and Claude Code Clone open-source Jarvis repo via Claude Code local Node install ElevenLabs voice ID i
-- reel_DePGXHGtniA (actionable) — https://www.instagram.com/reel/DePGXHGtniA/
-  TASK-OBSERVER Turn Claude into personal task observer One skill to rule them all watch track and manage your tasks across all your tools and apps Less managing more doing One skill all your tasks Task
-- reel_Dc9ozo1BKnd (actionable) — https://www.instagram.com/reel/Dc9ozo1BKnd/
-  TASK-OBSERVER turns Claude into personal task observer workflow Use Task-Observer skill monitor tasks across Google Calendar Gmail Notion other connected tools keep updated what&#x27;s next overdue focus t
-- reel_DdzoZ18ES3r (actionable) — https://www.instagram.com/p/DdzoZ18ES3r/
-  TASK-OBSERVER turns Claude into personal task observer One skill to rule them all watch track manage tasks across tools apps Prompt Use Task-Observer to monitor tasks across Google Calendar Gmail Noti
 
 ## goal
 
@@ -603,122 +435,6 @@ Supplied source snippets:
 - reel_DeON0MOB5oi (actionable) — https://www.instagram.com/reel/DeON0MOB5oi/
   API Anything github.com/goodnight000/api-anything reverse-engineers website network traffic to convert browser actions into direct API calls for AI agents demonstrated with Claude Code reverse enginee
 
-## googl
-
-**Googl** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader agent decides risk-team manager approval Use open-source TradingAgents on demo paper account $100k fake money real prices NVDA AAPL GOOGL agents analyze debate decide avoid real loss follow comment TRADE for setup guide
-
-Primary: reel_DeXbYPXxYGM — https://www.instagram.com/reel/DeXbYPXxYGM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeXbYPXxYGM/
-
-Supplied source snippets:
-
-- reel_DeXbYPXxYGM (actionable) — https://www.instagram.com/reel/DeXbYPXxYGM/
-  TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader a
-
-## google
-
-**Google** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 4; supplied source records: 4.
-
-Wrap-up skill wires Claude into Google NotebookLM as second brain wrap-up skill auto-saves entire conversation into NotebookLM after each session and pulls context in future chats giving infinite persistent memory and reducing re-sent context token cost Connect Claude to NotebookLM each session auto-saved future chats pull from NotebookLM generate infographics videos deep research inside NotebookLM with way lower token cost Animated tutorial explains how to connect Claude AI to NotebookLM using
-
-Primary: reel_Dbm200gvDsG — https://www.instagram.com/reel/Dbm200gvDsG/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbm200gvDsG/
-- https://www.instagram.com/reel/Db_H8ScP5y-/
-- https://www.instagram.com/reel/Dbde8q6TR0G/
-- https://www.instagram.com/reel/DezRWVkNNbm/
-
-Supplied source snippets:
-
-- reel_Dbm200gvDsG (actionable) — https://www.instagram.com/reel/Dbm200gvDsG/
-  Wrap-up skill wires Claude into Google NotebookLM as second brain wrap-up skill auto-saves entire conversation into NotebookLM after each session and pulls context in future chats giving infinite pers
-- reel_Db_H8ScP5y- (actionable) — https://www.instagram.com/reel/Db_H8ScP5y-/
-  Agent Skills built by former Google engineering director Addy Osmani automatically guides Claude through planning coding testing senior review to turn simple idea into production-ready app 85k+ stars
-- reel_Dbde8q6TR0G (showcase-link-only) — https://www.instagram.com/reel/Dbde8q6TR0G/
-  5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternativ
-- reel_DezRWVkNNbm (actionable) — https://www.instagram.com/reel/DezRWVkNNbm/
-  Google open-source Harness-squared self-upgrading AI agent framework no retraining Defines harness as prompts tools memory skills around model Mechanism proposes edits sum both signs check every sign
-
-## google-ads
-
-**Google Ads** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Generates Marketing Growth Report GIVE CLAUDE THIS Audit website find SEO opportunities improve AI-search visibility recommend highest-impact marketing actions GET THIS Your Marketing Growth Report Actionable insights across SEO AI search ads analytics and content all in one place Cards SEO Audit Techn
-
-Primary: reel_DeMsUYIT2N4 — https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied source snippets:
-
-- reel_DeMsUYIT2N4 (actionable) — https://www.instagram.com/reel/DeMsUYIT2N4/
-  Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Gen
-
-## google-ai-studio
-
-**Google Ai Studio** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Create any Claude Code Agent from YouTube by installing bradautomates/claude-video watch skill and using free Gemini API key to turn any YouTube tutorial into working agent spec Uses Gemini native YouTube understanding plus claude-video watch plugin to extract timestamped frames and transcript merges into unified timeline analyzes structure open attention close to produce high-signal observations and synthesize a Claude Code agent spec /plugin marketplace add bradautomates /plugin install watch@
-
-Primary: reel_Db1USzsMNnZ — https://www.instagram.com/reel/Db1USzsMNnZ/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Db1USzsMNnZ/
-
-Supplied source snippets:
-
-- reel_Db1USzsMNnZ (actionable) — https://www.instagram.com/reel/Db1USzsMNnZ/
-  Create any Claude Code Agent from YouTube by installing bradautomates/claude-video watch skill and using free Gemini API key to turn any YouTube tutorial into working agent spec Uses Gemini native You
-
-## google-calendar
-
-**Google Calendar** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 5; supplied source records: 5.
-
-Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadlines and priorities Add this Use Task-Observer skill to monitor tasks across Google Calendar Gmail Notion and other connected tools Keep me updated what&#x27;s next what&#x27;s overdue and what I should focus on today Get this Here&#x27;s your task overview Today Upcoming Overdue All Tasks Finish client proposal T
-
-Primary: reel_DeL9rnPhrGU — https://www.instagram.com/reel/DeL9rnPhrGU/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeL9rnPhrGU/
-- https://www.instagram.com/reel/DdMCUhWAwjg/
-- https://www.instagram.com/reel/DePGXHGtniA/
-- https://www.instagram.com/reel/Dc9ozo1BKnd/
-- https://www.instagram.com/p/DdzoZ18ES3r/
-
-Supplied source snippets:
-
-- reel_DeL9rnPhrGU (actionable) — https://www.instagram.com/reel/DeL9rnPhrGU/
-  Task Observer Turns Claude into personal task observer One skill to watch track and manage tasks across all tools and apps Google Calendar Gmail Notion Slack etc Suggests what to focus on tracks deadl
-- reel_DdMCUhWAwjg (actionable) — https://www.instagram.com/reel/DdMCUhWAwjg/
-  Turn your computer into free real-life JARVIS-style AI assistant using open-source GitHub project and Claude Code Clone open-source Jarvis repo via Claude Code local Node install ElevenLabs voice ID i
-- reel_DePGXHGtniA (actionable) — https://www.instagram.com/reel/DePGXHGtniA/
-  TASK-OBSERVER Turn Claude into personal task observer One skill to rule them all watch track and manage your tasks across all your tools and apps Less managing more doing One skill all your tasks Task
-- reel_Dc9ozo1BKnd (actionable) — https://www.instagram.com/reel/Dc9ozo1BKnd/
-  TASK-OBSERVER turns Claude into personal task observer workflow Use Task-Observer skill monitor tasks across Google Calendar Gmail Notion other connected tools keep updated what&#x27;s next overdue focus t
-- reel_DdzoZ18ES3r (actionable) — https://www.instagram.com/p/DdzoZ18ES3r/
-  TASK-OBSERVER turns Claude into personal task observer One skill to rule them all watch track manage tasks across tools apps Prompt Use Task-Observer to monitor tasks across Google Calendar Gmail Noti
-
 ## google-drive
 
 **Google Drive** · Source outcome: showcase-link-only · Triage: open lead
@@ -737,25 +453,6 @@ Supplied source snippets:
 
 - reel_DeV1fyFiA8A (showcase-link-only) — https://www.instagram.com/reel/DeV1fyFiA8A/
   AI Office animated dashboard with 8 TEAMS 31 AGENTS 1 BRAIN with 1842 notes shared memory Creative team purple 3 agents connected to Google Drive CapCut Canva Slack with 7 skills rough cuts captions t
-
-## google-flights
-
-**Google Flights** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches channel sorts videos by oldest to find first upload in 27 sec cost $0.0039 Dashboard shows cost and speed Test 1 cheapest flight Madrid to London Sep 30 Google Flights select dates return results Test 2 title of MrBeast first ever video youtube search MrBeast channel sort oldest identify Minecraft vid
-
-Primary: reel_DdmCAkmi7ct — https://www.instagram.com/reel/DdmCAkmi7ct/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdmCAkmi7ct/
-
-Supplied source snippets:
-
-- reel_DdmCAkmi7ct (showcase-link-only) — https://www.instagram.com/reel/DdmCAkmi7ct/
-  Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches ch
 
 ## google-flow
 
@@ -776,25 +473,6 @@ Supplied source snippets:
 - reel_DcbGu4zMc8Q (showcase-link-only) — https://www.instagram.com/reel/DcbGu4zMc8Q/
   Tutorial builds cursor-tracking 3D character website Pinterest ChatGPT 16:9 image Google Flow image-to-video Framer custom cursor-tracking component prompt
 
-## google-gemini
-
-**Google Gemini** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-5 free plugins for Claude Code FreeLLMAPI provides 7B+ free tokens from 600+ Gemini models auto-switching Strix hacker-simulates vibe-coded app for vulnerabilities Claude Mem gives cross-session memory Agent Reach scrapes gated sites LinkedIn Instagram X Reddit Claude Code Setup official Anthropic plugin recommends skills hooks sub-agents MCP servers Install 5 free plugins FreeLLMAPI bypass limits Strix security audit Claude Mem remembers projects Agent Reach scrapes web Setup scans codebase for
-
-Primary: reel_DeKFBr0vRpv — https://www.instagram.com/reel/DeKFBr0vRpv/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKFBr0vRpv/
-
-Supplied source snippets:
-
-- reel_DeKFBr0vRpv (showcase-link-only) — https://www.instagram.com/reel/DeKFBr0vRpv/
-  5 free plugins for Claude Code FreeLLMAPI provides 7B+ free tokens from 600+ Gemini models auto-switching Strix hacker-simulates vibe-coded app for vulnerabilities Claude Mem gives cross-session memor
-
 ## google-opal
 
 **Google Opal** · Source outcome: showcase-link-only · Triage: open lead
@@ -813,25 +491,6 @@ Supplied source snippets:
 
 - reel_Dbde8q6TR0G (showcase-link-only) — https://www.instagram.com/reel/Dbde8q6TR0G/
   5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternativ
-
-## google-research
-
-**Google Research** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Google Research open-source Harness-squared Apache 2.0 self-improving agent framework Problem static agents repeat failing approach Mechanism tries different approaches each task keeps what works discards rest saves lessons to persistent library future tasks smarter Result up to ~11 points higher same model because optimizes harness prompts memory skills tools not model retrain Gets better weekly less manual prompt engineering comment Agent OS for training
-
-Primary: reel_DezA8SenyWV — https://www.instagram.com/reel/DezA8SenyWV/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DezA8SenyWV/
-
-Supplied source snippets:
-
-- reel_DezA8SenyWV (actionable) — https://www.instagram.com/reel/DezA8SenyWV/
-  Google Research open-source Harness-squared Apache 2.0 self-improving agent framework Problem static agents repeat failing approach Mechanism tries different approaches each task keeps what works disc
 
 ## google-search-console
 
@@ -934,25 +593,6 @@ Supplied source snippets:
 - reel_Dd0gP70olE2 (actionable) — https://www.instagram.com/reel/Dd0gP70olE2/
   Low-poly 3D animated skit humorously explains difference between CLAUDE.md project behavior rules and GOTCHA.md hidden pitfalls that waste time targeting developers who use AI coding assistants CLAUDE
 
-## gpt
-
-**Gpt** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
-
 ## graft
 
 **Graft** · Source outcome: actionable · Triage: open lead
@@ -1052,25 +692,6 @@ Supplied source snippets:
 - reel_Dd_wlJNqYVv (showcase-link-only) — https://www.instagram.com/reel/Dd_wlJNqYVv/
   Infographic Top 10 Fastest Growing Claude Skills Ranked by GitHub Stars Sept 2026 from skillleaderboard.com over desk coding footage 1 Ponytail +30,432 2 Matt Pocock Skills +29,787 3 I Have ADHD +26,2
 
-## grep
-
-**Grep** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model determines capability Harness turns LLM brain into agent via 5 layers TOOLS Read Grep Bash Edit THE LOOP Think-Act-Observe-Repeat CONTEXT manage summarize context window PERMISSIONS allow ask deny SUB-AGENTS split tasks with fresh context Same model +13.7 points higher on Terminal-Bench 2.0 with better
-
-Primary: reel_Dds27dKtVo6 — https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied source snippets:
-
-- reel_Dds27dKtVo6 (actionable) — https://www.instagram.com/reel/Dds27dKtVo6/
-  Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model dete
-
 ## gridcraft
 
 **Gridcraft** · Source outcome: actionable · Triage: open lead
@@ -1134,31 +755,6 @@ Supplied source snippets:
 - reel_DenUlUKoQHt (actionable) — https://www.instagram.com/reel/DenUlUKoQHt/
   Animated explainer Matt Pocock free OSS skills toolkit fixing AI coding doom loop 1.4M installs on Grill Me Core problem agents guess and copy messy spec code Solution Grill Me interviews before code
 
-## grok
-
-**Grok** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 3; supplied source records: 3.
-
-TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader agent decides risk-team manager approval Use open-source TradingAgents on demo paper account $100k fake money real prices NVDA AAPL GOOGL agents analyze debate decide avoid real loss follow comment TRADE for setup guide
-
-Primary: reel_DeXbYPXxYGM — https://www.instagram.com/reel/DeXbYPXxYGM/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeXbYPXxYGM/
-- https://www.instagram.com/reel/DdBiu1QDiTI/
-- https://www.instagram.com/reel/DelfHi1goDZ/
-
-Supplied source snippets:
-
-- reel_DeXbYPXxYGM (actionable) — https://www.instagram.com/reel/DeXbYPXxYGM/
-  TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader a
-- reel_DdBiu1QDiTI (showcase-link-only) — https://www.instagram.com/reel/DdBiu1QDiTI/
-  Experiment where someone gave Elon Musk&#x27;s Grok AI agent $50 with instruction pay for yourself or you die claiming autonomous Polymarket trading bot grew to over $5000 in 48 hours by scanning markets e
-- reel_DelfHi1goDZ (skipped) — https://www.instagram.com/reel/DelfHi1goDZ/
-  Part 2 Grok bot stock trading experiment $1000 -&gt; $967 -$33 after firing strategy BFLY swing hit 6% stop-loss -$21.56 Canceled stop-loss replaced 4625-word rulebook with simple beliefs buy dips hold S
-
 ## grok-bot
 
 **Grok Bot** · Source outcome: actionable · Triage: open lead
@@ -1208,25 +804,6 @@ Supplied source snippets:
 
 - reel_Db0vxQexdJI (showcase-link-only) — https://www.instagram.com/reel/Db0vxQexdJI/
   Weekly AI roundup 6 launches Kimi K3 2.78T param MoE runs CPU 8GB RAM via 176KB C99 engine streaming from 1.56TB checkpoint Kyutai Pocket TTS 100M param local voice clone 6x real-time 200ms latency pi
-
-## grounding
-
-**Grounding** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## gsap
 
@@ -1290,25 +867,6 @@ Supplied source snippets:
 
 - reel_DemNWrcvzCI (actionable) — https://www.instagram.com/reel/DemNWrcvzCI/
   5 GitHub repos making Claude more powerful kepano/obsidian-skills teaches Claude Obsidian CLI notes links db canvas teng-lin/notebooklm-py unofficial Python API for Google NotebookLM create notebooks
-
-## guangdong
-
-**Guangdong** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indicating season mountain silhouette counts 17 pillars scans 27000 railway bridges to match geometry within 2 meters in Guangdong China Highlights privacy risks Give Claude this skill + photo with no signs plates AI analyzes bridges power lines seasonal vegetation mountain shapes Scans all railway bridg
-
-Primary: reel_DeLYeCADkqg — https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied source snippets:
-
-- reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
-  Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
 
 ## gws
 

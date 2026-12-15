@@ -43,25 +43,6 @@ Supplied source snippets:
 - reel_DenEb8tjHiC (actionable) — https://www.instagram.com/reel/DenEb8tjHiC/
   4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals
 
-## manus-ai
-
-**Manus Ai** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings CTA follow+comment full list
-
-Primary: reel_DbL96sdolN8 — https://www.instagram.com/reel/DbL96sdolN8/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DbL96sdolN8/
-
-Supplied source snippets:
-
-- reel_DbL96sdolN8 (actionable) — https://www.instagram.com/reel/DbL96sdolN8/
-  5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars char
-
 ## market-research-agent
 
 **Market Research Agent** · Source outcome: actionable · Triage: open lead
@@ -122,25 +103,6 @@ Supplied source snippets:
 - reel_Deg8OIdjEg1 (actionable) — https://www.instagram.com/reel/Deg8OIdjEg1/
   Five little-known Claude Skills Chief of Staff runs agent teams Research Writing Design Code Review for goal Launch Course Anatomy builds interactive diagrams slider Injector Turbopump Combustion cham
 
-## marketing-sales-guidance
-
-**Marketing Sales Guidance** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this Use Business Skills expert to create 90-day growth plan for business My goal is to increase revenue and improve customer retention Ask questions if needed Get this Your 90-Day Business Growth Plan sections 1 Business Overview 2 Strategy Marketing 3 Operations Systems 4 Financial Planning 5 Growth Roa
-
-Primary: reel_DeM12RXoD3e — https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied source snippets:
-
-- reel_DeM12RXoD3e (actionable) — https://www.instagram.com/reel/DeM12RXoD3e/
-  Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this U
-
 ## marketing-skills
 
 **Marketing Skills** · Source outcome: actionable · Triage: open lead
@@ -181,25 +143,6 @@ Supplied source snippets:
   MarkItDown microsoft/markitdown 175k stars MIT fixes Claude PDF double-billing Claude converts each page to image + extracts text = 1500-3000 text tokens/page + image tokens 60k for 20-page contract W
 - reel_DesO_Hrjs8D (actionable) — https://www.instagram.com/reel/DesO_Hrjs8D/
   4 token-saving methods Claude MarkItDown converts PDFs to clean markdown avoid double text+image processing Caveman skill via terminal plugin strips polite filler replies 65% shorter code same trim CL
-
-## mastra
-
-**Mastra** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector DB Memory Retrieval + Models LLM Claude GPT Gemini Llama + Tools MCP GitHub Slack Browser APIs -&gt; Data Layer PostgreSQL Redis S3 Storage Qdrant -&gt; Observability Evals LangFuse Phoenix RAGAS TruLens -&gt; Deployment Docker Kubernetes Vercel Cloudflare User Request branches into Frontend and Agent Orche
-
-Primary: reel_Dbhmn9eOiXN — https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dbhmn9eOiXN/
-
-Supplied source snippets:
-
-- reel_Dbhmn9eOiXN (showcase-link-only) — https://www.instagram.com/reel/Dbhmn9eOiXN/
-  AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
 
 ## matt-pocock
 
@@ -289,25 +232,6 @@ Supplied source snippets:
 - reel_DepBn3ntedI (showcase-link-only) — https://www.instagram.com/reel/DepBn3ntedI/
   Cost comparison 1 person/month Oct 18 Dots $100 Pro not EU/UK Muse free $20 Power $100 Max US-CA Grok Bot $30 after trial OpenClaw MIT $0 BYO model server Hermes Agent MIT $0 + $20 cloud credits MausB
 
-## max
-
-**Max** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debugging edge cases Extra High orange for multi-file refactors migrations Max red for unsupervised Find every security hole back in an hour set via /effort command and S lasts session only
-
-Primary: reel_DeRd7-iBax3 — https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied source snippets:
-
-- reel_DeRd7-iBax3 (actionable) — https://www.instagram.com/reel/DeRd7-iBax3/
-  Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debu
-
 ## maximalism
 
 **Maximalism** · Source outcome: showcase-link-only · Triage: open lead
@@ -362,66 +286,6 @@ Supplied source snippets:
   AI Application Architecture Diagram static infographic mapping full modern AI app stack Frontend React Next.js Streamlit + Agent Orchestration LangGraph CrewAI Mastra -&gt; Knowledge RAG Documents Vector
 - reel_Dclo7W4jjQj (actionable) — https://www.instagram.com/reel/Dclo7W4jjQj/
   Five MCP servers extend Claude Code Perplexity MCP real-time web search in terminal Playwright MCP full browser control open pages click fill test Firecrawl MCP pulls website content as clean data Hig
-
-## mcp-server
-
-**Mcp Server** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Turn your computer into free real-life JARVIS-style AI assistant using open-source GitHub project and Claude Code Clone open-source Jarvis repo via Claude Code local Node install ElevenLabs voice ID integration MCP servers for Calendar Gmail glowing HUD frontend that reads events aloud Copy github.com/adewaskar/jarvis.git into Claude Code prompt clone and install everything locally Claude checks env installs Node deps verifies Claude Code creates .env launches bridge and frontend go to ElevenLab
-
-Primary: reel_DdMCUhWAwjg — https://www.instagram.com/reel/DdMCUhWAwjg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdMCUhWAwjg/
-
-Supplied source snippets:
-
-- reel_DdMCUhWAwjg (actionable) — https://www.instagram.com/reel/DdMCUhWAwjg/
-  Turn your computer into free real-life JARVIS-style AI assistant using open-source GitHub project and Claude Code Clone open-source Jarvis repo via Claude Code local Node install ElevenLabs voice ID i
-
-## mcp-servers
-
-**Mcp Servers** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Static infographic video explains five architectural layers of Claude Code development CLAUDE.md memory Skills knowledge Hooks guardrails Subagents delegation and Plugins distribution with voiceover promoting data science AI careers Five-layer agent architecture Layer1 CLAUDE.md The Memory Layer Layer2 SKILLS The Knowledge Layer Layer3 HOOKS The Guardrail Layer Layer4 SUBAGENTS The Delegation Layer Layer5 PLUGINS The Distribution Layer left-connected to MCP Servers right to Agent Teams Use infog
-
-Primary: reel_DeKfFcqAJ8Z — https://www.instagram.com/reel/DeKfFcqAJ8Z/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeKfFcqAJ8Z/
-- https://www.instagram.com/reel/Degn-o-pGsS/
-
-Supplied source snippets:
-
-- reel_DeKfFcqAJ8Z (actionable) — https://www.instagram.com/reel/DeKfFcqAJ8Z/
-  Static infographic video explains five architectural layers of Claude Code development CLAUDE.md memory Skills knowledge Hooks guardrails Subagents delegation and Plugins distribution with voiceover p
-- reel_Degn-o-pGsS (actionable) — https://www.instagram.com/reel/Degn-o-pGsS/
-  Instructional reel explaining Claude Code plugin is bundle containing skills agents hooks MCP servers walking viewers through discovering scoping and cost checking before installing with warning about
-
-## medium
-
-**Medium** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debugging edge cases Extra High orange for multi-file refactors migrations Max red for unsupervised Find every security hole back in an hour set via /effort command and S lasts session only
-
-Primary: reel_DeRd7-iBax3 — https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied source snippets:
-
-- reel_DeRd7-iBax3 (actionable) — https://www.instagram.com/reel/DeRd7-iBax3/
-  Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debu
 
 ## meetily
 
@@ -546,25 +410,6 @@ Supplied source snippets:
 - reel_DbGJQFJSxcp (actionable) — https://www.instagram.com/reel/DbGJQFJSxcp/
   Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find
 
-## meta-ads
-
-**Meta Ads** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Generates Marketing Growth Report GIVE CLAUDE THIS Audit website find SEO opportunities improve AI-search visibility recommend highest-impact marketing actions GET THIS Your Marketing Growth Report Actionable insights across SEO AI search ads analytics and content all in one place Cards SEO Audit Techn
-
-Primary: reel_DeMsUYIT2N4 — https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeMsUYIT2N4/
-
-Supplied source snippets:
-
-- reel_DeMsUYIT2N4 (actionable) — https://www.instagram.com/reel/DeMsUYIT2N4/
-  Notfair Turns Claude into AI marketing team for SEO AI Search Ads Analytics Content Audits website finds SEO opportunities improves AI-search visibility recommends highest-impact marketing actions Gen
-
 ## meta-ads-mcp
 
 **Meta Ads Mcp** · Source outcome: actionable · Triage: open lead
@@ -641,28 +486,6 @@ Supplied source snippets:
 - reel_DdgNt4EhcUA (actionable) — https://www.instagram.com/reel/DdgNt4EhcUA/
   Comedic POV skit where AI-built website fails Google indexing quizzes Search Console submission sitemap.xml keyword optimization and meta title description Workflow shows answering no to each SEO step
 
-## microsoft
-
-**Microsoft** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-SkillOpt Microsoft open-source persistent memory sleep mode reads past Claude Code sessions finds repeated tasks practices overnight drafts CLAUDE.md rules gate tests on held-back tasks only keeps improving skills Animated explainer Microsoft SkillOpt giving Claude persistent memory solves forgetting daily rules by overnight skill drafting and gated adoption demo improvement 0.00 to 1.00 clone microsoft/SkillOpt add plugin in Claude Code preview run overnight practice /skillopt-sleep adopt to ap
-
-Primary: reel_Ded7ZFWRGmP — https://www.instagram.com/reel/Ded7ZFWRGmP/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Ded7ZFWRGmP/
-- https://www.instagram.com/reel/DcUJddXCIKx/
-
-Supplied source snippets:
-
-- reel_Ded7ZFWRGmP (actionable) — https://www.instagram.com/reel/Ded7ZFWRGmP/
-  SkillOpt Microsoft open-source persistent memory sleep mode reads past Claude Code sessions finds repeated tasks practices overnight drafts CLAUDE.md rules gate tests on held-back tasks only keeps imp
-- reel_DcUJddXCIKx (actionable) — https://www.instagram.com/reel/DcUJddXCIKx/
-  MarkItDown microsoft/markitdown 175k stars MIT fixes Claude PDF double-billing Claude converts each page to image + extracts text = 1500-3000 text tokens/page + image tokens 60k for 20-page contract W
-
 ## microsoft-365
 
 **Microsoft 365** · Source outcome: actionable · Triage: open lead
@@ -681,63 +504,6 @@ Supplied source snippets:
 
 - reel_DeeVb2vGtw8 (actionable) — https://www.instagram.com/reel/DeeVb2vGtw8/
   ArtCraft clean-room reverse engineering Rust to replicate Adobe Creative Cloud Microsoft Office Autodesk as thirteen native open-source Craft apps without subscription lock-in browse ArtCraft site Thi
-
-## microsoft-excel
-
-**Microsoft Excel** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones WordCraft DeckCraft GridCraft near-identical UI to Microsoft Word PowerPoint Excel with ribbons File Home Insert ArtCraft Launcher shows installed up to date Oct 11 2026 previously cloned Adobe Photoshop open ArtCraft Launcher install WordCraft DeckCraft GridCraft open document The Open Studio Handbo
-
-Primary: reel_DeVunlNzNC- — https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied source snippets:
-
-- reel_DeVunlNzNC- (actionable) — https://www.instagram.com/reel/DeVunlNzNC-/
-  ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones W
-
-## microsoft-powerpoint
-
-**Microsoft Powerpoint** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones WordCraft DeckCraft GridCraft near-identical UI to Microsoft Word PowerPoint Excel with ribbons File Home Insert ArtCraft Launcher shows installed up to date Oct 11 2026 previously cloned Adobe Photoshop open ArtCraft Launcher install WordCraft DeckCraft GridCraft open document The Open Studio Handbo
-
-Primary: reel_DeVunlNzNC- — https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied source snippets:
-
-- reel_DeVunlNzNC- (actionable) — https://www.instagram.com/reel/DeVunlNzNC-/
-  ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones W
-
-## microsoft-word
-
-**Microsoft Word** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones WordCraft DeckCraft GridCraft near-identical UI to Microsoft Word PowerPoint Excel with ribbons File Home Insert ArtCraft Launcher shows installed up to date Oct 11 2026 previously cloned Adobe Photoshop open ArtCraft Launcher install WordCraft DeckCraft GridCraft open document The Open Studio Handbo
-
-Primary: reel_DeVunlNzNC- — https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeVunlNzNC-/
-
-Supplied source snippets:
-
-- reel_DeVunlNzNC- (actionable) — https://www.instagram.com/reel/DeVunlNzNC-/
-  ArtCraft project used AI to build free near-identical clones of Microsoft Word Excel and PowerPoint demonstrates them working while warning install before Microsoft takes action AI-built free clones W
 
 ## midjourney
 
@@ -836,25 +602,6 @@ Supplied source snippets:
 
 - reel_Del2GAdgZ6Z (actionable) — https://www.instagram.com/reel/Del2GAdgZ6Z/
   Agent Standup zero-token-cost live team-call visualization for Claude Code Codex Mistral Vibe Mechanism reads existing .jsonl session files from disk merges into unified timeline by ID polls new lines
-
-## mit-license
-
-**Mit License** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into clear prompt Runs every prompt against 35 common failure points and locks preferences stack auth naming theme so Claude stops guessing mid-way fewer messages same output Works with ChatGPT and Cursor Call to action comment prompt grab repo from GitHub open Claude Customize Skills upload Prompt Mast
-
-Primary: reel_DdZP9vAhUK8 — https://www.instagram.com/reel/DdZP9vAhUK8/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdZP9vAhUK8/
-
-Supplied source snippets:
-
-- reel_DdZP9vAhUK8 (actionable) — https://www.instagram.com/reel/DdZP9vAhUK8/
-  Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into
 
 ## mixboard
 
@@ -1030,25 +777,6 @@ Supplied source snippets:
 - reel_DeV2n53gLgf (actionable) — https://www.instagram.com/reel/DeV2n53gLgf/
   REA Reverse Engineer Anything morluto/rea #1 trending GitHub tool with 70K stars reverse engineers anything without source by tracing executables like Notion clipboard copy through preload/main proces
 
-## morningstar
-
-**Morningstar** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Anthropic released GitHub repo anthropic/financial-services with 10+ AI agents for investment banking research modeling fund admin Pitch Agent creates pitch decks Meeting Prep Agent Market Researcher Earnings Reviewer Model Builder Valuation Reviewer GL Reconciler Month-End Closer Statement Auditor with MCP Integrations Databricks Morningstar S&amp;P Global FactSet Moodys LSEG PitchBook Browse financial-services repo use reference agents skills data connectors automate hours-long finance tasks comme
-
-Primary: reel_DeYHyOAOirx — https://www.instagram.com/reel/DeYHyOAOirx/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeYHyOAOirx/
-
-Supplied source snippets:
-
-- reel_DeYHyOAOirx (actionable) — https://www.instagram.com/reel/DeYHyOAOirx/
-  Anthropic released GitHub repo anthropic/financial-services with 10+ AI agents for investment banking research modeling fund admin Pitch Agent creates pitch decks Meeting Prep Agent Market Researcher
-
 ## motion
 
 **Motion** · Source outcome: actionable · Triage: open lead
@@ -1185,44 +913,6 @@ Supplied source snippets:
 - reel_Ddc6sqzMSn5 (actionable) — https://www.instagram.com/reel/Ddc6sqzMSn5/
   Top 8 free websites make Claude design genius Motionsites.ai animated 3D prompts Navbar.gallery nav patterns Footer.design footers Cta.gallery CTAs 404s.design Unsection.com heroes FAQs Bentogrids.com
 
-## mountain-silhouette
-
-**Mountain Silhouette** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indicating season mountain silhouette counts 17 pillars scans 27000 railway bridges to match geometry within 2 meters in Guangdong China Highlights privacy risks Give Claude this skill + photo with no signs plates AI analyzes bridges power lines seasonal vegetation mountain shapes Scans all railway bridg
-
-Primary: reel_DeLYeCADkqg — https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeLYeCADkqg/
-
-Supplied source snippets:
-
-- reel_DeLYeCADkqg (actionable) — https://www.instagram.com/reel/DeLYeCADkqg/
-  Geo Sleuth open-source Claude skill for OSINT geolocation Analyzes featureless photo outdoor oven next to harvested rice field by analyzing bridge in distance power lines cut rice vs green grass indic
-
-## mrbeast
-
-**Mrbeast** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches channel sorts videos by oldest to find first upload in 27 sec cost $0.0039 Dashboard shows cost and speed Test 1 cheapest flight Madrid to London Sep 30 Google Flights select dates return results Test 2 title of MrBeast first ever video youtube search MrBeast channel sort oldest identify Minecraft vid
-
-Primary: reel_DdmCAkmi7ct — https://www.instagram.com/reel/DdmCAkmi7ct/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdmCAkmi7ct/
-
-Supplied source snippets:
-
-- reel_DdmCAkmi7ct (showcase-link-only) — https://www.instagram.com/reel/DdmCAkmi7ct/
-  Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches ch
-
 ## muapi
 
 **Muapi** · Source outcome: actionable · Triage: open lead
@@ -1241,22 +931,3 @@ Supplied source snippets:
 
 - reel_DdHrArWITNE (actionable) — https://www.instagram.com/reel/DdHrArWITNE/
   Open-Generative-AI Anil Matcha free Higgsfield cinema studio aggregator Tested download macOS Apple Silicon installer xattr -cr bypass Gatekeeper IMAGE STUDIO prompt A rocket flying in space MUAPI API
-
-## multi-agent
-
-**Multi Agent** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Code Mods Plugins that change how Claude Code looks + works built just by prompting Three uses 1 Sessions Team Up Session B spawned from Session A one plans ship launch page while other builds tests PLANNING BUILDING 2 Make It Look Your Way custom UI dashboard with bar chart buttons Run tests Deploy replay 5-hour usage meter 63% live feed 4 agents writing login form fixing bug cart.ts 3 Safety Layer intercepts dangerous rm -rf ./src holds for approval 41 files held Prompt Claude to build
-
-Primary: reel_DeO_jPfFvBB — https://www.instagram.com/reel/DeO_jPfFvBB/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeO_jPfFvBB/
-
-Supplied source snippets:
-
-- reel_DeO_jPfFvBB (showcase-link-only) — https://www.instagram.com/reel/DeO_jPfFvBB/
-  Claude Code Mods Plugins that change how Claude Code looks + works built just by prompting Three uses 1 Sessions Team Up Session B spawned from Session A one plans ship launch page while other builds

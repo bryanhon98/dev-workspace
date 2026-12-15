@@ -76,25 +76,6 @@ Supplied source snippets:
 - reel_DelJbWhAoEV (actionable) — https://www.instagram.com/reel/DelJbWhAoEV/
   System Design Day 06/21 reel explains Netflix instant streaming via CDN mechanism copies content to edge servers in Mumbai London NY reducing latency 250ms to 15ms Workflow USER -&gt; NEAREST -&gt; EDGE -&gt;
 
-## edit
-
-**Edit** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model determines capability Harness turns LLM brain into agent via 5 layers TOOLS Read Grep Bash Edit THE LOOP Think-Act-Observe-Repeat CONTEXT manage summarize context window PERMISSIONS allow ask deny SUB-AGENTS split tasks with fresh context Same model +13.7 points higher on Terminal-Bench 2.0 with better
-
-Primary: reel_Dds27dKtVo6 — https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied source snippets:
-
-- reel_Dds27dKtVo6 (actionable) — https://www.instagram.com/reel/Dds27dKtVo6/
-  Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model dete
-
 ## effort
 
 **Effort** · Source outcome: actionable · Triage: open lead
@@ -136,37 +117,6 @@ Supplied source snippets:
 - reel_DeRd7-iBax3 (actionable) — https://www.instagram.com/reel/DeRd7-iBax3/
   Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debu
 
-## elevenlabs
-
-**Elevenlabs** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 5; supplied source records: 5.
-
-Open-source Jarvis assistant from github.com/adewaskar/jarvis.git installed into Claude Code terminal then ElevenLabs voice API key added to connect calendar email Slack Drive Notion GitHub for daily briefings owner-controlled open-source so nobody can price you out later
-
-Primary: reel_DeR2F2YoRH3 — https://www.instagram.com/reel/DeR2F2YoRH3/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeR2F2YoRH3/
-- https://www.instagram.com/reel/DdrQGLcT-3O/
-- https://www.instagram.com/reel/DdMCUhWAwjg/
-- https://www.instagram.com/reel/Dee0SYJkUM5/
-- https://www.instagram.com/reel/De1zlGniBQp/
-
-Supplied source snippets:
-
-- reel_DeR2F2YoRH3 (actionable) — https://www.instagram.com/reel/DeR2F2YoRH3/
-  Open-source Jarvis assistant from github.com/adewaskar/jarvis.git installed into Claude Code terminal then ElevenLabs voice API key added to connect calendar email Slack Drive Notion GitHub for daily
-- reel_DdrQGLcT-3O (actionable) — https://www.instagram.com/reel/DdrQGLcT-3O/
-  9-step no-training build old computer as home running 24/7 free open-source Hermes Agent by Nous Research as harness to turn model into agent swappable LLM brain Claude Codex Gemini identity data work
-- reel_DdMCUhWAwjg (actionable) — https://www.instagram.com/reel/DdMCUhWAwjg/
-  Turn your computer into free real-life JARVIS-style AI assistant using open-source GitHub project and Claude Code Clone open-source Jarvis repo via Claude Code local Node install ElevenLabs voice ID i
-- reel_Dee0SYJkUM5 (actionable) — https://www.instagram.com/reel/Dee0SYJkUM5/
-  Voice Studio open-source local ElevenLabs alternative clones voice from one recording runs 100% locally with downloaded app and models no API keys supports dubbing to French Japanese and audiobook mul
-- reel_De1zlGniBQp (actionable) — https://www.instagram.com/reel/De1zlGniBQp/
-  VoiceStudio free open-source ElevenLabs killer runs 100% locally Workflow GitHub clone macOS install command system check passes OS Python disk GPU select Apple Silicon model packs import 15s sample T
-
 ## eli5
 
 **Eli5** · Source outcome: actionable · Triage: open lead
@@ -185,25 +135,6 @@ Supplied source snippets:
 
 - reel_Dec1xW2ucNw (actionable) — https://www.instagram.com/reel/Dec1xW2ucNw/
   Five prompt cheat codes ELI5 explains like five-year-old trading card example for taxes law contracts coding Pre-mortem assume project failed 6 months later list why Steel man build strongest counter-
-
-## elon-musk
-
-**Elon Musk** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Experiment where someone gave Elon Musk&#x27;s Grok AI agent $50 with instruction pay for yourself or you die claiming autonomous Polymarket trading bot grew to over $5000 in 48 hours by scanning markets executing trades on its own Autonomous AI trading bot on own cloud computer scanning 500-1000 Polymarket markets reading live X sentiment building fair value models flagging mispricings over 8% sizing positions using Kelly criterion max 6% bankroll executing trades through own browser paying own $200
-
-Primary: reel_DdBiu1QDiTI — https://www.instagram.com/reel/DdBiu1QDiTI/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdBiu1QDiTI/
-
-Supplied source snippets:
-
-- reel_DdBiu1QDiTI (showcase-link-only) — https://www.instagram.com/reel/DdBiu1QDiTI/
-  Experiment where someone gave Elon Musk&#x27;s Grok AI agent $50 with instruction pay for yourself or you die claiming autonomous Polymarket trading bot grew to over $5000 in 48 hours by scanning markets e
 
 ## embedding
 
@@ -226,25 +157,6 @@ Supplied source snippets:
   RAG explainer for answering from private 600-page handbook without retraining Mechanism is 5-step CHUNK into cards EMBED to 768-dim vectors stored in vector index SEARCH by embedding question for top
 - reel_DeFlARUDgpo (showcase-link-only) — https://www.instagram.com/reel/DeFlARUDgpo/
   Skit comparing Theory RAG ingest chunk embed vector DB retrieve pass to LLM vs Builder production RAG foundation data and retrieval requirements ingestion chunking embedding indexing retrieval ranking
-
-## embeddings
-
-**Embeddings** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## emil-kowalski
 
@@ -344,25 +256,6 @@ Supplied source snippets:
 - reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
   Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
 
-## eva
-
-**Eva** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-agent system with specialized agents Bobby Eva Jarvis Sarah Scout Tom coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Ask Jarvis to pull Slack Sarah customer support agent receives email about missing copy confirmation escal
-
-Primary: reel_DZC-H3tRH7C — https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied source snippets:
-
-- reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
-  Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
-
 ## evals
 
 **Evals** · Source outcome: actionable · Triage: open lead
@@ -381,25 +274,6 @@ Supplied source snippets:
 
 - reel_DenJITWMbi2 (actionable) — https://www.instagram.com/reel/DenJITWMbi2/
   7 structural practices make AI agents self-improve weekly PROMPT.md role goals tools daily handover files logging done wrong KNOWLEDGE.md lessons learned EVALS self-scoring e.g. 8/10 read-only evals p
-
-## evaluation
-
-**Evaluation** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## everything-claude-code
 
@@ -445,25 +319,6 @@ Supplied source snippets:
 - reel_De4YmP0Db6O (actionable) — https://www.instagram.com/reel/De4YmP0Db6O/
   Evolution API free open-source WhatsApp API ~10k stars free WhatsApp messages no per-message cost scan QR connect number send from own app n8n AI replies Typebot Chatwoot Dify OpenAI voice-to-text tra
 
-## expert-advice
-
-**Expert Advice** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this Use Business Skills expert to create 90-day growth plan for business My goal is to increase revenue and improve customer retention Ask questions if needed Get this Your 90-Day Business Growth Plan sections 1 Business Overview 2 Strategy Marketing 3 Operations Systems 4 Financial Planning 5 Growth Roa
-
-Primary: reel_DeM12RXoD3e — https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM12RXoD3e/
-
-Supplied source snippets:
-
-- reel_DeM12RXoD3e (actionable) — https://www.instagram.com/reel/DeM12RXoD3e/
-  Business-skills Turns Claude into business strategy growth expert Provides practical frameworks planning tools expert advice to build grow scale business faster Generates 90-day growth plan Add this U
-
 ## expo
 
 **Expo** · Source outcome: actionable · Triage: open lead
@@ -501,25 +356,6 @@ Supplied source snippets:
 
 - reel_DekDZSCpvJb (actionable) — https://www.instagram.com/reel/DekDZSCpvJb/
   Build mobile calorie tracker zero-code Claude Code + Expo free Prompt Build me a calorie tracker app with Expo that works on iPhone Android generates Set &amp; Fuel UI Workflow npx expo start -&gt; QR code -
-
-## extra-high
-
-**Extra High** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debugging edge cases Extra High orange for multi-file refactors migrations Max red for unsupervised Find every security hole back in an hour set via /effort command and S lasts session only
-
-Primary: reel_DeRd7-iBax3 — https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeRd7-iBax3/
-
-Supplied source snippets:
-
-- reel_DeRd7-iBax3 (actionable) — https://www.instagram.com/reel/DeRd7-iBax3/
-  Claude Code 5 effort levels control thinking time not intelligence Low green for brainstorm rename Medium blue default on Opus 5.5 for one-sentence tasks like Add dark-mode toggle High yellow for debu
 
 ## extract-design-system
 

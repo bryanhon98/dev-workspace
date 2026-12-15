@@ -30,34 +30,6 @@ Supplied source snippets:
 - reel_De1ZqF2iK72 (actionable) — https://www.instagram.com/reel/De1ZqF2iK72/
   Claude Code Mods upgrade You Should Know plugin enable cc-plugin-you-should-know runs secondary eye-agent monitoring session flagging skipped tests unrun migrations auto-handoff auto-writes handoff-br
 
-## youtube
-
-**Youtube** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 4; supplied source records: 4.
-
-Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches channel sorts videos by oldest to find first upload in 27 sec cost $0.0039 Dashboard shows cost and speed Test 1 cheapest flight Madrid to London Sep 30 Google Flights select dates return results Test 2 title of MrBeast first ever video youtube search MrBeast channel sort oldest identify Minecraft vid
-
-Primary: reel_DdmCAkmi7ct — https://www.instagram.com/reel/DdmCAkmi7ct/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdmCAkmi7ct/
-- https://www.instagram.com/reel/DeNfUP-DYhn/
-- https://www.instagram.com/reel/DeFb0lzRwfI/
-- https://www.instagram.com/reel/DetPLoEij46/
-
-Supplied source snippets:
-
-- reel_DdmCAkmi7ct (showcase-link-only) — https://www.instagram.com/reel/DdmCAkmi7ct/
-  Jev Ultrafast AI browser agent benchmarked as 444x faster and 193x cheaper than Claude Navigates Google Flights selecting dates returns results in ~2 min cost $0.0039 Navigates youtube.com searches ch
-- reel_DeNfUP-DYhn (actionable) — https://www.instagram.com/reel/DeNfUP-DYhn/
-  Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads
-- reel_DeFb0lzRwfI (actionable) — https://www.instagram.com/reel/DeFb0lzRwfI/
-  Watch-video skill Claude Code v2.1.287 Opus 5.5 custom skill uses yt-dlp with Chrome cookies to download YouTube video bypasses bot check extracts auto-transcript then builder-skills distill-video gen
-- reel_DetPLoEij46 (actionable) — https://www.instagram.com/reel/DetPLoEij46/
-  Claude Video Watch skill claude-video bradautomates free GitHub Claude cannot natively watch YouTube only guesses title captions mechanism transcript + periodic screenshots frames see and hear workflo
-
 ## youtube-to-notebooklm
 
 **Youtube To Notebooklm** · Source outcome: actionable · Triage: open lead
@@ -76,22 +48,3 @@ Supplied source snippets:
 
 - reel_DejL_hVhIxH (actionable) — https://www.instagram.com/reel/DejL_hVhIxH/
   NotebookLM Chrome extension YouTube to NotebookLM - YouTube to Gemini bulk import channels Alex Hormozi Dan Koe Gary Vee into one Gemini notebook 24/7 AI expert panel Install extension adds button und
-
-## yt-dlp
-
-**Yt Dlp** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Watch-video skill Claude Code v2.1.287 Opus 5.5 custom skill uses yt-dlp with Chrome cookies to download YouTube video bypasses bot check extracts auto-transcript then builder-skills distill-video generates structured summary /watch-video youtube-url yt-dlp download + transcript extraction builder-skills distill-video outputs 60-sec overview key ideas frameworks practical steps keep-in-mind optional visual frame analysis mode Developer demonstrates Claude Code watch-video skill to have AI downlo
-
-Primary: reel_DeFb0lzRwfI — https://www.instagram.com/reel/DeFb0lzRwfI/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeFb0lzRwfI/
-
-Supplied source snippets:
-
-- reel_DeFb0lzRwfI (actionable) — https://www.instagram.com/reel/DeFb0lzRwfI/
-  Watch-video skill Claude Code v2.1.287 Opus 5.5 custom skill uses yt-dlp with Chrome cookies to download YouTube video bypasses bot check extracts auto-transcript then builder-skills distill-video gen

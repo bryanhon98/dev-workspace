@@ -5,25 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## backend
-
-**Backend** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like bugs pricing Brand Launch Deploy Rebuilds functionality without copying code logos wording and blocks deployment if original branding detected Open new folder paste GitHub install command run /replica-recon with target URL test on scheduling app mapped 23 screens and 10 flows estimates full rebuild
-
-Primary: reel_DeIQ1ACRcd5 — https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied source snippets:
-
-- reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
-  Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
-
 ## backend-engineering
 
 **Backend Engineering** · Source outcome: showcase-link-only · Triage: open lead
@@ -61,25 +42,6 @@ Supplied source snippets:
 
 - reel_Dekr4F9s_qa (actionable) — https://www.instagram.com/reel/Dekr4F9s_qa/
   Animated backend roadmap using WhatsApp-like message as thread covers 10 steps server Java Go Python JS API POST database Postgres MySQL Mongo cache Redis WebSockets real-time message queue RabbitMQ K
-
-## background
-
-**Background** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
-
-Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied source snippets:
-
-- reel_DdTtfemJXib (actionable) — https://www.instagram.com/reel/DdTtfemJXib/
-  18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-revie
 
 ## backup-strategy
 
@@ -137,44 +99,6 @@ Supplied source snippets:
 
 - reel_De95N60JYG2 (actionable) — https://www.instagram.com/reel/De95N60JYG2/
   Basemode memory second brain Claude Code supposed to have vs Obsidian Graphify burns tokens 29k nodes 84k edges Hooks Domains 52 domains 237 rules dashboard localhost:3741
-
-## bash
-
-**Bash** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model determines capability Harness turns LLM brain into agent via 5 layers TOOLS Read Grep Bash Edit THE LOOP Think-Act-Observe-Repeat CONTEXT manage summarize context window PERMISSIONS allow ask deny SUB-AGENTS split tasks with fresh context Same model +13.7 points higher on Terminal-Bench 2.0 with better
-
-Primary: reel_Dds27dKtVo6 — https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dds27dKtVo6/
-
-Supplied source snippets:
-
-- reel_Dds27dKtVo6 (actionable) — https://www.instagram.com/reel/Dds27dKtVo6/
-  Educational explainer video defines AI harness as software layer around models like Claude that provides tools looping context management permissions and sub-agents arguing harness not just model dete
-
-## batch
-
-**Batch** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
-
-Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdTtfemJXib/
-
-Supplied source snippets:
-
-- reel_DdTtfemJXib (actionable) — https://www.instagram.com/reel/DdTtfemJXib/
-  18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-revie
 
 ## batch-query
 
@@ -290,44 +214,6 @@ Supplied source snippets:
 - reel_DdoV5mik0DU (showcase-link-only) — https://www.instagram.com/reel/DdoV5mik0DU/
   Behavioral Skills Claude.md GitHub repo 170k stars attributed to Andrej Karpathy makes Claude noticeably smarter by stopping 4 failure modes over-engineering ignored instructions false completions hal
 
-## bilawal-sidhu
-
-**Bilawal Sidhu** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Bilawal Sidhu God&#x27;s Eye View geospatial intelligence tool open-sourced and hit #1 on GitHub Trending framed as Palantir Google Maps on steroids Mechanism dashboard with rotating globe maps data panels to track live flights military flights ships globally showcased Product Hunt feature and Brendan Eich praise outcome promises walkthrough for non-coder setup and full function demo
-
-Primary: reel_DdEoYyrPTbF — https://www.instagram.com/reel/DdEoYyrPTbF/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DdEoYyrPTbF/
-
-Supplied source snippets:
-
-- reel_DdEoYyrPTbF (actionable) — https://www.instagram.com/reel/DdEoYyrPTbF/
-  Bilawal Sidhu God&#x27;s Eye View geospatial intelligence tool open-sourced and hit #1 on GitHub Trending framed as Palantir Google Maps on steroids Mechanism dashboard with rotating globe maps data panels
-
-## billing
-
-**Billing** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence triggers HUMAN CHECK Skips verbose apology parsing enables reliable automation ChatGPT=writer Jev=decision maker Customer message I was charged twice and I&#x27;m angry Jev directly outputs billing yes 8 vs ChatGPT verbose apology requiring code parse routes to correct team with confidence Animated explaine
-
-Primary: reel_DePAqgYjZrc — https://www.instagram.com/reel/DePAqgYjZrc/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePAqgYjZrc/
-
-Supplied source snippets:
-
-- reel_DePAqgYjZrc (showcase-link-only) — https://www.instagram.com/reel/DePAqgYjZrc/
-  Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence tri
-
 ## billion-context
 
 **Billion Context** · Source outcome: actionable · Triage: open lead
@@ -403,25 +289,6 @@ Supplied source snippets:
 
 - reel_DbL96sdolN8 (actionable) — https://www.instagram.com/reel/DbL96sdolN8/
   5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars char
-
-## blackstone
-
-**Blackstone** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca broker API runs 5-year market stress test critic agent runs automated autopsy identifying losing trades NVDA TSLA pinpointing failure buying falling knives and rewrites entry exit logic retests deploys live with hardcoded risk rules in separate layer so agent never overrides stop-loss drawdown saves eve
-
-Primary: reel_DeNnxp5v_Fu — https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied source snippets:
-
-- reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
-  Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
 
 ## blader-humanizer
 
@@ -524,25 +391,6 @@ Supplied source snippets:
 - reel_DcO9N3HsE_U (actionable) — https://www.instagram.com/reel/DcO9N3HsE_U/
   Five best Claude MCPs Playwright gives Claude browser control to interact/pull without APIs Blotato connects all socials to post repurpose generate graphics Perplexity adds verified research from anyw
 
-## bluehost
-
-**Bluehost** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Sponsored Bluehost AI Agent Hosting solves agents dying when laptop closes Agents Claude Code Hermes OpenClaw n8n Problem laptop Working... then stops Fix dedicated server rack with one-click deploy vs manual SSH systemctl docker compose errors Features persistent 24/7 uptime even laptop off plans $9.49/mo under $10 CTA comment DEPLOY
-
-Primary: reel_DemYXgygEyC — https://www.instagram.com/reel/DemYXgygEyC/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DemYXgygEyC/
-
-Supplied source snippets:
-
-- reel_DemYXgygEyC (showcase-link-only) — https://www.instagram.com/reel/DemYXgygEyC/
-  Sponsored Bluehost AI Agent Hosting solves agents dying when laptop closes Agents Claude Code Hermes OpenClaw n8n Problem laptop Working... then stops Fix dedicated server rack with one-click deploy v
-
 ## bmad-method
 
 **Bmad Method** · Source outcome: actionable · Triage: open lead
@@ -580,25 +428,6 @@ Supplied source snippets:
 
 - reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
   Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
-
-## bolt-new
-
-**Bolt New** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Claude Opus 5.5 + one prompt site 4 min tutorial Go to prompt library Copy prompt Relay SaaS landing The handoffs run themselves Paste to AI Builder Bolt.new Generates dark-themed responsive landing hero features pricing contact Offers 600+ prompts
-
-Primary: reel_De4z79CMz3j — https://www.instagram.com/reel/De4z79CMz3j/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/De4z79CMz3j/
-
-Supplied source snippets:
-
-- reel_De4z79CMz3j (actionable) — https://www.instagram.com/reel/De4z79CMz3j/
-  Claude Opus 5.5 + one prompt site 4 min tutorial Go to prompt library Copy prompt Relay SaaS landing The handoffs run themselves Paste to AI Builder Bolt.new Generates dark-themed responsive landing h
 
 ## bonsai-27b-mlx-1-bit
 
@@ -714,25 +543,6 @@ Supplied source snippets:
 - reel_DeUJFAHgTFX (actionable) — https://www.instagram.com/reel/DeUJFAHgTFX/
   Five Claude Code terminal commands to rescue messy sessions /btw asks side questions in separate window without clutter /recap gives one-line summary on return double-tap ESC opens rewind menu to undo
 
-## brand
-
-**Brand** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like bugs pricing Brand Launch Deploy Rebuilds functionality without copying code logos wording and blocks deployment if original branding detected Open new folder paste GitHub install command run /replica-recon with target URL test on scheduling app mapped 23 screens and 10 flows estimates full rebuild
-
-Primary: reel_DeIQ1ACRcd5 — https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied source snippets:
-
-- reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
-  Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
-
 ## brandkit
 
 **Brandkit** · Source outcome: actionable · Triage: open lead
@@ -754,25 +564,6 @@ Supplied source snippets:
   Six Claude design skills Emil Kowalski Add Motion UI/UX Pro Max Full Design Brain Web Design Guidelines Vercel audit Brandkit Build The Brand Extract Design System pulls colors typography spacing from
 - reel_Dehiqp7jRkL (actionable) — https://www.instagram.com/reel/Dehiqp7jRkL/
   Six free open-source Claude AI design skills add motion UI/UX direction code auditing branding design-token extraction image-to-code to build better websites Emil Kowalski Design Skill easing-curve se
-
-## bridgewater
-
-**Bridgewater** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca broker API runs 5-year market stress test critic agent runs automated autopsy identifying losing trades NVDA TSLA pinpointing failure buying falling knives and rewrites entry exit logic retests deploys live with hardcoded risk rules in separate layer so agent never overrides stop-loss drawdown saves eve
-
-Primary: reel_DeNnxp5v_Fu — https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied source snippets:
-
-- reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
-  Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
 
 ## browser-agent
 
@@ -863,28 +654,6 @@ Supplied source snippets:
 - reel_Dew5OaVgfmG (actionable) — https://www.instagram.com/reel/Dew5OaVgfmG/
   Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentG
 
-## build
-
-**Build** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact workflow including typecheck build lint server tests database tests Pauses and asks approval for edge-case correction rounds Linear ticket ST-248 Add studio room bookings automated workflow generates docs tests code in parallel dashboard visualizes stages independent code review documentation review
-
-Primary: reel_DeM25JOq2Yd — https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM25JOq2Yd/
-- https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied source snippets:
-
-- reel_DeM25JOq2Yd (actionable) — https://www.instagram.com/reel/DeM25JOq2Yd/
-  Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact w
-- reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
-  Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
-
 ## build-partner
 
 **Build Partner** · Source outcome: actionable · Triage: open lead
@@ -922,25 +691,6 @@ Supplied source snippets:
 
 - reel_DeSUSgqDJya (actionable) — https://www.instagram.com/reel/DeSUSgqDJya/
   builder/humanizer GitHub repo with 53K+ stars teaches how to make Claude write like you without paid apps mechanism feeds Wikipedia Signs of AI writing page catches tells like delve into Claude to cre
-
-## builder-skills-distill-video
-
-**Builder Skills Distill Video** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Watch-video skill Claude Code v2.1.287 Opus 5.5 custom skill uses yt-dlp with Chrome cookies to download YouTube video bypasses bot check extracts auto-transcript then builder-skills distill-video generates structured summary /watch-video youtube-url yt-dlp download + transcript extraction builder-skills distill-video outputs 60-sec overview key ideas frameworks practical steps keep-in-mind optional visual frame analysis mode Developer demonstrates Claude Code watch-video skill to have AI downlo
-
-Primary: reel_DeFb0lzRwfI — https://www.instagram.com/reel/DeFb0lzRwfI/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeFb0lzRwfI/
-
-Supplied source snippets:
-
-- reel_DeFb0lzRwfI (actionable) — https://www.instagram.com/reel/DeFb0lzRwfI/
-  Watch-video skill Claude Code v2.1.287 Opus 5.5 custom skill uses yt-dlp with Chrome cookies to download YouTube video bypasses bot check extracts auto-transcript then builder-skills distill-video gen
 
 ## buildpartner-ai
 

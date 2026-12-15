@@ -5,25 +5,6 @@ Generated without changing source wording. All descriptions below are **unverifi
 Some descriptions and source lists were already truncated in the supplied export.
 Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
 
-## tailwind-css
-
-**Tailwind Css** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Lexington Themes anti vibe-coded design Astro Tailwind CSS themes crafted with taste GERSTNER SWISS DESIGN luxury car Workflow buy single bundle apply directly or send AI agent Argon design.md theme rules file transfer style across apps
-
-Primary: reel_Dez5qiDD3kp — https://www.instagram.com/reel/Dez5qiDD3kp/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/Dez5qiDD3kp/
-
-Supplied source snippets:
-
-- reel_Dez5qiDD3kp (actionable) — https://www.instagram.com/reel/Dez5qiDD3kp/
-  Lexington Themes anti vibe-coded design Astro Tailwind CSS themes crafted with taste GERSTNER SWISS DESIGN luxury car Workflow buy single bundle apply directly or send AI agent Argon design.md theme r
-
 ## task-observer
 
 **Task Observer** · Source outcome: actionable · Triage: open lead
@@ -118,25 +99,6 @@ Supplied source snippets:
 - reel_DedkCc6olmo (showcase-link-only) — https://www.instagram.com/p/DedkCc6olmo/
   Infographic 10 Trending GitHub Repos for Claude enhancing Claude reverse engineering senior dev replace AI slop with human design humanize content self-hosted chat polish UI trend discovery web scrapi
 
-## tcp-handshake
-
-**Tcp Handshake** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Answer Me With HTML free open-source Claude skill by nocodealex replaces wall-of-text with one clear HTML page + diagrams TCP handshake example token 4822-&gt;612 repo map prompt Map out how modules in this repo fit together generates api ui auth db queue cache map in seconds side-by-side 8x fewer tokens 2.6x faster 12s vs 31s
-
-Primary: reel_DekwK6fFX74 — https://www.instagram.com/reel/DekwK6fFX74/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DekwK6fFX74/
-
-Supplied source snippets:
-
-- reel_DekwK6fFX74 (actionable) — https://www.instagram.com/reel/DekwK6fFX74/
-  Answer Me With HTML free open-source Claude skill by nocodealex replaces wall-of-text with one clear HTML page + diagrams TCP handshake example token 4822-&gt;612 repo map prompt Map out how modules in t
-
 ## teach
 
 **Teach** · Source outcome: actionable · Triage: open lead
@@ -155,28 +117,6 @@ Supplied source snippets:
 
 - reel_Deg8OIdjEg1 (actionable) — https://www.instagram.com/reel/Deg8OIdjEg1/
   Five little-known Claude Skills Chief of Staff runs agent teams Research Writing Design Code Review for goal Launch Course Anatomy builds interactive diagrams slider Injector Turbopump Combustion cham
-
-## telegram
-
-**Telegram** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 2; supplied source records: 2.
-
-BUILD YOUR OWN JARVIS 9-step system 1 Home cheap 24/7 server 2 Harness free open-source Hermes Agent NousResearch/hermes-agent 3 Brain plug in ChatGPT Claude open-source 4 Interview about business goals 5 Memory persistent business clients projects 6 Skills Inbox Content Sales Finance Research 7 Tools connect Email Calendar Tasks 8 Chat via Telegram WhatsApp 9 Dashboard command center
-
-Primary: reel_DePELl1spGg — https://www.instagram.com/reel/DePELl1spGg/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DePELl1spGg/
-- https://www.instagram.com/reel/DdrQGLcT-3O/
-
-Supplied source snippets:
-
-- reel_DePELl1spGg (actionable) — https://www.instagram.com/reel/DePELl1spGg/
-  BUILD YOUR OWN JARVIS 9-step system 1 Home cheap 24/7 server 2 Harness free open-source Hermes Agent NousResearch/hermes-agent 3 Brain plug in ChatGPT Claude open-source 4 Interview about business goa
-- reel_DdrQGLcT-3O (actionable) — https://www.instagram.com/reel/DdrQGLcT-3O/
-  9-step no-training build old computer as home running 24/7 free open-source Hermes Agent by Nous Research as harness to turn model into agent swappable LLM brain Claude Codex Gemini identity data work
 
 ## tencent-hy-mt2
 
@@ -234,25 +174,6 @@ Supplied source snippets:
 
 - reel_DesR_j9FM3K (actionable) — https://www.instagram.com/reel/DesR_j9FM3K/
   3 Anthropic Claude Code mods Skins reskins UI 7 built-in themes Noir Tokyo Night Catppuccin Mocha custom brand palette safe visuals only Reflect saves corrections as permanent rules writing Check the
-
-## test
-
-**Test** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like bugs pricing Brand Launch Deploy Rebuilds functionality without copying code logos wording and blocks deployment if original branding detected Open new folder paste GitHub install command run /replica-recon with target URL test on scheduling app mapped 23 screens and 10 flows estimates full rebuild
-
-Primary: reel_DeIQ1ACRcd5 — https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeIQ1ACRcd5/
-
-Supplied source snippets:
-
-- reel_DeIQ1ACRcd5 (actionable) — https://www.instagram.com/reel/DeIQ1ACRcd5/
-  Replica free Claude Code skill with 11 sub-skills Recon maps public screens flows data Architect Design Build Backend Test Diff Entrepreneur analyzes hundreds of public reviews to rank complaints like
 
 ## text-observer
 
@@ -415,44 +336,6 @@ Supplied source snippets:
 - reel_DehHBxYCuC5 (actionable) — https://www.instagram.com/reel/DehHBxYCuC5/
   Interview animation explains credential-stuffing bot attack 50k req/min from 30k IPs overwhelms POST /login because bcrypt is CPU-intensive per failed hash bypassing per-IP rate limit lockout Mechanis
 
-## tokenization
-
-**Tokenization** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
-
-## tom
-
-**Tom** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-agent system with specialized agents Bobby Eva Jarvis Sarah Scout Tom coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Ask Jarvis to pull Slack Sarah customer support agent receives email about missing copy confirmation escal
-
-Primary: reel_DZC-H3tRH7C — https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DZC-H3tRH7C/
-
-Supplied source snippets:
-
-- reel_DZC-H3tRH7C (showcase-link-only) — https://www.instagram.com/reel/DZC-H3tRH7C/
-  Jarvis AI system running business via multiple specialized agents coordinated in Slack Jarvis as main operator agents work simultaneously not isolated handling support development ads reviews Multi-ag
-
 ## tool-agent
 
 **Tool Agent** · Source outcome: actionable · Triage: open lead
@@ -471,25 +354,6 @@ Supplied source snippets:
 
 - reel_DeP9kTAFBZZ (actionable) — https://www.instagram.com/reel/DeP9kTAFBZZ/
   Tutorial on seven AI agent types to build in Claude Tool agent via MCP Gmail Notion HubSpot Skills agent for repeatable processes Sequential agents chaining design→software→marketing Parallel agents r
-
-## top-k
-
-**Top K** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vector DB Retriever Compose=Prompt Template Grounding Context Window Filter=Top-K Re-ranking Hybrid Search Production=Cache Evaluation Hallucination Pattern Every buzzword is one of 5 moves Learn patterns not jargon educational diagram for mastering Retrieval-Augmented Generation Animated infographic bre
-
-Primary: reel_DaraI5JO7AK — https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DaraI5JO7AK/
-
-Supplied source snippets:
-
-- reel_DaraI5JO7AK (showcase-link-only) — https://www.instagram.com/reel/DaraI5JO7AK/
-  RAG in one frame static dark infographic breaking RAG into five repeatable moves Split Search Compose Filter Production mapping 15 buzzwords Split=Parsing Chunking Tokenization Search=Embeddings Vecto
 
 ## total-typescript
 
@@ -681,25 +545,6 @@ Supplied source snippets:
 - reel_DeaZPqHq5kd (actionable) — https://www.instagram.com/reel/DeaZPqHq5kd/
   Claude data broker opt-out workflow Claude Opus 4.5 lists every data broker showing personal info displays address phone email drafts tailored opt-out messages connects to Google Chrome via Customize
 
-## tsla
-
-**Tsla** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca broker API runs 5-year market stress test critic agent runs automated autopsy identifying losing trades NVDA TSLA pinpointing failure buying falling knives and rewrites entry exit logic retests deploys live with hardcoded risk rules in separate layer so agent never overrides stop-loss drawdown saves eve
-
-Primary: reel_DeNnxp5v_Fu — https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNnxp5v_Fu/
-
-Supplied source snippets:
-
-- reel_DeNnxp5v_Fu (actionable) — https://www.instagram.com/reel/DeNnxp5v_Fu/
-  Self-improving AI trading agent automates quant research cycle from top hedge funds Translates plain English rules buy dips uptrend RSI under 30 above 200MA into clean Python code hooks to Alpaca brok
-
 ## tweakcn
 
 **Tweakcn** · Source outcome: actionable · Triage: open lead
@@ -719,44 +564,6 @@ Supplied source snippets:
 - reel_De--q5Cm9tG (actionable) — https://www.instagram.com/reel/De--q5Cm9tG/
   Tweakcn jnsahaj/tweakcn 10K stars GitHub for Designers visual theme editor Tailwind shadcn/ui Apache 2.0
 
-## twitter
-
-**Twitter** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads reads public discussions that normal AI chat tools miss Install Agent Reach connect agent to 13 platforms Twitter X Reddit YouTube LinkedIn GitHub etc use search and public content retrieval tools aggregate transcripts and threads for agent context Creator demonstrates Agent Reach open-source GitHu
-
-Primary: reel_DeNfUP-DYhn — https://www.instagram.com/reel/DeNfUP-DYhn/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNfUP-DYhn/
-
-Supplied source snippets:
-
-- reel_DeNfUP-DYhn (actionable) — https://www.instagram.com/reel/DeNfUP-DYhn/
-  Agent Reach open-source GitHub repo that gives AI agents free access to 13 social platforms for search and public content retrieval via separate tools Pulls YouTube transcripts searches Reddit threads
-
-## typecheck
-
-**Typecheck** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact workflow including typecheck build lint server tests database tests Pauses and asks approval for edge-case correction rounds Linear ticket ST-248 Add studio room bookings automated workflow generates docs tests code in parallel dashboard visualizes stages independent code review documentation review
-
-Primary: reel_DeM25JOq2Yd — https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeM25JOq2Yd/
-
-Supplied source snippets:
-
-- reel_DeM25JOq2Yd (actionable) — https://www.instagram.com/reel/DeM25JOq2Yd/
-  Dashboard Mod Custom Claude Code mod that builds live progress dashboard next to chat with green=done orange=running circles across Plan Check Changes Review for Docs Tests Code PR Tailored to exact w
-
 ## typesafe-ai
 
 **Typesafe Ai** · Source outcome: showcase-link-only · Triage: open lead
@@ -775,22 +582,3 @@ Supplied source snippets:
 
 - reel_DePAqgYjZrc (showcase-link-only) — https://www.instagram.com/reel/DePAqgYjZrc/
   Jev AI that outputs structured decisions instead of text Outputs predefined questions at once TOPIC billing bug other URGENT yes no SEVERITY 0-10 each with confidence score HOW SURE Low confidence tri
-
-## typescript
-
-**Typescript** · Source outcome: actionable · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-Cloudflare Code Mode replaces MCP round-trips standard MCP connects agent to GitHub Slack Notion Gmail Linear then requires repeated model passes per tool find customer get orders filling context more tokens more waiting Code Mode turns tools into TypeScript functions model writes one program executed sandboxed single request huge win Cloudflare 2500+ endpoints ~1k tokens vs 1.17M old way via search() + execute() Adopted by Goose by Block and Anthropic programmatic tool calling
-
-Primary: reel_DeypYeWN5hL — https://www.instagram.com/reel/DeypYeWN5hL/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeypYeWN5hL/
-
-Supplied source snippets:
-
-- reel_DeypYeWN5hL (actionable) — https://www.instagram.com/reel/DeypYeWN5hL/
-  Cloudflare Code Mode replaces MCP round-trips standard MCP connects agent to GitHub Slack Notion Gmail Linear then requires repeated model passes per tool find customer get orders filling context more

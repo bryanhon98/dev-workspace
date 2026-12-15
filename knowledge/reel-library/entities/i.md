@@ -176,25 +176,6 @@ Supplied source snippets:
 - reel_De5mVjhuWEK (actionable) — https://www.instagram.com/reel/De5mVjhuWEK/
   instagram-agent-skill JakeSchincariol 13 Claude skills run Instagram account /ig-reel hooks /ig-viral /ig-caption /ig-carousel /ig-story /ig-profile 12-part rubric /ig-plan /ig-human /ig-comment /ig-r
 
-## illustrator
-
-**Illustrator** · Source outcome: showcase-link-only · Triage: open lead
-
-Reported mentions: 1; supplied source records: 1.
-
-ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraft Premiere LightCraft Lightroom Demonstrated as free alternative celebrating Adobe downfall Tweet stop decompiling games start decompiling software starting with Photoshop 3 days later ArtCraft project live Website with app list Demo using PhotoCraft and VectorCraft to edit image Adobe is fucked Sar
-
-Primary: reel_DeNQ8hfJ-f1 — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied URLs:
-
-- https://www.instagram.com/reel/DeNQ8hfJ-f1/
-
-Supplied source snippets:
-
-- reel_DeNQ8hfJ-f1 (showcase-link-only) — https://www.instagram.com/reel/DeNQ8hfJ-f1/
-  ArtCraft AI-built open-source Rust-based clones of Adobe apps launched after viral tweet urging decompile software Site getartcraft.com/apps hosts PhotoCraft Photoshop VectorCraft Illustrator FilmCraf
-
 ## img2threejs
 
 **Img2Threejs** · Source outcome: actionable · Triage: open lead
