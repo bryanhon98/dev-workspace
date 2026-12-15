@@ -1234,13 +1234,13 @@
       },
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-16T03:32:10.385556+08:00",
+          "timestamp": "2026-12-16T06:21:10+08:00",
           "status": "installed-files-and-core-receipt-verified",
           "version": "1.0.0",
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-16: search-flow update (da8993b) scanned and installed on Claude Code and Codex through the reviewed core install; installed files match the repository and check-advisor reports ready=true on both. New-session invocation is not established by these file checks."
+      "note": "2026-12-16: Codex core updated to 6bb83c8 with allow_implicit_invocation=false. Claude remains on the earlier da8993b payload. Live invocation untested."
     },
     {
       "name": "brainstorming",
