@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / 'knowledge/reel-library'
@@ -347,8 +348,26 @@ def batch_dirs(library=None):
     return sorted(p.parent for p in (library / 'imports').glob('*/batch.json'))
 
 
+REEL_TEXT = ('url', 'saved_at', 'collection', 'creator', 'topic', 'summary', 'caption', 'call_to_action', 'notes')
+TOOL_TEXT = ('kind', 'job', 'cost_mentioned')
+
+
+def field_problems(item, texts, lists):
+    """Optional fields may be missing or null; otherwise text must be text and lists must hold only text."""
+    bad = [f'{key} must be text or null' for key in texts if not isinstance(item.get(key), (str, type(None)))]
+    for key in lists:
+        value = item.get(key)
+        if value is not None and not (isinstance(value, list) and all(isinstance(v, str) for v in value)):
+            bad.append(f'{key} must be a list of text')
+    return bad
+
+
 def check_batch(data, label):
-    """Return (reels, problems, warnings) for one reel-batch-v1 file."""
+    """Return (reels, problems, warnings) for one reel-batch-v1 file.
+
+    Every field that search reads is type-checked here, because one bad saved batch would
+    break every later search.
+    """
     problems, warnings = [], []
     if not isinstance(data, dict) or data.get('format') != BATCH_FORMAT:
         return [], [f'{label}: format must be "{BATCH_FORMAT}"'], []
@@ -357,26 +376,35 @@ def check_batch(data, label):
         return [], [f'{label}: "reels" must be a list'], []
     for i, reel in enumerate(reels):
         where = f'{label} reel {i + 1}'
-        if not isinstance(reel, dict) or not REEL_ID.fullmatch(str(reel.get('reel_id', ''))):
+        if (not isinstance(reel, dict) or not isinstance(reel.get('reel_id'), str)
+                or not REEL_ID.fullmatch(reel['reel_id'])):
             problems.append(where + ': missing or invalid reel_id')
             continue
-        if reel.get('access') not in ACCESS:
-            problems.append(where + ': access must be watched, caption_only or not_accessible')
-        if not isinstance(reel.get('tools', []), list):
-            problems.append(where + ': tools must be a list')
-        for tool in reel.get('tools') or []:
-            if not isinstance(tool, dict) or not str(tool.get('name') or '').strip():
-                problems.append(where + ': every tool needs a name')
-        for text in [reel.get('summary'), reel.get('caption')] + [
-                t.get('job') for t in reel.get('tools') or [] if isinstance(t, dict)]:
-            if isinstance(text, str) and text.rstrip().endswith(('...', '\u2026')):
-                warnings.append(where + ': text looks cut off')
+        bad = field_problems(reel, REEL_TEXT, ('workflow_steps',))
+        if not isinstance(reel.get('access'), str) or reel['access'] not in ACCESS:
+            bad.append('access must be watched, caption_only or not_accessible')
+        tools = reel.get('tools')
+        if tools is not None and not isinstance(tools, list):
+            bad.append('tools must be a list')
+            tools = None
+        texts = [reel.get('summary'), reel.get('caption')]
+        for n, tool in enumerate(tools or [], 1):
+            if not isinstance(tool, dict) or not isinstance(tool.get('name'), str) or not tool['name'].strip():
+                bad.append(f'tool {n}: needs a name')
+                continue
+            bad += [f'tool {n}: {p}' for p in field_problems(tool, TOOL_TEXT, ('links_shown', 'claims'))]
+            texts.append(tool.get('job'))
+            if not tool.get('job'):
+                warnings.append(f'{where} tool {n}: no job, so it is harder to find by purpose')
+        problems += [f'{where}: {p}' for p in bad]
+        if any(isinstance(t, str) and t.rstrip().endswith(('...', '\u2026')) for t in texts):
+            warnings.append(where + ': text looks cut off')
     return reels, problems, warnings
 
 
 def known_reel_ids(library=None):
-    library = library or LIBRARY
     """Reel codes already in the library: the November report plus every imported batch."""
+    library = library or LIBRARY
     ids = set()
     ids |= {r['source_id'].removeprefix('reel_') for r in report_sources()}
     for folder in batch_dirs(library):
@@ -393,7 +421,12 @@ def import_batch(paths, name, library=None, dry_run=False, today=None):
     expanded = [Path(m) for p in paths for m in (sorted(glob.glob(str(p))) or [p])]
     for path in expanded:
         raw = path.read_bytes()
-        found, bad, warn = check_batch(json.loads(raw.decode('utf-8-sig')), path.name)
+        try:
+            data = json.loads(raw.decode('utf-8-sig'))
+        except ValueError as error:
+            problems.append(f'{path.name}: not valid UTF-8 JSON ({error})')
+            continue
+        found, bad, warn = check_batch(data, path.name)
         reels += found
         problems += bad
         warnings += warn
@@ -412,22 +445,31 @@ def import_batch(paths, name, library=None, dry_run=False, today=None):
               'access': dict(Counter(r.get('access') for r in unique)),
               'topics': dict(Counter(r.get('topic') for r in unique)),
               'tools_named': sum(len(r.get('tools') or []) for r in unique), 'warnings': warnings,
-              'saved': not dry_run}
-    if not dry_run:
-        folder.mkdir(parents=True)
-        batch = {'format': BATCH_FORMAT, 'imported_on': folder.name[:10], 'sources': sources, 'reels': unique}
-        data = (json.dumps(batch, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
-        (folder / 'batch.json').write_bytes(data)
-        manifest = {'schema_version': 1, 'imported_on': batch['imported_on'], 'format': BATCH_FORMAT,
-                    'scope': 'supplied-artifacts-only; reels and upstream tools not independently verified',
-                    'files': [{'path': 'batch.json', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}]}
-        (folder / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+              'saved': bool(unique) and not dry_run}
+    if report['saved']:
+        save_batch(library, folder, sources, unique)
     return report
 
 
+def save_batch(library, folder, sources, reels):
+    """Write both files outside imports/, then rename into place so a batch appears whole or not at all."""
+    batch = {'format': BATCH_FORMAT, 'imported_on': folder.name[:10], 'sources': sources, 'reels': reels}
+    data = (json.dumps(batch, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+    manifest = {'schema_version': 1, 'imported_on': batch['imported_on'], 'format': BATCH_FORMAT,
+                'scope': 'supplied-artifacts-only; reels and upstream tools not independently verified',
+                'files': [{'path': 'batch.json', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}]}
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.import-staging-', dir=library) as staging:
+        ready = Path(staging) / folder.name
+        ready.mkdir()
+        (ready / 'batch.json').write_bytes(data)
+        (ready / 'manifest.json').write_bytes((json.dumps(manifest, indent=2) + '\n').encode('utf-8'))
+        os.rename(ready, folder)
+
+
 def batch_records(library=None):
-    library = library or LIBRARY
     """Search records for imported reel batches: one per reel and one per tool it names."""
+    library = library or LIBRARY
     records = []
     marks = triage()
     for folder in batch_dirs(library):
@@ -540,8 +582,9 @@ def assign_identities(records):
     for r in records:
         if r['collection'] != 'reel-batch' or not r.get('_tool_name'):
             continue
-        target = next((by_tool_repo[repo] for repo in r.pop('_repos') if repo in by_tool_repo), None)
-        target = target or by_name.get(' '.join(tokens(r.pop('_tool_name'))))
+        repos, name = r.pop('_repos'), r.pop('_tool_name')
+        target = next((by_tool_repo[repo] for repo in repos if repo in by_tool_repo), None)
+        target = target or by_name.get(' '.join(tokens(name)))
         if target is not None:
             r['tool'], r['repo'] = target['tool'], target.get('repo')
 

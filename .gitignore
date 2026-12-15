@@ -22,3 +22,6 @@ test-results/
 
 # Local browser profile for skills/custom/flights-finder/scripts/flight_search.py (cookies)
 .flight_browser_profile/
+
+# Reel import killed midway; safe to delete
+.import-staging-*/

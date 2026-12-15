@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'scripts/knowledge.py'
@@ -246,6 +247,77 @@ class KnowledgeTests(unittest.TestCase):
             records = {r['id']: r for r in module.search_records()}
             self.assertEqual(records['reel-batch:AbCdE12345']['tool'], 'mksglu/context-mode')
             self.assertEqual(records['reel-batch:AbCdE12345:1']['tool'], 'mksglu/context-mode')
+
+    def load_knowledge(self):
+        spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_malformed_batches_are_rejected_and_leave_the_library_unchanged(self):
+        module = self.load_knowledge()
+        reel = {'reel_id': 'AbCdE12345', 'access': 'watched'}
+        tool = {'name': 'Demo'}
+        bad_reels = [dict(reel, tools=[dict(tool, **{key: value})])
+                     for key, value in [('claims', [42]), ('claims', 'text'), ('claims', [None]), ('job', 42),
+                                        ('job', ['x']), ('links_shown', [{}]), ('links_shown', 'url'),
+                                        ('name', 42), ('name', ' '), ('kind', [])]]
+        bad_reels += [dict(reel, **{key: value})
+                      for key, value in [('reel_id', 12345678), ('access', []), ('topic', []), ('summary', {}),
+                                         ('url', 1), ('creator', []), ('caption', 1), ('workflow_steps', [1]),
+                                         ('notes', []), ('tools', {}), ('tools', ['x'])]]
+        contents = [json.dumps({'format': 'reel-batch-v1', 'reels': [r]}) for r in bad_reels]
+        contents += ['{"format": "reel-batch-v1", "reels": [', '[]']
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp)
+            source = library / 'bad.json'
+            for content in contents:
+                with self.subTest(content=content):
+                    source.write_text(content, encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'nothing saved'):
+                        module.import_batch([source], 'bad', library=library, today='2026-12-15')
+                    self.assertEqual([p.name for p in library.iterdir()], ['bad.json'])
+
+    def test_null_optional_fields_import_and_search(self):
+        module = self.load_knowledge()
+        empty_tool = dict.fromkeys(('kind', 'job', 'links_shown', 'claims', 'cost_mentioned'))
+        reel = dict.fromkeys(('url', 'topic', 'summary', 'caption', 'creator', 'workflow_steps', 'notes'))
+        reel.update(reel_id='AbCdE12345', access='not_accessible', tools=[dict(empty_tool, name='Zzdemo')])
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp)
+            source = library / 'ok.json'
+            source.write_text(json.dumps({'format': 'reel-batch-v1', 'reels': [reel]}), encoding='utf-8')
+            self.assertTrue(module.import_batch([source], 'ok', library=library)['saved'])
+            module.LIBRARY = library
+            found = module.search('Zzdemo', 5)['results']
+            self.assertEqual(found[0]['id'], 'reel-batch:AbCdE12345:1')
+            self.assertFalse([key for key in found[0] if key.startswith('_')])
+
+    def test_failed_save_leaves_nothing_behind_and_can_be_retried(self):
+        module = self.load_knowledge()
+        real_write = Path.write_bytes
+
+        def fail_on(name):
+            def write(path, data):
+                if path.name == name:
+                    raise OSError('disk full')
+                return real_write(path, data)
+            return mock.patch.object(Path, 'write_bytes', write)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp)
+            source = library / 'ok.json'
+            source.write_text(json.dumps({'format': 'reel-batch-v1', 'reels': [
+                {'reel_id': 'AbCdE12345', 'access': 'watched'}]}), encoding='utf-8')
+            for failure in (fail_on('batch.json'), fail_on('manifest.json'),
+                            mock.patch.object(module.os, 'rename', side_effect=OSError('locked'))):
+                with failure, self.assertRaises(OSError):
+                    module.import_batch([source], 'retry', library=library, today='2026-12-15')
+                self.assertEqual(module.batch_dirs(library), [])
+                self.assertEqual(sorted(p.name for p in library.iterdir()), ['imports', 'ok.json'])
+            self.assertTrue(module.import_batch([source], 'retry', library=library, today='2026-12-15')['saved'])
+            saved = library / 'imports/2026-12-15-retry'
+            self.assertEqual(sorted(p.name for p in saved.iterdir()), ['batch.json', 'manifest.json'])
 
     def test_tool_index_lists_every_saved_identity_once(self):
         result = self.run_cli('tools')
