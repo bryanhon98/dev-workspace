@@ -3182,6 +3182,10 @@
    "name": "Archify",
    "group": "Making video with code",
    "does": "Turns one sentence, or a codebase, into an interactive architecture diagram you can click through, showing services, databases and how files depend on each other.",
+   "saved": "tt-a1i/archify",
+   "links": [
+    "https://github.com/tt-a1i/archify"
+   ],
    "reels": [
     "DgCyDvchtP-"
    ],
@@ -3839,6 +3843,10 @@
    "name": "Security Guidance (official)",
    "group": "Security and privacy",
    "does": "A second Claude checks each change for risky code.",
+   "catch": "Uses your Claude plan limits. Checked 2026-12-15, see github-repos/plugins/development.md.",
+   "links": [
+    "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance"
+   ],
    "reels": [],
    "old_entries": [
     "security-guidance",
@@ -4413,6 +4421,7 @@
    "name": "Argus",
    "group": "Free replacements for paid apps",
    "does": "Shows and records what your PC is doing, so you can find the app that slowed it down.",
+   "saved": "ray-lea/argus",
    "links": [
     "https://github.com/Ray-lea/Argus"
    ],

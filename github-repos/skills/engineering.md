@@ -58,3 +58,14 @@ Conditional, with a budget. A small competitor-authored comparison found equal m
 
 **Evidence:** [README](https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/README.md) · [Skill rules](https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/skills/improve/SKILL.md) · [MIT licence](https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/LICENSE.md). Not executed or security-approved.
 
+## [Archify — interactive architecture diagrams](https://github.com/tt-a1i/archify)
+
+**Status (2026-12-15):** Optional research candidate. Not installed or scanned. Source checked at `3383334ae2d4` (v3.3.5). Apache-2.0.
+
+**Use:** Turns a description or a codebase into an interactive diagram saved as one HTML file: architecture, workflow, sequence, data flow, database tables, timelines and more. It can also report dependency cycles, large files and coupling, and export images or video. Works with Claude Code and Codex. Needs Node.js 18 or later.
+
+**Overlap:** Graphify (installed) answers questions about a codebase. Archify makes a picture to show other people. Use Archify only when a diagram is wanted.
+
+**Limits:** Large skill: 671 files, about 25 MB. By default it offers to make a page once per conversation after complex answers; `[archify explainer: on-demand]` in the global rules turns that off. It contacts archify.si about once a day for an update notice (its README says no project data is sent) and does not update itself. The companion `archify-pr` is separate; skip it unless pull request diagrams are wanted. The reel gave the wrong owner name (`tt-all`); the official one is `tt-a1i`.
+
+[README](https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/README.md) · [Skill file](https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/SKILL.md)

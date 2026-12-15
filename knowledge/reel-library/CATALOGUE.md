@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **458 entries**, 87 already saved in this repository and 371 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **458 entries**, 89 already saved in this repository and 369 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -286,7 +286,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 - **Anatomy** — Turns a flat image or an idea into a layered 3D or interactive diagram that explains how something works. [reel](https://www.instagram.com/reel/DfVABp6hald/) +5
 - **Annotated Illustrations (Ian)** — Explores a codebase and draws a simple hand-drawn map of how it works. Saved as `ian-xiaohei-illustrations`. [reel](https://www.instagram.com/reel/DdiMCgRz2dA/)
-- **Archify** — Turns one sentence, or a codebase, into an interactive architecture diagram you can click through, showing services, databases and how files depend on each other. [reel](https://www.instagram.com/reel/De6hmHyDS4Z/) +3
+- **Archify** — Turns one sentence, or a codebase, into an interactive architecture diagram you can click through, showing services, databases and how files depend on each other. Saved as `tt-a1i/archify`. [link shown](https://github.com/tt-a1i/archify) [reel](https://www.instagram.com/reel/De6hmHyDS4Z/) +3
 - **Awesome Opus 5.5 Videos** — About 500 motion clips made by Claude, with the prompts behind them. [reel](https://www.instagram.com/reel/DfuwbgzOL6s/) +1
 - **Claude Animated Shorts** — Makes 55-70 second vertical cartoon shorts on your own PC. [link shown](https://github.com/mromidev/claude-animated-shorts) [reel](https://www.instagram.com/reel/DfWWhmLHIO_/)
 - **Diagram Design** — Clean diagram templates for Claude Code. [reel](https://www.instagram.com/reel/Dfk2uNxMGkp/) +2
@@ -368,7 +368,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **remove-your-data** — Files opt-outs and deletion requests with people-search sites and checks again weekly. Saved as `k7cfo/remove-your-data`. [link shown](https://github.com/k7cfo/remove-your-data) [reel](https://www.instagram.com/reel/DgT-ZT6sWLb/) +1
 - **RuView** — Detects presence and movement from changes in Wi-Fi signals, without a camera. *Note: Privacy risk in shared homes.* [reel](https://www.instagram.com/reel/DgJjsG2OOfD/)
 - **Security check prompts** — Two prompts that test a vibe-coded app for common holes; one lists 20 real attacks. [reel](https://www.instagram.com/reel/DfzvrBasat7/) +1
-- **Security Guidance (official)** — A second Claude checks each change for risky code. [reel](https://www.instagram.com/reel/DeRmssytHV_/) +2
+- **Security Guidance (official)** — A second Claude checks each change for risky code. *Note: Uses your Claude plan limits. Checked 2026-12-15, see github-repos/plugins/development.md.* [link shown](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) [reel](https://www.instagram.com/reel/DeRmssytHV_/) +2
 - **SkillSpector (NVIDIA)** — Scans a skill for prompt injection, data theft and malicious code before you install it. Saved as `skillspector`. [reel](https://www.instagram.com/reel/DfMtnDUyef_/) +3
 - **Strix** — AI agents attack your own running app and show working proof of each hole. *Note: Use only on systems you own or may test.* [reel](https://www.instagram.com/reel/Dfgg5UnN6xQ/) +3
 - **trufflehog** — Finds leaked API keys and passwords in code. [reel](https://www.instagram.com/reel/DfgXrSDNn8b/)
@@ -400,7 +400,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 ## Free replacements for paid apps
 
 - **AppFlowy** — Open-source Notion alternative where you keep your data. [reel](https://www.instagram.com/reel/Dg61zlHJTWF/) +3
-- **Argus** — Shows and records what your PC is doing, so you can find the app that slowed it down. [link shown](https://github.com/Ray-lea/Argus) [reel](https://www.instagram.com/reel/Dg4y_K1RoFU/)
+- **Argus** — Shows and records what your PC is doing, so you can find the app that slowed it down. Saved as `ray-lea/argus`. [link shown](https://github.com/Ray-lea/Argus) [reel](https://www.instagram.com/reel/Dg4y_K1RoFU/)
 - **Cal.diy / Cal.com** — Open-source booking page in place of Calendly. [reel](https://www.instagram.com/reel/Dfa2lDQpVBF/) +2
 - **Cap** — Screen recording, in place of Loom. [reel](https://www.instagram.com/reel/Dg61zlHJTWF/) +3
 - **Chatwoot** — Site chat and WhatsApp in one inbox, in place of Intercom. [reel](https://www.instagram.com/reel/Dg61zlHJTWF/) +3

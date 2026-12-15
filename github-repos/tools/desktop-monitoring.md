@@ -15,3 +15,17 @@
 **Sources:** [README](https://github.com/ersinkoc/phonebox/blob/0fa26aef9456a04bd68b6ce38d7e16f3ec04c840/README.md), [privacy policy](https://github.com/ersinkoc/phonebox/blob/0fa26aef9456a04bd68b6ce38d7e16f3ec04c840/PRIVACY.md), [guide](https://github.com/ersinkoc/phonebox/blob/0fa26aef9456a04bd68b6ce38d7e16f3ec04c840/docs/GUIDE.md), [releases](https://github.com/ersinkoc/phonebox/releases/latest), [demo](https://ersinkoc.github.io/phonebox/).
 
 No installation, activation, device change, inventory or baseline change authorized by this catalog entry.
+
+## [Argus — Ray-lea/Argus](https://github.com/Ray-lea/Argus)
+
+**Status (2026-12-15):** Optional Windows application, not a skill. Not installed or tested. Source checked at `dec6d37c7575`; stable release 0.8.0 (2026-12-07). AGPL-3.0. Project created 2026-10-12.
+
+**Use:** Replacement for Windows Task Manager. Keeps up to 30 days of history, so you can see which app slowed the PC earlier; shows what is locking a file, which app uses a port, and disk health. Supports Windows 10 22H2 and 11. Speed figures are the developer's own.
+
+**Privacy:** Its privacy policy says no usage tracking and that data stays on the PC. It checks GitHub for updates daily by default and can fall back to third-party download mirrors; Settings → Updates → Download source → GitHub only stops that.
+
+**Limits:** Young project with about 145 open issues. A user reports the program has no Windows code signature (#564). Another reports freezes during Modern Standby sleep (#562). Others report high GPU power and memory use (#563, #539). Leave three options off: Task Manager replacement (antivirus programs may flag it), kernel sensors (installs the PawnIO driver) and the privileged service.
+
+**Setup:** winget package `Ray-lea.Argus`. Not covered by SkillSpector, which scans skills only.
+
+[README](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/readme/README.en.md) · [Privacy policy](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/PRIVACY.md) · [Known issues](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/docs-en/known-issues.md)
