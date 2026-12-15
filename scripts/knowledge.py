@@ -926,6 +926,7 @@ def search_github(query):
     else:
         data = fetch_json('https://api.github.com/' + url)
     return [{'id': r['full_name'], 'stars': r['stargazers_count'], 'updated': (r.get('pushed_at') or '')[:10],
+             'license': (r.get('license') or {}).get('spdx_id'),
              'about': clip(r.get('description') or '', 140), 'url': r['html_url']} for r in data['items'] if not r.get('archived')]
 
 

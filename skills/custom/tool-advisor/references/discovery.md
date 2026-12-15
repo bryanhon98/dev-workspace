@@ -8,10 +8,10 @@ The full search rules live in one place: **Search steps** in `knowledge/ADVISOR.
 2. Run `python scripts/knowledge.py installed` and look at the session's own skills, tools and connectors.
 3. For each job, write three or four keyword queries of two to five words. Do not use full sentences or private details.
 4. Run `python scripts/knowledge.py search` with those queries for saved records and earlier decisions.
-5. Run `python scripts/knowledge.py external` with the same queries for skills.sh and GitHub. Do this even when a local match looks good.
+5. Run `python scripts/knowledge.py external` with the same queries for skills.sh and GitHub. Then run one or two web searches for official products, hosted services, built-in features and vendor instructions. Do this even when a local match looks good.
 6. Open the official instructions of the finalists only, about three per job when that many exist. Check operating system, host, cost, login and last update.
 
-If the checkout cannot be read, say so, search skills.sh and GitHub directly with the same kind of keywords, and label the result provisional: the saved library was not searched. Load the installed `find-skills` skill for its registry guidance. Its install commands and star-count preferences do not override the user's install rules or task fit.
+If the checkout cannot be read, say so, search skills.sh, GitHub and the web directly with the same kind of keywords, and label the result provisional: the saved library was not searched. Load the installed `find-skills` skill for its registry guidance. Its install commands and star-count preferences do not override the user's install rules or task fit.
 
 ## Proposal checkpoint
 

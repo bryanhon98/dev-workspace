@@ -18,7 +18,7 @@
       "external searches skills.sh and GitHub with queries of at most five words.",
       "ADVISOR.md owns the rules. discovery.md keeps a short fallback for when the checkout cannot be read, plus the proposal checks."
     ],
-    "external_sources": "User decision, 16 December 2026: skills.sh and GitHub always; hesreallyhim/awesome-claude-code only when they give fewer than three credible options for a job; quemsah/awesome-claude-plugins removed. This replaces the quemsah source added in November 2026.",
+    "external_sources": "User decision, 16 December 2026: skills.sh and GitHub always; hesreallyhim/awesome-claude-code only when they give fewer than three credible options for a job; quemsah/awesome-claude-plugins removed. This replaces the quemsah source added in November 2026. One or two web searches per job were added after the outside-search test below; the user still has to approve this addition.",
     "ponytail": "No longer excluded, because the user installed it on 6 December 2026 (installations/windows-local.jsonl). Caveman stays excluded; the user has not revisited it.",
     "not_chosen": {
       "embeddings or a vector database": "The lists are small enough to read in full, and reading by meaning already finds what word search misses. Reconsider if the lists outgrow a practical read.",
@@ -59,5 +59,13 @@
     "animation-director has no recorded source. GitHub copies have a different SKILL.md hash, so none was recorded.",
     "The inventory hash for references/execution.md already differed from the repository copy before this change; the text is the same and only the line endings differ. Hashes are to be recorded again after the scan and reinstall."
   ],
-  "rollback": "Revert the branch commits, then reinstall tool-advisor from the previous revision a8b4fd9 through the same scan-gated setup."
+  "rollback": "Revert the branch commits, then reinstall tool-advisor from the previous revision a8b4fd9 through the same scan-gated setup.",
+  "outside_search_test": {
+    "method": "Two fresh agents, five identical requests, outside search only. One followed the flow (skills.sh and GitHub); one used any method. There is no answer key, so this is a comparison, not a score. One run each.",
+    "flow_found_and_free_search_missed": "Agent skills and smaller projects, for example agent-device, FinalRun, secfoo, ai-memory, cache-tax and stripe-integration-expert. It also split the two-job request correctly and covered usage limits, which the free search barely did.",
+    "free_search_found_and_flow_missed": "Official and hosted options: Stripe's duplicate-event instructions, Google Document AI, Meshy and Claude Code's built-in memory.",
+    "coordinator_check": "Single web searches on three of these requests returned Stripe's and Claude Code's official pages, hosted invoice services that list duplicate detection (Veryfi, Klippa), and Sauce Labs real-device cloud instructions for agents. Read as search results only; pages and prices were not opened.",
+    "keyword_sensitivity": "py-idp, found by the first blind agent, was not reported this time with different invoice keywords. Results depend on wording, so varied queries matter.",
+    "change": "Added the web-search step and the licence field in external results. The revised step has not been tested by a fresh agent."
+  }
 }
