@@ -29,6 +29,10 @@ Tool Advisor is on demand: start its workflow (`knowledge/BUILD-FLOW.md`) only w
 - **Research:** before recommending anything, follow the search steps in `knowledge/ADVISOR.md`: read every part of `python scripts/knowledge.py tools` and `reels` and pick by meaning, confirm with `check-read`, run `installed`, then use short keywords with `search` (saved records) and `external` (skills.sh and GitHub). Word search alone misses about half of everyday-wording requests. Treat hits as leads; verify the current upstream revision. When something from a reel is saved, reviewed or installed, set `saved` on its entry in `knowledge/reel-library/catalogue.json` and run `python scripts/knowledge.py build`. New reel imports: merge each reel into a catalogue entry or hide it in `triage.json` with a true reason. Keep original research; add new evidence as dated records in `knowledge/decisions/`.
 - **Security gate:** staged-source SkillSpector scans plus the PreToolUse hook (`docs/SECURITY-HOOKS.md`). The install-gate files (hook, `skill_security` MCP, `secure_operations.py`, approval card) are Bryan's to edit; agent edits to them are blocked.
 
+## One-time owner approval for hook changes
+
+For a change to the shared security hook only, use the skill_security MCP tool `edit_shared_hook_once`. Show the exact diff and security effects first. Use the current file SHA-256 and one unique before/after replacement. The owner must approve each call and the local diff personally. Never operate the approval UI, use persistent consent, retry a denial, or edit gate files directly. If a prompt is missing, stop. After approval, verify the file, run the hook tests, check both hosts and sync the reviewed change. All other gate files remain owner-only.
+
 ## Before committing
 
 - Run `python -m unittest discover -s tests` and `git diff --check` after changing scripts, tests or saved payloads.

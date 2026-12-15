@@ -1,5 +1,18 @@
 # Native skill approval in Codex and Claude Code
 
+## Owner review for shared hook edits
+
+The separate `edit_shared_hook_once` tool changes executable code in `scripts/skill_security_hook.py` for both hosts. It needs Python with Tk and an interactive desktop. On each Codex device, merge this setting into the user configuration once.
+
+```toml
+[mcp_servers.skill_security.tools.edit_shared_hook_once]
+approval_mode = "prompt"
+```
+
+Restart both hosts. Claude receives the tool's user-interaction metadata. Check each host personally with a comment-only proposal. Require a fresh host prompt, allow the call once, then deny the separate local diff and verify the file hash stays unchanged. Stop if either prompt is missing. The server cannot independently confirm that the host displayed its prompt.
+
+For a real change, read the complete diff before approving it locally. The owner window expires after 90 seconds. Each call checks the original SHA-256, one unique text replacement and Python syntax. An approved change can still weaken security for both hosts. Verify the result, run hook tests and recheck host trust after edits.
+
 ## Current scan-first policy (2026-11-16)
 
 Follow [the installation review contract](INSTALLATION-REVIEW.md). Finish independent scans, show version/source and coverage, a findings table, simple "Approving this means" sentences, a reasoned recommendation, then one native permission prompt for results requiring acceptance. Preserve original payloads. LOW automatic approval requires a complete valid static report, 100% coverage, no gaps, SAFE/LOW overall and no higher individual finding.

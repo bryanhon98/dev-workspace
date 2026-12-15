@@ -349,6 +349,121 @@ def inspect(arguments):
     }
 
 
+
+def _hook_candidate(original, args):
+    """One unambiguous, bounded UTF-8 replacement against an exact base."""
+    if (not isinstance(args, dict) or set(args) != {'base_sha256', 'before', 'after'}
+            or not all(isinstance(v, str) for v in args.values())):
+        raise ValueError('Expected base_sha256, before and after only')
+    if hashlib.sha256(original).hexdigest() != args['base_sha256']:
+        raise ValueError('Hook changed. Read it again and review a fresh proposal.')
+    old, new = args['before'], args['after']
+    if not old or old == new or len(old) + len(new) > 12000:
+        raise ValueError('Provide a small, nonempty change')
+    if any(not (c.isprintable() or c in "\n\t") or not c.isascii() for c in old + new):
+        raise ValueError('Use printable ASCII, tabs and LF only')
+    source = original.decode('utf-8')
+    if source.count(old) != 1:
+        raise ValueError('The original text must match exactly once')
+    revised = source.replace(old, new, 1)
+    if not revised.strip():
+        raise ValueError('Empty hook refused')
+    try:
+        compile(revised, '<proposed-hook>', 'exec')
+    except (SyntaxError, OverflowError, RecursionError) as exc:
+        raise ValueError('Invalid Python in proposed hook') from exc
+    return revised.encode('utf-8')
+
+
+def _owner_review(path, original, candidate):
+    """A separate local decision is mandatory even if a host skips its prompt."""
+    import difflib
+    import tkinter as tk
+    from tkinter.scrolledtext import ScrolledText
+    def visible(data):
+        return [ascii(line) + '\n' for line in data.decode('utf-8').splitlines(True)]
+    diff = ''.join(difflib.unified_diff(visible(original), visible(candidate),
+                                        fromfile='Current', tofile='Proposed', n=4))
+    if not diff or len(diff) > 40000:
+        raise ValueError('Change too large for one review')
+    window = tk.Tk()
+    accepted = False
+    try:
+        window.title('Owner approval | Shared security hook')
+        tk.Label(window, text='Changes executable security code for BOTH Claude and Codex.\n'
+                 'Deny if either the host prompt or your expected change is missing.\n'
+                 + str(path) + '\nNew SHA-256  ' + hashlib.sha256(candidate).hexdigest(),
+                 justify='left', anchor='w').pack(fill='x', padx=12, pady=10)
+        buttons = tk.Frame(window)
+        buttons.pack(side='bottom', fill='x', pady=10)
+        box = ScrolledText(window, width=106, height=24, wrap='char', font='TkFixedFont')
+        box.pack(expand=True, fill='both', padx=10)
+        box.tag_configure('added', foreground='#146a32', background='#e5faed')
+        box.tag_configure('removed', foreground='#972121', background='#ffeded')
+        for line in diff.splitlines(True):
+            box.insert('end', line, {'+':'added','-':'removed'}.get(line[0], 'context'))
+        box.configure(state='disabled')
+        def allow_once():
+            nonlocal accepted
+            accepted = True
+            window.quit()
+        deny = tk.Button(buttons, text='Deny', command=window.quit)
+        deny.pack(side='left', padx=14)
+        deny.focus_set()
+        tk.Button(buttons, text='Apply this change once', command=allow_once).pack(side='right', padx=14)
+        window.protocol('WM_DELETE_WINDOW', window.quit)
+        window.bind('<Escape>', lambda event: window.quit())
+        window.after(90000, window.quit)
+        window.mainloop()
+        return accepted
+    finally:
+        window.destroy()
+
+
+def _edit_shared_hook(args):
+    import os
+    import stat
+    import time
+    path = ROOT / 'scripts' / 'skill_security_hook.py'
+    def read_hook():
+        info = path.lstat()
+        if (path.resolve(strict=True) != path or not stat.S_ISREG(info.st_mode)
+                or info.st_nlink != 1 or info.st_size > 262144):
+            raise ValueError('Expected the original regular hook file')
+        return path.read_bytes()
+    original = read_hook()
+    candidate = _hook_candidate(original, args)
+    start = time.monotonic()
+    try:
+        permission = _owner_review(path, original, candidate)
+    except Exception as exc:
+        raise ValueError('Local owner review unavailable. Nothing applied.') from exc
+    if permission is not True or time.monotonic() - start >= 90:
+        raise ValueError('Denied or expired. Nothing applied.')
+    # Serialize cooperating host processes, including simultaneous Claude and Codex calls.
+    lock = path.with_suffix('.owner-lock')
+    with lock.open('xb') as guard:
+        try:
+            if read_hook() != original:
+                raise ValueError('File changed during review. Nothing applied.')
+            with tempfile.TemporaryDirectory(dir=path.parent, prefix='.hook-edit-') as d:
+                staged = Path(d) / 'candidate'
+                with staged.open('xb') as out:
+                    out.write(candidate)
+                    out.flush()
+                    os.fsync(out.fileno())
+                staged.chmod(stat.S_IMODE(path.stat().st_mode))
+                if staged.read_bytes() != candidate or read_hook() != original:
+                    raise ValueError('Content changed. Nothing applied.')
+                os.replace(staged, path)
+        finally:
+            guard.close()
+            lock.unlink()
+    if read_hook() != candidate:
+        raise ValueError('File changed after replacement. Inspect it before continuing.')
+    return {'changed': True, 'sha256': hashlib.sha256(candidate).hexdigest(),
+            'next': 'Review the Git diff and run the hook tests. Recheck host trust.'}
+
 def _review_validator(expected):
     by_name = {c['name']: c['evidence'] for c in expected['components']}
     def check(name, files, review, warnings):
@@ -542,6 +657,16 @@ INSTALL_FIELDS = {**{k: dict(v, description=v.get('description', k) +
 
 def tool_list():
     return [
+        {'name': 'edit_shared_hook_once',
+         'title': 'Change executable security hook for both hosts once',
+         'description': 'Show the exact edit and effects first. Require human permission for each change. Only the shared skill_security_hook.py may change. Never interact with the owner dialog.',
+         'inputSchema': {'type': 'object', 'additionalProperties': False,
+                         'properties': {'base_sha256': {'type':'string', 'pattern':'^[0-9a-f]{64}$'},
+                                        'before': {'type':'string', 'minLength':1},
+                                        'after': {'type':'string'}},
+                         'required': ['base_sha256', 'before', 'after']},
+         'annotations': {'readOnlyHint': False, 'destructiveHint': True},
+         '_meta': {'anthropic/requiresUserInteraction': True}},
         {'name': 'review_skill',
          'title': 'Review skill security',
          'description': 'Scan and group findings; show the risk, enabled features, and ephemeral review ID without installing anything.',
@@ -568,6 +693,8 @@ def _tool_call(params):
         raise ValueError('Malformed MCP tool call')
     tool = params.get('name')
     args = params.get('arguments') or {}
+    if tool == 'edit_shared_hook_once':
+        return _edit_shared_hook(args)
     if tool == 'review_skill':
         payload = inspect(args)
         _remember(args, payload['review_id'])

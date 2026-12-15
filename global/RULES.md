@@ -44,6 +44,10 @@ The security hook has four jobs, the same on Claude Code and Codex. It blocks ag
 
 It does not judge, scan or limit anything else. Do not mention it, or call it a block, conflict or gap, when a task does not involve one of these four jobs. Do not use its limits as a reason against a tool; judge the tool on its own benefits, risks and cost. This does not relax the install rules above.
 
+## One-time owner approval for hook changes
+
+For a change to the shared security hook only, use the skill_security MCP tool `edit_shared_hook_once`. Show the exact diff and security effects first. Use the current file SHA-256 and one unique before/after replacement. The owner must approve each call and the local diff personally. Never operate the approval UI, use persistent consent, retry a denial, or edit gate files directly. If a prompt is missing, stop. After approval, verify the file, run the hook tests, check both hosts and sync the reviewed change. All other gate files remain owner-only.
+
 ## Watching videos and reels
 
 {video_route}

@@ -1802,9 +1802,9 @@
       "kind": "mcp",
       "source": "https://github.com/bryanhon98/dev-workspace",
       "github_url": "https://github.com/bryanhon98/dev-workspace/blob/main/docs/NATIVE-APPROVAL.md",
-      "version": "2977c6a",
+      "version": "git-blob-81a724e28e73",
       "scope": "user",
-      "purpose": "Scan staged skills and enforce exact-file installation review through host tools.",
+      "purpose": "Scan staged skills, enforce exact-file installation review and request one-time owner approval for shared hook edits.",
       "status": "configured-scan-observed",
       "restorable": false,
       "required_tools": [
@@ -1812,7 +1812,7 @@
         "NVIDIA SkillSpector",
         "host-native permission support for reviewed installation"
       ],
-      "setup_requirements": "Use docs/NATIVE-APPROVAL.md. Reuse registered server, preserve stricter prompts, and personally verify approval/denial. No external credentials required.",
+      "setup_requirements": "Use docs/NATIVE-APPROVAL.md. Reuse registered server, preserve stricter prompts, and personally verify approval/denial. For shared hook edits, configure the per-tool prompt and local Tk window per docs/NATIVE-APPROVAL.md. No external credentials required.",
       "note": "2026-11-19: existing registration and three-core scan observed. Added missing 300-second timeout with local backup; parsed comparison confirms no other configuration changes. Saved approval settings already correct. Current chat cannot enforce required reviewed-installation permission; no skills activated and live timeout reload not verified. 2026-12-06: summary optional, readable action input (install/update), review_id-only form supported; Bryan chose the 6-row prompt (see \"Approval layout\" in docs/NATIVE-APPROVAL.md).",
       "audit_status": "custom",
       "hook_observations": {

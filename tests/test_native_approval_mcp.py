@@ -1,4 +1,5 @@
 """Host-native MCP security approval flow regression tests."""
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -50,13 +51,31 @@ class NativeApprovalMcpTests(unittest.TestCase):
 
     def test_host_annotations_force_claude_human_interaction(self):
         by_name = {tool['name']: tool for tool in self.mcp.tool_list()}
-        self.assertEqual(set(by_name), {'review_skill', 'install_safe', 'install_reviewed'})
+        self.assertEqual(set(by_name), {'review_skill', 'install_safe', 'install_reviewed',
+                                        'edit_shared_hook_once'})
+        edit = by_name['edit_shared_hook_once']
+        self.assertTrue(edit['_meta']['anthropic/requiresUserInteraction'])
+        self.assertFalse(edit['annotations']['readOnlyHint'])
+        self.assertTrue(edit['annotations']['destructiveHint'])
+        self.assertFalse(edit['inputSchema']['additionalProperties'])
+        self.assertEqual(set(edit['inputSchema']['required']), {'base_sha256', 'before', 'after'})
         self.assertTrue(by_name['review_skill']['annotations']['readOnlyHint'])
         self.assertFalse(by_name['install_reviewed']['annotations']['readOnlyHint'])
         self.assertTrue(by_name['install_reviewed']['_meta']
                         ['anthropic/requiresUserInteraction'])
         self.assertNotIn('anthropic/requiresUserInteraction',
                          by_name['install_safe'].get('_meta', {}))
+
+    def test_hook_candidate_requires_exact_base_and_only_edit_fields(self):
+        original = b'# original\npass\n'
+        args = dict(base_sha256=hashlib.sha256(original).hexdigest(),
+                    before='# original', after='# revised')
+        candidate = self.mcp._hook_candidate
+        self.assertEqual(candidate(original, args), b'# revised\npass\n')
+        for extra in (dict(base_sha256='0' * 64), dict(approved=True),
+                      dict(path='other.py'), dict(after='if (')):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                candidate(original, {**args, **extra})
 
     def test_grouped_medium_requires_approved_mcp_tool(self):
         issue = self.rp1()
