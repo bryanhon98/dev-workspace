@@ -105,9 +105,12 @@ python scripts/advisor.py --project /path/to/project status
 ### Search the research library
 
 ```sh
-python scripts/knowledge.py tools                           # every saved tool, one purpose line (read it whole)
-python scripts/knowledge.py reels                           # every idea seen only in reels, one line each (--group NAME)
-python scripts/knowledge.py search "design accessibility"   # reels, catalog, reviews, inventory and decisions
+python scripts/knowledge.py tools                           # every saved tool, one line each (then --part 2)
+python scripts/knowledge.py reels                           # every idea seen only in reels (then --part 2, or --group NAME)
+python scripts/knowledge.py check-read CODE CODE            # confirm that every part of both lists was printed in full
+python scripts/knowledge.py installed                       # skills and plugins on this device, and which are not saved
+python scripts/knowledge.py search "design audit" "accessibility"   # saved records, short form (--full for one query)
+python scripts/knowledge.py external "image to 3d" "3d model"       # skills.sh and GitHub, keywords only
 python scripts/knowledge.py import-batch "reels-*.json" --name meta-batch   # add a Meta reel-batch-v1 export
 python scripts/knowledge.py show reel-catalogue:insomnia    # one reel entry with all its sources
 python scripts/knowledge.py verify                          # check the reel archive and generated views

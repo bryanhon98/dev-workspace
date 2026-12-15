@@ -15,9 +15,91 @@ SCRIPT = ROOT / 'scripts/knowledge.py'
 
 class KnowledgeTests(unittest.TestCase):
     def run_cli(self, *args):
-        result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+        if args[0] == 'search':  # most tests check complete records; the short form has its own tests
+            args = (*args, '--full')
+        return json.loads(self.run_text(*args))
+
+    def run_text(self, *args):
+        result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding='utf-8')
         self.assertEqual(result.returncode, 0, result.stderr)
-        return json.loads(result.stdout)
+        return result.stdout
+
+    def load(self):
+        spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_every_list_part_fits_one_command_output_and_drops_nothing(self):
+        module = self.load()
+        codes = []
+        for name, whole in (('tools', module.tool_index()['lines']), ('reels', module.reel_list()['lines'])):
+            seen, part = [], 1
+            while True:
+                text = self.run_text(name, '--part', str(part))
+                self.assertLess(len(text), 28000, f'{name} part {part} would be cut off')
+                result = json.loads(text)
+                # A cut-off preview shows the start only, so the code must come after every line.
+                self.assertGreater(text.index('"read_code"'), text.index(json.dumps(result['lines'][-1], ensure_ascii=False)))
+                seen += result['lines']
+                codes.append(result['read_code'])
+                if 'NOT FINISHED' not in result['next']:
+                    break
+                part += 1
+            self.assertEqual(seen, whole)
+        self.assertTrue(self.run_cli('check-read', *codes)['complete'])
+        partial = self.run_cli('check-read', codes[0], 'abcdef')
+        self.assertFalse(partial['complete'])
+        self.assertEqual(len(partial['missing']), len(codes) - 1)
+        self.assertEqual(partial['unknown_codes'], ['abcdef'])
+
+    def test_filtered_reel_lists_are_split_too(self):
+        text = self.run_text('reels', '--all')
+        self.assertLess(len(text), 28000)
+        result = json.loads(text)
+        self.assertIn('reels --all --part 2', result['next'])
+        # A filtered list must not count as having read the normal list.
+        self.assertEqual(self.run_cli('check-read', result['read_code'])['unknown_codes'], [result['read_code']])
+
+    def test_short_search_merges_queries_and_fits_one_command_output(self):
+        text = self.run_text('search', 'scroll animation', 'web motion performance', 'zzzqqq', '--limit', '30')
+        self.assertLess(len(text), 28000)
+        result = json.loads(text)
+        self.assertIn('gsap-scrolltrigger', [t['tool'] for t in result['tools']])
+        self.assertEqual(result['no_match'], ['zzzqqq'])
+        self.assertNotIn('results', result)
+
+    def test_cards_are_not_cut_inside_a_word_and_thin_ones_use_the_skill_description(self):
+        module = self.load()
+        self.assertEqual(module.clip('alpha beta gamma', 12), 'alpha beta…')
+        self.assertEqual(module.clip('alpha', 12), 'alpha')
+        card = next(line for line in module.tool_index()['lines'] if line.startswith('test-driven-development | '))
+        self.assertGreater(len(card.split(' | ', 2)[2]), module.THIN_CARD)
+
+    def test_external_search_refuses_sentences_and_reports_a_source_that_is_down(self):
+        module = self.load()
+        with self.assertRaisesRegex(ValueError, 'keywords, not a sentence'):
+            module.external(['turn one photo into a model I can spin'], 5)
+        hit = {'id': 'a/b', 'installs': 3, 'url': 'https://skills.sh/a/b'}
+
+        def down(query):
+            raise OSError('offline')
+        with mock.patch.object(module, 'search_skills_sh', lambda q: [hit]), mock.patch.object(module, 'search_github', down):
+            result = module.external(['image to 3d', 'photo 3d'], 5)
+        self.assertEqual(result['skills.sh'], {'results_per_query': {'image to 3d': 1, 'photo 3d': 1}, 'hits': [hit]})
+        self.assertEqual(result['github']['results_per_query']['photo 3d'], 'unavailable: offline')
+        self.assertEqual(result['github']['hits'], [])
+
+    def test_installed_marks_what_the_library_does_not_know(self):
+        module = self.load()
+        skills = [{'name': 'graphify', 'metadata_text': 'name: graphify\ndescription: Does a job.'},
+                  {'name': 'made-up-skill', 'metadata_text': 'description: Other job.'}]
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(module, 'inspect', lambda roots: {'skills': skills}), \
+                mock.patch.object(module.Path, 'is_dir', lambda path: True):
+            lines = module.installed(folder)['lines']
+        self.assertEqual(lines, ['graphify | skill on claude+codex+codex-old | Does a job.',
+                                 'made-up-skill | skill on claude+codex+codex-old | NOT IN SAVED LIST | Other job.'])
 
     def test_archive_integrity_and_complete_coverage(self):
         result = self.run_cli('verify')
@@ -177,7 +259,7 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn('reel-catalogue:perplexity-connector', [r['id'] for r in leads])
 
     def test_reel_list_leaves_out_saved_tools_unless_asked(self):
-        listed = self.run_cli('reels')
+        listed = self.load().reel_list()
         everything = self.run_cli('reels', '--all')
         self.assertFalse([line for line in listed['lines'] if line.startswith('Graphify | ')])
         self.assertTrue([line for line in everything['lines'] if 'saved: graphify' in line])
@@ -405,8 +487,7 @@ class KnowledgeTests(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in saved.iterdir()), ['batch.json', 'manifest.json'])
 
     def test_tool_index_lists_every_saved_identity_once(self):
-        result = self.run_cli('tools')
-        names = [line.split(' | ')[0] for line in result['lines']]
+        names = [line.split(' | ')[0] for line in self.load().tool_index()['lines']]
         self.assertEqual(len(names), len(set(names)))
         self.assertIn('graphify', names)
         self.assertIn('mksglu/context-mode', names)

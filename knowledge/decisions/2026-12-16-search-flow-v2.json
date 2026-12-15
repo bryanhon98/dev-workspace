@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-16-search-flow-v2",
+  "task": "Make the Tool Advisor search reliable and cheaper to follow, and keep its rules in one place",
+  "recorded_at": "2026-12-16T02:45:00+08:00",
+  "status": "On branch search-flow-v2. Not active until the user approves, the changed tool-advisor files get a fresh SkillSpector scan, and the skill is reinstalled on Claude Code and Codex.",
+  "root_causes": [
+    "tools (34,183 characters), reels (44,796) and search --limit 30 (about 49,000-59,000) were longer than the roughly 30,000 characters Claude Code shows for one command, so the agent received a 2 KB preview and could not notice what was missing.",
+    "Full-sentence queries often returned nothing on skills.sh and GitHub; short keyword queries returned results.",
+    "Some cards were cut in the middle of a sentence or described bookkeeping instead of the tool's purpose.",
+    "Installed items that the saved library does not know were invisible: 15 Claude plugins, animation-director and 7 skills in the old Codex folder.",
+    "The search rules were written out in ADVISOR.md, BUILD-FLOW.md, ROUTING.md and discovery.md, and the copies had drifted."
+  ],
+  "decision": {
+    "chosen": [
+      "Print both lists in parts below 24,000 characters of cards, each ending with a read code; check-read confirms every part was printed in full.",
+      "installed lists skills and plugins on the device and marks the ones the library does not know.",
+      "search takes several keyword queries and returns one short merged list; --full keeps the old records.",
+      "external searches skills.sh and GitHub with queries of at most five words.",
+      "ADVISOR.md owns the rules. discovery.md keeps a short fallback for when the checkout cannot be read, plus the proposal checks."
+    ],
+    "external_sources": "User decision, 16 December 2026: skills.sh and GitHub always; hesreallyhim/awesome-claude-code only when they give fewer than three credible options for a job; quemsah/awesome-claude-plugins removed. This replaces the quemsah source added in November 2026.",
+    "ponytail": "No longer excluded, because the user installed it on 6 December 2026 (installations/windows-local.jsonl). Caveman stays excluded; the user has not revisited it.",
+    "not_chosen": {
+      "embeddings or a vector database": "The lists are small enough to read in full, and reading by meaning already finds what word search misses. Reconsider if the lists outgrow a practical read.",
+      "opening only the matching topic cards": "Topic routing matched 6 of 20 independent cases, and reel topics cover 92 of 190 saved tools.",
+      "a looser word-search threshold": "It returned tools for 7 of 11 requests that should return none."
+    }
+  },
+  "measurements": {
+    "cases": "tests/fixtures/search_flow_cases.json, 10 requests with 24 expected tools, committed (64619bd) before the search code changed. The coordinator wrote both the cases and the expected answers, so they are not independent.",
+    "old_word_search_request_as_typed": "13 of 24 expected tools in the top 10",
+    "new_keyword_search": "19 of 24",
+    "new_card_reading": "22 of 24, by a fresh agent that was not shown the expected answers. Both misses (rtk-ai/rtk, mksglu/context-mode) were in one request that held two jobs; the agent picked both tools for the separate token request.",
+    "request_with_no_suitable_tool": "The agent correctly picked none.",
+    "not_a_like_for_like_comparison": "The old figure is word search only. An agent using the old flow with complete lists was not tested. One agent made one run, so variation between runs is unknown.",
+    "cost": "Both lists plus installed are about 98,500 characters, roughly 25,000 tokens, once per Tool Advisor task. The old flow asked for both lists too, but they were cut off."
+  },
+  "independent_review": {
+    "by": "One fresh-context agent: blind test first, then the diff",
+    "verdict": "approve-with-fixes",
+    "fixed": [
+      "reels --all and --group were still printed in one piece",
+      "this record was missing",
+      "inventory hashes had been changed before a scan; restored",
+      "BUILD-FLOW wording",
+      "several rules lost in the rewrite were restored",
+      "claims about read codes were too strong",
+      "cards now state that they do not show install, review or safety status"
+    ],
+    "not_changed": {
+      "short copy in discovery.md": "Kept on purpose as the fallback when the checkout cannot be read.",
+      "global rules say two-pass local and external search": "Still correct: one local pass and one outside pass.",
+      "skills inside plugins are not listed by installed": "Step 2 requires checking the session's own skill list, which shows them.",
+      "full read makes a small task heavier": "Accepted: the user chose the Full route for every Tool Advisor task. Tool Advisor runs only on demand.",
+      "external does not detect private details": "A word limit cannot do that; the rule is in the search steps."
+    }
+  },
+  "known_gaps": [
+    "animation-director has no recorded source. GitHub copies have a different SKILL.md hash, so none was recorded.",
+    "The inventory hash for references/execution.md already differed from the repository copy before this change; the text is the same and only the line endings differ. Hashes are to be recorded again after the scan and reinstall."
+  ],
+  "rollback": "Revert the branch commits, then reinstall tool-advisor from the previous revision a8b4fd9 through the same scan-gated setup."
+}
