@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## cache-read
 
@@ -153,7 +153,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features offering repo link via comment Use OpenCut free in browser or download locally edit without paywall comment REPO for GitHub link follow for Claude AI agents open-source content
+OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features Use OpenCut free in browser or download locally edit without paywall follow for Claude AI agents open-source content
 
 Primary: reel_DcAOVBqMq4F — https://www.instagram.com/reel/DcAOVBqMq4F/
 
@@ -175,7 +175,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-100+ interactive UI components animated backgrounds landing page elements for 3D-effect websites copy prompts into Claude customize, comment 3D for link cast.ai
+100+ interactive UI components animated backgrounds landing page elements for 3D-effect websites copy prompts into Claude customize, cast.ai
 
 Primary: reel_DfAki79RKU0 — https://www.instagram.com/reel/DfAki79RKU0/
 
@@ -186,7 +186,7 @@ Supplied URLs:
 Supplied source snippets:
 
 - reel_DfAki79RKU0 (actionable) — https://www.instagram.com/reel/DfAki79RKU0/
-  100+ interactive UI components animated backgrounds landing page elements for 3D-effect websites copy prompts into Claude customize, comment 3D for link cast.ai
+  100+ interactive UI components animated backgrounds landing page elements for 3D-effect websites copy prompts into Claude customize, cast.ai
 
 ## caveman
 
@@ -436,7 +436,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes workflow ends with Comment CICD for notes DM
+CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes
 
 Primary: reel_DeV26lugt21 — https://www.instagram.com/reel/DeV26lugt21/
 
@@ -493,7 +493,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude attach &lt;id&gt; claude logs to inspect output research preview Short tutorial on 3 Claude Code commands bg to background session agents to list attach logs to inspect CTA follow + comment SKILLS for free guide
+Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude attach &lt;id&gt; claude logs to inspect output research preview Short tutorial on 3 Claude Code commands bg to background session agents to list attach logs to inspect
 
 Primary: reel_Degov5oJoF1 — https://www.instagram.com/reel/Degov5oJoF1/
 
@@ -531,7 +531,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-2 essential Claude Code Mods You Should Know watcher flags skipped tests migrations claude-auto-handoff creates handoff brief before compaction resumes fresh session prevent forgetting work mid-task Example building Bloom flower shop site Comment MODS for setup
+2 essential Claude Code Mods You Should Know watcher flags skipped tests migrations claude-auto-handoff creates handoff brief before compaction resumes fresh session prevent forgetting work mid-task Example building Bloom flower shop site
 
 Primary: reel_Deo8i2rEQi5 — https://www.instagram.com/reel/Deo8i2rEQi5/
 
@@ -550,7 +550,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude attach &lt;id&gt; claude logs to inspect output research preview Short tutorial on 3 Claude Code commands bg to background session agents to list attach logs to inspect CTA follow + comment SKILLS for free guide
+Claude Code Background Sessions 3 commands CLI commands to run fix tasks in background view all sessions attach and tail logs claude --bg fix the tests claude agents single screen of sessions claude attach &lt;id&gt; claude logs to inspect output research preview Short tutorial on 3 Claude Code commands bg to background session agents to list attach logs to inspect
 
 Primary: reel_Degov5oJoF1 — https://www.instagram.com/reel/Degov5oJoF1/
 
@@ -721,7 +721,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Agent Reach free no-API-key Claude Code tool 90k GitHub stars +30k month lets Claude read internet on gated LinkedIn YouTube Twitter Instagram one-line paste into Claude Code workflow pull competitor last 10 YouTube transcripts strip ads popups cookie banners clean text follow feeds Discords open-source without login CTA comment SCRAPE
+Agent Reach free no-API-key Claude Code tool 90k GitHub stars +30k month lets Claude read internet on gated LinkedIn YouTube Twitter Instagram one-line paste into Claude Code workflow pull competitor last 10 YouTube transcripts strip ads popups cookie banners clean text follow feeds Discords open-source without login
 
 Primary: reel_DeUy09IideF — https://www.instagram.com/reel/DeUy09IideF/
 
@@ -773,7 +773,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles Invite comment GENERATE
+Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles
 
 Primary: reel_DdolgdJjHMc — https://www.instagram.com/reel/DdolgdJjHMc/
 
@@ -792,7 +792,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
+18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo Tech founder presents energet
 
 Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
 
@@ -811,7 +811,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps comment POST for
+5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps
 
 Primary: reel_Dd-FC0cNski — https://www.instagram.com/reel/Dd-FC0cNski/
 
@@ -830,7 +830,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar Workflow Comment SKILLS for full list
+Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar
 
 Primary: reel_Dew5OaVgfmG — https://www.instagram.com/reel/Dew5OaVgfmG/
 
@@ -1114,7 +1114,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude quota saving 3 hidden tricks by lynexaai Graphify converts project code into relationship diagram so Claude avoids re-reading files Ponytail writes streamlined code claiming up to 45% token reduction verbose vs concise choose Haiku simple Sonnet general Opus complex workflow comment quota to get install methods
+Claude quota saving 3 hidden tricks by lynexaai Graphify converts project code into relationship diagram so Claude avoids re-reading files Ponytail writes streamlined code claiming up to 45% token reduction verbose vs concise choose Haiku simple Sonnet general Opus complex
 
 Primary: reel_DeboBLAJvW9 — https://www.instagram.com/reel/DeboBLAJvW9/
 
@@ -1395,7 +1395,7 @@ Supplied source snippets:
 
 Reported mentions: 5; supplied source records: 5.
 
-CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup via comment AGENT OS
+CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup
 
 Primary: reel_DehRnyzj7aH — https://www.instagram.com/reel/DehRnyzj7aH/
 
@@ -1426,7 +1426,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup via comment AGENT OS
+CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup
 
 Primary: reel_DehRnyzj7aH — https://www.instagram.com/reel/DehRnyzj7aH/
 
@@ -1578,7 +1578,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings CTA follow+comment full list
+5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings
 
 Primary: reel_DbL96sdolN8 — https://www.instagram.com/reel/DbL96sdolN8/
 
@@ -1622,7 +1622,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Carousel 15 Things to Install in Claude breaks into Skills Plugins MCPs 5 Skills PDF creation editing DOCX drafting XLSX spreadsheets PPTX decks Skill Creator custom 5 Plugins Context7 library docs Playwright browser testing Code Review PRs Security Guidance injection XSS Frontend Design UI 5 MCPs GitHub repos issues Filesystem local files Notion pages databases Slack channels messages PostgreSQL query plain English CTA comment Install for DM setup guide
+Carousel 15 Things to Install in Claude breaks into Skills Plugins MCPs 5 Skills PDF creation editing DOCX drafting XLSX spreadsheets PPTX decks Skill Creator custom 5 Plugins Context7 library docs Playwright browser testing Code Review PRs Security Guidance injection XSS Frontend Design UI 5 MCPs GitHub repos issues Filesystem local files Notion pages databases Slack channels messages PostgreSQL query plain English
 
 Primary: reel_Deenh9zE__9 — https://www.instagram.com/p/Deenh9zE__9/
 
@@ -1713,7 +1713,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Workflow comment Video for link Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
+Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
 
 Primary: reel_DeuI4iMgq9l — https://www.instagram.com/reel/DeuI4iMgq9l/
 
@@ -1735,7 +1735,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
+18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo Tech founder presents energet
 
 Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
 
@@ -1757,7 +1757,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps comment POST for
+5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps
 
 Primary: reel_Dd-FC0cNski — https://www.instagram.com/reel/Dd-FC0cNski/
 
@@ -1855,7 +1855,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Connects Obsidian note-taking app to Claude Code as second brain Obsidian local vault markdown files read by Claude to answer grounded questions plus Obsidian plugin that chats directly with vault Search obsidian.md download Obsidian app create new local vault named Vault on Desktop in Claude Code run Connect to my Obsidian Vault it&#x27;s located in Vault folder on my Desktop ask What companies do I run chat via plugin grounded in actual markdown offers free masterclass for comment Creator demonstra
+Connects Obsidian note-taking app to Claude Code as second brain Obsidian local vault markdown files read by Claude to answer grounded questions plus Obsidian plugin that chats directly with vault Search obsidian.md download Obsidian app create new local vault named Vault on Desktop in Claude Code run Connect to my Obsidian Vault it&#x27;s located in Vault folder on my Desktop ask What companies do I run chat via plugin grounded in actual markdown Creator demonstra
 
 Primary: reel_DeK5NiZMsCk — https://www.instagram.com/reel/DeK5NiZMsCk/
 
@@ -2000,7 +2000,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes workflow ends with Comment CICD for notes DM
+CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes
 
 Primary: reel_DeV26lugt21 — https://www.instagram.com/reel/DeV26lugt21/
 
@@ -2019,7 +2019,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes workflow ends with Comment CICD for notes DM
+CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes
 
 Primary: reel_DeV26lugt21 — https://www.instagram.com/reel/DeV26lugt21/
 
@@ -2038,7 +2038,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes workflow ends with Comment CICD for notes DM
+CI/CD interview prep reel Defines Continuous Integration as automated build/test per change so problems appear early distinguishes Continuous Delivery release-ready with approval vs Continuous Deployment auto ships after pipeline passes
 
 Primary: reel_DeV26lugt21 — https://www.instagram.com/reel/DeV26lugt21/
 
@@ -2098,7 +2098,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Crew free open-source shared logbook obsidian-second-brain 4779 stars fixes AI agents Codex and Claude Code working isolation pasting context 37 times Mechanism ~/crew folder or Obsidian vault each agent writes one line after job new Claude session already knows what Codex did Twist agents teach each other e.g. Grok Bot caught unverified viral story -&gt; auto rule Check every claim at source in 16 minutes Install curl + /crew setup + pick folder comment CREW
+Crew free open-source shared logbook obsidian-second-brain 4779 stars fixes AI agents Codex and Claude Code working isolation pasting context 37 times Mechanism ~/crew folder or Obsidian vault each agent writes one line after job new Claude session already knows what Codex did Twist agents teach each other e.g. Grok Bot caught unverified viral story -&gt; auto rule Check every claim at source in 16 minutes Install curl + /crew setup + pick folder
 
 Primary: reel_Dekp8SZlDn2 — https://www.instagram.com/reel/Dekp8SZlDn2/
 
@@ -2136,7 +2136,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Story 19-year-old Japan using Claude Code to build crypto arbitrage bot in 2 days allegedly $68 to $7500 graphic $68-&gt; $7000 Mechanism watches 50+ markets via Binance live data scans every second tiny short-lived price gaps executes instantly 24/7 edge is speed not intelligence Workflow Claude writes strategy Binance feeds live data trade when gap matches Warning results rare you can lose everything comment TRADE for setup
+Story 19-year-old Japan using Claude Code to build crypto arbitrage bot in 2 days allegedly $68 to $7500 graphic $68-&gt; $7000 Mechanism watches 50+ markets via Binance live data scans every second tiny short-lived price gaps executes instantly 24/7 edge is speed not intelligence Workflow Claude writes strategy Binance feeds live data trade when gap matches Warning results rare you can lose everything
 
 Primary: reel_DerbR1flH4p — https://www.instagram.com/reel/DerbR1flH4p/
 

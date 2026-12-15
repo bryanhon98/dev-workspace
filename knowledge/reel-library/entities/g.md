@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## gather
 
@@ -30,7 +30,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat CTA comment HERMES free setup guide
+Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat
 
 Primary: reel_DertHe1RiL5 — https://www.instagram.com/reel/DertHe1RiL5/
 
@@ -93,7 +93,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles Invite comment GENERATE
+Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles
 
 Primary: reel_DdolgdJjHMc — https://www.instagram.com/reel/DdolgdJjHMc/
 
@@ -258,7 +258,7 @@ Supplied source snippets:
 
 Reported mentions: 4; supplied source records: 4.
 
-Getlayers template library of sleek dark-themed website templates Copy prompt from Getlayers template library and paste into Claude AI builder to generate cinematic websites Open Getlayers scroll gallery select AI Studio template copy prompt paste into Claude.ai generate site in 5 minutes comment Prompt for link
+Getlayers template library of sleek dark-themed website templates Copy prompt from Getlayers template library and paste into Claude AI builder to generate cinematic websites Open Getlayers scroll gallery select AI Studio template copy prompt paste into Claude.ai generate site in 5 minutes
 
 Primary: reel_DeXZ__MuNl- — https://www.instagram.com/reel/DeXZ__MuNl-/
 
@@ -346,7 +346,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
+18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo Tech founder presents energet
 
 Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
 
@@ -479,7 +479,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total CTA comment Google for list
+5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total
 
 Primary: reel_Dbde8q6TR0G — https://www.instagram.com/reel/Dbde8q6TR0G/
 
@@ -836,7 +836,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial comment TOOLS for links
+4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial
 
 Primary: reel_DenEb8tjHiC — https://www.instagram.com/reel/DenEb8tjHiC/
 

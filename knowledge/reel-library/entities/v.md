@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## vanta
 
@@ -71,7 +71,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code Comment LIBRARIES
+Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code
 
 Primary: reel_Dex8Hu5S-O0 — https://www.instagram.com/reel/Dex8Hu5S-O0/
 
@@ -261,7 +261,7 @@ Supplied source snippets:
 
 Reported mentions: 6; supplied source records: 5.
 
-Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code workflow CTA comment DOCS for full set
+Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code
 
 Primary: reel_DeVSOAuNkua — https://www.instagram.com/reel/DeVSOAuNkua/
 
@@ -350,7 +350,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Voice Studio open-source local ElevenLabs alternative clones voice from one recording runs 100% locally with downloaded app and models no API keys supports dubbing to French Japanese and audiobook multi-voice Download app + download models one recording to clone MY CLONE AI VOICE dub videos create podcasts audiobooks different voices per character Promotes Voice Studio open-source free local voice cloning as ElevenLabs alternative $0 CTA comment SHOOSH for link
+Voice Studio open-source local ElevenLabs alternative clones voice from one recording runs 100% locally with downloaded app and models no API keys supports dubbing to French Japanese and audiobook multi-voice Download app + download models one recording to clone MY CLONE AI VOICE dub videos create podcasts audiobooks different voices per character Promotes Voice Studio open-source free local voice cloning as ElevenLabs alternative $0
 
 Primary: reel_Dee0SYJkUM5 — https://www.instagram.com/reel/Dee0SYJkUM5/
 

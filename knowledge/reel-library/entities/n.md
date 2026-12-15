@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## n-plus-one-query
 
@@ -33,7 +33,7 @@ Supplied source snippets:
 
 Reported mentions: 4; supplied source records: 4.
 
-Sponsored Bluehost AI Agent Hosting solves agents dying when laptop closes Agents Claude Code Hermes OpenClaw n8n Problem laptop Working... then stops Fix dedicated server rack with one-click deploy vs manual SSH systemctl docker compose errors Features persistent 24/7 uptime even laptop off plans $9.49/mo under $10 CTA comment DEPLOY
+Sponsored Bluehost AI Agent Hosting solves agents dying when laptop closes Agents Claude Code Hermes OpenClaw n8n Problem laptop Working... then stops Fix dedicated server rack with one-click deploy vs manual SSH systemctl docker compose errors Features persistent 24/7 uptime even laptop off plans $9.49/mo under $10
 
 Primary: reel_DemYXgygEyC — https://www.instagram.com/reel/DemYXgygEyC/
 
@@ -99,7 +99,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles Invite comment GENERATE
+Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles
 
 Primary: reel_DdolgdJjHMc — https://www.instagram.com/reel/DdolgdJjHMc/
 

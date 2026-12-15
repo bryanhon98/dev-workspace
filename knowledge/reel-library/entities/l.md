@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## langchain
 
@@ -251,7 +251,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup via comment AGENT OS
+CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup
 
 Primary: reel_DehRnyzj7aH — https://www.instagram.com/reel/DehRnyzj7aH/
 
@@ -289,7 +289,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment render for setup guide open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
+LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
 
 Primary: reel_DeXXn3Ggbpj — https://www.instagram.com/reel/DeXXn3Ggbpj/
 
@@ -301,7 +301,7 @@ Supplied URLs:
 Supplied source snippets:
 
 - reel_DeXXn3Ggbpj (actionable) — https://www.instagram.com/reel/DeXXn3Ggbpj/
-  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment
+  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency
 - reel_DeyMp0wu1Gx (actionable) — https://www.instagram.com/reel/DeyMp0wu1Gx/
   LTX-2.5 by Lightricks open-source AI video model open weights runs locally free 1.7M monthly downloads Mechanism text-to-video image-to-video simultaneous video+audio generation dialogue SFX ambience
 
@@ -431,7 +431,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026 workflow asks comment ORBS for GitHub repo via DM
+Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026
 
 Primary: reel_DdgPH-poGbJ — https://www.instagram.com/reel/DdgPH-poGbJ/
 
@@ -488,7 +488,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Loop engineering vs prompt trap instead of manual prompt tweaking cold email set goal stop condition score 9/10 checklist.md stop after 5 Mechanism TELL &gt; BUILD &gt; AUDIT &gt; FIX cycles auto self-audit References Claude Code article animated workflow demo Comment LOOP for guide
+Loop engineering vs prompt trap instead of manual prompt tweaking cold email set goal stop condition score 9/10 checklist.md stop after 5 Mechanism TELL &gt; BUILD &gt; AUDIT &gt; FIX cycles auto self-audit References Claude Code article animated workflow demo
 
 Primary: reel_De1j7h5pQOr — https://www.instagram.com/reel/De1j7h5pQOr/
 
@@ -564,7 +564,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment render for setup guide open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
+LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
 
 Primary: reel_DeXXn3Ggbpj — https://www.instagram.com/reel/DeXXn3Ggbpj/
 
@@ -576,7 +576,7 @@ Supplied URLs:
 Supplied source snippets:
 
 - reel_DeXXn3Ggbpj (actionable) — https://www.instagram.com/reel/DeXXn3Ggbpj/
-  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment
+  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency
 - reel_DeyMp0wu1Gx (actionable) — https://www.instagram.com/reel/DeyMp0wu1Gx/
   LTX-2.5 by Lightricks open-source AI video model open weights runs locally free 1.7M monthly downloads Mechanism text-to-video image-to-video simultaneous video+audio generation dialogue SFX ambience
 

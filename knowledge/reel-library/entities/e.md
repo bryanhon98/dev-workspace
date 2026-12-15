@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## easyspider
 
@@ -82,7 +82,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-Tutorial 5 Claude Code slash commands /init creates CLAUDE.md project file /review auto code review /effort adjusts thinking depth /mcp connects Canva GDrive tools /memory saves project rules Workflow boosts efficiency 10x Offers 30 commands via comment instruction
+Tutorial 5 Claude Code slash commands /init creates CLAUDE.md project file /review auto code review /effort adjusts thinking depth /mcp connects Canva GDrive tools /memory saves project rules Workflow boosts efficiency 10x
 
 Primary: reel_DeoiuyDv57Y — https://www.instagram.com/reel/DeoiuyDv57Y/
 
@@ -224,7 +224,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings ends with Comment animation for links outcome is UI inspiration upgrade
+Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings outcome is UI inspiration upgrade
 
 Primary: reel_DdoJhaTzms7 — https://www.instagram.com/reel/DdoJhaTzms7/
 

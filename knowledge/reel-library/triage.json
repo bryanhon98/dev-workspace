@@ -1659,6 +1659,14 @@
     "yt-dlp": {
       "status": "skip",
       "reason": "general word, company or feature name picked out of a reel description; not a tool to catalogue"
+    },
+    "DgTRS-oNp1V": {
+      "status": "skip",
+      "reason": "names no tool, and the video never shows the prompt it advertises (video checked 2026-12-15)"
+    },
+    "DfQJgSXOaKT": {
+      "status": "skip",
+      "reason": "the video shows only generic skill names, with no repository and no prompt text (video checked 2026-12-15)"
     }
   }
 }

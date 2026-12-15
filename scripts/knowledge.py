@@ -23,8 +23,47 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+# Reels ask for comments, follows and saves to hand out a link. That says nothing about a tool, so it is left out.
+BAIT_SENTENCE = re.compile(
+    r"(?:(?:the (?:creator|caption|reel|post)|it) (?:also |therefore )?"
+    r"(?:(?:asks|invites) viewers to (?:like|save|follow|comment|leave a comment)\b|"
+    r"offers? (?:(?!\band (?:asks|says)\b).)*\bviewers who (?:follow and )?comment\b|"
+    r"contains only a (?:call to action|save prompt)\b)|"
+    r"viewers are (?:asked|invited) to (?:like|save|follow|comment)\b|"
+    r"the (?:guide|link|prompt|repo|list)(?: and \w+)? (?:goes?|is sent) to viewers who comment\b)", re.I)
+BAIT_EXTRA = re.compile(r', (?:and|but) (?:then )?(?:notes|says|describes|credits|explains)\b|\band (?:notes|credits)\b', re.I)
+# November insights have no sentence breaks, so only the request itself is cut: "CTA comment TOKEN for guide".
+BAIT_GOODS = (r'(?:(?:the|a|my|free|full|setup|install|personal|memory|platform|access|framework|GitHub|repo|DM) )*'
+              r'(?:links?|guide|set|list|instructions|setup|training|files|repo|tutorial|notes|codes|methods|framework|access)\b'
+              r'(?: tutorial\b| instructions\b)?(?: via DM\b| DM\b)?')
+BAIT_PHRASE = re.compile(
+    r'(?:\b(?:CTA|Call to action|Invites?|invites?|optional|ends with|ending call|with|asks|[Ww]orkflow|via|follow ?\+?|'
+    r'and drives engagement by asking viewers to) )*(?<![-/])\b(?:[Cc]omment|Viewer comments) '
+    r'(?:(?:for|to get) ' + BAIT_GOODS + r'|(?:\S+ ){1,2}(?:for|to get) ' + BAIT_GOODS +
+    r'|(?:Agent OS|[A-Z0-9]{2,}(?: [A-Z]{2,})*)\b(?: CTA\b| for(?=\W*$)| ' + BAIT_GOODS + r')?|repo(?=\W*$)|prompt(?= grab repo))'
+    r'|and drives engagement by asking viewers to comment(?=\W*$)|CTA follow ?\+ ?comment full list|'
+    r'(?:offering repo link |Offers 30 commands )?via comment\b(?: instruction\b)?|offers free masterclass for comment|'
+    r'(?<=software) comment(?=\W*$)|\blink in bio(?=\W*$)|\bDM guide(?=\W*$)')
+
+
+def without_bait(text):
+    """Drop sentences that only ask for comments, follows or saves; a sentence that also states a fact stays."""
+    kept = [s for s in re.split(r'(?<=[.!?])\s+', text or '') if not BAIT_SENTENCE.match(s) or BAIT_EXTRA.search(s)]
+    return ' '.join(kept)
+
+
+def without_bait_phrase(text):
+    return re.sub(r'\s{2,}', ' ', BAIT_PHRASE.sub('', text)).strip()
+
+
 def entities():
-    return read_json(IMPORT / 'entities.json')['entities']
+    """Supplied November records; the import file keeps the original wording, bait included."""
+    found = read_json(IMPORT / 'entities.json')['entities']
+    for e in found:
+        e['latest_insight'] = without_bait_phrase(e['latest_insight'])
+        for source in e['sources']:
+            source['insight_snippet'] = without_bait_phrase(source['insight_snippet'])
+    return found
 
 
 TRIAGE_STATUSES = {'skip', 'followed-up'}
@@ -119,6 +158,7 @@ def report_sources():
                 raise ValueError(f'Unexpected report table format at line {number}')
             rows.append(dict(zip(('ordinal', 'source_id', 'outcome', 'entities', 'insight', 'url'), cells),
                              report_line=number))
+            rows[-1]['insight'] = without_bait_phrase(rows[-1]['insight'])
     return rows
 
 
@@ -201,10 +241,10 @@ def generated():
              '**Start with the [reel catalogue](CATALOGUE.md): one entry per tool, merged from every import.** This page is the older raw list.',
              'Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).', '']
     heading = ['# Supplied entity details', '',
-               'Generated without changing source wording. All descriptions below are **unverified reel claims**.',
+               'Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.',
                '“Latest”, mention counts and outcomes are source labels, not independent verification.',
                'Some descriptions and source lists were already truncated in the supplied export.',
-               'Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.', '']
+               'Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.', '']
     by_category = defaultdict(list)
     catalogs = {}
     for e in sorted(items, key=lambda x: x['id']):
@@ -517,6 +557,15 @@ def known_reel_ids(library=None):
 LOCAL_ONLY = ('caption', 'call_to_action', 'saved_at')
 
 
+def published(reel):
+    """The version of a reel that goes in the repository: no private fields and no comment bait."""
+    reel = {k: v for k, v in reel.items() if k not in LOCAL_ONLY}
+    for field in ('summary', 'notes'):
+        if reel.get(field):
+            reel[field] = without_bait(reel[field]) or ('The reel names no tool.' if field == 'summary' else None)
+    return reel
+
+
 def import_batch(paths, name, library=None, dry_run=False, today=None):
     """Check Meta reel-batch-v1 files, drop reels already in the library and save the rest.
 
@@ -555,7 +604,7 @@ def import_batch(paths, name, library=None, dry_run=False, today=None):
               'tools_named': sum(len(r.get('tools') or []) for r in unique), 'warnings': warnings,
               'saved': bool(unique) and not dry_run}
     if report['saved']:
-        save_batch(library, folder, sources, [{k: v for k, v in r.items() if k not in LOCAL_ONLY} for r in unique])
+        save_batch(library, folder, sources, [published(r) for r in unique])
         private = library / '.local' / (folder.name + '.json')
         private.parent.mkdir(exist_ok=True)
         private.write_text(json.dumps({'reels': unique}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')

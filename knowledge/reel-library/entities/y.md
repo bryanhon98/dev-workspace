@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## you-should-know
 
@@ -11,7 +11,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 Reported mentions: 3; supplied source records: 3.
 
-2 essential Claude Code Mods You Should Know watcher flags skipped tests migrations claude-auto-handoff creates handoff brief before compaction resumes fresh session prevent forgetting work mid-task Example building Bloom flower shop site Comment MODS for setup
+2 essential Claude Code Mods You Should Know watcher flags skipped tests migrations claude-auto-handoff creates handoff brief before compaction resumes fresh session prevent forgetting work mid-task Example building Bloom flower shop site
 
 Primary: reel_Deo8i2rEQi5 — https://www.instagram.com/reel/Deo8i2rEQi5/
 

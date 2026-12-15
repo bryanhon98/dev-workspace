@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## backend-engineering
 
@@ -239,7 +239,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Story 19-year-old Japan using Claude Code to build crypto arbitrage bot in 2 days allegedly $68 to $7500 graphic $68-&gt; $7000 Mechanism watches 50+ markets via Binance live data scans every second tiny short-lived price gaps executes instantly 24/7 edge is speed not intelligence Workflow Claude writes strategy Binance feeds live data trade when gap matches Warning results rare you can lose everything comment TRADE for setup
+Story 19-year-old Japan using Claude Code to build crypto arbitrage bot in 2 days allegedly $68 to $7500 graphic $68-&gt; $7000 Mechanism watches 50+ markets via Binance live data scans every second tiny short-lived price gaps executes instantly 24/7 edge is speed not intelligence Workflow Claude writes strategy Binance feeds live data trade when gap matches Warning results rare you can lose everything
 
 Primary: reel_DerbR1flH4p — https://www.instagram.com/reel/DerbR1flH4p/
 
@@ -277,7 +277,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings CTA follow+comment full list
+5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings
 
 Primary: reel_DbL96sdolN8 — https://www.instagram.com/reel/DbL96sdolN8/
 
@@ -641,7 +641,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar Workflow Comment SKILLS for full list
+Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar
 
 Primary: reel_Dew5OaVgfmG — https://www.instagram.com/reel/Dew5OaVgfmG/
 

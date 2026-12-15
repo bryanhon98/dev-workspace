@@ -6,8 +6,9 @@
   "files": [
     {
       "path": "batch.json",
-      "bytes": 413207,
-      "sha256": "72031548ccce7c67a39c03673a41fabd2798e9338733544298f65ad3799caae7"
+      "bytes": 404431,
+      "sha256": "4c4e0db5c7ffc069f2dd92b6a0aaa242fe3902a2fca8eacb54d70a9b7f0acf6b"
     }
-  ]
+  ],
+  "edited": "2026-12-15: requests to comment, follow or save for a link removed; original captions stay on the importing device"
 }

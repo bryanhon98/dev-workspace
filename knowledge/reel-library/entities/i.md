@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## i-have-adhd
 
@@ -303,7 +303,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
+18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo Tech founder presents energet
 
 Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
 
@@ -385,7 +385,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Free open-source Agent Reach lets Claude watch Instagram Reels low-poly 3D skit woman yellow jacket tells Claude cloud figure can&#x27;t open IG installs Agent Reach free hold still mechanism Claude can now view dog judging man cat piano reels wants to like but told can only look watches 41 reels in one hour after told back to work comedic satire doomscrolling only reads public videos no login token cost joke give GitHub URL to Claude Code ChatGPT Gemini link in bio
+Free open-source Agent Reach lets Claude watch Instagram Reels low-poly 3D skit woman yellow jacket tells Claude cloud figure can&#x27;t open IG installs Agent Reach free hold still mechanism Claude can now view dog judging man cat piano reels wants to like but told can only look watches 41 reels in one hour after told back to work comedic satire doomscrolling only reads public videos no login token cost joke give GitHub URL to Claude Code ChatGPT Gemini
 
 Primary: reel_DerbBtfzj8p — https://www.instagram.com/reel/DerbBtfzj8p/
 

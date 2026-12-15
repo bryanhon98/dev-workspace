@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## acp
 
@@ -411,7 +411,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar Workflow Comment SKILLS for full list
+Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar
 
 Primary: reel_Dew5OaVgfmG — https://www.instagram.com/reel/Dew5OaVgfmG/
 
@@ -487,7 +487,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief comment Jarvis to get platform link via DM Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
+Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
 
 Primary: reel_DZ5H6F1Rz1S — https://www.instagram.com/reel/DZ5H6F1Rz1S/
 
@@ -506,7 +506,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code workflow CTA comment DOCS for full set
+Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code
 
 Primary: reel_DeVSOAuNkua — https://www.instagram.com/reel/DeVSOAuNkua/
 
@@ -914,7 +914,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026 workflow asks comment ORBS for GitHub repo via DM
+Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026
 
 Primary: reel_DdgPH-poGbJ — https://www.instagram.com/reel/DdgPH-poGbJ/
 
@@ -1087,7 +1087,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings CTA follow+comment full list
+5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings
 
 Primary: reel_DbL96sdolN8 — https://www.instagram.com/reel/DbL96sdolN8/
 
@@ -1223,7 +1223,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total CTA comment Google for list
+5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total
 
 Primary: reel_Dbde8q6TR0G — https://www.instagram.com/reel/Dbde8q6TR0G/
 
@@ -1409,7 +1409,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code workflow CTA comment DOCS for full set
+Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code
 
 Primary: reel_DeVSOAuNkua — https://www.instagram.com/reel/DeVSOAuNkua/
 
@@ -1428,7 +1428,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude Arena Skill repo Jakeschinclariol/arena-skill creates 100 Claude agents solving same problem different strategies fighting in tournament until survivor gives final answer mechanism copy GitHub URL into Claude Code install illustrated orange block research analysis competition characters improves bad answers via competition workflow comment for link tutorial
+Claude Arena Skill repo Jakeschinclariol/arena-skill creates 100 Claude agents solving same problem different strategies fighting in tournament until survivor gives final answer mechanism copy GitHub URL into Claude Code install illustrated orange block research analysis competition characters improves bad answers via competition
 
 Primary: reel_Det4-txNPgW — https://www.instagram.com/reel/Det4-txNPgW/
 

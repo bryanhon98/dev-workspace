@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## haiku
 
@@ -181,7 +181,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-Google Research open-source Harness-squared Apache 2.0 self-improving agent framework Problem static agents repeat failing approach Mechanism tries different approaches each task keeps what works discards rest saves lessons to persistent library future tasks smarter Result up to ~11 points higher same model because optimizes harness prompts memory skills tools not model retrain Gets better weekly less manual prompt engineering comment Agent OS for training
+Google Research open-source Harness-squared Apache 2.0 self-improving agent framework Problem static agents repeat failing approach Mechanism tries different approaches each task keeps what works discards rest saves lessons to persistent library future tasks smarter Result up to ~11 points higher same model because optimizes harness prompts memory skills tools not model retrain Gets better weekly less manual prompt engineering
 
 Primary: reel_DezA8SenyWV — https://www.instagram.com/reel/DezA8SenyWV/
 
@@ -331,7 +331,7 @@ Supplied source snippets:
 
 Reported mentions: 4; supplied source records: 4.
 
-Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief comment Jarvis to get platform link via DM Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
+Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
 
 Primary: reel_DZ5H6F1Rz1S — https://www.instagram.com/reel/DZ5H6F1Rz1S/
 
@@ -393,7 +393,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Viewer comments FINDER to get link Creator promotes find-skills tool that searches and instal
+Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Creator promotes find-skills tool that searches and instal
 
 Primary: reel_DePtyBoAOPd — https://www.instagram.com/reel/DePtyBoAOPd/
 
@@ -449,7 +449,7 @@ Supplied source snippets:
 - reel_DcO9N3HsE_U (actionable) — https://www.instagram.com/reel/DcO9N3HsE_U/
   Five best Claude MCPs Playwright gives Claude browser control to interact/pull without APIs Blotato connects all socials to post repurpose generate graphics Perplexity adds verified research from anyw
 - reel_DeXXn3Ggbpj (actionable) — https://www.instagram.com/reel/DeXXn3Ggbpj/
-  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment
+  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency
 - reel_DbGJQFJSxcp (actionable) — https://www.instagram.com/reel/DbGJQFJSxcp/
   Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find
 - reel_DemdE3YyBkf (showcase-link-only) — https://www.instagram.com/reel/DemdE3YyBkf/
@@ -482,7 +482,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-GitHub repo CLI-Anything HKUDS 53k stars replaces slow screenshot agent control problem desktop apps lack APIs agents screenshot-click slow token-intensive brittle mechanism inspects app auto-generates custom CLI for direct terminal access 10x faster no screenshots integrates Claude Code Cursor control Blender GIMP etc with code CTA comment CLI for link
+GitHub repo CLI-Anything HKUDS 53k stars replaces slow screenshot agent control problem desktop apps lack APIs agents screenshot-click slow token-intensive brittle mechanism inspects app auto-generates custom CLI for direct terminal access 10x faster no screenshots integrates Claude Code Cursor control Blender GIMP etc with code
 
 Primary: reel_DejIOCfAWi3 — https://www.instagram.com/reel/DejIOCfAWi3/
 
@@ -592,7 +592,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings ends with Comment animation for links outcome is UI inspiration upgrade
+Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings outcome is UI inspiration upgrade
 
 Primary: reel_DdoJhaTzms7 — https://www.instagram.com/reel/DdoJhaTzms7/
 
@@ -649,7 +649,7 @@ Supplied source snippets:
 
 Reported mentions: 3; supplied source records: 3.
 
-LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment render for setup guide open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
+LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency open-source video model by Lightricks open models for open worlds runs locally Mac Windows at no cost maintains character consistency and lighting across multi-shot sequences vs stitching mismatched clips download weights from GitHub or access via Claude ChatGPT run locally Ma
 
 Primary: reel_DeXXn3Ggbpj — https://www.instagram.com/reel/DeXXn3Ggbpj/
 
@@ -662,7 +662,7 @@ Supplied URLs:
 Supplied source snippets:
 
 - reel_DeXXn3Ggbpj (actionable) — https://www.instagram.com/reel/DeXXn3Ggbpj/
-  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency and drives engagement by asking viewers to comment
+  LTX 2.5 open-source AI video model generates video and images for free locally on Mac or Windows highlights 18M downloads and multi-shot consistency
 - reel_DeZ4sI6hZTZ (showcase-link-only) — https://www.instagram.com/reel/DeZ4sI6hZTZ/
   Hugging Face open-source proxy turns coding-agent harnesses into reinforcement-learning environments same model LFM2.5-2.6B scores 62% on Mini-SWE-Agent vs 33% on Claude Code harness overfitting expla
 - reel_Deg9H1Fsw7j (actionable) — https://www.instagram.com/reel/Deg9H1Fsw7j/
@@ -724,7 +724,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Workflow comment Video for link Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
+Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
 
 Primary: reel_DeuI4iMgq9l — https://www.instagram.com/reel/DeuI4iMgq9l/
 
@@ -743,7 +743,7 @@ Supplied source snippets:
 
 Reported mentions: 7; supplied source records: 5.
 
-Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Viewer comments FINDER to get link Creator promotes find-skills tool that searches and instal
+Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Creator promotes find-skills tool that searches and instal
 
 Primary: reel_DePtyBoAOPd — https://www.instagram.com/reel/DePtyBoAOPd/
 

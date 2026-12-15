@@ -269,12 +269,37 @@ class KnowledgeTests(unittest.TestCase):
         for job in jobs:
             self.assertEqual(set(job), {'id', 'triggers', 'terms'}, job['id'])
 
+    def test_comment_bait_is_left_out_and_facts_stay(self):
+        spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        bait = ['The creator offers the skill by direct message to viewers who comment MOBILE.',
+                'It asks viewers to comment to receive the link.', 'Viewers are asked to follow and comment DESIGN to receive the guide.',
+                'The guide goes to viewers who comment motion.', 'The caption contains only a call to action.']
+        self.assertEqual(module.without_bait(' '.join(['Shows a context saver.', *bait])), 'Shows a context saver.')
+        for fact in ['One skill handles your comments.', 'The upgrade deleted comments in 214 files.',
+                     'The creator offers the links to viewers who comment SFX and notes that listeners should judge the sound themselves.',
+                     'The creator invites twelve Claude jurors to review an idea and offer opposing opinions.',
+                     'The caption warns viewers not to install all 30.']:
+            self.assertEqual(module.without_bait(fact), fact)
+        phrase = module.without_bait_phrase
+        self.assertEqual(phrase('Saves 60% tokens CTA comment TOKEN for guide The Fable Loop'), 'Saves 60% tokens The Fable Loop')
+        self.assertEqual(phrase('MIT licensed workflow asks comment ORBS for GitHub repo via DM'), 'MIT licensed')
+        for fact in ['malicious hidden HTML comment instructions can steal ~/.env', 'ig-comment comments on others ig-plan plans content',
+                     'remove misleading comments AI tone 24 principles', 'automate Reels captions DMs']:
+            self.assertEqual(phrase(fact), fact)
+        # Nothing the library shows or searches still asks for a comment.
+        shown = [r.get(f) or '' for d in module.batch_dirs() for r in module.read_json(d / 'batch.json')['reels'] for f in ('summary', 'notes')]
+        self.assertEqual([t for t in shown if re.search(r'viewers (?:who|to) (?:follow and )?comment\b', t)], [])
+        self.assertEqual([e['id'] for e in module.entities() if re.search(r'\bCTA comment\b', e['latest_insight'])], [])
+
     def test_reel_batch_import_checks_dedupes_and_saves(self):
         spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         reel = {'reel_id': 'AbCdE12345', 'url': 'https://www.instagram.com/reel/AbCdE12345/',
-                'access': 'watched', 'topic': 'ai_tools', 'summary': 'Shows a context saver.',
+                'access': 'watched', 'topic': 'ai_tools',
+                'summary': 'Shows a context saver. The creator asks viewers to comment X to receive the link.',
                 'caption': 'Full caption text.', 'saved_at': '2026-11-02', 'call_to_action': 'Comment X',
                 'tools': [{'name': 'Context Mode', 'kind': 'plugin', 'job': 'cut tool output tokens',
                            'links_shown': ['https://github.com/mksglu/context-mode'], 'claims': []}]}
@@ -289,6 +314,7 @@ class KnowledgeTests(unittest.TestCase):
             saved = json.loads((library / 'imports/2026-12-15-test/batch.json').read_text(encoding='utf-8'))
             self.assertEqual(len(saved['reels']), 1)
             self.assertFalse(set(module.LOCAL_ONLY) & set(saved['reels'][0]))
+            self.assertEqual(saved['reels'][0]['summary'], 'Shows a context saver.')
             private = json.loads((library / '.local/2026-12-15-test.json').read_text(encoding='utf-8'))
             self.assertEqual(private['reels'][0]['caption'], 'Full caption text.')
             again = module.import_batch([good], 'again', library=library, dry_run=True, today='2026-12-15')

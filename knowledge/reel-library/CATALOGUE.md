@@ -1,28 +1,28 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **458 entries**, 89 already saved in this repository and 369 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 89 already saved in this repository and 363 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
-Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py build`. Hidden reels and words (334) are listed with reasons in [triage.json](triage.json).
+Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py build`. Hidden reels and words (336) are listed with reasons in [triage.json](triage.json).
 
 - [Coding workflow and discipline](#coding-workflow-and-discipline) (33)
 - [Saving tokens and usage limits](#saving-tokens-and-usage-limits) (25)
 - [Memory and second brain](#memory-and-second-brain) (17)
 - [Running many agents](#running-many-agents) (34)
-- [Claude Code mods and built-in features](#claude-code-mods-and-built-in-features) (31)
-- [Website design skills](#website-design-skills) (45)
+- [Claude Code mods and built-in features](#claude-code-mods-and-built-in-features) (29)
+- [Website design skills](#website-design-skills) (44)
 - [UI components and inspiration](#ui-components-and-inspiration) (21)
 - [Web animation and 3D](#web-animation-and-3d) (22)
 - [Making video with code](#making-video-with-code) (21)
 - [AI video, image and voice](#ai-video-image-and-voice) (21)
-- [Reading and learning from video](#reading-and-learning-from-video) (9)
+- [Reading and learning from video](#reading-and-learning-from-video) (8)
 - [Rebuilding and reverse-engineering software](#rebuilding-and-reverse-engineering-software) (12)
 - [Security and privacy](#security-and-privacy) (14)
-- [Web access, browsers and connectors](#web-access-browsers-and-connectors) (20)
+- [Web access, browsers and connectors](#web-access-browsers-and-connectors) (19)
 - [Free replacements for paid apps](#free-replacements-for-paid-apps) (20)
 - [Local AI models and hardware](#local-ai-models-and-hardware) (11)
-- [Marketing, SEO and social media](#marketing-seo-and-social-media) (17)
+- [Marketing, SEO and social media](#marketing-seo-and-social-media) (16)
 - [Business, research and decisions](#business-research-and-decisions) (16)
 - [Phones and mobile apps](#phones-and-mobile-apps) (6)
 - [Trading (information only, high risk)](#trading-information-only-high-risk) (9)
@@ -63,12 +63,13 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Superpowers** — Makes Claude brainstorm, plan, write tests first, build and review instead of jumping into code. Saved as `superpowers`. [reel](https://www.instagram.com/reel/DgNf0lJon20/) +10
 - **Task Observer** — Watches your sessions and corrections in the background, then drafts new skills or updates old ones. Some reels instead show it as a daily task overview from Calendar, Gmail, Notion and Slack. *Note: The two descriptions do not match; check the repository for what it really does.* Saved as `rebelytics/one-skill-to-rule-them-all`. [reel](https://www.instagram.com/reel/Df0EQDniqx8/) +6
 - **Untangle Codebase** — Cleans up messy code by finding duplicated logic, needless wrappers and temporary workarounds. [reel](https://www.instagram.com/reel/DfajoIxDy6c/)
-- **VibeWise** — Locks the code until you understand the design, using checkpoints, explanations and diagrams. [reel](https://www.instagram.com/reel/DethBVBPDAC/)
-- **Website legal checklist prompt** — A Claude prompt that checks a website for privacy, cookie, consent and accessibility problems. *Note: Comment-only prompt; not legal advice.* [reel](https://www.instagram.com/reel/DfTyMi_BefU/)
+- **VibeWise** — Locks the code until you understand the design, using checkpoints, explanations and diagrams. [link shown](https://github.com/nykooi1/vibe-wise) [reel](https://www.instagram.com/reel/DfOx_UIuO3D/) +1
+- **Website legal checklist** — What to ask Claude to check so a website does not break the rules: privacy and cookie policy, refund policy, consent boxes, data deletion, analytics only after consent, accessibility, fake reviews and unproven claims. *Note: Not legal advice; rules differ by country.* [reel](https://www.instagram.com/reel/DfTyMi_BefU/)
 
 ## Saving tokens and usage limits
 
 - **/skill-doctor** — Built-in command that lists each skill, how often it is used and what it costs on every message. [reel](https://www.instagram.com/reel/DfcsW0YDlw3/) +1
+- **agent-desktop (Vercel)** — Lets an AI agent see and use desktop apps on Windows, macOS and Linux by reading the app structure instead of screenshots, so it costs fewer tokens. *Note: The 84% saving is the reel claim; the project page does not state it. It can control your apps, so limit what it may touch.* [link shown](https://github.com/vercel-labs/agent-desktop) [reel](https://www.instagram.com/reel/DfPX0wiu88a/)
 - **Answer Me With HTML** — Replaces a wall of text with one clear HTML page and diagrams. [reel](https://www.instagram.com/reel/DekwK6fFX74/)
 - **AnyDoc** — Converts Word, Excel and PowerPoint files to Markdown to save tokens. Saved as `firecrawl/anydoc`. [reel](https://www.instagram.com/reel/DeKv-iWIOOM/)
 - **Billion Context** — Folds older parts of a long chat into detailed, searchable summaries instead of one generic summary. [reel](https://www.instagram.com/reel/DgNrjxSOUij/) +1
@@ -91,7 +92,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Repomix** — Packs a whole repository into one AI-friendly file and scans it for passwords and tokens. [reel](https://www.instagram.com/reel/DeoJIzdPaqO/)
 - **rtk** — Trims test and build output to what matters before Claude reads it. Saved as `rtk-ai/rtk`. [reel](https://www.instagram.com/reel/DfAGTK_twa5/) +4
 - **TokenEconomizer** — Learns from past sessions in a repository to make Claude Code cheaper. [reel](https://www.instagram.com/reel/Dg7soJiRXfL/)
-- **Vercel repo that cuts agent tokens by 84%** — Claimed to cut an agent's token cost by 84%. *Note: The caption does not name the repository.* [reel](https://www.instagram.com/reel/DfPX0wiu88a/)
 - **Visual Explainer** — Turns terminal output into styled HTML pages. [link shown](https://github.com/nicobailon/visual-explainer) [reel](https://www.instagram.com/reel/DfcFOcHiPgh/)
 
 ## Memory and second brain
@@ -116,7 +116,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 ## Running many agents
 
-- **20-phone app tester** — A Claude skill that runs your app on 20 different phones at once, each acting as a different kind of user, then reports what broke. *Note: The caption does not name the tool.* [reel](https://www.instagram.com/reel/DgWD474RiMX/)
 - **Agency Agents** — 232 specialist agents across 16 areas in one repository. Saved as `msitarzewski/agency-agents`. [reel](https://www.instagram.com/reel/DfX1yFIh9XT/) +4
 - **Agent Huddle** — A small corner widget showing every Claude Code agent you have running, with permission prompts. [reel](https://www.instagram.com/reel/Dfphrw3griE/)
 - **Agent Standup** — Shows Claude Code, Codex and Vibe sessions as a live team call, reading the session files at no token cost. [reel](https://www.instagram.com/reel/Del2GAdgZ6Z/)
@@ -134,6 +133,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Hermes Agent** — Open-source personal assistant that runs all the time, with its own memory, skills and chat apps; works with any model. *Note: One reel puts it low for security trust; run it on a separate machine.* Saved as `nousresearch/hermes-agent`. [reel](https://www.instagram.com/reel/Dcry4zypaOR/) +6
 - **Jarvis for Claude Code** — Voice assistant with a glowing screen that reads your calendar, email and Slack aloud. *Note: Needs an ElevenLabs key.* Saved as `adewaskar/jarvis`. [reel](https://www.instagram.com/reel/DdMCUhWAwjg/) +5
 - **MausBot** — Free coordinator for your existing Claude Code, Codex and Grok plans, with approvals. [reel](https://www.instagram.com/reel/DeUoYh4td0V/) +1
+- **mobile-agent-testers** — Runs your app on 20 iOS and Android phones at once in GitHub Actions, each with a Claude agent acting as a different user, then reports broken flows, translation, layout and accessibility problems. [link shown](https://github.com/pierridotite/mobile-agent-testers) [reel](https://www.instagram.com/reel/DgWD474RiMX/)
 - **myoffice** — Shows each agent as a person in an office, so you can see who is done and who is waiting for you. Saved as `myoffice`. [link shown](https://github.com/Charonyuu/whatsmyagentdoing) [reel](https://www.instagram.com/reel/DfVfbkVCB6d/) +1
 - **oh-my-claudecode** — 19 specialised agents that work together through /team. [reel](https://www.instagram.com/reel/Dd4LrTSsx0i/)
 - **Omarchy** — A Linux setup by DHH with coding agents built in. *Note: Named only in a list.* [reel](https://www.instagram.com/reel/Dcw20sWpLgs/)
@@ -160,7 +160,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Cache Tax** — Warns when the prompt cache goes cold and can keep it warm, so one message does not re-read the whole chat. [reel](https://www.instagram.com/reel/DeUDrCLhi3H/)
 - **CC Arcade** — Small games inside Claude Code. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
 - **cctop** — Task-manager view of context use, cache, rate limits and subagents. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
-- **Chat meter that turns red** — A prompt that adds a meter showing when to start a fresh chat. [reel](https://www.instagram.com/reel/DesVZumDFEx/)
 - **Claude Apps** — Anything you build in Claude can be installed as a Mac or Windows app with its own window. [reel](https://www.instagram.com/reel/DgWYr7wuzeF/) +1
 - **Claude Cloud Sessions** — Claude works on its own remote computer, so jobs finish with the laptop closed. *Note: Sessions start fresh, so skills and plugins must be saved in GitHub.* [reel](https://www.instagram.com/reel/Den-zqUhdxh/)
 - **Claude Code Projects** — Paste a list of tasks and Claude runs each as a cloud thread on its own branch with a pull request. [reel](https://www.instagram.com/reel/DeqCklPlIh-/)
@@ -182,7 +181,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Reflect** — Saves your corrections as permanent rules in CLAUDE.md. [reel](https://www.instagram.com/reel/DesR_j9FM3K/)
 - **Secret Redactor** — Replaces API keys with [REDACTED] until a tool really needs them. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
 - **Terminal Browser** — Opens a real browser panel beside the chat. *Note: Mac and Linux only.* [reel](https://www.instagram.com/reel/DesR_j9FM3K/)
-- **Watcher prompt** — Checks regularly for changes in your AI tools so your setup stays current. [reel](https://www.instagram.com/reel/DgTRS-oNp1V/)
 - **You Should Know** — A second AI watches the session and flags skipped tests, unrun migrations and costs hidden in long replies. [reel](https://www.instagram.com/reel/Dfd2Ic8FTP5/) +2
 
 ## Website design skills
@@ -198,12 +196,11 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Design DNA** — Extracts a site's visual style and reusable design tokens. [reel](https://www.instagram.com/reel/DfLi28gJp7A/)
 - **Design Extract** — Point at any website and reuse its colours, fonts and spacing. [reel](https://www.instagram.com/reel/DfVVhQ6gGC-/) +1
 - **Design Motion Principles** — Adds sensible timing and easing to interface motion. Saved as `kylezantos/design-motion-principles`. [reel](https://www.instagram.com/reel/DdXFyD1AX3T/)
-- **DESIGN.md collections** — Ready design systems (Apple, Stripe, Linear, Notion and others) as one file Claude can read. A Chrome extension can make one from any site. Saved as `voltagent/awesome-design-md`. [reel](https://www.instagram.com/reel/DcfGk1SRmaA/) +6
+- **DESIGN.md collections** — Ready design systems (Apple, Stripe, Linear, Notion and others) as one file Claude can read. A Chrome extension can make one from any site. Saved as `voltagent/awesome-design-md`. [reel](https://www.instagram.com/reel/DcfGk1SRmaA/) +7
 - **Designer Skills Pack** — Works out what to make and how it should work before any visuals. [reel](https://www.instagram.com/reel/DfPvzSav6s0/)
 - **Dimensional Drawing** — Draws components as technical spec sheets. Saved as `enesozturk/dimensional-drawing`. [link shown](https://github.com/enesozturk/dimensional-drawing) [reel](https://www.instagram.com/reel/DfhuN7yAX8P/)
 - **Emil Kowalski's skills** — Rules for good interface animation, plus Apple-style interface principles (instant response, natural motion). Saved as `emilkowalski/skills`. [link shown](https://github.com/emilkowalski/skills) [reel](https://www.instagram.com/reel/DfhuN7yAX8P/) +5
 - **extract-design-system** — Pulls colours, type and spacing from a site into design tokens. Saved as `arvindrk/extract-design-system`. [reel](https://www.instagram.com/reel/Dehiqp7jRkL/)
-- **Five tools for polishing AI-made pages** — Design reference, rules, interface checks, image to code and browser screenshots. *Note: The tool names are only on screen.* [reel](https://www.instagram.com/reel/DflqFezBi7N/)
 - **Frontend Design (official)** — Helps Claude pick a visual direction that fits the product instead of purple gradients. [reel](https://www.instagram.com/reel/DfPvzSav6s0/) +9
 - **Genjutsu** — Claude skill for interface motion and full landing pages. [reel](https://www.instagram.com/reel/DeMQYDSz3i-/) +4
 - **Google Stitch** — Describe an app, get the screens, then send the design to Claude Code through MCP. [reel](https://www.instagram.com/reel/DZ2wiBNF6DU/) +1
@@ -226,12 +223,12 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Skills by Elaya** — Asks who the page is for, what they should do and why they are not buying yet, then builds the landing page. [reel](https://www.instagram.com/reel/DfOJxegPQmA/) +1
 - **Spatial Sites** — Gallery of cinematic websites you can download. [reel](https://www.instagram.com/reel/Dg8GTrIhev_/)
 - **Stageshow** — Makes animated product demos and bento grids for a landing page. Saved as `benjitaylor/skills`. [link shown](https://benji.org/stageshow) [reel](https://www.instagram.com/reel/DfhuN7yAX8P/)
-- **Taste Skill** — Gives Claude an art direction and real photos, then checks its own screenshots and fixes the biggest problems. Saved as `leonxlnx/taste-skill`. [link shown](https://github.com/Leonxlnx/taste-skill) [reel](https://www.instagram.com/reel/DfVFkDwtC92/) +12
+- **Taste Skill** — Gives Claude an art direction and real photos, then checks its own screenshots and fixes the biggest problems. Saved as `leonxlnx/taste-skill`. [link shown](https://github.com/Leonxlnx/taste-skill) [reel](https://www.instagram.com/reel/DfVFkDwtC92/) +13
 - **UI UX Pro Max** — Large design library (styles, colours, fonts and rules) that Claude searches while building. Saved as `ui-ux-pro-max`. [link shown](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) [reel](https://www.instagram.com/reel/DfHs_zkB-zi/) +9
 - **Unslop** — Finds what makes a finished screen look AI-made and redesigns it. Saved as `heydamir/unslop`. [link shown](https://github.com/heydamir/unslop) [reel](https://www.instagram.com/reel/DfMB84QAtoL/) +3
 - **UX/UI Agent (Senior Design Architect)** — /design-code turns a rough idea into a page with tokens, reusable components and accessibility. *Note: Several reels use the same demo page.* [reel](https://www.instagram.com/p/DXhWr2agNnE/) +5
 - **Vercel agent-skills collection** — Vercel's own set of skills for React, web design checks and deployment. Saved as `vercel-labs/agent-skills`. [reel](https://www.instagram.com/reel/De3S2C3P7yb/) +1
-- **Web Design Guidelines (Vercel)** — Checks code against Vercel's interface rules. Saved as `web-design-guidelines`. [reel](https://www.instagram.com/reel/DbD5zDoBGXM/) +1
+- **Web Design Guidelines (Vercel)** — Checks code against Vercel's interface rules. Saved as `web-design-guidelines`. [reel](https://www.instagram.com/reel/DflqFezBi7N/) +2
 
 ## UI components and inspiration
 
@@ -259,7 +256,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 ## Web animation and 3D
 
-- **Animation reverse-engineering skill** — Takes apart any animation, rebuilds it in your own code, films the copy and compares it frame by frame. *Note: The caption does not name the tool.* [reel](https://www.instagram.com/reel/DgDeUtvsTqo/)
 - **Anime.js** — One light library for most web animation. [reel](https://www.instagram.com/p/DeTdabkG7hK/) +1
 - **Animos** — Web animation templates made in the browser. [reel](https://www.instagram.com/reel/DeHcIA9M1zR/)
 - **Blender MCP** — Lets Claude control Blender to build scenes, characters and animation. Saved as `ahujasid/mcp-for-blender`. [reel](https://www.instagram.com/reel/Dgz9N6Mhup0/) +1
@@ -276,7 +272,8 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Narva AI for architects** — Turns a floor plan and textures into realistic room views with different lighting. [reel](https://www.instagram.com/reel/DSatVWBjEkY/)
 - **Poly Haven** — Free library of textures, materials and lighting. [reel](https://www.instagram.com/reel/Dgz9N6Mhup0/)
 - **Prompt Motion** — Collection of animations with the exact prompt behind each one. [reel](https://www.instagram.com/reel/DfSMsi5jj9J/) +2
-- **Room photos to 3D dollhouse** — Give Claude photos of your room and it builds a 3D room you can rearrange in the browser. *Note: The caption does not name the tool.* [reel](https://www.instagram.com/reel/De0E_SykTnW/)
+- **reanimate** — Takes apart any animation, rebuilds it in your own code, films the copy and compares it frame by frame. [link shown](https://github.com/NiazMorshed2007/reanimate) [reel](https://www.instagram.com/reel/DgDeUtvsTqo/)
+- **room-from-photos** — Give Claude photos of your room and it builds a 3D room you can rearrange in the browser. *Note: The reel does not name it; matched by its features. Small project with a Russian guide and a short English part.* [link shown](https://github.com/irina196618-rgb/room-from-photos) [reel](https://www.instagram.com/reel/De0E_SykTnW/)
 - **StringTune** — Scroll animations for a website, set up through Claude Code. [reel](https://www.instagram.com/reel/Dd30poYhlfP/)
 - **Teardown** — Turns one photo of a machine into a 3D model you can spin and take apart in the browser. Saved as `elvarofficial/teardown`. [reel](https://www.instagram.com/reel/DfLmQwWp5E8/) +1
 - **Three.js** — 3D scenes in the browser, including interactive 3D dashboards from real shop data. Saved as `cloudai-x/threejs-skills`. [reel](https://www.instagram.com/reel/Dgg5M5SOyV7/) +3
@@ -308,10 +305,10 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 ## AI video, image and voice
 
-- **Character swap tool (Higgsfield-style)** — Free GitHub tool that swaps the person in a clip for a new character and keeps the scene and sound. *Note: The caption does not name the tool. Use only with the person's consent.* [reel](https://www.instagram.com/reel/DgN5IJwKPap/)
 - **Coucou** — Free dictation and a note-taker for calls. [reel](https://www.instagram.com/reel/Dfa5nZSIMeS/)
 - **Earshot** — Creates a fitting sound effect with code. [reel](https://www.instagram.com/reel/Df4YHpkDppm/)
 - **Generate skill** — Claude picks the image or video model, finds the cheapest provider and saves the results, with spending limits. [reel](https://www.instagram.com/reel/DdolgdJjHMc/)
+- **Genjutsu open-source workflow** — Free GitHub tool that swaps the person in a clip for a new character and keeps the scene and sound. *Note: The tool is free, but each Seedance video costs money. Use only with the person's consent.* [link shown](https://github.com/sirioberati/Genjustsu-Open-Source-Workflow) [reel](https://www.instagram.com/reel/DgN5IJwKPap/)
 - **Handy** — Free offline speech-to-text for Mac. [reel](https://www.instagram.com/reel/DfIM7fyIZXI/)
 - **Higgsfield** — Paid platform that generates and edits images and video; connects to Claude. *Note: Paid; "unlimited" offers are promotions.* [reel](https://www.instagram.com/reel/DbFGx85MQpa/) +3
 - **Hunyuan Video** — Open-source image-to-video model you can run locally. *Note: One reel notes about 60 GB of memory for local use.* [reel](https://www.instagram.com/reel/DeuI4iMgq9l/)
@@ -334,11 +331,10 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 - **Claude Academy** — Anthropic's free official courses with certificates. [reel](https://www.instagram.com/reel/DegpqGhPy7u/)
 - **Claude Code learning resources** — claude-code-best-practices, Understand Anything, Claude Code System Prompts and Awesome Claude Code. [reel](https://www.instagram.com/reel/DezlFWyivmy/)
-- **Claude tutor that retests what you missed** — Splits a subject into steps, quizzes you and repeats only what you got wrong. *Note: The caption does not name the repository.* [reel](https://www.instagram.com/reel/DfSlY7hDlGp/)
 - **Claude Video (/watch)** — Lets Claude watch a YouTube video through its transcript and screenshots, then answer or turn it into a skill. Saved as `watch`, `bradautomates/claude-video`. [reel](https://www.instagram.com/reel/DfXcY28peC5/) +7
+- **DeepTutor** — Tutor that splits a subject into steps, quizzes you, repeats only what you got wrong and can make narrated video lessons. *Note: The reel does not name it; matched by its features and licence.* [link shown](https://github.com/HKUDS/DeepTutor) [reel](https://www.instagram.com/reel/DfSlY7hDlGp/)
 - **Doomscroller** — Turns your saved Instagram reels into workflows Claude can run. [reel](https://www.instagram.com/reel/Df7epBulaN6/) +1
 - **LearnHarness** — Teaches you instead of only giving the answer. [reel](https://www.instagram.com/reel/DfkBMFcsTkt/)
-- **Learning plugin for vibe coders** — A plugin so you learn while you build with AI. *Note: The caption does not name the plugin.* [reel](https://www.instagram.com/reel/DfOx_UIuO3D/)
 - **Teach** — Builds lessons and cheat sheets and tracks your progress. [reel](https://www.instagram.com/reel/DfVABp6hald/) +1
 - **Understand Anything** — Turns a codebase into an interactive knowledge graph you can ask questions. [reel](https://www.instagram.com/reel/DgCyDvchtP-/) +1
 
@@ -359,15 +355,15 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 ## Security and privacy
 
+- **20 attacks to test your app against** — Real attacks to check a vibe-coded app for, such as a flood of requests, an overlong username that passes a password check, a regex that freezes the site and look-alike letters that steal accounts. *Note: The reels describe only some of the 20. Test only apps you own.* [reel](https://www.instagram.com/reel/DfzvrBasat7/) +1
 - **bla** — Feeds false trails to an AI that tries to reverse-engineer your app. [reel](https://www.instagram.com/reel/DfgXrSDNn8b/)
-- **Claude bug hunter skill pack** — Built from 681 real bug reports, for bug bounty work. *Note: The caption does not name the repository. Authorised targets only.* [reel](https://www.instagram.com/reel/DgGW7g2DDEX/)
+- **Claude-BugHunter** — Built from 681 real bug reports, for bug bounty work. *Note: Authorised targets only.* [link shown](https://github.com/elementalsouls/Claude-BugHunter) [reel](https://www.instagram.com/reel/DgGW7g2DDEX/)
 - **Claude-Red** — 78 security-testing skills loaded on demand. *Note: Authorised testing only.* [reel](https://www.instagram.com/reel/DdSaxEKjhg_/)
 - **Cloudflare Security Audit skill** — Maps an app, sends agents to hunt for holes, then a sceptic agent tries to disprove each finding. Saved as `cloudflare/security-audit-skill`. [reel](https://www.instagram.com/reel/DfgXrSDNn8b/) +10
 - **Cybersecurity skill lists** — Ranked list: Claude Cybersecurity, OWASP Skill, AgentGuard, BugHunter, Trail of Bits skills and others. [reel](https://www.instagram.com/reel/Dew5OaVgfmG/) +2
 - **Geo Sleuth** — Works out where a photo was taken from bridges, mountains and plants. *Note: Privacy risk; do not use it to locate private people.* Saved as `oldcircle/geo-sleuth`. [reel](https://www.instagram.com/reel/DeLYeCADkqg/)
 - **remove-your-data** — Files opt-outs and deletion requests with people-search sites and checks again weekly. Saved as `k7cfo/remove-your-data`. [link shown](https://github.com/k7cfo/remove-your-data) [reel](https://www.instagram.com/reel/DgT-ZT6sWLb/) +1
 - **RuView** — Detects presence and movement from changes in Wi-Fi signals, without a camera. *Note: Privacy risk in shared homes.* [reel](https://www.instagram.com/reel/DgJjsG2OOfD/)
-- **Security check prompts** — Two prompts that test a vibe-coded app for common holes; one lists 20 real attacks. [reel](https://www.instagram.com/reel/DfzvrBasat7/) +1
 - **Security Guidance (official)** — A second Claude checks each change for risky code. *Note: Uses your Claude plan limits. Checked 2026-12-15, see github-repos/plugins/development.md.* [link shown](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) [reel](https://www.instagram.com/reel/DeRmssytHV_/) +2
 - **SkillSpector (NVIDIA)** — Scans a skill for prompt injection, data theft and malicious code before you install it. Saved as `skillspector`. [reel](https://www.instagram.com/reel/DfMtnDUyef_/) +3
 - **Strix** — AI agents attack your own running app and show working proof of each hole. *Note: Use only on systems you own or may test.* [reel](https://www.instagram.com/reel/Dfgg5UnN6xQ/) +3
@@ -378,22 +374,21 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 - **Agent Reach** — Lets Claude read YouTube, Reddit, X, Instagram and other platforms without API keys. *Note: Check each platform's terms.* Saved as `panniantong/agent-reach`. [reel](https://www.instagram.com/reel/DfSMsi5jj9J/) +7
 - **agent-browser (Vercel)** — Drives a real browser for Claude. [reel](https://www.instagram.com/reel/DbQgCnwERZr/)
-- **Browser made for AI agents** — Open-source browser built for machines instead of people. *Note: The caption does not name the project.* [reel](https://www.instagram.com/reel/DfOnojTRLbF/)
 - **Browser Use** — Browser agent that opens pages, clicks and fills forms. [reel](https://www.instagram.com/reel/DeCZn6JMmYf/) +3
 - **Chrome DevTools MCP** — Lets Claude see console errors, network requests and the page in Chrome. Saved as `chromedevtools/chrome-devtools-mcp`. [reel](https://www.instagram.com/reel/Dd4LrTSsx0i/)
 - **Chrome MCP** — Connects Claude to your open Chrome tabs. [reel](https://www.instagram.com/reel/DfciJ5tSxEz/) +1
-- **Composio** — Connects Claude to 1,500+ apps at once. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +1
+- **Composio** — Connects Claude to 1,500+ apps at once. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +2
 - **EasySpider** — Click-to-scrape tool with no code. [reel](https://www.instagram.com/reel/DcbxXZnFYRh/)
-- **Firecrawl** — Reads any website as clean text, including brand colours and competitor pages. Saved as `firecrawl/firecrawl`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +4
-- **Free connector pack** — Research, scraping, debugging, browser testing and app sync in five free connectors. *Note: Unnamed in the caption; it matches the list in reel 142.* [reel](https://www.instagram.com/reel/DffPjOBk31p/)
+- **Firecrawl** — Reads any website as clean text, including brand colours and competitor pages. Saved as `firecrawl/firecrawl`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +5
 - **Google Workspace CLI** — Controls Google Workspace from the terminal. [reel](https://www.instagram.com/reel/De9wT1OhYOs/) +1
 - **Jev and Jev Ultrafast** — A model that returns decisions (category, urgency, score) with a confidence level instead of text. A browser-agent version is claimed to be far faster and cheaper than Claude. *Note: Benchmarks come from the reels only.* [reel](https://www.instagram.com/reel/DdrNuZNETR2/) +4
 - **Laya** — A free local alternative to Jev for small decisions such as lead scoring. Saved as `nandhakishorm/laya`. [reel](https://www.instagram.com/reel/DeNNEKkCZfX/) +1
 - **n8n with Claude** — n8n MCP gives Claude knowledge of 2,000+ n8n nodes. Another reel builds a workflow from example JSON files. [reel](https://www.instagram.com/reel/DemNWrcvzCI/) +2
+- **Obscura** — Open-source headless browser (one with no window) built for AI agents and web scraping; lighter than running Chrome. *Note: The reel promotes getting past bot protection; respect each site's rules.* [link shown](https://github.com/h4ckf0r0day/obscura) [reel](https://www.instagram.com/reel/DfOnojTRLbF/)
 - **Page Agent (Alibaba)** — An agent inside your web page that users control in plain language. [reel](https://www.instagram.com/reel/DeT7eDXvFvB/)
-- **Perplexity connector** — Live web research inside Claude. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +5
-- **Playwright** — Lets Claude control a browser, fill forms, take screenshots and test an app. Available as a CLI and an MCP server. Saved as `microsoft/playwright`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +9
-- **PostHog** — Finds bugs and where customers drop off. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +1
+- **Perplexity connector** — Live web research inside Claude. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +6
+- **Playwright** — Lets Claude control a browser, fill forms, take screenshots and test an app. Available as a CLI and an MCP server. Saved as `microsoft/playwright`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +11
+- **PostHog** — Finds bugs and where customers drop off. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +2
 - **Scrapling** — Scraper that survives page redesigns and mimics browsers. *Note: Getting past bot checks can break a site's terms.* [reel](https://www.instagram.com/p/DedkCc6olmo/) +1
 - **x402** — Lets an AI pay for services by itself. *Note: Real money with no person in the loop; set strict limits.* [reel](https://www.instagram.com/reel/DfbFmcdPSRg/)
 
@@ -424,13 +419,13 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 
 - **AirLLM** — Runs 70B and larger models on a 4 GB graphics card by loading one layer at a time. *Note: Slow (minutes per answer) and needs a lot of disk space.* [reel](https://www.instagram.com/reel/DeW7JHrgsXb/) +2
 - **Ajax** — PewDiePie's uncensored model, a tune of Qwen 3.5 with refusals reduced. *Note: Fewer safety limits.* [reel](https://www.instagram.com/reel/DeMob02jVEy/)
+- **ANR (Apex Neural Rendering)** — Free frame generation for games on older NVIDIA, AMD and Intel graphics cards, so they look smoother. *Note: Beta. The full source code and a licence are not published yet.* [link shown](https://github.com/apex-compute/ANR) [reel](https://www.instagram.com/reel/Dfw-Tx7DMld/)
 - **Colibri** — Runs very large AI models on a home PC by streaming only the active part into memory. *Note: Slow compared with a hosted model.* [reel](https://www.instagram.com/reel/DgP1_cKMV9w/) +2
-- **Free frame generation for old graphics cards** — Smoother games on older cards. *Note: The caption does not name the tool.* [reel](https://www.instagram.com/reel/Dfw-Tx7DMld/)
-- **GPU Unlock** — Removes the half-speed limit on AI cores in GeForce cards, so AI work runs faster. *Note: Changes how the driver behaves; read the risks first.* [reel](https://www.instagram.com/reel/Dfkj_pkibT1/) +2
+- **GPU Unlock** — Removes the half-speed limit on AI cores in GeForce cards, so AI work runs faster. *Note: Linux only. Changes how the driver behaves; read the risks first.* [link shown](https://github.com/Zagitta/gpu-unlock) [reel](https://www.instagram.com/reel/Dfkj_pkibT1/) +2
+- **HomeDroid** — Turns an old Android phone into a home server for your own films (Jellyfin), photos (Immich), smart home and websites, without root access. *Note: Beta, installed from an APK file instead of the Play Store.* [link shown](https://github.com/sudiptacmd/homedroid) [reel](https://www.instagram.com/reel/DgZPZaxtT2Y/)
 - **LM Studio, Ollama and Bionic** — Run private models on your own computer; pick one that fits your memory. [reel](https://www.instagram.com/reel/DXWK5DnypZI/) +1
 - **Mesh LLM** — Splits a large model across several computers you own. [reel](https://www.instagram.com/reel/DfNECrty1vg/)
 - **Nanbeige** — Free open model for coding and agent work. [reel](https://www.instagram.com/reel/DfNECrty1vg/)
-- **Old phone as a home server** — Use free open-source software to turn an old Android phone into a small server. *Note: The caption does not name the software.* [reel](https://www.instagram.com/reel/DgZPZaxtT2Y/)
 - **WebAI** — Runs open models inside your browser. [reel](https://www.instagram.com/reel/DfNECrty1vg/)
 - **Wi-Fi fix prompt** — Claude runs a speed test, finds what is using the connection and checks the router. You type the router password yourself. [reel](https://www.instagram.com/reel/DgJavFHs_lN/) +1
 
@@ -440,7 +435,6 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Blotato** — Connects Claude to your social accounts for posting. *Note: Paid service.* [reel](https://www.instagram.com/reel/DcO9N3HsE_U/)
 - **Claude SEO** — Full technical SEO audit; pairs with Google Search Console. Saved as `agricidaniel/claude-seo`. [reel](https://www.instagram.com/reel/DgBVPFEOaA3/) +2
 - **Content Principles** — Reviews a reel script against short-form research and points at the weak line. [reel](https://www.instagram.com/reel/De4ibTakWus/)
-- **Eight ad-format skills** — Skills that write prompts for claymation, paper, singing and other ad styles. *Note: Comment-only.* [reel](https://www.instagram.com/reel/DfQJgSXOaKT/)
 - **Harvey** — Finds business leads, writes a cold email and two follow-ups, and waits for your approval. *Note: Follow anti-spam rules.* [reel](https://www.instagram.com/reel/DenWmsGkzvK/)
 - **Humanizer** — Finds signs of AI writing and rewrites the text without changing the facts. Saved as `humanizer`. [reel](https://www.instagram.com/reel/DgN7BUkBFhB/) +6
 - **Instagram agent skill** — 13 skills that plan, write, caption, reply to and audit Instagram posts. Saved as `jakeschincariol/instagram-agent-skill`. [reel](https://www.instagram.com/reel/DgBVPFEOaA3/) +2
@@ -452,34 +446,34 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Reel Radar** — Finds reels in your niche that beat the creator's normal numbers. [reel](https://www.instagram.com/reel/DgUdZh-Tqqp/)
 - **SEO basics after an AI build** — Submit the site in Search Console, add a sitemap, keywords and page titles; an AI-built site is not indexed by itself. [reel](https://www.instagram.com/reel/DdgNt4EhcUA/) +2
 - **social-media-skills** — One creator's own pack of social media skills. [reel](https://www.instagram.com/reel/DbQgCnwERZr/)
-- **YouTube agent and virality skills** — Help run a channel and rewrite viral ideas for your audience. [reel](https://www.instagram.com/reel/DgFKz76yf7L/)
+- **YouTube agent and virality skills** — Eleven skills that help run a YouTube channel (scripts, titles, thumbnails, edit lists, Shorts), plus one that rewrites viral ideas for your audience. [link shown](https://github.com/Jakeschincariol/youtube-agent-skill) [reel](https://www.instagram.com/reel/DgFKz76yf7L/)
 
 ## Business, research and decisions
 
-- **12-juror court skill** — Twelve Claude "jurors" review an idea from different angles and argue against it. *Note: The caption does not name the repository.* [reel](https://www.instagram.com/reel/DfcGHQFvmOb/) +1
 - **Ambition** — Asks for a bigger, better version of the request and finds the goal behind it. [reel](https://www.instagram.com/reel/DfU_DgPij6F/) +2
+- **ARIS (Auto-Research-In-Sleep)** — Claude and a second AI review your research paper and code overnight, run experiments and improve it in up to four rounds. *Note: Built for machine learning research; experiments need a GPU, and the score comes from an AI reviewer.* [link shown](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) [reel](https://www.instagram.com/reel/DfS59iqk6yP/)
 - **AutoResearch (Karpathy)** — Claude runs many small experiments by itself and keeps the improvements. [reel](https://www.instagram.com/reel/DXGQ6-2t11w/)
 - **Business Skills** — Creates a 90-day growth plan with marketing, operations and finance sections. [reel](https://www.instagram.com/reel/DXl8RmoAqX5/) +5
-- **Career Ops** — Listed with the research plugins; no reel says what it does. *Note: Purpose unknown.* [reel](https://www.instagram.com/reel/DgCyDvchtP-/) +1
+- **Career Ops** — Job search agent: scans job boards, scores each job against your CV, tailors your CV and cover letter, and tracks applications. You press Submit. [link shown](https://github.com/career-ops-hq/career-ops) [reel](https://www.instagram.com/reel/DgCyDvchtP-/) +1
 - **Claude connectors for daily work** — Connect Claude to calendar, email, Slack and Notion for a daily overview. [reel](https://www.instagram.com/reel/DeV1fyFiA8A/)
 - **Claude for Financial Services** — Anthropic's example agents for pitch decks, valuation and month-end work. *Note: Data connectors are paid services.* [reel](https://www.instagram.com/reel/DeYHyOAOirx/)
+- **Court skill** — Puts an idea on trial: one Claude argues for it, one against, and twelve Claude jurors vote with a reason each. *Note: The reels do not name the repository; matched by the 12 jurors and the COURT name.* [link shown](https://github.com/alexyc9381/court-skill) [reel](https://www.instagram.com/reel/DfcGHQFvmOb/) +1
 - **Founder Skills** — 11 skills for researching an idea, competitors, pricing and planning. [reel](https://www.instagram.com/reel/DfpE0rBvEwT/)
 - **Hormozi skills** — Business advice based on Alex Hormozi's public videos and playbooks. [reel](https://www.instagram.com/reel/DYWcL19xFLf/) +4
 - **last30days** — Checks Reddit, X, YouTube and Hacker News for what people are saying now. Saved as `mvanhorn/last30days-skill`. [reel](https://www.instagram.com/reel/DfSMsi5jj9J/) +6
 - **LLM Council** — Five advisers with different views and a chairman, to stop Claude just agreeing with you. Saved as `karpathy/llm-council`. [reel](https://www.instagram.com/reel/DZGTgwDlcrF/) +1
 - **MiroFish** — Simulates a crowd of customers to predict how people will react to a launch. *Note: A simulation, not real customers.* [reel](https://www.instagram.com/reel/DdriJi7gDwp/) +3
 - **Open financial and map dashboard (God's Eye View)** — Live map of flights and ships. [reel](https://www.instagram.com/reel/DdEoYyrPTbF/)
-- **Research paper loop** — Claude reviews your paper and code overnight and improves it in rounds. *Note: The caption does not name the repository.* [reel](https://www.instagram.com/reel/DfS59iqk6yP/)
 - **Roast Room** — A simulated board of business figures debates your decision and votes. *Note: Imitations, not the real people.* [reel](https://www.instagram.com/reel/Dew8QdCBmzR/)
 - **Scientific Agent Skills** — 160+ skills for research work. [reel](https://www.instagram.com/reel/Ddl4bemIeyC/)
 
 ## Phones and mobile apps
 
-- **Android control from Google** — Plain English becomes real phone automation on an Android device. *Note: The caption gives only the keyword ARTEMIS, not the repository.* [reel](https://www.instagram.com/reel/DfQIC9zj2Oj/)
+- **Artemis (Google)** — Turns plain English into real phone automation on an Android device: opens apps, moves through the flow and reports the result. Useful for testing your own app. *Note: Google says it finishes over 99% of the AndroidWorld benchmark tasks; not tested here.* [link shown](https://github.com/google/artemis) [reel](https://www.instagram.com/reel/DfQIC9zj2Oj/)
 - **Bird (Claude calls your phone)** — Claude Code phones you. *Note: Sponsored post with no details.* [reel](https://www.instagram.com/reel/DfeFZ70O_Lv/)
 - **mirroir-mcp** — Lets Claude Code see an iPhone screen and tap, swipe and type. Saved as `jfarcand/mirroir-mcp`. [reel](https://www.instagram.com/reel/DgTe_fsgg79/)
-- **Poki iPhone agent** — Installed once with a prompt in Claude Code, then runs on the iPhone. *Note: The caption gives only the keyword POKI.* [reel](https://www.instagram.com/reel/DgN5-o_SG1C/)
-- **Terminal Phone** — Shows a simulator or real iPhone in the terminal so Claude can test an app. [reel](https://www.instagram.com/reel/DgLwEzGu7t9/)
+- **Poki** — Uses an iPhone by itself: reads the screen, then taps, types and swipes in real apps. Installed once from a computer with one prompt. *Note: Runs on your own AI model account and can act in any app you open to it.* [link shown](https://github.com/JosssphZhou/poki) [reel](https://www.instagram.com/reel/DgN5-o_SG1C/)
+- **Terminal Phone** — Shows a simulator or real iPhone in the terminal so Claude can test an app. [link shown](https://github.com/govijr/terminal-phone) [reel](https://www.instagram.com/reel/DgLwEzGu7t9/)
 - **xtool** — Builds, signs and installs an iPhone app from Windows or Linux, without a Mac. *Note: Apple sign-in uses private methods; a spare Apple ID is advised.* Saved as `xtool-org/xtool`. [reel](https://www.instagram.com/reel/DgwsJwIilfd/) +1
 
 ## Trading (information only, high risk)
@@ -513,7 +507,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Choosing a model** — Opus for coding and hard thinking, Sonnet on medium for writing and routine work, Haiku for bulk jobs, research and file work. *Note: Model names change often.* [reel](https://www.instagram.com/reel/Dfmi1XJkoBX/) +5
 - **Claude to Codex handover** — Share the session link so the other agent can continue when a limit runs out. *Note: Anyone with a shared link may see the chat.* [reel](https://www.instagram.com/reel/DdrbYn1tzew/)
 - **CLAUDE.md and GOTCHA.md** — CLAUDE.md says how the project should behave; GOTCHA.md lists things that look normal but break. Keep CLAUDE.md under about 200 lines. [reel](https://www.instagram.com/reel/Dd0gP70olE2/)
-- **Compacting and fresh chats** — Auto-compact makes summaries of summaries. Keep permanent rules in CLAUDE.md, write a handoff file, and use /clear for a new topic. [reel](https://www.instagram.com/reel/Df5Mzn1lCdn/) +4
+- **Compacting and fresh chats** — Auto-compact makes summaries of summaries. Keep permanent rules in CLAUDE.md, write a handoff file, and use /clear for a new topic. [reel](https://www.instagram.com/reel/Df5Mzn1lCdn/) +5
 - **Delete code with Claude** — After a feature, ask Claude for dead code, duplicates and unused routes. Commit first and protect webhooks and scheduled jobs. [reel](https://www.instagram.com/reel/Deb0R3wt9el/) +1
 - **Files before agents** — Give an agent a folder structure first: role, knowledge, evals, handover and logs, so it does not forget. [reel](https://www.instagram.com/reel/Db7Vx2Hhf9c/) +1
 - **Five layers of Claude Code** — CLAUDE.md for memory, skills for knowledge, hooks for guardrails, subagents for delegation, plugins for sharing. [reel](https://www.instagram.com/reel/DeKfFcqAJ8Z/) +1
@@ -536,12 +530,12 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 ## Know-how: software and design basics
 
 - **20 graphic design styles** — Names and examples from minimalism to handwritten. [reel](https://www.instagram.com/reel/Dcl9lNHuG5c/)
-- **App performance prompts** — Prompts for testing and speeding up a slow AI-built app. *Note: Comment-only.* [reel](https://www.instagram.com/reel/DfMYnLZyQOE/)
+- **App speed checklist** — 31 things to ask Claude to fix in a slow app, such as image formats, duplicate API calls, slow database queries, caching, long lists, loading scripts late and testing on slow phones. [reel](https://www.instagram.com/reel/DfMYnLZyQOE/)
 - **Backend path of one message** — API, database, cache, live updates, queue, load balancer, containers and monitoring. [reel](https://www.instagram.com/reel/Dekr4F9s_qa/) +1
 - **Bloom filter** — Checks quickly whether a username might be taken, using little memory. [reel](https://www.instagram.com/reel/DeaPeWKBnnn/)
 - **CDN** — Copies content to servers near the user so it loads faster. [reel](https://www.instagram.com/reel/DelJbWhAoEV/)
 - **CI/CD** — Test every change automatically; release with approval, or release automatically. [reel](https://www.instagram.com/reel/DeV26lugt21/)
-- **Free app launch stack** — Tools for launching an app at no cost. *Note: Shown only on screen.* [reel](https://www.instagram.com/reel/DfK9eIYReiS/)
+- **Free app launch stack** — Free plans that together launch an app: Clerk for logins, Resend for email, Neon for the database, Cloudflare R2 and Pages for files and hosting, and Vercel to deploy. *Note: Each free plan has limits; check them before launch.* [reel](https://www.instagram.com/reel/DfK9eIYReiS/)
 - **How a company AI grows** — Starts as one API call, then adds a prompt, RAG, tools, permissions, guardrails, cache and monitoring as things break. [reel](https://www.instagram.com/reel/DfOcoq2hovW/) +2
 - **HTTPS** — One method proves identity; a faster one encrypts the data. [reel](https://www.instagram.com/reel/Del9VDJDxuI/)
 - **Login attacks** — Check risk before the slow password check, so bots cannot overload the login. [reel](https://www.instagram.com/reel/DehHBxYCuC5/)

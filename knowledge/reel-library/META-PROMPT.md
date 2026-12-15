@@ -7,7 +7,7 @@ python scripts/knowledge.py import-batch "reels-YYYY-MM-DD*.json" --name meta-YY
 python scripts/knowledge.py import-batch "reels-YYYY-MM-DD*.json" --name meta-YYYY-MM             # save
 ```
 
-The importer rejects files that break the format, drops reels already in the library, and saves the rest unchanged with hashes. Each tool's `job` field is what lets Tool Advisor find a tool by what it does.
+The importer rejects files that break the format, drops reels already in the library, removes sentences that only ask for comments, follows or saves, and saves the rest with hashes. Each tool's `job` field is what lets Tool Advisor find a tool by what it does.
 
 ````text
 I am attaching my Instagram export of saved reels. Read every reel link in it and build a research file about the AI tools, skills, plugins, MCP servers and workflows the reels mention.
@@ -19,7 +19,8 @@ RULES
 4. Copy tool names, GitHub links and websites EXACTLY as they appear on screen or in the caption. Do not invent or "fix" links. If the reel shows no link, use an empty list.
 5. Claims are the creator's claims, not facts. Record them as claims.
 6. For every tool, write "job": one plain sentence saying what problem the tool solves for the user, in everyday words (for example "cuts how many tokens long tool outputs use", not "context optimization platform"). Base it only on what the reel shows or says.
-7. Output ONLY valid JSON, as a downloadable file named reels-YYYY-MM-DD.json. If the output is too long for one reply, split it into numbered files (reels-YYYY-MM-DD-part-1.json, part-2, ...) and keep each record whole. Every part uses the same format. Never end a file in the middle of a record.
+7. Leave out comment bait. Never write in "summary", "notes", "job" or "claims" that the creator asks viewers to comment, follow, like, save or send a DM to get a link, guide or prompt. If the reel names no tool, read the on-screen text, GitHub pages and web addresses in the video before you give up, then write "The reel names no tool." in "notes".
+8. Output ONLY valid JSON, as a downloadable file named reels-YYYY-MM-DD.json. If the output is too long for one reply, split it into numbered files (reels-YYYY-MM-DD-part-1.json, part-2, ...) and keep each record whole. Every part uses the same format. Never end a file in the middle of a record.
 
 FORMAT
 {
@@ -40,7 +41,6 @@ FORMAT
       "topic": "ai_tools | design | video | marketing | other_ai | off_topic",
       "summary": "<2-4 complete sentences: what the reel shows and says>",
       "caption": "<full caption text, or null>",
-      "call_to_action": "<e.g. 'comment TOKEN for links', or null>",
       "tools": [
         {
           "name": "<exact name as shown>",

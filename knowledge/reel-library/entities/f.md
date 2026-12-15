@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## fable-5-1
 
@@ -11,7 +11,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 Reported mentions: 2; supplied source records: 2.
 
-AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification Workflow Comment MOTION for instructions 1M+ views
+AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification 1M+ views
 
 Primary: reel_DeRctg5MSs7 — https://www.instagram.com/reel/DeRctg5MSs7/
 
@@ -33,7 +33,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop Token saving orchestrated 300K vs all-Opus 420K CTA comment TOKEN for guide The Fable Loop Stop Lighting Your Claude Usage On Fire
+Fable Loop workflow for Claude efficiency Opus as orchestrator boss Sonnet as cheaper workers Brain-dump list into Fable creates specs delegates to Opus profiles with worker agents review revise loop Token saving orchestrated 300K vs all-Opus 420K The Fable Loop Stop Lighting Your Claude Usage On Fire
 
 Primary: reel_Da1hOm7scjR — https://www.instagram.com/reel/Da1hOm7scjR/
 
@@ -231,7 +231,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Viewer comments FINDER to get link Creator promotes find-skills tool that searches and instal
+Find-skills Tool plugged into library of 1181443 Claude skills with 3.7M uses ranked #1 Type what you&#x27;re working on I&#x27;m editing videos I&#x27;m writing emails and it picks best matching skill Installs via npx skills add heygen-com/hyperframes Safety warning run through ChatGPT and Claude to verify safe before installing Describe task find-skills searches library picks best skill npx install command use skill Creator promotes find-skills tool that searches and instal
 
 Primary: reel_DePtyBoAOPd — https://www.instagram.com/reel/DePtyBoAOPd/
 
@@ -395,7 +395,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Open Generative AI free open-source MIT desktop app Anil-matcha rebuilding paid Higgsfield platform free single prompt bar accesses hundreds models Flux Nano Banana Midjourney Kling Sora Veo Seedream Wan images videos cinematic shots runs macOS Windows Linux $0 download requires MuAPI key paying only per generation no subscription comment OPEN for repo setup instructions
+Open Generative AI free open-source MIT desktop app Anil-matcha rebuilding paid Higgsfield platform free single prompt bar accesses hundreds models Flux Nano Banana Midjourney Kling Sora Veo Seedream Wan images videos cinematic shots runs macOS Windows Linux $0 download requires MuAPI key paying only per generation no subscription
 
 Primary: reel_DezTQ2uszKZ — https://www.instagram.com/reel/DezTQ2uszKZ/
 
@@ -490,7 +490,7 @@ Supplied source snippets:
 
 Reported mentions: 3; supplied source records: 3.
 
-Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code Comment LIBRARIES
+Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code
 
 Primary: reel_Dex8Hu5S-O0 — https://www.instagram.com/reel/Dex8Hu5S-O0/
 

@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## magic-mcp
 
@@ -30,7 +30,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial comment TOOLS for links
+4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial
 
 Primary: reel_DenEb8tjHiC — https://www.instagram.com/reel/DenEb8tjHiC/
 
@@ -337,7 +337,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo comment for free guide Tech founder presents energet
+18 slash commands for planning automation agents memory and review /goal /loop /agents /background /batch /plan /init /memory /compact /clear /resume /model /effort /usage /code-review /security-review /mcp /rewind Use /goal to define work /plan without coding /agents to delegate /batch for multiple changes /memory for context /background to keep working /code-review and /security-review for bugs /mcp to use Claude inside tools /rewind to undo Tech founder presents energet
 
 Primary: reel_DdTtfemJXib — https://www.instagram.com/reel/DdTtfemJXib/
 
@@ -397,7 +397,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find brand e.g. Alo Yoga connect Claude to Facebook Ad Library via custom connector URL ask Claude analyze winning strategy best formats longevity &gt;60 days adapt to own brand guidelines connect Claude to Higgsfield generate static images + UGC videos ending call comment for full guide
+Claude + Meta Ad Library + Higgsfield 4-step tutorial using Claude connected to Meta Ad Library and Higgsfield to reverse-engineer replicate competitor advertising strategies open Meta Ad Library find brand e.g. Alo Yoga connect Claude to Facebook Ad Library via custom connector URL ask Claude analyze winning strategy best formats longevity &gt;60 days adapt to own brand guidelines connect Claude to Higgsfield generate static images + UGC videos
 
 Primary: reel_DbGJQFJSxcp — https://www.instagram.com/reel/DbGJQFJSxcp/
 
@@ -435,7 +435,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief comment Jarvis to get platform link via DM Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
+Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
 
 Primary: reel_DZ5H6F1Rz1S — https://www.instagram.com/reel/DZ5H6F1Rz1S/
 
@@ -511,7 +511,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Open Generative AI free open-source MIT desktop app Anil-matcha rebuilding paid Higgsfield platform free single prompt bar accesses hundreds models Flux Nano Banana Midjourney Kling Sora Veo Seedream Wan images videos cinematic shots runs macOS Windows Linux $0 download requires MuAPI key paying only per generation no subscription comment OPEN for repo setup instructions
+Open Generative AI free open-source MIT desktop app Anil-matcha rebuilding paid Higgsfield platform free single prompt bar accesses hundreds models Flux Nano Banana Midjourney Kling Sora Veo Seedream Wan images videos cinematic shots runs macOS Windows Linux $0 download requires MuAPI key paying only per generation no subscription
 
 Primary: reel_DezTQ2uszKZ — https://www.instagram.com/reel/DezTQ2uszKZ/
 
@@ -609,7 +609,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total CTA comment Google for list
+5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total
 
 Primary: reel_Dbde8q6TR0G — https://www.instagram.com/reel/Dbde8q6TR0G/
 
@@ -783,7 +783,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code Comment LIBRARIES
+Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code
 
 Primary: reel_Dex8Hu5S-O0 — https://www.instagram.com/reel/Dex8Hu5S-O0/
 
@@ -821,7 +821,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings CTA follow+comment full list
+5 websites for Claude users Anime.js thousands animations one library Motion.dev fantastic transitions smooth effects Coconut UI 100+ ready-to-go transitions copy into LLM Bklit UI dashboard bars charts fully animated Manus.ai agentic AI builds pro-grade designs dashboards websites without doing split-screen tutorial screen recordings
 
 Primary: reel_DbL96sdolN8 — https://www.instagram.com/reel/DbL96sdolN8/
 

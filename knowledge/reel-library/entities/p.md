@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## page-agent
 
@@ -248,7 +248,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 most powerful Claude connectors 1 Perplexity deep research real-time CRM query 10-person team 2 Firecrawl scrape to markdown + brand fonts colors + competitor research 3 PostHog analytics investigator bugs funnel loss auto-upgrade 4 Playwright browser control hands test fill forms 5 Composio app integration enable via Claude Settings Connectors panel DM guide
+5 most powerful Claude connectors 1 Perplexity deep research real-time CRM query 10-person team 2 Firecrawl scrape to markdown + brand fonts colors + competitor research 3 PostHog analytics investigator bugs funnel loss auto-upgrade 4 Playwright browser control hands test fill forms 5 Composio app integration enable via Claude Settings Connectors panel
 
 Primary: reel_DeISdaGiYkM — https://www.instagram.com/reel/DeISdaGiYkM/
 
@@ -355,7 +355,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Workflow comment Video for link Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
+Hunyuan Video China open-source AI video model image-to-video generates cinematic bamboo-forest fight from single image Open source download run locally unlimited times no token fees via ComfyUI Pinokio or online hunyuanvideo.org free web UI Shows GitHub page Hugging Face downloads ComfyUI Practical notes 60GB CPU RAM GPU needs comparison Wan 2.2 local inference
 
 Primary: reel_DeuI4iMgq9l — https://www.instagram.com/reel/DeuI4iMgq9l/
 
@@ -566,7 +566,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total CTA comment Google for list
+5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total
 
 Primary: reel_Dbde8q6TR0G — https://www.instagram.com/reel/Dbde8q6TR0G/
 
@@ -621,7 +621,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Portfolio inspiration showcase personality as skill curated sites danilodemarco.com eye-detail niccolomiranda.com newspaper ollivere.webflow.io thibaut.cool bleib.gd generative basic.site Code is Poetry bulbs.simondupety.com lamp rapid scroll demo CTA comment PORTFOLIO
+Portfolio inspiration showcase personality as skill curated sites danilodemarco.com eye-detail niccolomiranda.com newspaper ollivere.webflow.io thibaut.cool bleib.gd generative basic.site Code is Poetry bulbs.simondupety.com lamp rapid scroll demo
 
 Primary: reel_Dd08uX3ocwk — https://www.instagram.com/reel/Dd08uX3ocwk/
 
@@ -684,7 +684,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps comment POST for
+5 Claude Connectors Perplexity gives real-time web research Firecrawl scrapes sites like nike.com to copy layouts and brand assets compare competitors PostHog uncovers checkout TypeError and funnel drop-offs auto-fixes Playwright gives browser control to fill forms test apps Composio connects 1500+ apps Gmail Calendar Slack Notion at once install connector connect Claude to external data tool query best stocks scrape competitor investigate bug automate browser bulk-connect apps
 
 Primary: reel_Dd-FC0cNski — https://www.instagram.com/reel/Dd-FC0cNski/
 
@@ -763,7 +763,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code workflow CTA comment DOCS for full set
+Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code
 
 Primary: reel_DeVSOAuNkua — https://www.instagram.com/reel/DeVSOAuNkua/
 
@@ -877,7 +877,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into clear prompt Runs every prompt against 35 common failure points and locks preferences stack auth naming theme so Claude stops guessing mid-way fewer messages same output Works with ChatGPT and Cursor Call to action comment prompt grab repo from GitHub open Claude Customize Skills upload Prompt Mast
+Prompt Master free GitHub tool with 11000 stars MIT licensed fixes prompts before answering Vague prompt animate logo for client makes Claude guess and ask follow-ups Prompt Master cleans thought into clear prompt Runs every prompt against 35 common failure points and locks preferences stack auth naming theme so Claude stops guessing mid-way fewer messages same output Works with ChatGPT and Cursor grab repo from GitHub open Claude Customize Skills upload Prompt Mast
 
 Primary: reel_DdZP9vAhUK8 — https://www.instagram.com/reel/DdZP9vAhUK8/
 
@@ -937,7 +937,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude Mods v2.1.287 1 chain chats Prospector finding 40 gyms Outreach drafting emails via manager mod 2 optimize usage auto-select cheapest capable model Haiku Sonnet Opus Fable pricing 3 customizable dashboard todo calendar weather Comment MOD for files
+Claude Mods v2.1.287 1 chain chats Prospector finding 40 gyms Outreach drafting emails via manager mod 2 optimize usage auto-select cheapest capable model Haiku Sonnet Opus Fable pricing 3 customizable dashboard todo calendar weather
 
 Primary: reel_DeohAJhNMw1 — https://www.instagram.com/reel/DeohAJhNMw1/
 

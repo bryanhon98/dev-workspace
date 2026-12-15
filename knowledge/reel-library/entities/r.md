@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## race-condition
 
@@ -30,7 +30,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software comment repo
+Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software
 
 Primary: reel_DfGVvvGo2Ql — https://www.instagram.com/reel/DfGVvvGo2Ql/
 
@@ -41,7 +41,7 @@ Supplied URLs:
 Supplied source snippets:
 
 - reel_DfGVvvGo2Ql (actionable) — https://www.instagram.com/reel/DfGVvvGo2Ql/
-  Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software comment
+  Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software
 
 ## rag
 
@@ -709,7 +709,7 @@ Supplied source snippets:
 
 Reported mentions: 3; supplied source records: 3.
 
-Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief comment Jarvis to get platform link via DM Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
+Jarvis Hermes Agentica Built on Claude Code using Hermes Agentica harness with voice interface dashboard shows metrics downloads and revenue via RevenueCat custom sub-agents handle 90% customer service from organized FAQs and markdown publishes short-form videos daily via Meta MCP manages ads Multi-monitor setup ask Jarvis pull Slack AI agents handle tasks daily brief Creator reacts to viral clip showing multi-monitor Jarvis AI setup explaining it runs
 
 Primary: reel_DZ5H6F1Rz1S — https://www.instagram.com/reel/DZ5H6F1Rz1S/
 
@@ -748,7 +748,7 @@ Supplied source snippets:
 - reel_DeuPC8oPU8v (actionable) — https://www.instagram.com/reel/DeuPC8oPU8v/
   Reverse API Engineer free open-source repo kali0321/reverse-api-engineer site reverseapi.dev turns any website into its own API without scraping mechanism AI agent browses site captures network traffi
 - reel_DfGVvvGo2Ql (actionable) — https://www.instagram.com/reel/DfGVvvGo2Ql/
-  Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software comment
+  Reverse API Engineer rae Turn websites into APIs bypass scraping costs expensive paid APIs reverse-engineer internal API scrape any website free LinkedIn Instagram AI agencies legacy software
 
 ## reverse-engineer-anything
 
@@ -813,7 +813,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Roast Room free tool nateherkai repo github.com/nateherkai/roast-room simulates AI board business experts Alex Hormozi 122 videos Jeff Bezos Gary Vee Paul Graham Dan Martell Gino Wickman Warren Buffett Workflow input decision raise coaching to $3500 AIs debate based on public work poke holes vote deliver verdict scores recommending Option B new clients only Setup via Claude Code paste GitHub link comment ROAST ROOM
+Roast Room free tool nateherkai repo github.com/nateherkai/roast-room simulates AI board business experts Alex Hormozi 122 videos Jeff Bezos Gary Vee Paul Graham Dan Martell Gino Wickman Warren Buffett Workflow input decision raise coaching to $3500 AIs debate based on public work poke holes vote deliver verdict scores recommending Option B new clients only Setup via Claude Code paste GitHub link
 
 Primary: reel_Dew8QdCBmzR — https://www.instagram.com/reel/Dew8QdCBmzR/
 

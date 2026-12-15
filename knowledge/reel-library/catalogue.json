@@ -268,7 +268,12 @@
    "name": "VibeWise",
    "group": "Coding workflow and discipline",
    "does": "Locks the code until you understand the design, using checkpoints, explanations and diagrams.",
-   "reels": [],
+   "links": [
+    "https://github.com/nykooi1/vibe-wise"
+   ],
+   "reels": [
+    "DfOx_UIuO3D"
+   ],
    "old_entries": [
     "vibewise",
     "vibe-wise"
@@ -451,11 +456,11 @@
    ]
   },
   {
-   "id": "website-legal-checklist-prompt",
-   "name": "Website legal checklist prompt",
+   "id": "website-legal-checklist",
+   "name": "Website legal checklist",
    "group": "Coding workflow and discipline",
-   "does": "A Claude prompt that checks a website for privacy, cookie, consent and accessibility problems.",
-   "catch": "Comment-only prompt; not legal advice.",
+   "does": "What to ask Claude to check so a website does not break the rules: privacy and cookie policy, refund policy, consent boxes, data deletion, analytics only after consent, accessibility, fake reviews and unproven claims.",
+   "catch": "Not legal advice; rules differ by country.",
    "reels": [
     "DfTyMi_BefU"
    ],
@@ -784,11 +789,17 @@
    "old_entries": []
   },
   {
-   "id": "vercel-repo-that-cuts-agent-tokens-by-84",
-   "name": "Vercel repo that cuts agent tokens by 84%",
+   "id": "agent-desktop-vercel",
+   "name": "agent-desktop (Vercel)",
+   "aka": [
+    "agent-desktop"
+   ],
    "group": "Saving tokens and usage limits",
-   "does": "Claimed to cut an agent's token cost by 84%.",
-   "catch": "The caption does not name the repository.",
+   "does": "Lets an AI agent see and use desktop apps on Windows, macOS and Linux by reading the app structure instead of screenshots, so it costs fewer tokens.",
+   "catch": "The 84% saving is the reel claim; the project page does not state it. It can control your apps, so limit what it may touch.",
+   "links": [
+    "https://github.com/vercel-labs/agent-desktop"
+   ],
    "reels": [
     "DfPX0wiu88a"
    ],
@@ -1383,11 +1394,16 @@
    ]
   },
   {
-   "id": "20-phone-app-tester",
-   "name": "20-phone app tester",
+   "id": "mobile-agent-testers",
+   "name": "mobile-agent-testers",
+   "aka": [
+    "Mobile agent testers"
+   ],
    "group": "Running many agents",
-   "does": "A Claude skill that runs your app on 20 different phones at once, each acting as a different kind of user, then reports what broke.",
-   "catch": "The caption does not name the tool.",
+   "does": "Runs your app on 20 iOS and Android phones at once in GitHub Actions, each with a Claude agent acting as a different user, then reports broken flows, translation, layout and accessibility problems.",
+   "links": [
+    "https://github.com/pierridotite/mobile-agent-testers"
+   ],
    "reels": [
     "DgWD474RiMX"
    ],
@@ -1641,16 +1657,6 @@
    ]
   },
   {
-   "id": "chat-meter-that-turns-red",
-   "name": "Chat meter that turns red",
-   "group": "Claude Code mods and built-in features",
-   "does": "A prompt that adds a meter showing when to start a fresh chat.",
-   "reels": [
-    "DesVZumDFEx"
-   ],
-   "old_entries": []
-  },
-  {
    "id": "claude-apps",
    "name": "Claude Apps",
    "group": "Claude Code mods and built-in features",
@@ -1753,19 +1759,6 @@
    ]
   },
   {
-   "id": "watcher-prompt",
-   "name": "Watcher prompt",
-   "aka": [
-    "Watcher"
-   ],
-   "group": "Claude Code mods and built-in features",
-   "does": "Checks regularly for changes in your AI tools so your setup stays current.",
-   "reels": [
-    "DgTRS-oNp1V"
-   ],
-   "old_entries": []
-  },
-  {
    "id": "hallmark",
    "name": "Hallmark",
    "aka": [
@@ -1792,7 +1785,8 @@
    "id": "taste-skill",
    "name": "Taste Skill",
    "aka": [
-    "Taste"
+    "Taste",
+    "Image to Code"
    ],
    "group": "Website design skills",
    "does": "Gives Claude an art direction and real photos, then checks its own screenshots and fixes the biggest problems.",
@@ -1809,7 +1803,8 @@
     "Dfk2uNxMGkp",
     "DfSrlfSEgPx",
     "DbQgCnwERZr",
-    "DgCyDvchtP-"
+    "DgCyDvchtP-",
+    "DflqFezBi7N"
    ],
    "old_entries": [
     "taste-skill"
@@ -1989,7 +1984,9 @@
    "group": "Website design skills",
    "does": "Checks code against Vercel's interface rules.",
    "saved": "web-design-guidelines",
-   "reels": [],
+   "reels": [
+    "DflqFezBi7N"
+   ],
    "old_entries": [
     "web-design-guidelines",
     "web-interface-guidelines"
@@ -2175,7 +2172,8 @@
    "does": "Ready design systems (Apple, Stripe, Linear, Notion and others) as one file Claude can read. A Chrome extension can make one from any site.",
    "saved": "voltagent/awesome-design-md",
    "reels": [
-    "DeTdabkG7hK"
+    "DeTdabkG7hK",
+    "DflqFezBi7N"
    ],
    "old_entries": [
     "design-md",
@@ -2393,17 +2391,6 @@
    "reels": [
     "DghwwgUBuPk",
     "DfUkZ3-FIm-"
-   ],
-   "old_entries": []
-  },
-  {
-   "id": "five-tools-for-polishing-ai-made-pages",
-   "name": "Five tools for polishing AI-made pages",
-   "group": "Website design skills",
-   "does": "Design reference, rules, interface checks, image to code and browser screenshots.",
-   "catch": "The tool names are only on screen.",
-   "reels": [
-    "DflqFezBi7N"
    ],
    "old_entries": []
   },
@@ -2797,11 +2784,13 @@
    ]
   },
   {
-   "id": "animation-reverse-engineering-skill",
-   "name": "Animation reverse-engineering skill",
+   "id": "reanimate",
+   "name": "reanimate",
    "group": "Web animation and 3D",
    "does": "Takes apart any animation, rebuilds it in your own code, films the copy and compares it frame by frame.",
-   "catch": "The caption does not name the tool.",
+   "links": [
+    "https://github.com/NiazMorshed2007/reanimate"
+   ],
    "reels": [
     "DgDeUtvsTqo"
    ],
@@ -2895,11 +2884,17 @@
    ]
   },
   {
-   "id": "room-photos-to-3d-dollhouse",
-   "name": "Room photos to 3D dollhouse",
+   "id": "room-from-photos",
+   "name": "room-from-photos",
+   "aka": [
+    "Room photos to 3D dollhouse"
+   ],
    "group": "Web animation and 3D",
    "does": "Give Claude photos of your room and it builds a 3D room you can rearrange in the browser.",
-   "catch": "The caption does not name the tool.",
+   "catch": "The reel does not name it; matched by its features. Small project with a Russian guide and a short English part.",
+   "links": [
+    "https://github.com/irina196618-rgb/room-from-photos"
+   ],
    "reels": [
     "De0E_SykTnW"
    ],
@@ -3317,11 +3312,18 @@
    "old_entries": []
   },
   {
-   "id": "character-swap-tool-higgsfield-style",
-   "name": "Character swap tool (Higgsfield-style)",
+   "id": "genjutsu-open-source-workflow",
+   "name": "Genjutsu open-source workflow",
+   "aka": [
+    "Genjustsu-Open-Source-Workflow",
+    "Genjutsu-4"
+   ],
    "group": "AI video, image and voice",
    "does": "Free GitHub tool that swaps the person in a clip for a new character and keeps the scene and sound.",
-   "catch": "The caption does not name the tool. Use only with the person's consent.",
+   "catch": "The tool is free, but each Seedance video costs money. Use only with the person's consent.",
+   "links": [
+    "https://github.com/sirioberati/Genjustsu-Open-Source-Workflow"
+   ],
    "reels": [
     "DgN5IJwKPap"
    ],
@@ -3546,22 +3548,14 @@
    "old_entries": []
   },
   {
-   "id": "learning-plugin-for-vibe-coders",
-   "name": "Learning plugin for vibe coders",
+   "id": "deeptutor",
+   "name": "DeepTutor",
    "group": "Reading and learning from video",
-   "does": "A plugin so you learn while you build with AI.",
-   "catch": "The caption does not name the plugin.",
-   "reels": [
-    "DfOx_UIuO3D"
+   "does": "Tutor that splits a subject into steps, quizzes you, repeats only what you got wrong and can make narrated video lessons.",
+   "catch": "The reel does not name it; matched by its features and licence.",
+   "links": [
+    "https://github.com/HKUDS/DeepTutor"
    ],
-   "old_entries": []
-  },
-  {
-   "id": "claude-tutor-that-retests-what-you-missed",
-   "name": "Claude tutor that retests what you missed",
-   "group": "Reading and learning from video",
-   "does": "Splits a subject into steps, quizzes you and repeats only what you got wrong.",
-   "catch": "The caption does not name the repository.",
    "reels": [
     "DfSlY7hDlGp"
    ],
@@ -3900,21 +3894,28 @@
    ]
   },
   {
-   "id": "claude-bug-hunter-skill-pack",
-   "name": "Claude bug hunter skill pack",
+   "id": "claude-bughunter",
+   "name": "Claude-BugHunter",
+   "aka": [
+    "Claude bug hunter"
+   ],
    "group": "Security and privacy",
    "does": "Built from 681 real bug reports, for bug bounty work.",
-   "catch": "The caption does not name the repository. Authorised targets only.",
+   "catch": "Authorised targets only.",
+   "links": [
+    "https://github.com/elementalsouls/Claude-BugHunter"
+   ],
    "reels": [
     "DgGW7g2DDEX"
    ],
    "old_entries": []
   },
   {
-   "id": "security-check-prompts",
-   "name": "Security check prompts",
+   "id": "20-attacks-to-test-your-app-against",
+   "name": "20 attacks to test your app against",
    "group": "Security and privacy",
-   "does": "Two prompts that test a vibe-coded app for common holes; one lists 20 real attacks.",
+   "does": "Real attacks to check a vibe-coded app for, such as a flood of requests, an overlong username that passes a password check, a regex that freezes the site and look-alike letters that steal accounts.",
+   "catch": "The reels describe only some of the 20. Test only apps you own.",
    "reels": [
     "DfzvrBasat7",
     "DfXr20Dv2tX"
@@ -4003,7 +4004,8 @@
    "saved": "firecrawl/firecrawl",
    "reels": [
     "DfdVA14ShoG",
-    "DfciJ5tSxEz"
+    "DfciJ5tSxEz",
+    "DffPjOBk31p"
    ],
    "old_entries": [
     "firecrawl",
@@ -4021,7 +4023,9 @@
     "DfdVA14ShoG",
     "DfVVhQ6gGC-",
     "DfciJ5tSxEz",
-    "DfVVBKWHeXG"
+    "DfVVBKWHeXG",
+    "DflqFezBi7N",
+    "DffPjOBk31p"
    ],
    "old_entries": [
     "playwright",
@@ -4063,7 +4067,8 @@
    "reels": [
     "DfdVA14ShoG",
     "DfciJ5tSxEz",
-    "DfM2BbGDmM5"
+    "DfM2BbGDmM5",
+    "DffPjOBk31p"
    ],
    "old_entries": [
     "perplexity",
@@ -4077,7 +4082,8 @@
    "group": "Web access, browsers and connectors",
    "does": "Connects Claude to 1,500+ apps at once.",
    "reels": [
-    "DfdVA14ShoG"
+    "DfdVA14ShoG",
+    "DffPjOBk31p"
    ],
    "old_entries": [
     "composio"
@@ -4089,23 +4095,13 @@
    "group": "Web access, browsers and connectors",
    "does": "Finds bugs and where customers drop off.",
    "reels": [
-    "DfdVA14ShoG"
+    "DfdVA14ShoG",
+    "DffPjOBk31p"
    ],
    "old_entries": [
     "posthog",
     "claude-connectors"
    ]
-  },
-  {
-   "id": "free-connector-pack",
-   "name": "Free connector pack",
-   "group": "Web access, browsers and connectors",
-   "does": "Research, scraping, debugging, browser testing and app sync in five free connectors.",
-   "catch": "Unnamed in the caption; it matches the list in reel 142.",
-   "reels": [
-    "DffPjOBk31p"
-   ],
-   "old_entries": []
   },
   {
    "id": "browser-use",
@@ -4131,11 +4127,14 @@
    "old_entries": []
   },
   {
-   "id": "browser-made-for-ai-agents",
-   "name": "Browser made for AI agents",
+   "id": "obscura",
+   "name": "Obscura",
    "group": "Web access, browsers and connectors",
-   "does": "Open-source browser built for machines instead of people.",
-   "catch": "The caption does not name the project.",
+   "does": "Open-source headless browser (one with no window) built for AI agents and web scraping; lighter than running Chrome.",
+   "catch": "The reel promotes getting past bot protection; respect each site's rules.",
+   "links": [
+    "https://github.com/h4ckf0r0day/obscura"
+   ],
    "reels": [
     "DfOnojTRLbF"
    ],
@@ -4578,7 +4577,10 @@
    "name": "GPU Unlock",
    "group": "Local AI models and hardware",
    "does": "Removes the half-speed limit on AI cores in GeForce cards, so AI work runs faster.",
-   "catch": "Changes how the driver behaves; read the risks first.",
+   "catch": "Linux only. Changes how the driver behaves; read the risks first.",
+   "links": [
+    "https://github.com/Zagitta/gpu-unlock"
+   ],
    "reels": [
     "Dfkj_pkibT1",
     "DgR9Lqlo1ug",
@@ -4587,22 +4589,35 @@
    "old_entries": []
   },
   {
-   "id": "free-frame-generation-for-old-graphics-cards",
-   "name": "Free frame generation for old graphics cards",
+   "id": "anr",
+   "name": "ANR (Apex Neural Rendering)",
+   "aka": [
+    "ANR",
+    "Apex Neural Rendering"
+   ],
    "group": "Local AI models and hardware",
-   "does": "Smoother games on older cards.",
-   "catch": "The caption does not name the tool.",
+   "does": "Free frame generation for games on older NVIDIA, AMD and Intel graphics cards, so they look smoother.",
+   "catch": "Beta. The full source code and a licence are not published yet.",
+   "links": [
+    "https://github.com/apex-compute/ANR"
+   ],
    "reels": [
     "Dfw-Tx7DMld"
    ],
    "old_entries": []
   },
   {
-   "id": "old-phone-as-a-home-server",
-   "name": "Old phone as a home server",
+   "id": "homedroid",
+   "name": "HomeDroid",
+   "aka": [
+    "Old phone as a home server"
+   ],
    "group": "Local AI models and hardware",
-   "does": "Use free open-source software to turn an old Android phone into a small server.",
-   "catch": "The caption does not name the software.",
+   "does": "Turns an old Android phone into a home server for your own films (Jellyfin), photos (Immich), smart home and websites, without root access.",
+   "catch": "Beta, installed from an APK file instead of the Play Store.",
+   "links": [
+    "https://github.com/sudiptacmd/homedroid"
+   ],
    "reels": [
     "DgZPZaxtT2Y"
    ],
@@ -4713,17 +4728,6 @@
    ]
   },
   {
-   "id": "eight-ad-format-skills",
-   "name": "Eight ad-format skills",
-   "group": "Marketing, SEO and social media",
-   "does": "Skills that write prompts for claymation, paper, singing and other ad styles.",
-   "catch": "Comment-only.",
-   "reels": [
-    "DfQJgSXOaKT"
-   ],
-   "old_entries": []
-  },
-  {
    "id": "instagram-agent-skill",
    "name": "Instagram agent skill",
    "aka": [
@@ -4773,7 +4777,10 @@
     "virality skill"
    ],
    "group": "Marketing, SEO and social media",
-   "does": "Help run a channel and rewrite viral ideas for your audience.",
+   "does": "Eleven skills that help run a YouTube channel (scripts, titles, thumbnails, edit lists, Shorts), plus one that rewrites viral ideas for your audience.",
+   "links": [
+    "https://github.com/Jakeschincariol/youtube-agent-skill"
+   ],
    "reels": [
     "DgFKz76yf7L"
    ],
@@ -4953,11 +4960,17 @@
    ]
   },
   {
-   "id": "12-juror-court-skill",
-   "name": "12-juror court skill",
+   "id": "court-skill",
+   "name": "Court skill",
+   "aka": [
+    "/court"
+   ],
    "group": "Business, research and decisions",
-   "does": "Twelve Claude \"jurors\" review an idea from different angles and argue against it.",
-   "catch": "The caption does not name the repository.",
+   "does": "Puts an idea on trial: one Claude argues for it, one against, and twelve Claude jurors vote with a reason each.",
+   "catch": "The reels do not name the repository; matched by the 12 jurors and the COURT name.",
+   "links": [
+    "https://github.com/alexyc9381/court-skill"
+   ],
    "reels": [
     "DfcGHQFvmOb",
     "DfThjw5JDNk"
@@ -4978,11 +4991,18 @@
    ]
   },
   {
-   "id": "research-paper-loop",
-   "name": "Research paper loop",
+   "id": "aris",
+   "name": "ARIS (Auto-Research-In-Sleep)",
+   "aka": [
+    "ARIS",
+    "Auto-claude-code-research-in-sleep"
+   ],
    "group": "Business, research and decisions",
-   "does": "Claude reviews your paper and code overnight and improves it in rounds.",
-   "catch": "The caption does not name the repository.",
+   "does": "Claude and a second AI review your research paper and code overnight, run experiments and improve it in up to four rounds.",
+   "catch": "Built for machine learning research; experiments need a GPU, and the score comes from an AI reviewer.",
+   "links": [
+    "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep"
+   ],
    "reels": [
     "DfS59iqk6yP"
    ],
@@ -5012,8 +5032,10 @@
    "id": "career-ops",
    "name": "Career Ops",
    "group": "Business, research and decisions",
-   "does": "Listed with the research plugins; no reel says what it does.",
-   "catch": "Purpose unknown.",
+   "does": "Job search agent: scans job boards, scores each job against your CV, tailors your CV and cover letter, and tracks applications. You press Submit.",
+   "links": [
+    "https://github.com/career-ops-hq/career-ops"
+   ],
    "reels": [
     "DgCyDvchtP-",
     "DfSrlfSEgPx"
@@ -5072,6 +5094,9 @@
    "name": "Terminal Phone",
    "group": "Phones and mobile apps",
    "does": "Shows a simulator or real iPhone in the terminal so Claude can test an app.",
+   "links": [
+    "https://github.com/govijr/terminal-phone"
+   ],
    "reels": [
     "DgLwEzGu7t9"
    ],
@@ -5089,22 +5114,34 @@
    "old_entries": []
   },
   {
-   "id": "android-control-from-google",
-   "name": "Android control from Google",
+   "id": "artemis",
+   "name": "Artemis (Google)",
+   "aka": [
+    "Artemis"
+   ],
    "group": "Phones and mobile apps",
-   "does": "Plain English becomes real phone automation on an Android device.",
-   "catch": "The caption gives only the keyword ARTEMIS, not the repository.",
+   "does": "Turns plain English into real phone automation on an Android device: opens apps, moves through the flow and reports the result. Useful for testing your own app.",
+   "catch": "Google says it finishes over 99% of the AndroidWorld benchmark tasks; not tested here.",
+   "links": [
+    "https://github.com/google/artemis"
+   ],
    "reels": [
     "DfQIC9zj2Oj"
    ],
    "old_entries": []
   },
   {
-   "id": "poki-iphone-agent",
-   "name": "Poki iPhone agent",
+   "id": "poki",
+   "name": "Poki",
+   "aka": [
+    "Poki iPhone agent"
+   ],
    "group": "Phones and mobile apps",
-   "does": "Installed once with a prompt in Claude Code, then runs on the iPhone.",
-   "catch": "The caption gives only the keyword POKI.",
+   "does": "Uses an iPhone by itself: reads the screen, then taps, types and swipes in real apps. Installed once from a computer with one prompt.",
+   "catch": "Runs on your own AI model account and can act in any app you open to it.",
+   "links": [
+    "https://github.com/JosssphZhou/poki"
+   ],
    "reels": [
     "DgN5-o_SG1C"
    ],
@@ -5441,7 +5478,8 @@
    "group": "Know-how: getting more from Claude",
    "does": "Auto-compact makes summaries of summaries. Keep permanent rules in CLAUDE.md, write a handoff file, and use /clear for a new topic.",
    "reels": [
-    "Df5Mzn1lCdn"
+    "Df5Mzn1lCdn",
+    "DesVZumDFEx"
    ],
    "old_entries": [
     "autocompact",
@@ -5975,11 +6013,10 @@
    ]
   },
   {
-   "id": "app-performance-prompts",
-   "name": "App performance prompts",
+   "id": "app-speed-checklist",
+   "name": "App speed checklist",
    "group": "Know-how: software and design basics",
-   "does": "Prompts for testing and speeding up a slow AI-built app.",
-   "catch": "Comment-only.",
+   "does": "31 things to ask Claude to fix in a slow app, such as image formats, duplicate API calls, slow database queries, caching, long lists, loading scripts late and testing on slow phones.",
    "reels": [
     "DfMYnLZyQOE"
    ],
@@ -5989,8 +6026,8 @@
    "id": "free-app-launch-stack",
    "name": "Free app launch stack",
    "group": "Know-how: software and design basics",
-   "does": "Tools for launching an app at no cost.",
-   "catch": "Shown only on screen.",
+   "does": "Free plans that together launch an app: Clerk for logins, Resend for email, Neon for the database, Cloudflare R2 and Pages for files and hosting, and Vercel to deploy.",
+   "catch": "Each free plan has limits; check them before launch.",
    "reels": [
     "DfK9eIYReiS"
    ],

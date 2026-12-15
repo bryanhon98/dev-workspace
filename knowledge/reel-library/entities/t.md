@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## task-observer
 
@@ -247,7 +247,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026 workflow asks comment ORBS for GitHub repo via DM
+Open-source library Thinking Orbs by Jakub Antalik showcased nine hand-tuned dotted loading animations for states like thinking searching solving listening composing Mechanism is canvas 2D 60fps minimal main-thread respects reduced-motion drop-in for Claude Vercel Notion Linear Stripe MIT licensed Copyright 2026
 
 Primary: reel_DdgPH-poGbJ — https://www.instagram.com/reel/DdgPH-poGbJ/
 
@@ -418,7 +418,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader agent decides risk-team manager approval Use open-source TradingAgents on demo paper account $100k fake money real prices NVDA AAPL GOOGL agents analyze debate decide avoid real loss follow comment TRADE for setup guide
+TradingAgents 111000 stars open-source simulated trading firm multi-agent Layer1 four analyst agents read charts news social sentiment company fundamentals Layer2 bull BUY vs bear DONT debate trader agent decides risk-team manager approval Use open-source TradingAgents on demo paper account $100k fake money real prices NVDA AAPL GOOGL agents analyze debate decide avoid real loss
 
 Primary: reel_DeXbYPXxYGM — https://www.instagram.com/reel/DeXbYPXxYGM/
 
@@ -456,7 +456,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out reads every candle via TradingView + Claude Opus 5.5 predicts next move Workflow connected to TradingView and Claude to build AI trading system Disclaimer not verified thousands claim trading can lose money comment CHART for guide
+Kronos free open-source MIT GitHub 42k+ stars foundation model for finance trained on 12B candlesticks 45 exchanges speaks fluent candlestick Mechanism like LLM next word candles in next candle out reads every candle via TradingView + Claude Opus 5.5 predicts next move Workflow connected to TradingView and Claude to build AI trading system Disclaimer not verified thousands claim trading can lose money
 
 Primary: reel_DeyLvhbjkyW — https://www.instagram.com/reel/DeyLvhbjkyW/
 
@@ -494,7 +494,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial comment TOOLS for links
+4 free Claude Code skills for $10k-quality websites impeccable gives Claude design vocabulary replace default purple gradients clean cards proper spacing transitions.dev polished UI transitions modals dropdowns move like real products gsap-skills clean scroll-triggered animations parallax smooth timelines make-interfaces-feel-better teaches shadows spacing hover states feel expensive workflow split-screen tutorial
 
 Primary: reel_DenEb8tjHiC — https://www.instagram.com/reel/DenEb8tjHiC/
 

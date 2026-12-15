@@ -63,7 +63,7 @@
       "creator": "@maxjohnscn",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says most people still use Claude on its own, while a layer of plugins, skills, and connectors can change what it can do. The reel highlights Superpowers, Context7, and Caveman, and the creator offers a guide covering all 24 tools with links and install steps. The guide is presented as usable even if you have never opened a terminal before.",
+      "summary": "The creator says most people still use Claude on its own, while a layer of plugins, skills, and connectors can change what it can do. The reel highlights Superpowers, Context7, and Caveman out of 24 tools. The guide is presented as usable even if you have never opened a terminal before.",
       "tools": [
         {
           "name": "Superpowers",
@@ -108,7 +108,7 @@
       "creator": "@tonistelk",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The reel presents 9 Claude animation styles. The creator offers to send the prompts to viewers who comment ANIMATION. The creator also invites viewers to follow for more AI tips.",
+      "summary": "The reel presents 9 Claude animation styles.",
       "tools": [],
       "workflow_steps": [],
       "notes": null
@@ -151,7 +151,7 @@
       "creator": "@maxjohnscn",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator claims the twenty dollar Claude plan can be turned into the $100 Max Plan. The reel offers a link and setup guide to viewers who comment Save. The caption gives no further detail about how the upgrade works.",
+      "summary": "The creator claims the twenty dollar Claude plan can be turned into the $100 Max Plan. The caption gives no further detail about how the upgrade works.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not describe how the plan upgrade works."
@@ -281,7 +281,7 @@
       "creator": "@chase.h.ai",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator lists five Claude Code skills for front-end design. The skills cover removing AI slop, improving designs, reusing styles from any website, and testing edge cases in invisible Chrome windows. The creator offers Claude Code guides to viewers who comment AGENT.",
+      "summary": "The creator lists five Claude Code skills for front-end design. The skills cover removing AI slop, improving designs, reusing styles from any website, and testing edge cases in invisible Chrome windows.",
       "tools": [
         {
           "name": "Impeccable",
@@ -346,7 +346,7 @@
       "creator": "@li.on.ai",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator offers a free setup guide for all five plugins. The caption does not name or describe the five plugins. Viewers are asked to follow and comment DESIGN to receive the guide.",
+      "summary": "The caption does not name or describe the five plugins.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the five plugins."
@@ -358,7 +358,7 @@
       "creator": "@jako.frames",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator offers a skill to viewers who comment STEAL. The caption does not name the skill or describe what it does. No further detail is given in the caption.",
+      "summary": "The caption does not name the skill or describe what it does. No further detail is given in the caption.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the skill."
@@ -370,7 +370,7 @@
       "creator": "@biswash.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says Apple is trying to ban a GitHub repo that has already crossed 16,000 stars. The repo is xtool, a free open-source tool that lets you write, build, sign, and install a real iPhone app on Windows or Linux without a Mac. The creator offers a link and step-by-step setup guide to viewers who comment MAC.",
+      "summary": "The creator says Apple is trying to ban a GitHub repo that has already crossed 16,000 stars. The repo is xtool, a free open-source tool that lets you write, build, sign, and install a real iPhone app on Windows or Linux without a Mac.",
       "tools": [
         {
           "name": "xtool",
@@ -401,7 +401,7 @@
       "creator": "@charliehills",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says many apps do not plug into Claude, so Claude cannot use them. CLI-Anything is presented as the fix for most of them, and the creator gives an example of asking Claude to edit a video in Shotcut. The creator offers the setup and both prompts to viewers who comment APPS.",
+      "summary": "The creator says many apps do not plug into Claude, so Claude cannot use them. CLI-Anything is presented as the fix for most of them, and the creator gives an example of asking Claude to edit a video in Shotcut.",
       "tools": [
         {
           "name": "CLI-Anything",
@@ -480,7 +480,7 @@
       "creator": "@contentlab.cc",
       "access": "caption_only",
       "topic": "marketing",
-      "summary": "The creator says everyone is using Claude to automate entire YouTube channels, but nobody is showing how. The reel presents the YouTube agent skill, which is not one skill but eleven skills that each have their own job, including writing videos, generating thumbnails and titles, editing videos, handling comments, and planning the week. The setup is described as opening Claude, pasting one link, and telling Claude to install it, and the creator offers the link to viewers who comment YOUTUBE.",
+      "summary": "The creator says everyone is using Claude to automate entire YouTube channels, but nobody is showing how. The reel presents the YouTube agent skill, which is not one skill but eleven skills that each have their own job, including writing videos, generating thumbnails and titles, editing videos, handling comments, and planning the week. The setup is described as opening Claude, pasting one link, and telling Claude to install it.",
       "tools": [
         {
           "name": "youtube agent skill",
@@ -569,7 +569,7 @@
       "creator": "@artem.novitckii",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator offers all five repos plus a setup guide to viewers who comment MOTION. The creator says motionmaxxing is definitely their favorite one. The caption does not name or describe the other four repos.",
+      "summary": "The creator says motionmaxxing is definitely their favorite one. The caption does not name or describe the other four repos.",
       "tools": [
         {
           "name": "motionmaxxing",
@@ -592,7 +592,7 @@
       "creator": "@samro_ai",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator says Claude can now build entire 3D worlds, using five free tools. The five tools cover turning photos or video into a 3D scene, controlling Blender, turning one photo into a detailed 3D model, adding a skeleton to a model, and a free library of textures, materials, and lighting. The creator offers help setting all five up to viewers who comment TERRAFORM.",
+      "summary": "The creator says Claude can now build entire 3D worlds, using five free tools. The five tools cover turning photos or video into a 3D scene, controlling Blender, turning one photo into a detailed 3D model, adding a skeleton to a model, and a free library of textures, materials, and lighting.",
       "tools": [
         {
           "name": "MapAnything",
@@ -661,7 +661,7 @@
       "creator": "@itstundeanthony",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator offers a setup guide to viewers who comment cc. The caption credits another account as a great find. The caption does not name the tool or describe what it does.",
+      "summary": "The caption credits another account as a great find. The caption does not name the tool or describe what it does.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the tool."
@@ -673,7 +673,7 @@
       "creator": "@itstundeanthony",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator offers a setup guide to viewers who comment prompt. The caption includes a hashtag indicating a Vercel partnership. The caption does not name the tool or describe what it does.",
+      "summary": "The caption includes a hashtag indicating a Vercel partnership. The caption does not name the tool or describe what it does.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the tool."
@@ -717,7 +717,7 @@
       "creator": "@millee.md",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator offers a guide on how to use an anatomy skill for an AI video editor. The guide goes to viewers who comment motion. The caption does not name the anatomy skill.",
+      "summary": "The reel is about using an anatomy skill for an AI video editor. The caption does not name the anatomy skill.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the anatomy skill."
@@ -729,7 +729,7 @@
       "creator": "@zachdoesai_",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says Claude can now fix your prompts in one click with the Prompt Master mod. The mod is built with one prompt in about 30 seconds, and it adds a Prompt Master button that reads a rough idea, asks what is missing, and rewrites the prompt with a real prompting framework. The creator offers the exact prompt and step-by-step guide to viewers who comment PROMPT.",
+      "summary": "The creator says Claude can now fix your prompts in one click with the Prompt Master mod. The mod is built with one prompt in about 30 seconds, and it adds a Prompt Master button that reads a rough idea, asks what is missing, and rewrites the prompt with a real prompting framework.",
       "tools": [
         {
           "name": "Prompt Master mod",
@@ -763,7 +763,7 @@
       "creator": "@corbinsylk",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator offers a free live class on turning Claude into a Creative Director with the CreatorOS plugin. The class promises to teach viewers how to save more than four hours a day on editing, make better content than competitors, save money on editors, and get up to ten videos edited overnight in their signature style. The class is live on Zoom on Friday the 11th of December, and viewers can register by commenting CLASS or using the link in bio.",
+      "summary": "The creator offers a free live class on turning Claude into a Creative Director with the CreatorOS plugin. The class promises to teach viewers how to save more than four hours a day on editing, make better content than competitors, save money on editors, and get up to ten videos edited overnight in their signature style. The class was live on Zoom on Friday the 11th of December.",
       "tools": [
         {
           "name": "CreatorOS",
@@ -790,7 +790,7 @@
       "creator": "@hamza.sghir.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says Claude just killed day traders through the trader skill. The skill puts eleven free skills inside Claude, each with its own job, including scanning charts, tracking news, finding entry and exit moments, replaying trades, and showing the real odds of outcomes. The creator offers the link by direct message to viewers who comment ODDS.",
+      "summary": "The creator says Claude just killed day traders through the trader skill. The skill puts eleven free skills inside Claude, each with its own job, including scanning charts, tracking news, finding entry and exit moments, replaying trades, and showing the real odds of outcomes.",
       "tools": [
         {
           "name": "trader skill",
@@ -819,7 +819,7 @@
       "creator": "@millee.md",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator presents a free AI video course and says it can save viewers money. The creator also offers a personal editing style to viewers who comment MOTION. The caption gives no further detail about the course content.",
+      "summary": "The creator presents a free AI video course and says it can save viewers money. The caption gives no further detail about the course content.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name or describe the course content."
@@ -831,7 +831,7 @@
       "creator": "@nicholas_genai",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator says that if you use Claude to edit video, you should install three sound tools, and the tools themselves are free but require Claude Code. The three tools cover searching and downloading openly licensed audio, adding sounds from your own library to footage or a timeline, and generating a suitable sound effect with code. The creator offers the links to viewers who comment SFX and notes that listeners should judge the sound quality themselves.",
+      "summary": "The creator says that if you use Claude to edit video, you should install three sound tools, and the tools themselves are free but require Claude Code. The three tools cover searching and downloading openly licensed audio, adding sounds from your own library to footage or a timeline, and generating a suitable sound effect with code. The creator notes that listeners should judge the sound quality themselves.",
       "tools": [
         {
           "name": "Openverse",
@@ -940,7 +940,7 @@
         }
       ],
       "workflow_steps": [],
-      "notes": "The caption uses both LIMIT and LIMITS for the comment keyword."
+      "notes": null
     },
     {
       "reel_id": "Dgi3bKOBrhS",
@@ -949,7 +949,7 @@
       "creator": "@millee.md",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator asks which site design viewers would use. The creator offers all ten links to viewers who comment 3D. The caption does not name or describe the ten sites.",
+      "summary": "The creator asks which site design viewers would use. The caption does not name or describe the ten sites.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the ten sites."
@@ -961,7 +961,7 @@
       "creator": "@li.on.ai",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator presents ten navigations that do not feel like AI slop. The creator offers all of the links to viewers who follow and comment NAV. The caption does not name or describe the ten navigations.",
+      "summary": "The creator presents ten navigations that do not feel like AI slop. The caption does not name or describe the ten navigations.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the ten navigations."
@@ -973,7 +973,7 @@
       "creator": "@millee.md",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator asks which design viewers would use for their website. The creator offers all ten links to viewers who comment web. The caption does not name or describe the ten sites.",
+      "summary": "The creator asks which design viewers would use for their website. The caption does not name or describe the ten sites.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the ten sites."
@@ -985,7 +985,7 @@
       "creator": "@studyingwithjake",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator says sixteen free GitHub repos give Claude Fable 5.2 the entire animation pipeline, covering timing, motion, 3D, shading, audio, and export. The caption names Remotion Skills for video generation, three.js for 3D scenes, React Postprocessing for film looks, Tone.js for audio, and FFmpeg for delivery. The creator offers all sixteen repos to viewers who comment MOTION.",
+      "summary": "The creator says sixteen free GitHub repos give Claude Fable 5.2 the entire animation pipeline, covering timing, motion, 3D, shading, audio, and export. The caption names Remotion Skills for video generation, three.js for 3D scenes, React Postprocessing for film looks, Tone.js for audio, and FFmpeg for delivery.",
       "tools": [
         {
           "name": "Remotion Skills",
@@ -1048,7 +1048,7 @@
       "creator": "@mengto",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator says a realistic landing page with particle effects and god rays was made using GPT-6.2 Astra in Codex. The creator shares four working habits, including starting with pictures, keeping prompts short, asking the model to score its own work out of ten, and turning anything that works into a skill. The creator offers the four skills and the full video to viewers who comment SKILLS, and notes the full video is sponsored by Mobbin.",
+      "summary": "The creator says a realistic landing page with particle effects and god rays was made using GPT-6.2 Astra in Codex. The creator shares four working habits, including starting with pictures, keeping prompts short, asking the model to score its own work out of ten, and turning anything that works into a skill. The creator notes the full video is sponsored by Mobbin.",
       "tools": [
         {
           "name": "GPT-6.2 Astra",
@@ -1076,7 +1076,7 @@
       "creator": "@hayderdotdev",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The creator presents a tool that lets all your computers work as one desk. One mouse and keyboard work across Windows, Mac, and Linux, you can copy on one and paste on the other, and your phone joins in too. The tool is free and open source, and the creator offers a setup guide plus the honest catch to viewers who comment TWIN.",
+      "summary": "The creator presents a tool that lets all your computers work as one desk. One mouse and keyboard work across Windows, Mac, and Linux, you can copy on one and paste on the other, and your phone joins in too. The tool is free and open source.",
       "tools": [
         {
           "name": "twin",
@@ -1103,7 +1103,7 @@
       "creator": "@louis_rlee",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator describes a GitHub collection with 502K stars, more than 2,500 APIs in 51 categories, and more than 1,200 APIs that need no key, account, or signup. The APIs cover weather, movies, crypto, sports, and news. The creator says an AI does not know what happened this morning, but an app built with these APIs can, and the creator offers a prompt to viewers who comment API.",
+      "summary": "The creator describes a GitHub collection with 502K stars, more than 2,500 APIs in 51 categories, and more than 1,200 APIs that need no key, account, or signup. The APIs cover weather, movies, crypto, sports, and news. The creator says an AI does not know what happened this morning, but an app built with these APIs can.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the API collection."
@@ -1149,7 +1149,7 @@
       "creator": "@realrileybrown",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator says smart people will be giving their agents access to compute in 2027. The creator offers a write-up on all nine things to viewers who comment Smart. The caption does not name the nine things.",
+      "summary": "The creator says smart people will be giving their agents access to compute in 2027. The caption does not name the nine things.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the nine things."
@@ -1185,7 +1185,7 @@
       "creator": "@sanji.chien",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator offers a step-by-step setup guide and the exact Claude Code prompt to wipe every ad off a Smart TV. The guide and prompt go to viewers who comment TV by direct message. The caption gives no further detail about the prompt or the setup.",
+      "summary": "The reel is about using Claude Code to wipe every ad off a Smart TV. The caption gives no further detail about the prompt or the setup.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool for removing the ads."
@@ -1272,7 +1272,7 @@
       "creator": "@keeran.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says someone just made a Claude skill that tests an app on twenty different phones at the same time. Each phone uses the app like a different person, with different languages, screen sizes, and accessibility needs such as larger text, and the skill reports back what breaks with screenshots. The creator offers the skill by direct message to viewers who comment Mobile.",
+      "summary": "The creator says someone just made a Claude skill that tests an app on twenty different phones at the same time. Each phone uses the app like a different person, with different languages, screen sizes, and accessibility needs such as larger text, and the skill reports back what breaks with screenshots.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the skill."
@@ -1327,7 +1327,7 @@
       "creator": "@charles.unemployed",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator asks which of ten website designs the viewer would put on their own site. The caption invites viewers to comment for all ten links and credits several design studios and sites as inspiration. The post is about web design inspiration rather than a single tool.",
+      "summary": "The creator asks which of ten website designs the viewer would put on their own site. The caption credits several design studios and sites as inspiration. The post is about web design inspiration rather than a single tool.",
       "tools": [],
       "workflow_steps": [],
       "notes": null
@@ -1500,7 +1500,7 @@
       "creator": "@cookin.code",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to like the post and comment MAP to receive something by DM. The caption gives no tool name, no description, and no steps beyond the comment request. The hashtags mention Claude, GitHub, and AI.",
+      "summary": "The caption gives no tool name, no description, and no steps. The hashtags mention Claude, GitHub, and AI.",
       "tools": [],
       "workflow_steps": [],
       "notes": null
@@ -1542,7 +1542,7 @@
       "creator": "@studyingwithjake",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment POKI to receive a link. The caption says the unnamed tool is installed once with a single prompt in Claude Code. After that, it runs on the iPhone by itself.",
+      "summary": "The caption says the unnamed tool is installed once with a single prompt in Claude Code. After that, it runs on the iPhone by itself.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the tool, so no tool entry is listed."
@@ -1658,7 +1658,7 @@
       "creator": "@reevesmilesai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says Terminal Phone brings a simulator or real iPhone into the terminal so Claude can navigate apps and test builds live. The open-source tool is described as keeping control permission-based. The caption asks viewers to save the video and comment iPhone.",
+      "summary": "The creator says Terminal Phone brings a simulator or real iPhone into the terminal so Claude can navigate apps and test builds live. The open-source tool is described as keeping control permission-based.",
       "tools": [
         {
           "name": "Terminal Phone",
@@ -1707,7 +1707,7 @@
       "creator": "@chase.h.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says Anthropic shipped ten huge Claude upgrades in the last two weeks and lists all ten in one place. The upgrades cover apps, MCP 2.0, Code Mode, shipping, whiteboards, sheets, data, meetings, advisor help, and monthly recaps. The caption invites viewers to comment for a roadmap or a video editing masterclass.",
+      "summary": "The creator says Anthropic shipped ten huge Claude upgrades in the last two weeks and lists all ten in one place. The upgrades cover apps, MCP 2.0, Code Mode, shipping, whiteboards, sheets, data, meetings, advisor help, and monthly recaps.",
       "tools": [
         {
           "name": "Claude Apps",
@@ -1949,7 +1949,7 @@
       "creator": "@yusifdarw",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment MOD to receive all the mods in the video. The caption says the master prompt mod is the best addition. The caption gives no further description of what the mods do.",
+      "summary": "The caption says the master prompt mod is the best addition. The caption gives no further description of what the mods do.",
       "tools": [
         {
           "name": "master prompt mod",
@@ -2056,7 +2056,7 @@
       "creator": "@brochbuilds",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment SKILLS to receive a full list with the install link for each skill. The caption does not name any skill in the list. The caption gives no description of what the skills do.",
+      "summary": "The caption does not name any skill in the list. The caption gives no description of what the skills do.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name any skill, so no tool entry is listed."
@@ -2234,7 +2234,7 @@
       "creator": "@cooper.simson",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator tells viewers to stop asking Claude to make a design look better and instead show it what better looks like. The caption offers nine sites for design taste and asks viewers to comment STUDIO to receive them. The post is about design taste rather than a single tool.",
+      "summary": "The creator tells viewers to stop asking Claude to make a design look better and instead show it what better looks like. The caption is about nine sites for design taste. The post is about design taste rather than a single tool.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the nine sites, so no tool entry is listed."
@@ -2585,7 +2585,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment MAP to receive something. The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
+      "summary": "The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption is very short and names no tool."
@@ -2597,7 +2597,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment EVOLVE to receive something. The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
+      "summary": "The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption is very short and names no tool."
@@ -2714,7 +2714,7 @@
       "creator": "@itstundeanthony",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment eye for a setup guide and tags an account. The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
+      "summary": "The caption gives no tool name, no description, and no steps. The caption is too short to identify a specific topic beyond the collection theme.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption is very short and names no tool."
@@ -2801,7 +2801,7 @@
       "creator": "@chiefagent.ai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator says they will send a fix for 20 real attacks, with receipts. The caption lists examples including an attack that hit Google with 398 million requests a second, a 52-character username that got past an Okta password check, a regex that took Stack Overflow down for 34 minutes, and a Unicode trick that got Spotify accounts hijacked. The PATCH guide is described as explaining each attack in plain English, showing how to check an app, and giving a fix to hand to AI.",
+      "summary": "The reel covers 20 real attacks, with receipts. The caption lists examples including an attack that hit Google with 398 million requests a second, a 52-character username that got past an Okta password check, a regex that took Stack Overflow down for 34 minutes, and a Unicode trick that got Spotify accounts hijacked. The PATCH guide is described as explaining each attack in plain English, showing how to check an app, and giving a fix to hand to AI.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption says attack names and incidents are from public write-ups, and users should only test apps they own."
@@ -3490,7 +3490,7 @@
       "creator": "@chenbuildsai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to follow and comment SLOP to receive a link to every skill. The caption does not name any of the skills or describe what any of them does. The caption gives no further detail about the skills.",
+      "summary": "The caption does not name any of the skills or describe what any of them does. The caption gives no further detail about the skills.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name any skills."
@@ -3694,7 +3694,7 @@
       "creator": "@artofthepossible.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says these are the five Claude skills he would start with, and all of them are free. The five skills cover engineering process, Apple design principles, humanizing AI writing, film styles for animated video, and marketing growth skills. The creator asks viewers to comment FIVE for all five links and a guide on how to install them.",
+      "summary": "The creator says these are the five Claude skills he would start with, and all of them are free. The five skills cover engineering process, Apple design principles, humanizing AI writing, film styles for animated video, and marketing growth skills.",
       "tools": [
         {
           "name": "Matt Pocock's engineering skills",
@@ -3933,7 +3933,7 @@
       "creator": "@sansser.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says these are the seven Claude skills that gained the most GitHub stars in the last 30 days, and all seven are free. Cloudflare's Security Audit leads with plus 40.4K stars, followed by Matt Pocock's skills, Ponytail, Impeccable, Everything Claude Code, Anatomy, and Hallmark. The creator asks viewers to comment RANK for all seven with the install command for each one.",
+      "summary": "The creator says these are the seven Claude skills that gained the most GitHub stars in the last 30 days, and all seven are free. Cloudflare's Security Audit leads with plus 40.4K stars, followed by Matt Pocock's skills, Ponytail, Impeccable, Everything Claude Code, Anatomy, and Hallmark.",
       "tools": [
         {
           "name": "Cloudflare's Security Audit",
@@ -4004,7 +4004,7 @@
       "creator": "@raraco.lab",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The caption, written in Chinese, says these are this week's hottest new skills, with five shown at once. The creator asks viewers to leave a comment with the word for skill to receive the five links. The caption does not name any of the five skills in the caption text.",
+      "summary": "The caption, written in Chinese, says these are this week's hottest new skills, with five shown at once. The caption does not name any of the five skills in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "Caption is in Chinese. The caption does not name the five skills."
@@ -4016,7 +4016,7 @@
       "creator": "@will_debause",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment PLUGINS to receive something. The caption does not say what the plugins are, what they do, or which tool they belong to. The caption gives no further detail beyond the comment request.",
+      "summary": "The caption does not say what the plugins are, what they do, or which tool they belong to. The caption gives no further detail.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption gives no detail about the plugins."
@@ -4335,7 +4335,7 @@
       "creator": "@davidafterwork",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The caption, written in Chinese, calls STRIX a free AI hacker to use before a website goes live. The creator says to have STRIX attack your website before launch, and to leave a comment with STRIX for the install steps and the cheapest way to run it. The caption does not give further detail about STRIX in the caption text.",
+      "summary": "The caption, written in Chinese, calls STRIX a free AI hacker to use before a website goes live. The creator says to have STRIX attack your website before launch. The caption does not give further detail about STRIX in the caption text.",
       "tools": [
         {
           "name": "STRIX",
@@ -4527,7 +4527,7 @@
       "creator": "@auraguy.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel presents five free Claude connectors that are meant to make Claude more powerful. Perplexity, Firecrawl, PostHog, Playwright, and Composio are each described with a different use. The creator invites viewers to comment CONNECT to receive a setup guide.",
+      "summary": "The reel presents five free Claude connectors that are meant to make Claude more powerful. Perplexity, Firecrawl, PostHog, Playwright, and Composio are each described with a different use.",
       "tools": [
         {
           "name": "Perplexity",
@@ -4595,7 +4595,7 @@
       "creator": "@aibytales",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel presents a free app called Open Generative AI that has more than 600 AI models and no subscription. The app is open source and MIT licensed, and image, video, lip sync, and music studios sit in one desktop app. The creator invites viewers to comment STUDIO to receive a setup guide.",
+      "summary": "The reel presents a free app called Open Generative AI that has more than 600 AI models and no subscription. The app is open source and MIT licensed, and image, video, lip sync, and music studios sit in one desktop app.",
       "tools": [
         {
           "name": "Open Generative AI",
@@ -4621,7 +4621,7 @@
       "creator": "@boredbuilds.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel compares plain Claude Code with the same window using three mods. It lists prismantis, Hamza's mod pack, and Yeonwoo Sung's mod pack with a short description of each. The creator invites viewers to comment MODS to receive the links.",
+      "summary": "The reel compares plain Claude Code with the same window using three mods. It lists prismantis, Hamza's mod pack, and Yeonwoo Sung's mod pack with a short description of each.",
       "tools": [
         {
           "name": "prismantis",
@@ -4867,7 +4867,7 @@
       "creator": "@arthur.decodes",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The reel asks whether a site screams made by AI, and it lists purple gradients, Inter everywhere, and cards inside cards as signs. It says three free GitHub repos fix that problem. The creator invites viewers to comment REPO to receive all three with the install command.",
+      "summary": "The reel asks whether a site screams made by AI, and it lists purple gradients, Inter everywhere, and cards inside cards as signs. It says three free GitHub repos fix that problem.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption says there are 3 free GitHub repos but does not name them, so no tools are listed."
@@ -4891,7 +4891,7 @@
       "creator": "@drcintas",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel presents the top five MCPs that are meant to make an agent more powerful. Each MCP is described by what it lets Claude do. The creator invites viewers to comment FREE to get the five MCPs.",
+      "summary": "The reel presents the top five MCPs that are meant to make an agent more powerful. Each MCP is described by what it lets Claude do.",
       "tools": [
         {
           "name": "Perplexity",
@@ -5122,7 +5122,7 @@
       "creator": "@cookin.code",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The caption asks viewers to comment ARMY to receive details. It includes hashtags about business, AI, viral content, Claude, and GitHub. It does not describe a tool, workflow, or specific claim in the caption text.",
+      "summary": "It includes hashtags about business, AI, viral content, Claude, and GitHub. It does not describe a tool, workflow, or specific claim in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption gives no tool details, so no tools are listed."
@@ -5134,10 +5134,10 @@
       "creator": "@dylb.ytes",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption asks viewers to save the post for later so it does not get lost in the timeline. It includes hashtags about website building, vibe coding, tech, and a Manus partner sponsorship. It does not describe a tool, workflow, or specific claim in the caption text.",
+      "summary": "It includes hashtags about website building, vibe coding, tech, and a Manus partner sponsorship. It does not describe a tool, workflow, or specific claim in the caption text.",
       "tools": [],
       "workflow_steps": [],
-      "notes": "The caption contains only a save prompt and hashtags, with no tool description."
+      "notes": "The caption has only hashtags, with no tool description."
     },
     {
       "reel_id": "Dfbl-FZhi8U",
@@ -5399,7 +5399,7 @@
       "creator": "@gracebuilds.ai",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption asks viewers to comment secure for a link. It includes only dots and hashtags about vibe coding and developers. It does not describe a tool, workflow, or specific claim in the caption text.",
+      "summary": "It includes only dots and hashtags about vibe coding and developers. It does not describe a tool, workflow, or specific claim in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption gives no tool details, so no tools are listed."
@@ -5411,7 +5411,7 @@
       "creator": "@chenbuildsai",
       "access": "caption_only",
       "topic": "marketing",
-      "summary": "The reel says an open-source Claude prompt pushes a website onto Google’s first page, and it runs for free. The creator invites viewers to comment CLIMB to receive the link. The caption does not name the prompt in the caption text.",
+      "summary": "The reel says an open-source Claude prompt pushes a website onto Google’s first page, and it runs for free. The caption does not name the prompt in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption describes an open-source Claude prompt but does not name it, so no tool is listed."
@@ -5582,7 +5582,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption asks viewers to comment GROWTH so the creator will send something over. It does not describe a tool, workflow, or specific claim in the caption text.",
+      "summary": "It does not describe a tool, workflow, or specific claim in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption gives no tool details, so no tools are listed."
@@ -5693,7 +5693,7 @@
       "creator": "@theclaudeguyalex",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel tells viewers to stop wasting time writing prompts from scratch. It says nine Claude Skills can turn messy ideas into clear, powerful prompts. The creator invites viewers to comment I WANT to receive a complete Claude AI collection.",
+      "summary": "The reel tells viewers to stop wasting time writing prompts from scratch. It says nine Claude Skills can turn messy ideas into clear, powerful prompts.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the nine Claude Skills, so no tools are listed."
@@ -5717,7 +5717,7 @@
       "creator": "@vibecoder_si",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says they ran 20 security checks on a vibe-coded app in 27.8 seconds. Most vibe-coded apps are said to fail at least one check, and check 20 is described as the one nobody tests. The creator invites viewers to comment SHIP to receive the prompt that makes Claude check all 20 on an app.",
+      "summary": "The creator says they ran 20 security checks on a vibe-coded app in 27.8 seconds. Most vibe-coded apps are said to fail at least one check, and check 20 is described as the one nobody tests.",
       "tools": [
         {
           "name": "Claude",
@@ -5742,7 +5742,7 @@
       "creator": "@tunestechtips",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel says every Claude agent on a computer can be shown in one tiny office. The agent that needs the viewer stands up and waves, and the finished ones go get coffee. The creator invites viewers to comment OFFICE to receive the install.",
+      "summary": "The reel says every Claude agent on a computer can be shown in one tiny office. The agent that needs the viewer stands up and waves, and the finished ones go get coffee.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption describes an office view for Claude agents but does not name the tool, so no tool is listed."
@@ -5771,7 +5771,7 @@
       "creator": "@mikenwo.ai",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption asks viewers to comment DOCS so the creator will send a guide. It does not describe a tool, workflow, or specific claim in the caption text.",
+      "summary": "It does not describe a tool, workflow, or specific claim in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption gives no tool details, so no tools are listed."
@@ -5800,7 +5800,7 @@
       "creator": "@alok.ai_",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel asks why viewers keep paying monthly subscriptions for AI tools when powerful AI models can run locally on a personal PC. The creator says they are sharing the complete setup process. Viewers are invited to join a telegram channel and comment STUDIO for the link and tutorial.",
+      "summary": "The reel asks why viewers keep paying monthly subscriptions for AI tools when powerful AI models can run locally on a personal PC. The creator says they are sharing the complete setup process.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the setup or any specific tool, so no tools are listed."
@@ -5812,7 +5812,7 @@
       "creator": "@omarontape",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel presents a free tool that runs a 744 billion parameter AI model on a laptop with no GPU. The creator invites viewers to follow and comment LAPTOP to receive the repo link. The caption does not name the tool in the caption text.",
+      "summary": "The reel presents a free tool that runs a 744 billion parameter AI model on a laptop with no GPU. The caption does not name the tool in the caption text.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the tool, so no tool is listed."
@@ -6114,7 +6114,7 @@
       "creator": "@ahmadw.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel lists four plugins to install before vibe coding with Claude Code. It names Karpathy skills, Claude Octopus, Superpowers and I Have ADHD, and gives a short description of each. It asks viewers to comment to receive all four links.",
+      "summary": "The reel lists four plugins to install before vibe coding with Claude Code. It names Karpathy skills, Claude Octopus, Superpowers and I Have ADHD, and gives a short description of each.",
       "tools": [
         {
           "name": "Karpathy skills",
@@ -6246,7 +6246,7 @@
       "creator": "@chase.h.ai",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The reel lists five Claude Code skills for front-end design. It describes Impeccable, Taste Skill, Unslop, Design Extract and Playwright in one line each. It also invites viewers to comment if they want to learn how to edit videos like the reel with Claude Code.",
+      "summary": "The reel lists five Claude Code skills for front-end design. It describes Impeccable, Taste Skill, Unslop, Design Extract and Playwright in one line each. The reel is about editing videos with Claude Code.",
       "tools": [
         {
           "name": "Impeccable",
@@ -6309,7 +6309,7 @@
       "creator": "@jako.frames",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The caption says the offer is only for 3 days. It asks viewers to comment to get a skill. It does not name the skill or describe what the skill does.",
+      "summary": "It does not name the skill or describe what the skill does.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name the skill or describe what it does."
@@ -6321,7 +6321,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption contains only a call to action. It asks viewers to comment to receive something, but it does not name that thing or describe any tool. No other claim or detail appears in the caption.",
+      "summary": "No other claim or detail appears in the caption.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool or describe any content."
@@ -6333,7 +6333,7 @@
       "creator": "@ai.nxtlvl",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel says GitHub has free, open-source versions of nine paid apps, so viewers can stop paying for those apps. It pairs each paid app with a free alternative, from Higgsfield to Loom. It asks viewers to save the reel before renewing a subscription and to say which alternative they will switch to first.",
+      "summary": "The reel says GitHub has free, open-source versions of nine paid apps, so viewers can stop paying for those apps. It pairs each paid app with a free alternative, from Higgsfield to Loom.",
       "tools": [
         {
           "name": "Open Generative AI",
@@ -6436,7 +6436,7 @@
       "creator": "@joestoltelive",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel teaches how to build an AI second brain with Claude and Obsidian. It says the second brain never forgets, gets smarter over time, and helps organize knowledge, decisions, SOPs, sales calls, and more. It asks viewers to comment to receive the full guide.",
+      "summary": "The reel teaches how to build an AI second brain with Claude and Obsidian. It says the second brain never forgets, gets smarter over time, and helps organize knowledge, decisions, SOPs, sales calls, and more.",
       "tools": [
         {
           "name": "Claude",
@@ -6483,7 +6483,7 @@
       "creator": "@prompts_backlog",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel says there are 10 free AI tools on GitHub that do the work of an entire team, ranked by stars. It asks viewers to comment to receive the full list with all 10 links. It does not name any of the 10 tools in the caption.",
+      "summary": "The reel says there are 10 free AI tools on GitHub that do the work of an entire team, ranked by stars. It does not name any of the 10 tools in the caption.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name any of the 10 tools."
@@ -6558,7 +6558,7 @@
       "creator": "@hugomxnning",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The caption contains only a call to action for plugins. It asks viewers to comment to receive all four plugins. It does not name any of the four plugins or describe what they do.",
+      "summary": "It does not name any of the four plugins or describe what they do.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name any of the four plugins."
@@ -6570,7 +6570,7 @@
       "creator": "@udayan.builds",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The reel warns that a vibe-coded website might work perfectly and still get the owner a legal notice. It says the creator asked Claude to check the site for the things that actually get small sites in trouble, including privacy, cookies, consent, accessibility and a few the viewer would never think of. It offers the exact prompt and the full checklist to viewers who comment.",
+      "summary": "The reel warns that a vibe-coded website might work perfectly and still get the owner a legal notice. It says the creator asked Claude to check the site for the things that actually get small sites in trouble, including privacy, cookies, consent, accessibility and a few the viewer would never think of.",
       "tools": [
         {
           "name": "Claude",
@@ -6685,10 +6685,10 @@
       "creator": "@bengusberg",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption asks viewers to save the video to reference later. It contains only hashtags for AI, Claude, founder, startup and AI tips. It gives no tool name, claim, or workflow in the caption.",
+      "summary": "It contains only hashtags for AI, Claude, founder, startup and AI tips. It gives no tool name, claim, or workflow in the caption.",
       "tools": [],
       "workflow_steps": [],
-      "notes": "The caption gives no substantive content beyond asking viewers to save the video."
+      "notes": "The caption gives no substantive content."
     },
     {
       "reel_id": "DfVABp6hald",
@@ -6855,7 +6855,7 @@
       "creator": "@mikenwo.ai",
       "access": "caption_only",
       "topic": "off_topic",
-      "summary": "The caption contains only a call to action asking viewers to comment free. It does not name a tool, describe any content, or make any other claim. No further detail appears in the caption.",
+      "summary": "It does not name a tool, describe any content, or make any other claim. No further detail appears in the caption.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool or describe any content."
@@ -7040,7 +7040,7 @@
       "creator": "@davidafterwork",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The caption says that when the user asks Claude whether an idea is good, Claude always says it is good. It asks viewers to comment to receive a link by private message. It credits the original video to another account and uses hashtags for Claude Code, entrepreneurship and AI tools.",
+      "summary": "The caption says that when the user asks Claude whether an idea is good, Claude always says it is good. It credits the original video to another account and uses hashtags for Claude Code, entrepreneurship and AI tools.",
       "tools": [
         {
           "name": "Claude",
@@ -7117,7 +7117,7 @@
       "creator": "@george.automates",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel asks whether the viewer Claude Code limits are disappearing too fast. It says a built-in Advisor trick could make usage last longer. It asks viewers to save the reel before their next session.",
+      "summary": "The reel asks whether the viewer Claude Code limits are disappearing too fast. It says a built-in Advisor trick could make usage last longer.",
       "tools": [
         {
           "name": "Claude Code",
@@ -7199,7 +7199,7 @@
       "creator": "@zachdoesai_",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel lists four plugins and gives a one-line description of each. It says MarkItDown turns files into clean text, last30days checks recent discussion, Agent Reach lets Claude read sites it normally cannot reach, and Prompt Motion hands over the exact prompt behind animations made with Claude. It offers one prompt that installs all four plus a guide on when to use each one.",
+      "summary": "The reel lists four plugins and gives a one-line description of each. It says MarkItDown turns files into clean text, last30days checks recent discussion, Agent Reach lets Claude read sites it normally cannot reach, and Prompt Motion hands over the exact prompt behind animations made with Claude. One prompt installs all four.",
       "tools": [
         {
           "name": "MarkItDown",
@@ -7359,7 +7359,7 @@
       "creator": "@tmvdesignstudio",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The reel asks whether the viewer wants to learn how to build interactive websites that do not look like generic templates. It announces TMV DESIGN LAB launching on November 13 and says the creator will break down the exact process behind cinematic scroll animations, 3D experiences and interactive websites. It offers a free early access waitlist to viewers who comment.",
+      "summary": "The reel asks whether the viewer wants to learn how to build interactive websites that do not look like generic templates. It announces TMV DESIGN LAB launching on November 13 and says the creator will break down the exact process behind cinematic scroll animations, 3D experiences and interactive websites. The tool has a free early access waitlist.",
       "tools": [],
       "workflow_steps": [],
       "notes": null
@@ -7398,7 +7398,7 @@
       "summary": "The reel says Google quietly gave the creator coding agent a pair of hands, and presents an unnamed tool that drives a real Android phone. It says the user gives plain English and the tool turns that into real phone automation, opening the app, moving through the flow, and coming back with a result. It says the tool sits at 99.1 percent on the AndroidWorld benchmark, above the human line, and has 13,000 stars on GitHub.",
       "tools": [],
       "workflow_steps": [],
-      "notes": "The caption does not give a name for the tool, and ARTEMIS is used in the caption only as the comment keyword."
+      "notes": "The caption mentions the name ARTEMIS only once, without a link."
     },
     {
       "reel_id": "DfOnojTRLbF",
@@ -7419,7 +7419,7 @@
       "creator": "@asharasjad",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The reel says Vercel just dropped a GitHub repo that cuts the user AI agent token costs by 84 percent. It asks viewers to comment to receive the link. It gives no name for the repo and no further detail in the caption.",
+      "summary": "The reel says Vercel just dropped a GitHub repo that cuts the user AI agent token costs by 84 percent. It gives no name for the repo and no further detail in the caption.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not give a name for the repo."
@@ -7467,7 +7467,7 @@
       "creator": "@chenbuildsai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator warns that if you vibe code, you might not be learning anything. The caption offers to send a plugin to viewers who comment with the word LEARN. The caption asks viewers to follow so that the direct message lands.",
+      "summary": "The creator warns that if you vibe code, you might not be learning anything.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption names a plugin but does not give the plugin a name, so no tool is listed."
@@ -7491,7 +7491,7 @@
       "creator": "@itsmariahbrunner",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment with the word karpathy so that the creator can send something their way. The caption gives no further detail about what will be sent. The hashtags reference Claude Code, Claude AI, Claude, learning AI, and AI tools.",
+      "summary": "The caption gives no further detail about what will be sent. The hashtags reference Claude Code, Claude AI, Claude, learning AI, and AI tools.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not describe what is being sent, so the summary cannot add detail about it."
@@ -7520,7 +7520,7 @@
       "creator": "@drcintas",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator summarizes everything that happened in AI in one week in 60 seconds, counting down from number six to number one. The six items cover an open-source Claude Duet alternative, a browser tool that runs open models locally, a Claude skill for design, simulation-ready 3D assets, a way to run large models across computers, and a free open model. The creator offers to send a link to try all of them to viewers who comment.",
+      "summary": "The creator summarizes everything that happened in AI in one week in 60 seconds, counting down from number six to number one. The six items cover an open-source Claude Duet alternative, a browser tool that runs open models locally, a Claude skill for design, simulation-ready 3D assets, a way to run large models across computers, and a free open model.",
       "tools": [
         {
           "name": "Open Duet",
@@ -7626,7 +7626,7 @@
       "creator": "@aibyaish",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment with the word build to receive a complete prompt in a direct message. The caption gives no detail about what the prompt builds or what it contains. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about what the prompt builds or what it contains. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool or describe the prompt, so no tool is listed."
@@ -7638,7 +7638,7 @@
       "creator": "@pires.visuals",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator says the key was not just telling Seedance to build the tower. The creator used a reference image plus a structured animation prompt to control the architecture, movement, and overall look throughout the shot. The creator says the full setup is in a simple guide that viewers can get by commenting.",
+      "summary": "The creator says the key was not just telling Seedance to build the tower. The creator used a reference image plus a structured animation prompt to control the architecture, movement, and overall look throughout the shot.",
       "tools": [
         {
           "name": "Seedance",
@@ -7661,7 +7661,7 @@
       "creator": "@aibyaish",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator offers to send a complete logo animation prompt in a direct message. The caption gives no detail about the logo, the animation, or the tool used. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about the logo, the animation, or the tool used. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool, so no tool is listed."
@@ -7724,7 +7724,7 @@
       "creator": "@guipaulinooo",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says someone built a skill where you type one sentence and Claude builds a working 3D engine. The skill is called Teardown, it is free, and it runs inside Claude Code, where you can spin the machine, cut it open, and watch the part doing the work with every gauge moving live. The creator says it works on anything that moves, even a sandworm a kilometre long, and offers a free guide with all nine prompts.",
+      "summary": "The creator says someone built a skill where you type one sentence and Claude builds a working 3D engine. The skill is called Teardown, it is free, and it runs inside Claude Code, where you can spin the machine, cut it open, and watch the part doing the work with every gauge moving live. The creator says it works on anything that moves, even a sandworm a kilometre long.",
       "tools": [
         {
           "name": "Teardown",
@@ -7764,7 +7764,7 @@
       "creator": "@lynam_up",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator shows a new scroll and interactive website for a car wash business that covers tunnel and self-service car wash. The creator offers to build one like it for viewers who comment with the word SITE and to explain how the websites are built to viewers who comment with the word TEACH. The creator also gives an email address for serious inquiries.",
+      "summary": "The creator shows a new scroll and interactive website for a car wash business that covers tunnel and self-service car wash. The creator also gives an email address for serious inquiries.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool used to build the website, so no tool is listed."
@@ -7776,7 +7776,7 @@
       "creator": "@aimortal.ig",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator claims that a 20-dollar Claude plan feels like it became a 100-dollar plan because every new Claude Code session re-reads the entire codebase. The creator says Graphify fixes this by building a knowledge graph of the whole codebase once, so the next session navigates the graph instead of re-reading files. The creator says Graphify is free and open source and offers to send the GitHub link to viewers who comment.",
+      "summary": "The creator claims that a 20-dollar Claude plan feels like it became a 100-dollar plan because every new Claude Code session re-reads the entire codebase. The creator says Graphify fixes this by building a knowledge graph of the whole codebase once, so the next session navigates the graph instead of re-reading files. The creator says Graphify is free and open source.",
       "tools": [
         {
           "name": "Graphify",
@@ -7808,7 +7808,7 @@
         "Run Graphify once so it builds a knowledge graph of your whole codebase.",
         "Let the next Claude session navigate the graph instead of re-reading files."
       ],
-      "notes": "The caption says the GitHub link will be sent by comment, but no URL appears in the caption, so links_shown is empty."
+      "notes": "No URL appears in the caption, so links_shown is empty."
     },
     {
       "reel_id": "DfMcWLZjz6c",
@@ -7817,7 +7817,7 @@
       "creator": "@okaashish",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator asks viewers to comment with the word edit if they want all the links. The caption gives no further detail about what the links are for or what is shown. The hashtags reference AI, Claude video editing, Claude video, Claude skills, and Claude Code.",
+      "summary": "The caption gives no further detail about what the links are for or what is shown. The hashtags reference AI, Claude video editing, Claude video, Claude skills, and Claude Code.",
       "tools": [],
       "workflow_steps": [],
       "notes": "This entry is an Instagram post, not a reel, based on its URL."
@@ -7829,7 +7829,7 @@
       "creator": "@davidafterwork",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says that a startup idea can now be tested first with thousands of AI fake customers. The creator names the tool as MiroFish and says it is open source with more than 80,000 stars on GitHub. The creator offers to send a free installation tutorial by private message to viewers who comment.",
+      "summary": "The creator says that a startup idea can now be tested first with thousands of AI fake customers. The creator names the tool as MiroFish and says it is open source with more than 80,000 stars on GitHub.",
       "tools": [
         {
           "name": "MiroFish",
@@ -7874,7 +7874,7 @@
       "creator": "@breakingbreach",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator offers to send a complete app-performance toolkit with ready-to-use prompts to viewers who comment. The creator says slow applications can frustrate users and reduce retention, and that performance issues often arise when generated code is deployed without enough testing or optimization. The creator says identifying bottlenecks, applying targeted improvements, and validating results under realistic conditions can improve responsiveness and reliability.",
+      "summary": "The creator says slow applications can frustrate users and reduce retention, and that performance issues often arise when generated code is deployed without enough testing or optimization. The creator says identifying bottlenecks, applying targeted improvements, and validating results under realistic conditions can improve responsiveness and reliability.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool, so no tool is listed."
@@ -7886,7 +7886,7 @@
       "creator": "@sanji.chien",
       "access": "caption_only",
       "topic": "video",
-      "summary": "The creator says stick figure channels are making tens of thousands a month on YouTube, with every single frame made by AI, and that you can copy them for exactly zero dollars. The creator says Higgsfield Unlimited is live with free unlimited generations on the top models, and that one Claude skill handles the idea, the script, every prompt, and the final edit. The creator says each video takes 15 minutes, with no face and no editing skills, and warns that it is unknown how long the offer stays up.",
+      "summary": "The creator says stick figure channels are making tens of thousands a month on YouTube, with every single frame made by AI, and that you can copy them for exactly zero dollars. The creator says Higgsfield Unlimited is live with free unlimited generations on the top models, and that one Claude skill handles the idea, the script, every prompt, and the final edit. The creator says each video takes 15 minutes, with no face and no editing skills.",
       "tools": [
         {
           "name": "Higgsfield",
@@ -7910,7 +7910,7 @@
       "creator": "@textura.us",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator says every AI site looks the same because it starts from nothing, and that asking for modern and clean gives the average of everything called modern and clean. The creator says the fix is a better starting point, where the spacing, type, and motion are already right, and offers five prompts behind five websites. The creator explains a workflow for picking a site, copying its prompt, pasting it into AI, transforming it, and shipping it with any stack.",
+      "summary": "The creator says every AI site looks the same because it starts from nothing, and that asking for modern and clean gives the average of everything called modern and clean. The creator says the fix is a better starting point, where the spacing, type, and motion are already right. The creator explains a workflow for picking a site, copying its prompt, pasting it into AI, transforming it, and shipping it with any stack.",
       "tools": [],
       "workflow_steps": [
         "Pick the site you like.",
@@ -7928,7 +7928,7 @@
       "creator": "@nocodealex",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator offers to send a command and a guide for cleaning up a CLAUDE.md file so Opus 5.5 gets smarter and cheaper. The creator says most CLAUDE.md files hold instructions written for older Claude models, and that Opus 5.5 follows instructions more literally, so those leftovers slow it down and make answers worse. The creator says an Anthropic Claude API skill can audit the file, hunt three bad habits, and produce a report and a proposed diff that changes nothing until you approve it.",
+      "summary": "The reel is about cleaning up a CLAUDE.md file so Opus 5.5 gets smarter and cheaper. The creator says most CLAUDE.md files hold instructions written for older Claude models, and that Opus 5.5 follows instructions more literally, so those leftovers slow it down and make answers worse. The creator says an Anthropic Claude API skill can audit the file, hunt three bad habits, and produce a report and a proposed diff that changes nothing until you approve it.",
       "tools": [
         {
           "name": "Claude API skill",
@@ -8156,7 +8156,7 @@
       "creator": "@maxjohnscn",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says you can now launch an app for completely free. The creator offers to send the full list of links and a full setup guide to viewers who comment. The caption gives no detail about which app, which tools, or which steps are involved.",
+      "summary": "The creator says you can now launch an app for completely free. The caption gives no detail about which app, which tools, or which steps are involved.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name any tool, so no tool is listed."
@@ -8168,7 +8168,7 @@
       "creator": "@mikenwo.ai",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator asks viewers to comment with the word SECURITY to receive a guide. The caption gives no detail about what the guide covers, which tool it is for, or what security topic it addresses. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about what the guide covers, which tool it is for, or what security topic it addresses. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool or describe the guide, so no tool is listed."
@@ -8180,7 +8180,7 @@
       "creator": "@ai.with.andrew",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator says Claude Code enables creating cursor-following animations from simple prompts. The creator says Claude Code generates designs, validates them with 10 design rules, and tests them in a browser before delivering the final output. The creator offers to send the GitHub repo link to viewers who comment with the word link.",
+      "summary": "The creator says Claude Code enables creating cursor-following animations from simple prompts. The creator says Claude Code generates designs, validates them with 10 design rules, and tests them in a browser before delivering the final output.",
       "tools": [
         {
           "name": "Claude Code",
@@ -8196,7 +8196,7 @@
         }
       ],
       "workflow_steps": [],
-      "notes": "The caption says the GitHub repo link will be sent by comment, but no URL appears in the caption, so links_shown is empty."
+      "notes": "No URL appears in the caption, so links_shown is empty."
     },
     {
       "reel_id": "DfDHUtgyrE_",
@@ -8217,7 +8217,7 @@
       "creator": "@davidafterwork",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says every company wants its own AI, and describes a case where a company connects a GPT, adds a logo, calls it Chloe, and then the AI recommends a competitor. The creator lists layers that include a system prompt, retrieval, tools, permissions, guardrails, caching, and observability, and says that after eight layers, someone changes one line on a Friday. The creator asks viewers to send the reel to a boss who says the company should also have its own AI.",
+      "summary": "The creator says every company wants its own AI, and describes a case where a company connects a GPT, adds a logo, calls it Chloe, and then the AI recommends a competitor. The creator lists layers that include a system prompt, retrieval, tools, permissions, guardrails, caching, and observability, and says that after eight layers, someone changes one line on a Friday.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption is written in Chinese, and the summary paraphrases it in English. No tool is listed because the caption names only general layers."
@@ -8229,7 +8229,7 @@
       "creator": "@louis_rlee",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator tells viewers to stop animating their website from scratch, and presents React Vibe as a library of motion-first React components that you copy into your project. The components cover animated flows and integrations, live backgrounds, hero sections, and full dashboards, with no UI library to install, and you own the code. The creator offers to send a link and setup instructions to viewers who comment.",
+      "summary": "The creator tells viewers to stop animating their website from scratch, and presents React Vibe as a library of motion-first React components that you copy into your project. The components cover animated flows and integrations, live backgrounds, hero sections, and full dashboards, with no UI library to install, and you own the code.",
       "tools": [
         {
           "name": "React Vibe",
@@ -8479,7 +8479,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment with the word FRONTEND to receive something. The caption gives no detail about what will be sent, which tool it is for, or what frontend topic it covers. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about what will be sent, which tool it is for, or what frontend topic it covers. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool, so no tool is listed."
@@ -8526,7 +8526,7 @@
       "creator": "@nocodealex",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator offers to send links to all 21 sites to viewers who comment with the word VIBE, and then describes what each site does for vibe coding and design. The 21 sites cover galleries, prompt libraries, design systems, components, animation effects, maps, glass effects, illustrations, and 3D icons. The creator asks viewers to send the list to another vibe coder.",
+      "summary": "The creator describes what each of 21 sites does for vibe coding and design. The 21 sites cover galleries, prompt libraries, design systems, components, animation effects, maps, glass effects, illustrations, and 3D icons.",
       "tools": [
         {
           "name": "Minimal Gallery",
@@ -8749,7 +8749,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment with the word HACKED to receive free mods. The caption gives no detail about what the mods are for, which tool they modify, or what they do. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about what the mods are for, which tool they modify, or what they do. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool, so no tool is listed."
@@ -8761,7 +8761,7 @@
       "creator": "@charliehills",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says you installed Claude Code and stopped there, and that 22 skills make it worth it, all of which the creator runs. The creator groups the skills into build, design, research, and marketing, and says every one is a GitHub repo and most install with one command. The creator says that if you only add one skill, you should make it superpowers, and offers to send all 22 install links.",
+      "summary": "The creator says you installed Claude Code and stopped there, and that 22 skills make it worth it, all of which the creator runs. The creator groups the skills into build, design, research, and marketing, and says every one is a GitHub repo and most install with one command. The creator says that if you only add one skill, you should make it superpowers.",
       "tools": [
         {
           "name": "Claude Code",
@@ -9005,7 +9005,7 @@
       "creator": "@hasantoxr",
       "access": "caption_only",
       "topic": "ai_tools",
-      "summary": "The creator says people pay for apps that keep their Mac awake with the lid shut, and that Insomnia is free and open source. The creator says you set a timer, close your MacBook, and Claude Code keeps working, while the screen and keyboard light turn off, messaging apps pause, sound mutes, Low Power Mode turns on, and Wi-Fi can switch to an iPhone hotspot. The creator offers to send a setup guide to viewers who comment.",
+      "summary": "The creator says people pay for apps that keep their Mac awake with the lid shut, and that Insomnia is free and open source. The creator says you set a timer, close your MacBook, and Claude Code keeps working, while the screen and keyboard light turn off, messaging apps pause, sound mutes, Low Power Mode turns on, and Wi-Fi can switch to an iPhone hotspot.",
       "tools": [
         {
           "name": "Insomnia",
@@ -9044,7 +9044,7 @@
       "creator": "@tsuru_kawagoe_home",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator presents ORZR as an interactive fashion experience that recreates the experience of choosing clothes and accessories in a real store on the web. The project lets viewers browse through a clothing rack, discover individual pieces, and explore accessories in a digital showcase, using layered 2D visuals and smooth animations. The creator says the experience designs not only how products are shown, but also the process of choosing them, and invites viewers to explore the project through the link in the bio.",
+      "summary": "The creator presents ORZR as an interactive fashion experience that recreates the experience of choosing clothes and accessories in a real store on the web. The project lets viewers browse through a clothing rack, discover individual pieces, and explore accessories in a digital showcase, using layered 2D visuals and smooth animations. The creator says the experience designs not only how products are shown, but also the process of choosing them.",
       "tools": [
         {
           "name": "ORZR",
@@ -9070,7 +9070,7 @@
       "creator": "@imaginetechz",
       "access": "caption_only",
       "topic": "design",
-      "summary": "The creator says Claude websites can look good but still feel lifeless, and that the missing piece is probably the right animation workflow. The creator presents five Claude Code animation skills that can help build more immersive and polished web experiences, from cinematic 3D to smoother interactions. The creator offers to send all five skills to viewers who comment, and asks viewers to save the reel for their next Claude Code project.",
+      "summary": "The creator says Claude websites can look good but still feel lifeless, and that the missing piece is probably the right animation workflow. The creator presents five Claude Code animation skills that can help build more immersive and polished web experiences, from cinematic 3D to smoother interactions.",
       "tools": [
         {
           "name": "Three.js",
@@ -9236,7 +9236,7 @@
       "creator": "@nateherkai",
       "access": "caption_only",
       "topic": "other_ai",
-      "summary": "The creator asks viewers to comment with the word SCROLL to receive something. The caption gives no detail about what will be sent, which tool it is for, or what scroll topic it covers. The caption contains only that call to action.",
+      "summary": "The caption gives no detail about what will be sent, which tool it is for, or what scroll topic it covers. The caption contains only that call to action.",
       "tools": [],
       "workflow_steps": [],
       "notes": "The caption does not name a tool, so no tool is listed."

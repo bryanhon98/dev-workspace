@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## dashboard-mod
 
@@ -412,7 +412,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code workflow CTA comment DOCS for full set
+Creator tutorial on 8 docs needed before vibe coding any app PRD.md DESIGN_SYSTEM.md ARCHITECTURE.md AGENTS.md and 4 more Mechanism defines scope user journey UI tokens components tech stack data flow AI assistant constraints so AI generates consistent app outcome is structured prompt-to-code
 
 Primary: reel_DeVSOAuNkua — https://www.instagram.com/reel/DeVSOAuNkua/
 

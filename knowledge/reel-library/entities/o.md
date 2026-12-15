@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## obs
 
@@ -11,7 +11,7 @@ Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report
 
 Reported mentions: 1; supplied source records: 1.
 
-CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup via comment AGENT OS
+CLI-Anything 52K+ stars open-source lets AI control desktop apps Turns desktop apps into CLI tools that AI agents can control via CLI Hub giving AI hands to use apps like Blender LibreOffice OBS Zoom Audacity pip install cli-anything-hub browse 103 tools 35 matrices in hub cli-hub install &lt;software&gt; agent runs task promotes funnels to paid Agent OS setup
 
 Primary: reel_DehRnyzj7aH — https://www.instagram.com/reel/DehRnyzj7aH/
 
@@ -62,7 +62,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Crew free open-source shared logbook obsidian-second-brain 4779 stars fixes AI agents Codex and Claude Code working isolation pasting context 37 times Mechanism ~/crew folder or Obsidian vault each agent writes one line after job new Claude session already knows what Codex did Twist agents teach each other e.g. Grok Bot caught unverified viral story -&gt; auto rule Check every claim at source in 16 minutes Install curl + /crew setup + pick folder comment CREW
+Crew free open-source shared logbook obsidian-second-brain 4779 stars fixes AI agents Codex and Claude Code working isolation pasting context 37 times Mechanism ~/crew folder or Obsidian vault each agent writes one line after job new Claude session already knows what Codex did Twist agents teach each other e.g. Grok Bot caught unverified viral story -&gt; auto rule Check every claim at source in 16 minutes Install curl + /crew setup + pick folder
 
 Primary: reel_Dekp8SZlDn2 — https://www.instagram.com/reel/Dekp8SZlDn2/
 
@@ -363,7 +363,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat CTA comment HERMES free setup guide
+Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat
 
 Primary: reel_DertHe1RiL5 — https://www.instagram.com/reel/DertHe1RiL5/
 
@@ -504,7 +504,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features offering repo link via comment Use OpenCut free in browser or download locally edit without paywall comment REPO for GitHub link follow for Claude AI agents open-source content
+OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features Use OpenCut free in browser or download locally edit without paywall follow for Claude AI agents open-source content
 
 Primary: reel_DcAOVBqMq4F — https://www.instagram.com/reel/DcAOVBqMq4F/
 
@@ -523,7 +523,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features offering repo link via comment Use OpenCut free in browser or download locally edit without paywall comment REPO for GitHub link follow for Claude AI agents open-source content
+OpenCut open-source CapCut alternative OpenCut-app/OpenCut browser or local download no export limits locked features paywall vs CapCut subscription for auto-captions Open-source CapCut alternative on GitHub with 82k+ stars highlighting free no-paywall features Use OpenCut free in browser or download locally edit without paywall follow for Claude AI agents open-source content
 
 Primary: reel_DcAOVBqMq4F — https://www.instagram.com/reel/DcAOVBqMq4F/
 
@@ -677,7 +677,7 @@ Supplied source snippets:
 
 Reported mentions: 4; supplied source records: 4.
 
-AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification Workflow Comment MOTION for instructions 1M+ views
+AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification 1M+ views
 
 Primary: reel_DeRctg5MSs7 — https://www.instagram.com/reel/DeRctg5MSs7/
 
@@ -844,7 +844,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Claude Mods v2.1.287 1 chain chats Prospector finding 40 gyms Outreach drafting emails via manager mod 2 optimize usage auto-select cheapest capable model Haiku Sonnet Opus Fable pricing 3 customizable dashboard todo calendar weather Comment MOD for files
+Claude Mods v2.1.287 1 chain chats Prospector finding 40 gyms Outreach drafting emails via manager mod 2 optimize usage auto-select cheapest capable model Haiku Sonnet Opus Fable pricing 3 customizable dashboard todo calendar weather
 
 Primary: reel_DeohAJhNMw1 — https://www.instagram.com/reel/DeohAJhNMw1/
 
@@ -863,7 +863,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar Workflow Comment SKILLS for full list
+Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar
 
 Primary: reel_Dew5OaVgfmG — https://www.instagram.com/reel/Dew5OaVgfmG/
 

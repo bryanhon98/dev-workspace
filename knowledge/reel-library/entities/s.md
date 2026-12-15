@@ -1,9 +1,9 @@
 # Supplied entity details
 
-Generated without changing source wording. All descriptions below are **unverified reel claims**.
+Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.
 “Latest”, mention counts and outcomes are source labels, not independent verification.
 Some descriptions and source lists were already truncated in the supplied export.
-Use `python3 scripts/knowledge.py show ID` for the exact JSON and related report rows.
+Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.
 
 ## saas-landing-page
 
@@ -235,7 +235,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Search Sessions tool fixes Claude Code dementia selective memory free skill sinzin91/search-sessions github.com/sinzin91/search-sessions fast CLI to search all session history demo 94.5k sessions 240 active days Opus 5.5 Workflow paste GitHub link as skill drop prompt to update memory files for remember recall optional comment MEMORY for personal memory framework
+Search Sessions tool fixes Claude Code dementia selective memory free skill sinzin91/search-sessions github.com/sinzin91/search-sessions fast CLI to search all session history demo 94.5k sessions 240 active days Opus 5.5 Workflow paste GitHub link as skill drop prompt to update memory files for remember recall
 
 Primary: reel_DezXrsjDkkE — https://www.instagram.com/reel/DezXrsjDkkE/
 
@@ -254,7 +254,7 @@ Supplied source snippets:
 
 Reported mentions: 2; supplied source records: 2.
 
-Connects Obsidian note-taking app to Claude Code as second brain Obsidian local vault markdown files read by Claude to answer grounded questions plus Obsidian plugin that chats directly with vault Search obsidian.md download Obsidian app create new local vault named Vault on Desktop in Claude Code run Connect to my Obsidian Vault it&#x27;s located in Vault folder on my Desktop ask What companies do I run chat via plugin grounded in actual markdown offers free masterclass for comment Creator demonstra
+Connects Obsidian note-taking app to Claude Code as second brain Obsidian local vault markdown files read by Claude to answer grounded questions plus Obsidian plugin that chats directly with vault Search obsidian.md download Obsidian app create new local vault named Vault on Desktop in Claude Code run Connect to my Obsidian Vault it&#x27;s located in Vault folder on my Desktop ask What companies do I run chat via plugin grounded in actual markdown Creator demonstra
 
 Primary: reel_DeK5NiZMsCk — https://www.instagram.com/reel/DeK5NiZMsCk/
 
@@ -295,7 +295,7 @@ Supplied source snippets:
 
 Reported mentions: 3; supplied source records: 3.
 
-Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar Workflow Comment SKILLS for full list
+Top 10 Claude/Codex cybersecurity skills ranked by GitHub stars 0 to 33.8k stars Countdown reel over yellow off-road desert driving footage cards Claude Cybersecurity OWASP Skill Ghost Security AgentGuard BugHunter LLM Safety Net Defending Code Trail of Bits Skills Security Audit Mechanism graphic countdown progress bar
 
 Primary: reel_Dew5OaVgfmG — https://www.instagram.com/reel/Dew5OaVgfmG/
 
@@ -373,7 +373,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles Invite comment GENERATE
+Generate Claude Code Skill turns Claude into AI image video generator platform Workflow Claude auto-chooses models Seedream Nano Banana GPT Image Wan finds cheapest provider generates multiple ads skincare serums perfumes saves assets locally exact prompts supports custom workflows spending limits saved visual styles
 
 Primary: reel_DdolgdJjHMc — https://www.instagram.com/reel/DdolgdJjHMc/
 
@@ -764,7 +764,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat CTA comment HERMES free setup guide
+Hermes AI assistant setup promoting 5 free tools GBrain gives long-term memory for projects people meetings context Skills Hub browse skills research browser control content calendars cybersecurity finance Agent Reach fixes blind spots X LinkedIn Reddit YouTube access Open Design turns Hermes into designer websites dashboards mobile apps pitch decks 100+ design systems Hermes Studio dashboard chat agents track costs schedule jobs terminal group-chat
 
 Primary: reel_DertHe1RiL5 — https://www.instagram.com/reel/DertHe1RiL5/
 
@@ -843,7 +843,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code Comment LIBRARIES
+Three free UI libraries to make websites look expensive Vengeance UI animated sections landing pages effects MIT open-source free GitHub Skiper UI uncommon components free + premium $129 one-time no subscription Motion animation library formerly Framer Motion powers both Workflow npx shadcn add @skiper-ui/skiper40 integration via Claude Code
 
 Primary: reel_Dex8Hu5S-O0 — https://www.instagram.com/reel/Dex8Hu5S-O0/
 
@@ -862,7 +862,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /planner etc Mechanism switches ChatGPT into specialized modes workflow swipe through 9 slides of 11 prompts outcome comment GODMODE for access codes
+Carousel promotes ChatGPT God Mode via satirical Jesus imagery of Sam Altman delivers 99 slash-commands for LongLiveAI /human natural writing /expert specialist answers /seo /research /proscons /planner etc Mechanism switches ChatGPT into specialized modes workflow swipe through 9 slides of 11 prompts outcome
 
 Primary: reel_DdynTbhlg9G — https://www.instagram.com/p/DdynTbhlg9G/
 
@@ -900,7 +900,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings ends with Comment animation for links outcome is UI inspiration upgrade
+Tutorial showcase 6 Websites Animations That instantly upgrade Your Site Hover Effects Smooth Loader 3D Motion particle sphere Entrance Reveal pixel wipe Micro Interaction floating cards Parallax depth workflow cycles monitor recordings outcome is UI inspiration upgrade
 
 Primary: reel_DdoJhaTzms7 — https://www.instagram.com/reel/DdoJhaTzms7/
 
@@ -1014,7 +1014,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification Workflow Comment MOTION for instructions 1M+ views
+AI LEVELS EP01 animation made by Claude demoing 4 AI workflow strategies on 6 tasks JUNIOR max effort Fable 5.1 6/6 $5.10/task 660K tokens MIDDLE hand-pick model high effort $0.75/task SENIOR cheapest-first verify escalate-on-fail $0.45/task GOAT router picks model+effort verify by risk $0.32/task Result 15x cheaper $5.10 vs $0.32 Models Sonnet 5.5 Opus 5.5 Fable 5.1 Mechanism router + verification 1M+ views
 
 Primary: reel_DeRctg5MSs7 — https://www.instagram.com/reel/DeRctg5MSs7/
 
@@ -1093,7 +1093,7 @@ Supplied source snippets:
 
 Reported mentions: 1; supplied source records: 1.
 
-5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total CTA comment Google for list
+5 free Google AI tools as paid replacements Pomelli website URL -&gt; social content Stitch branding -&gt; app website UI Google Opal natural language workflows -&gt; mini AI apps Antigravity coding alternative to Claude Code Codex Cursor MixBoard Canva+Pinterest for image gen combine Promises 15 tools total
 
 Primary: reel_Dbde8q6TR0G — https://www.instagram.com/reel/Dbde8q6TR0G/
 
