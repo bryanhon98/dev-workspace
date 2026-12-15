@@ -1132,7 +1132,7 @@
         "ffprobe",
         "yt-dlp"
       ],
-      "setup_requirements": "Re-scan on restore; prior exception applies only to recorded hashes/findings. Cloud-workspace Instagram access blocked. Windows-local link download and frame extraction verified; use recorded launcher for tool paths, local engine and captions-only operation.",
+      "setup_requirements": "Re-scan on restore; prior exception applies only to recorded hashes/findings. Cloud-workspace Instagram access blocked. Windows-local link download and frame extraction verified; use recorded launcher for tool paths, local engine and captions-only operation. Windows-local Claude copy uses the Gemini engine (GEMINI_API_KEY in ~/.config/watch/.env, WATCH_GEMINI_MODEL=gemini-3.6-flash); --engine local with WhisperX remains available.",
       "exception_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-03ceb42-20261101/exception.json",
       "device_audits": {
         "windows-local": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-windows-local-20261101/review.json"
