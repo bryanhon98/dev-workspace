@@ -14,6 +14,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Development plugins](plugins/development.md) | Claudex Loop; Elephant-Goldfish Model; Security Guidance (Anthropic) |
 | [Document and video tools](tools/documents-and-video.md) | AnyDoc; Watch (claude-video); rea-video (video breakdown/remake planning) |
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill) |
+| [3D modeling tools](tools/3d-modeling.md) | Sculta — optional AI-driven 3D part modeling (CLI and MCP) |
 | [Context and image MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft |
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill); 21st MCP — React/Tailwind components (not a skill, needs an account) |
 | [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor |
@@ -28,6 +29,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 ## Later user-saved library additions
 
 **15 December 2026 — Instagram web-design Reel:** saved [Unslop](skills/design.md#unslop--damir-sokolovsky) (redesigns AI-looking screens), [Hairline](skills/design.md#hairline--lucas-markes) (isometric pointer-reactive figures) and the [21st MCP](mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev) (React/Tailwind components; needs an account). Hallmark and Meta Astryx from the same reel were already saved. Catalog only; no installation.
+
+**15 December 2026 — Sculta:** [Optional 3D modeling engine for AI agents](tools/3d-modeling.md#sculta--wrong-nebulasculta). New project; benchmark figures are its own. Catalog only; no installation.
 
 **15 December 2026 — Archify, Security Guidance and Argus:** checked after the reel clean-up. [Archify](skills/engineering.md#archify--interactive-architecture-diagrams) (interactive diagrams), [Security Guidance](plugins/development.md#security-guidance--anthropic-official-plugin) (security review of Claude's code) and [Argus](tools/desktop-monitoring.md#argus--ray-leaargus) (Windows Task Manager replacement). Catalog only; no installation.
 
