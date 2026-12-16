@@ -60,7 +60,7 @@ Bryan chose these Codex defaults on 2026-12-16. A request to install Astra Forem
 | Shared personal rules in CLAUDE.md | The same managed rules in AGENTS.md; preserve unrelated text |
 | Live installation guard | Codex PreToolUse hook plus an observed harmless blocking probe |
 | Fresh SkillSpector review | The same review_skill server, with host set to codex |
-| Full chat review and display-only approval card | Inline screenshot of the compact HTML card from the actual review, immediately followed by the native prompt when required |
+| Full chat review and display-only approval card | One compact Markdown card followed immediately by the required native prompt |
 | Claude's own Allow once / Deny prompt | Codex's own install_reviewed prompt with six fields and no summary argument |
 | Card's assistant explanation | Labeled Codex summary and assessment, separate from scanner evidence |
 | Weekly report-only check | A Codex automation running check_skill_updates.py --host codex |
@@ -79,22 +79,16 @@ host capability rather than claiming equivalent UI exists.
 1. Stage and scan the exact selected files through skill-install-review.
 2. Keep the actual review result private. Preserve review_id, summary, every
    finding, overall rating, highest finding severity and coverage evidence.
-3. Generate the approved inline card with `scripts/render_codex_review.py`
-   using the actual result JSON, not assistant-retyped findings. Pass separately
-   labeled summaries and notes through `--notes`. Capture the rendered HTML
-   section as a PNG using the example below. This overrides earlier skill
-   instructions about final responses and fragment delivery.
-   Show only the rendered inline card. Keep material scope and effects in the
-   card summary or notes. Keep the exact evidence available on request. No
-   preamble, duplicate table, Markdown summary, separate explanation,
-   approval instructions or simulated controls. If rendering fails, stop this
-   operation and report the blocker briefly.
-   Display the card before requesting approval. Complete the live hook check
-   and verify the image first. Send only the local image in commentary using
-   `![Skill review](/absolute/path/card.png)`. Immediately request the native
-   prompt in the same turn when required. Wait for the decision before showing
-   the next card. Never treat a reply as approval. If image display is known
-   to be unavailable, stop and report the limitation.
+3. Generate the card with `scripts/render_codex_review.py` using the exact
+   review JSON and short, independently written summaries and notes. This
+   overrides older skill instructions about fragments, images and tables.
+   Show only the rendered inline card. Display the card before requesting approval.
+   Finish the live hook probe and verify the card first. Send the Markdown
+   directly in commentary, without a code fence, image, preamble, duplicate
+   explanation or simulated buttons. Immediately request the required native
+   prompt in the same turn as the next tool call. Wait for the decision before
+   the next card. Never treat chat text as approval. If rendering or native
+   approval is unavailable, stop that operation and report the blocker.
    If evidence changes, render a fresh card. Never retry a denial.
 4. When approval is required, call install_reviewed with exactly target, host, name, source, review_id and
    action. Omit summary: the real review_id binds the evidence, and the server
@@ -103,53 +97,31 @@ host capability rather than claiming equivalent UI exists.
    and action last; Codex was observed displaying fields alphabetically even
    when target was sent first. Do not promise a controllable six-line layout.
 
-The card is chat content, not a Claude-style card embedded in the permission
-dialog. The native prompt alone supplies Allow/Deny. Screenshot the HTML
-to preserve its styling. The renderer's direct PNG export has a different layout.
-
-Example (paths are placeholders; keep review files outside the repository):
+The native prompt alone supplies Allow/Deny. Keep the exact review JSON
+and private output outside the repo. Use fresh paths for each review.
 
 ```powershell
-python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --output CARD.html
-if ($LASTEXITCODE -ne 0) { throw 'Card rendering failed' }
-@'
-from pathlib import Path
-from playwright.sync_api import sync_playwright
-with sync_playwright() as pw:
-    browser = pw.chromium.launch()
-    page = browser.new_page(viewport={"width": 752, "height": 600}, device_scale_factor=2,
-                            java_script_enabled=False, offline=True)
-    page.goto(Path("CARD.html").resolve().as_uri())
-    page.locator("section.review").screenshot(path="CARD.png", omit_background=True)
-    browser.close()
-'@ | python -
-if ($LASTEXITCODE -ne 0) { throw 'Card capture failed' }
+python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --output CARD.md
 ```
 
-`REVIEW.json` is the unchanged JSON object in the review tool's text result.
-`NOTES.json` has optional `summaries` and `notes` maps keyed by skill name.
-Supply one short sentence for `What it does (Codex):`. Summaries are capped
-at 300 characters and takes must be under 100. Overlong explanations are
-rejected for rewriting, never cut mid-sentence. Use a fresh private output path
-per review. Use installed Playwright and Chromium only. Final-response visuals
-cannot deliver the prompt in the same turn.
+Supply `summaries` and `notes` maps keyed by skill name in NOTES.json.
+Include the purpose, scope and effects in the summary (300 characters max).
+Use the take for the evidence-based assessment (99 characters max).
+Keep the original scanner evidence available privately.
 
-### Compact card order (Claude reference)
+### Compact Markdown card
 
-Match the content order in Claude's card: `◆ skill install` and skill/finding
-counts with the verdict; the verdict headline; each skill's name, highest
-finding severity and count; `What it does (Codex's summary)`; one plain-language
-line per finding group with counts; italic `Codex's take`; then the scanner
-recommendation. Keep the overall scanner rating and coverage evidence nearby
-so the highest finding severity is not mistaken for the overall rating.
-Use one card per installation prompt. Copy the evidence, not the example's GO
-badge: the real findings determine the verdict. Never add pretend buttons.
-
-The accepted Codex appearance is Arial 14px, 21px line spacing, a dark surface,
-16px padding and no inner outline. Counts and badge sit opposite the title.
-There is no expandable evidence section. Full evidence, original group reasons,
-coverage and unchanged scanner summary remain in the review tool result;
-do not discard or alter them. The card displays the compact summary only.
+Use one blockquote with a two-column header. Put Skill install on the left
+and the bold verdict with its status icon on the right above the divider.
+Put counts below the header, then the bold warning, a small ▪ bullet, the
+bold skill name and severity counts on their own line. Include one bullet per
+finding group, overall scanner rating, coverage, italic Codex's take and
+a bold recommendation. Distinguish overall risk from finding severity.
+Use native Markdown text for descriptions, counts, coverage and assessment.
+Use colour markup only for single-word severity labels. Keep table cells,
+headlines and the square in native text for mobile compatibility. Preserve the
+native font even if secondary text cannot be dimmed. Never wrap prose in
+math. HTML and PNG are optional exports only.
 The badge and recommendation are deterministic. GO can accompany a Medium
 finding; the automatic-install gate still permits only LOW-or-lower findings.
 A scanner highest-finding value of `NONE` (no findings) counts as lower than LOW,

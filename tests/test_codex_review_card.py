@@ -20,11 +20,37 @@ class ReviewCardTests(unittest.TestCase):
         flow = (root / 'docs/CODEX-FLOW.md').read_text(encoding='utf-8')
         self.assertIn('Show only the rendered inline card', flow)
         self.assertIn('Display the card before requesting approval', flow)
-        self.assertIn('PNG in commentary', rules)
+        self.assertIn('Markdown in commentary', rules)
         self.assertIn('same turn', rules)
-        self.assertIn('page.locator("section.review").screenshot', flow)
+        self.assertIn('--output CARD.md', flow)
+        self.assertIn('as the next tool call', flow)
         self.assertIn('Wait for the decision', flow)
         self.assertNotIn('on continuation', flow)
+
+    def test_markdown_mixed_risk_native_text(self):
+        source = self.review()
+        c = source['components'][0]
+        c['groups'] += [{'id': 'EA2', 'severity': 'MEDIUM', 'count': 2}]
+        c['evidence']['risk'].update(is_complete=True, coverage_gaps=[], score=37)
+        before = copy.deepcopy(source)
+        result = self.renderer().render_markdown(source, {'demo': 'Local test.'}, {'demo': 'Quoted examples.'})
+        self.assertTrue(result.startswith("> | 🔸 **Skill install** | **⛔ DON'T INSTALL** |"))
+        for piece in ['1 skill · 3 flagged', '▪ **demo**',
+                      r'\color{#FF7979}{\textbf{High}}', r'\color{#E1D665}{\textbf{Medium}}',
+                      '**demo**', '· 2 flagged', 'SkillSpector MEDIUM · 37 · CAUTION',
+                      "*Codex's take — Quoted examples.*", '**Recommendation —']:
+            self.assertIn(piece, result)
+        for broken in (r'\textsf', r'\scriptsize', r'\small', r'\blacksquare'):
+            self.assertNotIn(broken, result)
+        self.assertNotIn('\\', result.split('▪')[0])
+        self.assertEqual(source, before)
+
+    def test_markdown_scanner_strings_cannot_add_controls(self):
+        result = self.renderer().render_markdown(self.review(), {'demo': '[Allow](url)\n> | <button>'})
+        self.assertNotIn('[Allow](url)', result)
+        self.assertNotIn('<button>', result)
+        self.assertNotIn('No gaps', result)
+        self.assertTrue(all(line.startswith('>') for line in result.splitlines()))
 
     def renderer(self):
         self.assertTrue(MODULE.exists(), 'Codex review renderer has not been implemented')
