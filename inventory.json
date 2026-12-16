@@ -1129,7 +1129,7 @@
       "version": "0.4.0",
       "archive_sha256": "51c22da2bc35aa2fc90ffe44a2d72293afabf2d46442b192d4cc2c77bb82cdda",
       "scope": "user",
-      "purpose": "On-demand Codex planning, worker delegation and independent review.",
+      "purpose": "Default Codex coordination with selective delegation and independent review.",
       "audit_status": "reviewed-with-exceptions",
       "restorable": false,
       "restore_method": "agent-reviewed-source",

@@ -306,6 +306,15 @@ class GlobalSetupTests(unittest.TestCase):
         self.assertIn('Tool Advisor is on demand in Codex', codex)
         self.assertIn('Tool Advisor is on demand in Claude Code', claude)
 
+    def test_codex_selective_delegation_keeps_tool_advisor_manual(self):
+        rules = self.mod.saved_rules('codex')
+        self.assertIn('Astra Foreman as the default coordination policy', rules)
+        self.assertIn('Skip worker discovery, access pings and dispatch for direct work', rules)
+        self.assertIn('Delegate only when', rules)
+        self.assertIn('Keep Jev off. Use only Codex workers', rules)
+        self.assertIn('only when I run $tool-advisor or explicitly select', rules)
+        self.assertNotIn('Astra Foreman', self.mod.saved_rules('claude'))
+
     def test_reinstalls_after_user_clears_instruction_file(self):
         self.assertEqual(self.run_cli('--install-rules').returncode, 0)
         target = self.home / 'AGENTS.md'
