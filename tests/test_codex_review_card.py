@@ -34,26 +34,40 @@ class ReviewCardTests(unittest.TestCase):
         c['evidence']['risk'].update(is_complete=True, coverage_gaps=[], score=37)
         before = copy.deepcopy(source)
         result = self.renderer().render_markdown(source, {'demo': 'Local test.'}, {'demo': 'Quoted examples.'})
-        self.assertTrue(result.startswith("> | 🔸 **Skill install** | **1 skill · 3 flagged**"))
-        self.assertIn(r"\small\textbf{DON'T INSTALL}", result.splitlines()[0])
-        self.assertIn(r"\textbf{Don't install: high-risk findings detected.}", result)
-        title = next(line for line in result.splitlines() if '**demo**' in line)
-        for part in (r'\blacksquare', 'High', 'Medium', '· 2 flagged'):
-            self.assertIn(part, title)
+        lines = [line.rstrip() for line in result.splitlines()]
+        self.assertEqual(lines[0], '> 🔸 **Skill install**　　 **1 skill · 3 flagged**')
+        self.assertIn(r'\color{#FF7979}{\textbf{DON’T\ INSTALL}}', lines[1])
+        self.assertEqual(lines[2], '> ' + '─' * 20)
+        self.assertEqual(lines[3], '> 🔸 **demo**')
+        self.assertIn(r'\textbf{High\ risk\ detected.}', lines[4])
+        for part in ('High', 'Medium', '· 2 flagged'):
+            self.assertIn(part, lines[5])
+        self.assertEqual(lines[6], lines[2])
+        self.assertIn('**What it does (Codex)**', lines[7])
+        self.assertTrue(all(line.startswith('> ') for line in lines))
         mobile = self.renderer().render_markdown(source, {'demo': 'Local test.'},
                                                  {'demo': 'Quoted examples.'}, mobile=True)
-        self.assertTrue(mobile.startswith("> | 🔸 **Skill install** | **⛔ DON'T INSTALL** |"))
-        self.assertIn('▪ **demo**', mobile)
+        self.assertEqual(result, mobile)
         for piece in ['1 skill · 3 flagged',
                       r'\color{#FF7979}{\textbf{High}}', r'\color{#E1D665}{\textbf{Medium}}',
                       '**demo**', '· 2 flagged', 'SkillSpector MEDIUM · 37 · CAUTION',
                       "*Codex's take — Quoted examples.*", '**Recommendation —']:
             self.assertIn(piece, result)
-            self.assertIn(piece, mobile)
         for broken in (r'\textsf', r'\scriptsize', r'\small', r'\blacksquare'):
             self.assertNotIn(broken, mobile)
-        self.assertNotIn('\\', mobile.split('▪')[0])
         self.assertEqual(source, before)
+
+    def test_universal_coverage_colours_do_not_change_verdict(self):
+        module = self.renderer()
+        for value, color in [(0, 'FF7979'), (49.9, 'FF7979'), (50, 'E1D665'),
+                             (99.99999, 'E1D665'), (100, '65BD75'), (None, 'BDBDBD')]:
+            with self.subTest(value=value):
+                source = self.review()
+                source['components'][0]['evidence']['risk']['coverage_percent'] = value
+                card = module.render_markdown(source)
+                label = 'Unknown' if value is None else str(value) + r'\%'
+                self.assertIn(r'*Coverage* \(\color{#%s}{\textbf{%s}}' % (color, label), card)
+                self.assertIn(r'DON’T\ INSTALL', card)
 
     def test_markdown_scanner_strings_cannot_add_controls(self):
         result = self.renderer().render_markdown(self.review(), {'demo': '[Allow](url)\n> | <button>'})

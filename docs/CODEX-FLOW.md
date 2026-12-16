@@ -111,19 +111,16 @@ Keep the original scanner evidence available privately.
 
 ### Compact Markdown card
 
-Default to the compact desktop layout. Use one blockquote with Skill install
-on the left and totals beside the small coloured bold verdict on the right
-above the divider. Follow the coloured warning with a single row for the
-small coloured square, bold skill name and severity counts. Keep one bullet
-per finding group, coverage and overall scanner rating together, italic
-Codex's take and a bold recommendation. Only fixed labels use colour markup.
-Keep all scanner text and commentary in native Markdown.
-
-When Bryan requests phone formatting or says he is on mobile, pass --mobile
-for that review. This keeps the header and warning in native text, separates
-counts and uses colour only for severity words. The same message appears
-on both devices. Do not infer the viewing device from the host OS or emit
-two cards. HTML and PNG are optional exports only.
+Use one universal Markdown blockquote on PC and mobile. Put 🔸 Skill install
+and totals on line one, then the coloured verdict alone on line two.
+Use compact hard breaks without a table or blank lines. Between two short
+20-character line dividers, put 🔸 and the bold skill name, the coloured
+warning, then severity counts on separate lines. Follow with What it does,
+one bullet per finding group, overall SkillSpector rating, coverage, italic
+Codex's take and bold recommendation. Keep scanner prose in native text.
+Colour 100% green, 50% to below 100% yellow, below 50% red and unknown grey.
+Coverage measures scan completeness, independently of the risk verdict.
+The legacy --mobile option outputs the same card. HTML and PNG are exports only.
 The badge and recommendation are deterministic. GO can accompany a Medium
 finding; the automatic-install gate still permits only LOW-or-lower findings.
 A scanner highest-finding value of `NONE` (no findings) counts as lower than LOW,
