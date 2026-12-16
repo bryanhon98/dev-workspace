@@ -1122,6 +1122,25 @@
       "setup_requirements": "Stage exact source, review dependencies and scan before restoration. Current observed install does not certify security."
     },
     {
+      "name": "astra-foreman",
+      "kind": "skill",
+      "source": "https://www.dontsleeponai.com/astra-foreman",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/external/dontsleeponai/astra-foreman",
+      "version": "0.4.0",
+      "archive_sha256": "51c22da2bc35aa2fc90ffe44a2d72293afabf2d46442b192d4cc2c77bb82cdda",
+      "scope": "user",
+      "purpose": "On-demand Codex planning, worker delegation and independent review.",
+      "audit_status": "reviewed-with-exceptions",
+      "restorable": false,
+      "restore_method": "agent-reviewed-source",
+      "required_tools": [
+        "Codex",
+        "Python 3"
+      ],
+      "setup_requirements": "Installed on windows-local in Codex. MIT release from the publisher ZIP. GitHub URL points to the backup. Original download requires a free account. Re-scan before restore. Jev disabled.",
+      "payload_path": "skills/external/dontsleeponai/astra-foreman"
+    },
+    {
       "name": "watch",
       "kind": "skill",
       "source": "https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f/skills/watch",

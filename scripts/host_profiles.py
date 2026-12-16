@@ -49,6 +49,7 @@ RULES_VALUES = {
         'skills_dir': '~/.agents/skills/<name>/',
         'creator': '$skill-creator',
         'advisor': '$tool-advisor',
+        'foreman_policy': '\n\nUse Astra Foreman only when I explicitly invoke $astra-foreman or select it in the skills menu. Keep Jev off. Use only Codex workers unless I explicitly request another provider for this task.',
         'advisor_request': ' or explicitly select the skill in the skills menu. Discussing or naming Tool Advisor alone does not invoke it',
         'video_route': (
             'For public videos and reels, try Codex Video Understanding first when it can access the file. '
@@ -64,6 +65,7 @@ RULES_VALUES = {
         'skills_dir': '~/.claude/skills/<name>/',
         'creator': '/skill-creator',
         'advisor': '/tool-advisor',
+        'foreman_policy': '',
         'advisor_request': ' or explicitly ask for it',
         'video_route': 'When I share a video or reel, or use the `watch` skill:',
     },

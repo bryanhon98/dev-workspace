@@ -55,7 +55,7 @@ For a change to the shared security hook only, use the skill_security MCP tool `
 
 Say which parts come from Gemini and which you saw yourself. Saving a tool from a video stays catalog-only.
 
-## Tool Advisor and task routing
+## Tool Advisor and task routing{foreman_policy}
 
 Tool Advisor is on demand in {host}: enter its workflow only when I run {advisor}{advisor_request}. Otherwise handle tasks normally and do not start the advisor flow, interview or discovery on your own; you may briefly suggest it once when a task looks substantial. When Tool Advisor is invoked, read knowledge/BUILD-FLOW.md in the configured research checkout for task routing and coordination. It is the authoritative policy for task depth, optional PRD/TRD, confirmation reuse, tracking and council/review. Every Tool Advisor invocation uses the Full route: all seven stages, including grilling and the two-pass local and external skill search, with no Direct or Focused shortcut, however small the task. Apply its explicit host overrides before the installed tool-advisor skill's general stage instructions. Load original selected skills when their stage is needed; do not claim a skipped or unavailable skill ran. If the checkout is inaccessible, disclose the gap; do not invent its current policy or let missing research prevent an otherwise authorized simple fix. Routing depends on the host loading these instructions, not a universal hook.
 
