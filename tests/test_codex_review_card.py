@@ -34,15 +34,25 @@ class ReviewCardTests(unittest.TestCase):
         c['evidence']['risk'].update(is_complete=True, coverage_gaps=[], score=37)
         before = copy.deepcopy(source)
         result = self.renderer().render_markdown(source, {'demo': 'Local test.'}, {'demo': 'Quoted examples.'})
-        self.assertTrue(result.startswith("> | 🔸 **Skill install** | **⛔ DON'T INSTALL** |"))
-        for piece in ['1 skill · 3 flagged', '▪ **demo**',
+        self.assertTrue(result.startswith("> | 🔸 **Skill install** | **1 skill · 3 flagged**"))
+        self.assertIn(r"\small\textbf{DON'T INSTALL}", result.splitlines()[0])
+        self.assertIn(r"\textbf{Don't install: high-risk findings detected.}", result)
+        title = next(line for line in result.splitlines() if '**demo**' in line)
+        for part in (r'\blacksquare', 'High', 'Medium', '· 2 flagged'):
+            self.assertIn(part, title)
+        mobile = self.renderer().render_markdown(source, {'demo': 'Local test.'},
+                                                 {'demo': 'Quoted examples.'}, mobile=True)
+        self.assertTrue(mobile.startswith("> | 🔸 **Skill install** | **⛔ DON'T INSTALL** |"))
+        self.assertIn('▪ **demo**', mobile)
+        for piece in ['1 skill · 3 flagged',
                       r'\color{#FF7979}{\textbf{High}}', r'\color{#E1D665}{\textbf{Medium}}',
                       '**demo**', '· 2 flagged', 'SkillSpector MEDIUM · 37 · CAUTION',
                       "*Codex's take — Quoted examples.*", '**Recommendation —']:
             self.assertIn(piece, result)
+            self.assertIn(piece, mobile)
         for broken in (r'\textsf', r'\scriptsize', r'\small', r'\blacksquare'):
-            self.assertNotIn(broken, result)
-        self.assertNotIn('\\', result.split('▪')[0])
+            self.assertNotIn(broken, mobile)
+        self.assertNotIn('\\', mobile.split('▪')[0])
         self.assertEqual(source, before)
 
     def test_markdown_scanner_strings_cannot_add_controls(self):

@@ -157,7 +157,7 @@ def card_model(review):
     return verdict, total, rows
 
 
-def render_markdown(review, summaries=None, notes=None):
+def render_markdown(review, summaries=None, notes=None, *, mobile=False):
     """Render one native-text card. Only fixed labels use math formatting."""
     verdict, total, rows = card_model(review)
     summaries, notes = summaries or {}, notes or {}
@@ -186,8 +186,19 @@ def render_markdown(review, summaries=None, notes=None):
     if review.get('install_eligible') is not True:
         advice = 'Installation unavailable. Resolve the review issue first.'
     count = len(rows)
-    out = [f"| 🔸 **Skill install** | **{badge}** |", '|:---|---:|', '',
-           f"{count} skill{'s' if count != 1 else ''} · {total} flagged  ", f'**{headline}**']
+    totals = f"{count} skill{'s' if count != 1 else ''} · {total} flagged"
+    if mobile:
+        right = f'**{badge}**'
+        body = [f'{totals}  \n**{headline}**']
+    else:
+        color = {'go': '65BD75', 'your-call': 'E1D665', 'no': 'FF7979'}[verdict]
+        label = r"\(\color{#%s}{\small\textbf{%s}}\)" % (color, badge.split(' ', 1)[1])
+        if verdict == 'no' and any(h in ('HIGH', 'CRITICAL') for _, h, _ in rows):
+            headline = "Don't install: high-risk findings detected."
+            if review.get('install_eligible') is True:
+                advice = "Don't install until you have checked the high-risk findings."
+        right = f'**{totals}**　{label}'
+        body = [r"\(\color{#%s}{\textbf{%s}}\)" % (color, headline)]
     for component, highest, _ in rows:
         name = component['name']
         risk = component['evidence']['risk']
@@ -197,13 +208,16 @@ def render_markdown(review, summaries=None, notes=None):
             level = group.get('severity', 'UNKNOWN')
             counts[level] = counts.get(level, 0) + group.get('count', 1)
         levels = sorted(counts, key=lambda key: SEVERITY.get(key, -1), reverse=True)
-        marker = '▪'
+        marker = '▪' if mobile else (
+            r'\(\color{#%s}{\scriptsize\blacksquare}\)' % colors.get(highest, 'BDBDBD'))
         flags = '　'.join(f'{severity(k)} · {counts[k]} flagged' for k in levels)
         own = summaries.get(name)
         about = short_text(own or component.get('about') or 'Not supplied', 300)
         source = 'Codex' if own else 'SKILL.md'
-        lines = [f"{marker} **{plain(name)}**", flags or 'No grouped findings',
-                 f'**What it does ({source})** — {plain(about)}']
+        title = f"{marker} **{plain(name)}**"
+        flags = flags or 'No grouped findings'
+        lines = [title, flags] if mobile else [f'{title}　{flags}']
+        lines.append(f'**What it does ({source})** — {plain(about)}')
         for group in groups:
             _, _, detail = finding_text(component, group).partition(' · ')
             meaning, _, at = detail.rpartition(' · ')
@@ -216,11 +230,18 @@ def render_markdown(review, summaries=None, notes=None):
         gaps = risk.get('coverage_gaps')
         status = 'No gaps' if gaps == [] and risk.get('is_complete') is True and coverage == 100 else 'Check coverage'
         rating = ' · '.join(plain(risk[k]) for k in ('severity', 'score', 'recommendation') if k in risk)
-        lines += [f'*SkillSpector {rating}*', f'*Coverage {percent} · {file_text} · {status}*']
+        scan = f'SkillSpector {rating}'
+        coverage_line = f'Coverage {percent} · {file_text} · {status}'
+        if mobile:
+            lines.extend([f'*{scan}*', f'*{coverage_line}*'])
+        else:
+            lines.append(f'*{coverage_line}　·　{scan}*')
         if notes.get(name):
             lines.append(f"*Codex's take — {plain(short_text(notes[name], 99))}*")
-        out.extend(['', '  \n'.join(lines)])
-    out.extend(['', f'**Recommendation — {advice}**'])
+        body.append('  \n'.join(lines))
+    body.append(f'**Recommendation — {advice}**')
+    separator = '\n\n' if mobile else '  \n'
+    out = [f"| 🔸 **Skill install** | {right} |", '|:---|---:|', '', separator.join(body)]
     return '\n'.join('> ' + line if line else '>' for line in '\n'.join(out).splitlines()) + '\n'
 
 
@@ -349,13 +370,17 @@ def main():
     parser.add_argument('--notes', type=Path, help='JSON with summaries and notes dictionaries keyed by skill name')
     parser.add_argument('--output', required=True, type=Path, help='Local .md card or .html/.png export outside active skill paths')
     parser.add_argument('--fragment', action='store_true', help='Emit inline HTML for the Codex visualization surface')
+    parser.add_argument('--mobile', action='store_true', help='Use phone-friendly Markdown')
     args = parser.parse_args()
+    if args.mobile and args.output.suffix.lower() != '.md':
+        parser.error('--mobile requires .md output')
     review = json.loads(args.review.read_text(encoding='utf-8'))
     notes = json.loads(args.notes.read_text(encoding='utf-8')) if args.notes else {}
     if args.fragment and args.output.suffix.lower() != '.html':
         parser.error('--fragment requires .html output')
     if args.output.suffix.lower() == '.md':
-        args.output.write_text(render_markdown(review, notes.get('summaries'), notes.get('notes')), encoding='utf-8')
+        args.output.write_text(render_markdown(review, notes.get('summaries'), notes.get('notes'),
+                                               mobile=args.mobile), encoding='utf-8')
     elif args.output.suffix.lower() == '.png':
         render_png(review, args.output, notes.get('summaries'), notes.get('notes'))
     elif args.output.suffix.lower() == '.html':
