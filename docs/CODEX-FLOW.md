@@ -3,6 +3,27 @@
 This is the Codex companion to the shared installation policy. It does not
 change Claude's settings, mods, hooks, skills, prompt layout or schedule.
 
+## Local memory and project notes
+
+When restoring Bryan's Codex setup, preserve existing memory files. Back up the target configuration locally and merge these two keys into the existing user configuration. Preserve comments, unrelated values and any other memory settings. Avoid duplicate tables.
+
+```toml
+[memories]
+generate_memories = false
+use_memories = false
+```
+
+Verify both booleans in the parsed configuration. Start a fresh local Codex session to check the effective settings. The rules installer alone does not change TOML. Leave ChatGPT personalization, Claude and historical memories alone.
+
+Use `python scripts/setup.py --host codex --install-rules` and verify with `--check`. The installer builds the Codex instructions from [the compact template](../global/CODEX.md) and the shared security sections in [RULES.md](../global/RULES.md). It resolves the helper location on each device. Keep the checkout available.
+
+The assistant maintains a short private checkpoint after meaningful changes and before handoff. This relies on following the instructions during a session. It cannot run after an abrupt exit. Read-only reviews, casual questions and requests to omit memory skip updates. Older memories stay available for targeted lookup on request. Never bulk-import them.
+
+- Run `python scripts/project_note.py "<absolute project root>"` to read the digest and current note. A missing note returns only the empty digest. Use the same root for later sessions. For a requested cross-project lookup, use that project's path.
+- Merge verified decisions, progress, open issues and next steps. Pipe at most 2,400 characters of UTF-8 Markdown to the same command with `--save <digest>`. A stale digest requires reading and merging again. Never store secrets or transcripts.
+- Notes live in `$CODEX_HOME/project-notes/` (default `~/.codex/project-notes/`), keyed by the resolved folder path. A different clone, a move or a different machine gets a separate note. Only the mechanism travels through Git. Do not publish notes or raw configurations.
+- Keep tool output focused, reuse fresh checks, batch independent reads and avoid unnecessary polling. Retain verification and the selective Foreman policy.
+
 ## Astra Foreman
 
 Bryan chose these Codex defaults on 2026-12-16. A request to install Astra Foreman selects this skill. A general setup request still uses the normal skill selection step. Foreman is separate from the three core Advisor skills.

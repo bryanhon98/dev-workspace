@@ -12,7 +12,7 @@ Load the matching skill before acting. If it is not installed, read `skills/cust
 | Install, update, compare or create skills and plugins; review a scan | `skill-install-review` |
 | Back up changes, update `inventory.json` or `installations/`, catalog a GitHub project | `workspace-sync` |
 
-For Codex setup or an Astra Foreman install, read [the saved Foreman preferences and restore steps](docs/CODEX-FLOW.md#astra-foreman). On Codex, start Tool Advisor only for `$tool-advisor` or explicit skill menu selection. On Claude, start it when Bryan runs `/tool-advisor` or asks for it. Both use `knowledge/BUILD-FLOW.md`.
+For Codex setup apply [local memory and project notes](docs/CODEX-FLOW.md#local-memory-and-project-notes) and verify the two memory keys separately from the rules. For Codex setup or an Astra Foreman install, read [the saved Foreman preferences and restore steps](docs/CODEX-FLOW.md#astra-foreman). On Codex, start Tool Advisor only for `$tool-advisor` or explicit skill menu selection. On Claude, start it when Bryan runs `/tool-advisor` or asks for it. Both use `knowledge/BUILD-FLOW.md`.
 
 ## Facts that are easy to get wrong
 

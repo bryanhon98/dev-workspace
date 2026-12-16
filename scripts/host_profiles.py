@@ -45,6 +45,7 @@ RULES_SOURCE = {
 RULES_VALUES = {
     'codex': {
         'host': 'Codex',
+        'compact_rules': 'global/CODEX.md',
         'host_short': 'Codex',
         'skills_dir': '~/.agents/skills/<name>/',
         'creator': '$skill-creator',

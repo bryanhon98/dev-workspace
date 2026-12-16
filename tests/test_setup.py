@@ -306,6 +306,16 @@ class GlobalSetupTests(unittest.TestCase):
         self.assertIn('Tool Advisor is on demand in Codex', codex)
         self.assertIn('Tool Advisor is on demand in Claude Code', claude)
 
+    def test_project_continuity_is_codex_only_and_keeps_shared_safety(self):
+        codex = self.mod.saved_rules('codex')
+        claude = self.mod.saved_rules('claude')
+        self.assertIn('scripts/project_note.py', codex)
+        self.assertNotIn('project_note.py', claude)
+        self.assertIn('read-only', codex)
+        self.assertLess(len(codex.encode()), 10000)
+        safety = claude.split('## Rules that always apply')[1].split('## Watching videos')[0]
+        self.assertIn(safety.strip().replace('my Claude,', 'my Codex,'), codex)
+
     def test_codex_selective_delegation_keeps_tool_advisor_manual(self):
         rules = self.mod.saved_rules('codex')
         self.assertIn('Astra Foreman as the default coordination policy', rules)

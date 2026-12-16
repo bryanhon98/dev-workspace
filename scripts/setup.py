@@ -127,7 +127,14 @@ def install_rules_or_restore(home, host='codex'):
 
 def saved_rules(host='codex'):
     rules = (ROOT / host_profiles.rules_source(host)).read_text(encoding='utf-8').strip()
-    for key, value in host_profiles.rules_values(host).items():
+    values = host_profiles.rules_values(host)
+    if 'compact_rules' in values:
+        # Keep one source of mandatory install and approval rules for both hosts.
+        start = rules.index('## Rules that always apply')
+        end = rules.index('## Watching videos and reels', start)
+        compact = (ROOT / values['compact_rules']).read_text(encoding='utf-8').strip()
+        rules = compact.replace('{shared_safety}', rules[start:end].strip()).replace('{checkout}', ROOT.as_posix())
+    for key, value in values.items():
         rules = rules.replace('{' + key + '}', value)
     left = re.findall(r'\{[a-z_]+\}', rules)
     if left:

@@ -15,7 +15,7 @@ Bryan's portable Claude Code and Codex setup: personal rules, skills, mods and a
 |---|---|
 | `inventory.json` | Every component with its source, version, purpose and review outcome, plus the core advisor install data (`advisor`). See [docs/INVENTORY.md](docs/INVENTORY.md). |
 | `installations/` | Per-device install history |
-| `global/RULES.md` | Personal rules installed into both Claude Code and Codex |
+| `global/RULES.md` | Shared safety rules and full Claude instructions. [Codex template](global/CODEX.md) adds [private project notes and usage controls](docs/CODEX-FLOW.md#local-memory-and-project-notes) |
 | `AGENTS.md` | Instructions for an agent working inside this repository |
 | `skills/custom/` | Bryan's own skills (tool-advisor, workspace-setup, workspace-sync, skill-install-review and others) |
 | `skills/external/` | Saved copies of third-party skills, pinned to a reviewed revision |
