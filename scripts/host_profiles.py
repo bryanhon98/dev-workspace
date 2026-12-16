@@ -52,15 +52,12 @@ RULES_VALUES = {
         'advisor': '$tool-advisor',
         'foreman_policy': (
             '\n\nUse Astra Foreman as the default coordination policy in Codex. '
-            'Handle routine questions, lookups, small edits and tightly coupled work directly. '
+            'Handle routine, tightly coupled or uncertain work directly. '
             'Skip worker discovery, access pings and dispatch for direct work. '
-            'Delegate only when a clearly scoped assignment is likely to save time or usage, '
-            'or materially improve correctness after accounting for coordination and review. '
-            'When uncertain, work directly. This threshold overrides the default in the skill to delegate implementation. '
-            'When the threshold is met, use $astra-foreman without waiting for a command. '
-            'Use the fewest qualified workers and verify their results. '
+            'Delegate only when time, usage or accuracy benefits justify coordination and review. '
+            'This overrides default delegation. Then use $astra-foreman automatically with the fewest qualified workers and verify results. '
             'Keep Jev off. Use only Codex workers unless I explicitly request another provider for this task. '
-            'When I invoke Tool Advisor, follow its workflow without adding a second orchestration process.'
+            'Never stack Foreman with Tool Advisor.'
         ),
         'advisor_request': ' or explicitly select the skill in the skills menu. Discussing or naming Tool Advisor alone does not invoke it',
         'video_route': (

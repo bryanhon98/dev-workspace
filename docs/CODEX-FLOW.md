@@ -3,6 +3,18 @@
 This is the Codex companion to the shared installation policy. It does not
 change Claude's settings, mods, hooks, skills, prompt layout or schedule.
 
+## On-demand setup
+
+The global Codex instructions keep the approval rules and short routing cues. For the detailed procedure, load the matching skill before acting. Use the linked checkout copy if the skill is unavailable.
+
+| Request | Instructions |
+|---|---|
+| Configure or restore Codex, Tool Advisor or the local security service | [workspace-setup](../skills/custom/workspace-setup/SKILL.md) and the relevant sections below |
+| Install, update or review a skill or plugin | [skill-install-review](../skills/custom/skill-install-review/SKILL.md) |
+| Edit rules, back up changes or update the catalog | [workspace-sync](../skills/custom/workspace-sync/SKILL.md) |
+
+Read [Rules that always apply](../global/RULES.md#rules-that-always-apply) before any manual-install exception. The shared policy contains the exact permitted operations. Skill selection alone grants no additional permission. Setting up Tool Advisor does not start an Advisor session.
+
 ## Local memory and project notes
 
 When restoring Bryan's Codex setup, preserve existing memory files. Back up the target configuration locally and merge these two keys into the existing user configuration. Preserve comments, unrelated values and any other memory settings. Avoid duplicate tables.

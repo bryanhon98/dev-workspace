@@ -312,9 +312,31 @@ class GlobalSetupTests(unittest.TestCase):
         self.assertIn('scripts/project_note.py', codex)
         self.assertNotIn('project_note.py', claude)
         self.assertIn('read-only', codex)
-        self.assertLess(len(codex.encode()), 10000)
-        safety = claude.split('## Rules that always apply')[1].split('## Watching videos')[0]
-        self.assertIn(safety.strip().replace('my Claude,', 'my Codex,'), codex)
+        for prefix in ('- Install, update or activate', 'Use NVIDIA SkillSpector only.',
+                       'For a change to the shared security hook only'):
+            paragraph = next(line for line in claude.splitlines() if line.startswith(prefix))
+            self.assertIn(paragraph, codex)
+
+    def test_codex_defers_setup_but_keeps_permissions_and_skill_routes(self):
+        rules = self.mod.saved_rules('codex')
+        self.assertLess(len(rules.encode()), 5800)
+        for recipe in ('During Claude setup', 'skill-approval-card', 'pip, npm',
+                       '## Load the matching skill before acting', 'reinstall the rules'):
+            self.assertNotIn(recipe, rules)
+        for required in ('workspace-setup', 'skill-install-review', 'workspace-sync',
+                         'skills/custom/<name>/SKILL.md', 'exact version and official source',
+                         'only after yes', 'never install or authenticate automatically',
+                         'Never launch the approval server', 'Never publish credentials',
+                         'global/RULES.md', 'edit_shared_hook_once'):
+            self.assertIn(required, rules)
+
+    def test_compact_rules_require_all_security_gates(self):
+        values = self.mod.host_profiles.RULES_VALUES['codex']
+        broken = self.home / 'incomplete.md'
+        broken.write_text('No gates')
+        with mock.patch.dict(values, {'compact_rules': str(broken)}):
+            with self.assertRaisesRegex(ValueError, 'mandatory gate'):
+                self.mod.saved_rules('codex')
 
     def test_codex_selective_delegation_keeps_tool_advisor_manual(self):
         rules = self.mod.saved_rules('codex')

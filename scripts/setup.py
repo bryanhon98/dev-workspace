@@ -129,16 +129,29 @@ def saved_rules(host='codex'):
     rules = (ROOT / host_profiles.rules_source(host)).read_text(encoding='utf-8').strip()
     values = host_profiles.rules_values(host)
     if 'compact_rules' in values:
-        # Keep one source of mandatory install and approval rules for both hosts.
-        start = rules.index('## Rules that always apply')
-        end = rules.index('## Watching videos and reels', start)
-        compact = (ROOT / values['compact_rules']).read_text(encoding='utf-8').strip()
-        rules = compact.replace('{shared_safety}', rules[start:end].strip()).replace('{checkout}', ROOT.as_posix())
+        # Reuse mandatory gates verbatim. Leave installation recipes in the checkout.
+        def section(start, end):
+            begin = rules.index(start)
+            return rules[begin:rules.index(end, begin)].strip()
+
+        gates = {
+            '{install_gate}': section('- Install, update or activate', '- Never install or authenticate'),
+            '{scan_gate}': section('Use NVIDIA SkillSpector only.', 'The shared Claude Code and Codex hook'),
+            '{owner_gate}': section('## One-time owner approval', '## Watching videos and reels'),
+        }
+        rules = (ROOT / values['compact_rules']).read_text(encoding='utf-8').strip()
+        for marker, gate in gates.items():
+            if rules.count(marker) != 1:
+                raise ValueError('Missing or duplicated mandatory gate: ' + marker)
+            rules = rules.replace(marker, gate)
+        rules = rules.replace('{checkout}', ROOT.as_posix())
     for key, value in values.items():
         rules = rules.replace('{' + key + '}', value)
     left = re.findall(r'\{[a-z_]+\}', rules)
     if left:
         raise ValueError('Unfilled placeholders in global rules: ' + ', '.join(sorted(set(left))))
+    if 'compact_rules' in values:
+        return rules + '\n\n## Local research checkout\n\nUse "' + str(ROOT) + '" for the paths above.\n'
     return rules + '\n\n## Local research checkout\n\n' + (
         'This device installed the rules from "' + str(ROOT) + '". '
         'Use this explicit checkout for the advisor library and scripts when working in other projects. '
