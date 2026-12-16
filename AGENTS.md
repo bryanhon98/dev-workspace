@@ -12,11 +12,11 @@ Load the matching skill before acting. If it is not installed, read `skills/cust
 | Install, update, compare or create skills and plugins; review a scan | `skill-install-review` |
 | Back up changes, update `inventory.json` or `installations/`, catalog a GitHub project | `workspace-sync` |
 
-Tool Advisor is on demand: start its workflow (`knowledge/BUILD-FLOW.md`) only when Bryan runs `/tool-advisor` or asks for it.
+For Codex setup or an Astra Foreman install, read [the saved Foreman preferences and restore steps](docs/CODEX-FLOW.md#astra-foreman). On Codex, start Tool Advisor only for `$tool-advisor` or explicit skill menu selection. On Claude, start it when Bryan runs `/tool-advisor` or asks for it. Both use `knowledge/BUILD-FLOW.md`.
 
 ## Facts that are easy to get wrong
 
-- **Core advisor skills** are tool-advisor, grilling and find-skills, listed in `inventory.json` → `advisor.required_skills`. `advisor.payloads` holds their exact reviewed copies plus older optional entries kept for migrating existing devices. The `skill_security` MCP reviews exactly those payloads, so core skills stay pinned; every other skill installs the latest upstream version through `skill-install-review`.
+- **Core advisor skills** are tool-advisor, grilling and find-skills, listed in `inventory.json` → `advisor.required_skills`. `advisor.payloads` holds their exact reviewed copies plus older optional entries kept for migrating existing devices. The `skill_security` MCP reviews exactly those payloads, so core skills stay pinned; other skills use the latest upstream version through `skill-install-review` unless Bryan requests an exact restore of the saved Astra Foreman setup. The same security review applies.
 - **`scripts/setup.py`** (always pass `--host claude` or `--host codex`; the default is codex):
   - no action flag: read-only listing of saved components for that host
   - `--plan-advisor`: read-only core readiness

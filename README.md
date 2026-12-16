@@ -56,6 +56,8 @@ or
 
 The `workspace-setup` skill lists the saved skills, plugins and MCPs for that host, asks which ones you want, restores the global rules, configures the local `skill_security` MCP, and installs your chosen skills through the security gate. Third-party plugins and MCPs stay manual: you get the links and steps. Verified changes are logged with the `workspace-sync` skill.
 
+To reproduce Bryan's Codex settings, ask "Set up Codex from this repo with my saved Astra Foreman preferences, including Tool Advisor in manual mode." See [Astra Foreman](docs/CODEX-FLOW.md#astra-foreman) for the model, delegation rules and per-device review.
+
 ### 3. Install the core advisor skills
 
 To install only the three core skills (tool-advisor, grilling, find-skills), say **"Setup tool-advisor"**, or run the steps yourself. Use `--host claude` or `--host codex`:

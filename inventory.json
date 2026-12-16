@@ -1130,14 +1130,15 @@
       "archive_sha256": "51c22da2bc35aa2fc90ffe44a2d72293afabf2d46442b192d4cc2c77bb82cdda",
       "scope": "user",
       "purpose": "Default Codex coordination with selective delegation and independent review.",
+      "hosts": ["codex"],
       "audit_status": "reviewed-with-exceptions",
-      "restorable": false,
+      "restorable": true,
       "restore_method": "agent-reviewed-source",
       "required_tools": [
         "Codex",
         "Python 3"
       ],
-      "setup_requirements": "Installed on windows-local in Codex. MIT release from the publisher ZIP. GitHub URL points to the backup. Original download requires a free account. Re-scan before restore. Jev disabled.",
+      "setup_requirements": "See docs/CODEX-FLOW.md#astra-foreman for install and restore. Saved MIT publisher ZIP contents, v0.4.0. The GitHub link is the backup. Use a fresh SkillSpector review on each device. GPT-6.3 Astra Medium, selective delegation, Codex workers only, Jev off, Tool Advisor manual.",
       "payload_path": "skills/external/dontsleeponai/astra-foreman"
     },
     {

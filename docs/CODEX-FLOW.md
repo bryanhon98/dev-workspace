@@ -3,6 +3,23 @@
 This is the Codex companion to the shared installation policy. It does not
 change Claude's settings, mods, hooks, skills, prompt layout or schedule.
 
+## Astra Foreman
+
+Bryan chose these Codex defaults on 2026-12-16. A request to install Astra Foreman selects this skill. A general setup request still uses the normal skill selection step. Foreman is separate from the three core Advisor skills.
+
+- Keep `model = "gpt-6.3-astra"` and `model_reasoning_effort = "medium"` at the top level of the user Codex configuration. For a matching setup, merge only those keys if needed and preserve unrelated settings. Verify the effective selection. If Astra is unavailable, report the gap before substituting a model.
+- Use the managed Codex rules from [host_profiles.py](../scripts/host_profiles.py). They override the skill's preference for delegating implementation. Do routine and tightly coupled work directly without worker checks. Delegate only when the expected time, usage or correctness benefit justifies coordination and review. When unsure, work directly.
+- Use the fewest qualified Codex workers available and verify their work. Keep Jev off. Other providers require an explicit request for that task. No fixed worker model is required.
+- Keep Tool Advisor manual. Verify `allow_implicit_invocation: false` in its `agents/openai.yaml` when installed. Only `$tool-advisor` or explicit menu selection starts its workflow. Do not run Foreman alongside it.
+
+### Installation and verification
+
+1. Use [workspace-setup](../skills/custom/workspace-setup/SKILL.md) for a new device. Verify the local security tools and live hook before installing. Check for an existing user copy and local changes first.
+2. For an exact restore use the [saved 0.4.0 files](../skills/external/dontsleeponai/astra-foreman) from the publisher ZIP. The archive hash in [inventory.json](../inventory.json) identifies the ZIP only. For a normal new install or update, check the latest publisher release per [inventory policy](INVENTORY.md). Disclose any version difference. Never silently upgrade an exact restore.
+3. Follow [skill-install-review](../skills/custom/skill-install-review/SKILL.md) with the selected files staged outside active folders. Bryan accepted disclosed findings for the Windows 0.4.0 installation only. That decision does not authorize another install or update. Run a fresh SkillSpector review, show the actual findings and use the native prompt whenever required. Only complete, fully covered LOW/SAFE results with no higher findings qualify for automatic installation.
+4. Verify the installed user copy in `~/.agents/skills/astra-foreman/` against the reviewed files. From the target checkout run `python scripts/setup.py --host codex --install-rules` and then `python scripts/setup.py --host codex --check`. These commands manage instructions only. Verify the model and skill availability separately in a fresh session. For a full Advisor restore also run `python scripts/setup.py --host codex --check-advisor`.
+5. Record verified changes under the target device's alias with `workspace-sync`. Keep Claude unchanged. Report any missing capabilities separately from saved preferences.
+
 ## Parity map
 
 | Claude behavior | Codex behavior |
