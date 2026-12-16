@@ -4,16 +4,18 @@ This is the current installation policy, agreed on 2026-11-16. Global instructio
 
 ## Flow
 
-1. Check that the live host can request native permission for reviewed installation. The agreed interaction is a full review in chat followed by one concise Codex permission prompt. Do not also ask for a typed chat approval. If the required host permission is unavailable, disclose that before promising installation; independent staging and scanning may continue.
+1. Check that the live host can request native permission for reviewed installation. For Codex, show only the [inline card](CODEX-FLOW.md#show-the-review-card), followed by one native prompt when required. Do not also ask for a typed chat approval. If the required host permission is unavailable, disclose that before promising installation; independent staging and scanning may continue.
 2. Stage the selected exact revision outside active skill directories. Never run source-provided scripts to inspect it. Preserve original skill files unless the user explicitly requests edits.
 3. Scan every selected inactive payload with static-only NVIDIA SkillSpector. Severity findings and structured incomplete results must not stop remaining independent scans. Retain recoverable scanner errors in the consolidated review. Unsafe paths or changing files stop handling that payload; continue independent safe work.
-4. Present the review below. A scan cannot certify absence of malware, and a skill scan does not cover unrelated application source.
+4. Present the host-specific review once. A scan cannot certify absence of malware, and a skill scan does not cover unrelated application source.
 5. Automatically approve only a selected payload with a valid, complete static report, 100% coverage, no unresolved gaps, SAFE recommendation, LOW overall severity, and no individual finding above LOW. An AI assessment of a false positive does not change the scanner evidence or qualify a higher-risk report for automatic installation.
-6. For every other assessable result, present the complete chat review first, then request native permission and wait for the user to choose Allow once or Deny. HIGH/CRITICAL, DO_NOT_INSTALL and structured incomplete results are reviewable concerns, not automatic vetoes. Missing scanner, malformed/unusable reports, unsafe paths and changed bytes are technical failures, not approvable reports. Explain them after finishing independent scans.
+6. For every other assessable result, after showing the review, request native permission and wait for the user to choose Allow once or Deny. HIGH/CRITICAL, DO_NOT_INSTALL and structured incomplete results are reviewable concerns, not automatic vetoes. Missing scanner, malformed/unusable reports, unsafe paths and changed bytes are technical failures, not approvable reports. Explain them after finishing independent scans.
 7. Revalidate exact files and findings before activation. Changed evidence requires a new review. Rejection or no answer leaves files inactive.
 8. Verify the installation and save sanitized source, revision and outcome records. Do not label staged, scanned or approved files installed.
 
 ## Human review format
+
+Codex uses only the rendered card and native prompt described above. The detailed sections below are for Claude and for explicit requests for detail. Keep the same evidence and safety checks on both hosts.
 
 Use these sections in this order. The coordinator writes the contextual assessment; do not invent capabilities from scanner labels. The scanner's original ratings stay visible.
 
@@ -43,11 +45,13 @@ Use these sections in this order. The coordinator writes the contextual assessme
 
 Say approve, reject, or defer, with reasons based on inspected behavior, impact and uncertainty. Evaluate whether each finding matters in this installation. Do not mechanically repeat the scanner verdict, promise zero risk, or call a clean scan proof of safety. Keep the AI assessment separate from the scanner rating.
 
-**Review the findings above, then choose Allow once or Deny in the Codex prompt.**
+**Review the findings above, then choose Allow once or Deny in the native prompt.**
 
 Do not ask for a separate typed chat approval when the native prompt is available. For eligible LOW/SAFE results, state that installation proceeds under the user's standing LOW-risk authorization; stricter host permissions still apply.
 
 ## Concise native prompt plan
+
+Historical proposal. Follow the current host layouts in [NATIVE-APPROVAL.md](NATIVE-APPROVAL.md).
 
 The chat review carries the complete findings, coverage gaps, capability explanation and contextual recommendation. The native prompt should identify the action without repeating that report:
 

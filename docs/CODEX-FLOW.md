@@ -83,11 +83,16 @@ host capability rather than claiming equivalent UI exists.
    using the actual result JSON, not assistant-retyped findings. Pass separately
    labeled summaries and notes through `--notes`, and use `--fragment` for the
    conversation visualization. This supersedes the earlier Markdown design.
-   Show source/revision, destination, staged status and installation consequences
-   alongside the card when not supplied in the scanner summary. Never draw
-   approval buttons. If rendering fails, stop this operation; do not substitute
-   a fabricated card or claim that installation is code-blocked by the renderer.
-4. Call install_reviewed with exactly target, host, name, source, review_id and
+   Show only the rendered inline card. Keep material scope and effects in the
+   card summary or notes. Keep the exact evidence available on request. No
+   preamble, duplicate table, Markdown or PNG fallback, separate explanation,
+   approval instructions or simulated controls. If rendering fails, stop this
+   operation and report the blocker briefly.
+   Display the card before requesting approval. If inline visuals require a
+   final reply, end that turn with only the card. Resume with the native prompt
+   on continuation for the same review. Never treat a reply as approval.
+   If evidence changes, render a fresh card. Never retry a denial.
+4. When approval is required, call install_reviewed with exactly target, host, name, source, review_id and
    action. Omit summary: the real review_id binds the evidence, and the server
    rescans before installation. Do not shorten it to review_id alone.
 5. The host controls field ordering and wrapping. Bryan prefers target first

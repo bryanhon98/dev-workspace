@@ -23,11 +23,11 @@ The second review opens in a separate Windows window titled **Owner approval | S
 
 Follow [the installation review contract](INSTALLATION-REVIEW.md). Finish independent scans, show version/source and coverage, a findings table, simple "Approving this means" sentences, a reasoned recommendation, then one native permission prompt for results requiring acceptance. Preserve original payloads. LOW automatic approval requires a complete valid static report, 100% coverage, no gaps, SAFE/LOW overall and no higher individual finding.
 
-The agreed interaction is **full review in chat, then one concise native Allow once / Deny prompt**. Do not also ask the user to type approval in chat. The proposed short prompt names the skill and version and says it will install the unchanged package reviewed above. The complete findings remain visible in chat, and exact-file/scan revalidation remains mandatory.
+Codex shows only the [rendered inline card](CODEX-FLOW.md#show-the-review-card) followed by one native prompt when required. Keep the findings in the original review. Never require typed approval. Revalidate files and scanner evidence before activation.
 
 **Implementation status (2026-12-06):** `summary` is optional on `install_safe` and `install_reviewed`. The `review_id` is a digest of the files, findings and risk, so it alone binds the approval; a passed summary must still match exactly. The server also remembers each review's request (target, host, source, name, update) in memory, keyed by review_id, so install tools need only `review_id`; a remembered review installs once and is forgotten when the server restarts. A readable `action` input (`install` or `update`) replaces the `update` flag in prompts and gives the same review_id. On Claude, the approval card shows the full review and Claude sends target, host, name, source, review_id and action without the summary: Bryan chose this 6-line prompt (2026-12-06) over the review_id-only form, which stays supported but unused. The prompt title is built by the host from the tool name and cannot name the package. Plan: [INSTALLATION-REVIEW.md](INSTALLATION-REVIEW.md#concise-native-prompt-plan).
 
-## Approval layout (final, chosen by Bryan on 2026-12-06)
+## Approval layout for Claude Code
 
 Keep this exact layout on every device. Do not shorten or lengthen it without his request.
 
@@ -46,7 +46,7 @@ Keep this exact layout on every device. Do not shorten or lengthen it without hi
    No Summary row. Buttons: Add note / Deny / Allow once. This prompt is the only decision.
 3. Below it, the `skill-approval-card` band (0.4.0+): verdict badge, then per skill "What it does (Claude's summary)", 1-2 plain-English sentences (added 2026-12-07), findings one per line in plain English, a short italic "Claude's take" (under about 100 characters, plain verdict such as "Likely false alarms: ..."), and the scanner recommendation. Display only, no buttons.
 
-Needed on a new PC: the repo's `skill_security` MCP registered from this checkout (`scripts/native_approval_mcp.py`, commit `2977c6a` or later), the `skill-approval-card` plugin from this repo's marketplace, and the `skill-install-review` skill from `skills/custom/` (it tells Claude to send those six inputs). Codex also sends the six inputs without `summary`; its review is formatted directly in chat. See [CODEX-FLOW.md](CODEX-FLOW.md) for the host-controlled layout limits and compact card format.
+Needed on a new PC: the repo's `skill_security` MCP registered from this checkout (`scripts/native_approval_mcp.py`, commit `2977c6a` or later), the `skill-approval-card` plugin from this repo's marketplace, and the `skill-install-review` skill from `skills/custom/` (it tells Claude to send those six inputs). Codex also sends the six inputs without `summary`; its review uses the inline card alone. See [CODEX-FLOW.md](CODEX-FLOW.md) for the host-controlled layout limits and compact card format.
 
 ## Three tools
 
@@ -168,7 +168,7 @@ question dialog. The finding wording lives in `PLAIN` in both
   `description` instead, as "What it does (from its SKILL.md)", cut after
   300 characters. The server reads it from the reviewed files, so the
   `review_id` already binds it. The review text includes this line, up to
-  400 characters. Codex shows the full review in chat, not in the native prompt.
+  400 characters. Codex displays the inline card before the native prompt.
 
 Neither changes the verdict. The label `What it does (from its SKILL.md): `
 lives in both files; keep them in step.

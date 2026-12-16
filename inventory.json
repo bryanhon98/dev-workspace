@@ -2084,9 +2084,9 @@
         }
       },
       "sha256": {
-        "SKILL.md": "a01a40fc9393b67886fd65cd57b213e17d09145f79052dc5fd706cf5eb321d28"
+        "SKILL.md": "1469d225ad3c9aa7fb5ef28135d10757d4681eeb2ffee767d5d26b1083a2bd39"
       },
-      "backup_revision": "1.0.0+codex.20261207.2",
+      "backup_revision": "1.0.0+codex.20261216.1",
       "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup"
     },
     {
@@ -2126,9 +2126,9 @@
         }
       },
       "sha256": {
-        "SKILL.md": "30fe5f442a356a7dd2d6c45a5b2c65d4da0a7a1bf424713ae0a4c57de52d84cf"
+        "SKILL.md": "3bfd8e7fcea75a79ca20403c1170c70cbbd3ebb7023266b6c0dd1413164efd43"
       },
-      "backup_revision": "1.0.0+codex.20261207.2",
+      "backup_revision": "1.0.0+codex.20261216.1",
       "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review"
     },
     {

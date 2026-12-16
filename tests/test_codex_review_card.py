@@ -9,6 +9,18 @@ MODULE = Path(__file__).resolve().parents[1] / 'scripts' / 'render_codex_review.
 
 
 class ReviewCardTests(unittest.TestCase):
+    def test_codex_review_instructions_agree(self):
+        root = MODULE.parents[1]
+        rules = (root / 'global/CODEX.md').read_text(encoding='utf-8')
+        self.assertIn('docs/CODEX-FLOW.md inline card', rules)
+        for name in ('workspace-setup', 'skill-install-review'):
+            guide = (root / 'skills/custom' / name / 'SKILL.md').read_text(encoding='utf-8')
+            self.assertIn('only the rendered inline card', guide)
+            self.assertNotIn('Markdown card', guide)
+        flow = (root / 'docs/CODEX-FLOW.md').read_text(encoding='utf-8')
+        self.assertIn('Show only the rendered inline card', flow)
+        self.assertIn('Display the card before requesting approval', flow)
+
     def renderer(self):
         self.assertTrue(MODULE.exists(), 'Codex review renderer has not been implemented')
         spec = importlib.util.spec_from_file_location('codex_review', MODULE)
