@@ -334,6 +334,26 @@ def _shell_reason(command):
     command = _without_text(command.replace('\\', '/'))
     if OWNER_CODE.search(command) and _owner_write(command):
         return GATE_REASON
+    if len(command) <= TEXT_LIMIT and not ACTIVE.search(command):
+        # A standalone literal documentation write has no executable suffix.
+        if re.fullmatch(
+                r"(?i)(?:set|add)-content +(?:-(?:literalpath|path) +)?"
+                r"[\w./-]+\.(?:md|txt) +(?:-value +)?'[-\w ./,@#:]+\x27", command.strip()):
+            return None
+        # Generated unittest source inside a literal PowerShell Python script.
+        # Ignore only argument-free command names in assertion fixture tuples.
+        script = re.match(r"@'\r?\n(.*?)\r?\n'@ *\| *python(?: +-B)? *(?=\r?\n|$)",
+                          command, re.S)
+        if script and "\n'@" not in script[1]:
+            def fixture(match):
+                return re.sub(
+                    r"'(?:claude plugin|codex plugin|npx skills|skills) "
+                    r"(?:add|install|update|upgrade)'", "'EXAMPLE'", match[0])
+            body = re.sub(
+                r"(?m)^[ \t]*for +(\w+) +in +\('[-\w ./,@#]+'"
+                r"(?:,\s*'[-\w ./,@#]+')+,?\):\s+self\.assert(?:Not)?In\(\1,",
+                fixture, script[1])
+            command = command[:script.start(1)] + body + command[script.end(1):]
     # Keep quoted log values intact when classifying plugin updates.
     command = re.sub(
         r'(?im)(^|[;&|])\s*(?:echo|write-host|write-output)\s+'

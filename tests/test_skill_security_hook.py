@@ -57,6 +57,32 @@ class SecurityHookTests(unittest.TestCase):
         self.assertIsNotNone(self.guard.classify(self.event(
             'Bash', command='git clone https://github.com/example/skill.git ~/.claude/skills/skill')))
 
+    def test_install_examples_in_docs_and_generated_tests(self):
+        source = """@'
+s = s[:start] + \"\"\"
+        for recipe in ('claude plugin install', 'claude plugin marketplace',
+                       'pip, npm', 'npx skills update'):
+            self.assertNotIn(recipe, rules)
+\"\"\" + s[end:]
+p.write_bytes(s.encode())
+'@ | python -B
+python -B -m unittest"""
+        doc = "Set-Content -Path docs/setup.md -Value 'claude plugin install example@market'"
+        for command in (doc, "Add-Content notes.txt 'claude plugin update example@market'",
+                        source, source.replace('\n', '\r\n')):
+            with self.subTest(command=command):
+                self.assertIsNone(self.guard.classify(self.event('PowerShell', command=command)))
+        for command in (doc + '; npx skills add example',
+                        doc + ' | Invoke-Expression',
+                        doc.replace('docs/setup.md', '.agents/skills/demo/SKILL.md'),
+                        source + '\nclaude plugin update example@market',
+                        source.replace('claude plugin install', 'claude plugin install example@market'),
+                        source.replace('self.assertNotIn', 'run'),
+                        source.replace('p.write_bytes(s.encode())', "os.system('npx skills add example')")):
+            with self.subTest(command=command):
+                self.assertEqual(self.guard.classify(self.event('PowerShell', command=command)),
+                                 self.guard.INSTALL_REASON)
+
     def test_direct_skill_plugin_install_blocked(self):
         for cmd in ['claude plugin install new@market',
                     'codex plugin add unknown@market',
