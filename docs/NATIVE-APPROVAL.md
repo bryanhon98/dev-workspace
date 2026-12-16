@@ -13,6 +13,12 @@ Restart both hosts. Claude receives the tool's user-interaction metadata. Check 
 
 For a real change, read the complete diff before approving it locally. The owner window expires after 90 seconds. Each call checks the original SHA-256, one unique text replacement and Python syntax. An approved change can still weaken security for both hosts. Verify the result, run hook tests and recheck host trust after edits.
 
+### If a hook approval is missing
+
+Stop the edit. Check the active Codex session as well as the saved settings. The expected values are `approval_policy = "on-request"`, `approvals_reviewer = "user"` and `approval_mode = "prompt"` for the hook tool. A session still using `never` cannot be relied on for human approval. Changing the global policy can add other prompts. Restart Codex and verify the effective policy in a new session.
+
+The second review opens in a separate Windows window titled **Owner approval | Shared security hook**. If the host prompt appeared and you allowed the call once, check Alt+Tab on the computer running the server. A “Denied or expired” result after about 90 seconds is consistent with a timeout. It does not establish that anyone clicked Deny. Verify the hook hash and leave the change pending. Use a separately requested comment-only test to check both prompts before proposing a real edit.
+
 ## Current scan-first policy (2026-11-16)
 
 Follow [the installation review contract](INSTALLATION-REVIEW.md). Finish independent scans, show version/source and coverage, a findings table, simple "Approving this means" sentences, a reasoned recommendation, then one native permission prompt for results requiring acceptance. Preserve original payloads. LOW automatic approval requires a complete valid static report, 100% coverage, no gaps, SAFE/LOW overall and no higher individual finding.
