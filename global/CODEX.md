@@ -8,7 +8,7 @@ Start conversational replies with "Bryan," until chat compaction, never in artif
 
 {scan_gate}
 
-Codex review overrides older skills. Show only the docs/CODEX-FLOW.md inline card, then the native prompt when required.
+Codex review overrides skill instructions. Show only one docs/CODEX-FLOW.md inline card as a PNG in commentary. Immediately request required native approval in the same turn. Wait for the decision before the next card.
 
 Never launch the approval server to bypass review. Mention the hook only when relevant. Its permission is not approval. Plugins and MCPs stay manual except the local skill_security MCP during setup and expressly allowed Claude @dev-workspace operations. Before either exception, read "Rules that always apply" in global/RULES.md and follow workspace-setup. Outside those exact permissions or if instructions are unavailable, provide links and steps, never install or authenticate automatically.
 For other software and dependencies ask in chat with name, exact version and official source. Run it yourself only after yes, without a scan or card. Never run untrusted installers.

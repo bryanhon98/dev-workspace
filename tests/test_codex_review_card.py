@@ -20,6 +20,11 @@ class ReviewCardTests(unittest.TestCase):
         flow = (root / 'docs/CODEX-FLOW.md').read_text(encoding='utf-8')
         self.assertIn('Show only the rendered inline card', flow)
         self.assertIn('Display the card before requesting approval', flow)
+        self.assertIn('PNG in commentary', rules)
+        self.assertIn('same turn', rules)
+        self.assertIn('page.locator("section.review").screenshot', flow)
+        self.assertIn('Wait for the decision', flow)
+        self.assertNotIn('on continuation', flow)
 
     def renderer(self):
         self.assertTrue(MODULE.exists(), 'Codex review renderer has not been implemented')

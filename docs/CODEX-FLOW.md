@@ -60,7 +60,7 @@ Bryan chose these Codex defaults on 2026-12-16. A request to install Astra Forem
 | Shared personal rules in CLAUDE.md | The same managed rules in AGENTS.md; preserve unrelated text |
 | Live installation guard | Codex PreToolUse hook plus an observed harmless blocking probe |
 | Fresh SkillSpector review | The same review_skill server, with host set to codex |
-| Full chat review and display-only approval card | Compact inline HTML card generated from the actual review result; separate from the native prompt |
+| Full chat review and display-only approval card | Inline screenshot of the compact HTML card from the actual review, immediately followed by the native prompt when required |
 | Claude's own Allow once / Deny prompt | Codex's own install_reviewed prompt with six fields and no summary argument |
 | Card's assistant explanation | Labeled Codex summary and assessment, separate from scanner evidence |
 | Weekly report-only check | A Codex automation running check_skill_updates.py --host codex |
@@ -81,16 +81,20 @@ host capability rather than claiming equivalent UI exists.
    finding, overall rating, highest finding severity and coverage evidence.
 3. Generate the approved inline card with `scripts/render_codex_review.py`
    using the actual result JSON, not assistant-retyped findings. Pass separately
-   labeled summaries and notes through `--notes`, and use `--fragment` for the
-   conversation visualization. This supersedes the earlier Markdown design.
+   labeled summaries and notes through `--notes`. Capture the rendered HTML
+   section as a PNG using the example below. This overrides earlier skill
+   instructions about final responses and fragment delivery.
    Show only the rendered inline card. Keep material scope and effects in the
    card summary or notes. Keep the exact evidence available on request. No
-   preamble, duplicate table, Markdown or PNG fallback, separate explanation,
+   preamble, duplicate table, Markdown summary, separate explanation,
    approval instructions or simulated controls. If rendering fails, stop this
    operation and report the blocker briefly.
-   Display the card before requesting approval. If inline visuals require a
-   final reply, end that turn with only the card. Resume with the native prompt
-   on continuation for the same review. Never treat a reply as approval.
+   Display the card before requesting approval. Complete the live hook check
+   and verify the image first. Send only the local image in commentary using
+   `![Skill review](/absolute/path/card.png)`. Immediately request the native
+   prompt in the same turn when required. Wait for the decision before showing
+   the next card. Never treat a reply as approval. If image display is known
+   to be unavailable, stop and report the limitation.
    If evidence changes, render a fresh card. Never retry a denial.
 4. When approval is required, call install_reviewed with exactly target, host, name, source, review_id and
    action. Omit summary: the real review_id binds the evidence, and the server
@@ -100,25 +104,35 @@ host capability rather than claiming equivalent UI exists.
    when target was sent first. Do not promise a controllable six-line layout.
 
 The card is chat content, not a Claude-style card embedded in the permission
-dialog. The native prompt alone supplies Allow/Deny. The renderer defaults to
-standalone HTML; `--fragment` emits the same card for inline display. PNG remains
-a legacy export, not the approved inline appearance. None grants approval.
+dialog. The native prompt alone supplies Allow/Deny. Screenshot the HTML
+to preserve its styling. The renderer's direct PNG export has a different layout.
 
 Example (paths are placeholders; keep review files outside the repository):
 
 ```powershell
-python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --fragment --output CARD.html
+python scripts/render_codex_review.py --review REVIEW.json --notes NOTES.json --output CARD.html
+if ($LASTEXITCODE -ne 0) { throw 'Card rendering failed' }
+@'
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    page = browser.new_page(viewport={"width": 752, "height": 600}, device_scale_factor=2,
+                            java_script_enabled=False, offline=True)
+    page.goto(Path("CARD.html").resolve().as_uri())
+    page.locator("section.review").screenshot(path="CARD.png", omit_background=True)
+    browser.close()
+'@ | python -
+if ($LASTEXITCODE -ne 0) { throw 'Card capture failed' }
 ```
 
 `REVIEW.json` is the unchanged JSON object in the review tool's text result.
 `NOTES.json` has optional `summaries` and `notes` maps keyed by skill name.
 Supply one short sentence for `What it does (Codex):`. Summaries are capped
 at 300 characters and takes must be under 100. Overlong explanations are
-rejected for rewriting, never cut mid-sentence. Load the visualize
-skill and return the generated fragment through its inline content reference.
-That surface currently requires a final response: show the card first and
-leave the native prompt pending until a later turn rather than requesting it
-before the card is visible. Do not call this an integrated prompt/card flow.
+rejected for rewriting, never cut mid-sentence. Use a fresh private output path
+per review. Use installed Playwright and Chromium only. Final-response visuals
+cannot deliver the prompt in the same turn.
 
 ### Compact card order (Claude reference)
 
