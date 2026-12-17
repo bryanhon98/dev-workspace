@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 90 already saved in this repository and 362 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 91 already saved in this repository and 361 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -389,7 +389,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Perplexity connector** — Live web research inside Claude. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +6
 - **Playwright** — Lets Claude control a browser, fill forms, take screenshots and test an app. Available as a CLI and an MCP server. Saved as `microsoft/playwright`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +11
 - **PostHog** — Finds bugs and where customers drop off. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +2
-- **Scrapling** — Scraper that survives page redesigns and mimics browsers. *Note: Getting past bot checks can break a site's terms.* [reel](https://www.instagram.com/p/DedkCc6olmo/) +1
+- **Scrapling** — Scraper that survives page redesigns and mimics browsers. *Note: Getting past bot checks can break a site's terms.* Saved as `d4vinci/scrapling`. [reel](https://www.instagram.com/p/DedkCc6olmo/) +1
 - **x402** — Lets an AI pay for services by itself. *Note: Real money with no person in the loop; set strict limits.* [reel](https://www.instagram.com/reel/DfbFmcdPSRg/)
 
 ## Free replacements for paid apps

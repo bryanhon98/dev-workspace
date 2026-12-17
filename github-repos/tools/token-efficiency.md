@@ -17,3 +17,19 @@
 **Evidence:** [README](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/README.md), [Codex hook](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/hooks/codex/README.md), [installer source](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/src/hooks/init/codex.rs), [coverage](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/docs/guide/resources/agent-coverage.md), [privacy](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/docs/guide/resources/telemetry.md), [security](https://github.com/rtk-ai/rtk/blob/1c6fe07c82acff1ef703fc9b750a91776583c5e3/SECURITY.md), [release](https://github.com/rtk-ai/rtk/releases/tag/v1.2.1).
 
 Library only; no installation, hooks, proxy, inventory or baseline changes.
+
+## [CodeGraph — colbymchenry](https://github.com/colbymchenry/codegraph)
+
+Local index of a codebase (symbols, calls, dependencies) that an agent queries through MCP instead of reading many files.
+
+**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/Df4iQovhCVR/), checked 2026-12-18 at `6b9839fe13e62d8ea2836f49dbd043b0ef05b398`. Catalog only; not installed, scanned or enabled.
+
+**Use:** Large codebases and questions about how code connects. The index updates when files are saved.
+
+**Overlap:** High with Graphify (installed). Compare both on the same questions before adding a second code graph.
+
+**Savings claims:** The Reel shows "-85% tokens". The README's own benchmark average is 62% fewer tokens and 44% lower cost, and near-even on a small repository. It also says about 80% more retrieval content stays in the context after long sessions. These are maintainer figures, not independently tested.
+
+**Prerequisites and cautions:** MIT; Windows supported; no API key. Its `codegraph install` command edits the configuration, instructions and permissions of every agent it detects. Anonymous usage statistics can be turned off. The Windows quick start pipes a remote script into PowerShell; do not run it without review.
+
+**Evidence:** [README.md](https://github.com/colbymchenry/codegraph/blob/6b9839fe13e62d8ea2836f49dbd043b0ef05b398/README.md). Not live-tested.

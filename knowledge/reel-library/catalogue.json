@@ -4185,6 +4185,7 @@
    "group": "Web access, browsers and connectors",
    "does": "Scraper that survives page redesigns and mimics browsers.",
    "catch": "Getting past bot checks can break a site's terms.",
+   "saved": "d4vinci/scrapling",
    "reels": [],
    "old_entries": [
     "scrapling",

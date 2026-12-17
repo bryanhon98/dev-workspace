@@ -1,4 +1,4 @@
-# Context and image MCP tools
+# Context, image and web MCP tools
 
 [Catalog](../README.md) · [Full evidence register](../reviews.json)
 
@@ -32,3 +32,17 @@ Early alpha, not established Photoshop parity. Use document copies: batches are 
 **Cost and license:** MIT OR Apache-2.0 for code; separate asset/brand licenses apply. Core local editing has no mandatory hosted account/API cost. Installation and disk/runtime requirements remain a separate review.
 
 [Reviewed snapshot](https://github.com/storytold/photocraft/tree/2d5a7497fd1e1891c796f1a93741b27a1d904604) · [Source](https://github.com/storytold/photocraft/blob/2d5a7497fd1e1891c796f1a93741b27a1d904604/README.md) · [Additional evidence](https://github.com/storytold/photocraft/issues/4291)
+
+## [Scrapling — D4Vinci](https://github.com/D4Vinci/Scrapling)
+
+**Type:** Python web-scraping library with an optional MCP server, command line and agent skill.
+
+**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/Df4iQovhCVR/), checked 2026-12-18 at `dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8`. Catalog only; not installed, scanned or enabled.
+
+**Use:** Repeated scraping jobs where the page layout changes; it tries to find the same element again after a redesign.
+
+**Overlap:** Firecrawl and api-anything (both installed) already cover most one-off web reading. Scrapling runs locally without a scraping account.
+
+**Cautions:** BSD-3-Clause. It advertises bypassing bot checks, which can break a site's terms; obeying robots.txt is optional. The Reel's "never breaks" is marketing. The README carries many proxy and CAPTCHA-solving adverts. Browser fetching downloads extra browser files.
+
+[Reviewed snapshot](https://github.com/D4Vinci/Scrapling/tree/dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8) · [README.md](https://github.com/D4Vinci/Scrapling/blob/dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8/README.md) · Not live-tested.

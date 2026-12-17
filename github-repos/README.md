@@ -15,9 +15,10 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Document and video tools](tools/documents-and-video.md) | AnyDoc; Watch (claude-video); rea-video (video breakdown/remake planning) |
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill) |
 | [3D modeling tools](tools/3d-modeling.md) | Sculta — optional AI-driven 3D part modeling (CLI and MCP) |
-| [Context and image MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft |
+| [Context, image and web MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft; Scrapling (web scraping) |
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill); 21st MCP — React/Tailwind components (not a skill, needs an account) |
-| [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor |
+| [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor; CodeGraph — optional local code index |
+| [Running AI models locally](tools/local-ai-models.md) | Magnitude — optional engine for large local models (needs a strong GPU) |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent |
@@ -27,6 +28,10 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**18 December 2026 — Magnitude:** saved as an [optional local AI engine](tools/local-ai-models.md#magnitude--magnitudedev). Speed figures are its own, and the current PC is far below what large models need. Catalog only; no installation.
+
+**18 December 2026 — Top 10 MCP servers Reel, part 1:** saved [CodeGraph](tools/token-efficiency.md#codegraph--colbymchenry) (local code index; overlaps Graphify) and [Scrapling](mcp/context-and-images.md#scrapling--d4vinci) (web scraping). Ruflo was already reviewed and not selected. Not saved: [Netdata](https://github.com/netdata/netdata) (server monitoring; no current server need) and [World Monitor](https://github.com/koala73/worldmonitor) (world news dashboard; its hosted MCP allows 5 free calls a day). Catalog only; no installation.
 
 **18 December 2026 — Explainer Video (doorlessai):** saved in the [video library](skills/video-and-3d.md#explainer-video--doorlessai). Makes code-drawn explainer videos in 132 styles; overlaps Lemo-Opuscar and its instructions promote two paid services. Catalog only; no installation.
 
