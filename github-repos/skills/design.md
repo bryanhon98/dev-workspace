@@ -159,3 +159,31 @@ Checked revision: `add880bd6ec9f5592a1482846fc0dd282c9161bc` · [README](https:/
 **Prerequisites and cautions:** The skills run Node scripts (`build.mjs`, `validate.mjs`, `look.mjs`) from the skill folder. MIT. The reel's "10 design rules" claim comes from the skill's own guidance; not independently checked.
 
 **Evidence:** [README](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/README.md) · [hairline-create SKILL.md](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-create/SKILL.md) · [hairline-adopt SKILL.md](https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-adopt/SKILL.md). Not live-tested.
+
+## [Antialgorithm — mankidev](https://github.com/mankidev/antialgorithm)
+
+Pushes the agent away from its first, most average idea in open creative work: names, stories, game ideas, posters, logos and interface design.
+
+**Status:** Saved from a user-supplied Instagram Reel (DhDaodyoese), checked 2026-12-17 at `8e00a8ef02820454e02553e4af3f2ab597122455`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Makes the model name its default pick, then move away for a reason taken from the project. If the request is thin, `seed.py` supplies a random starting point. It covers names and text as well as visuals.
+
+**Overlap:** Unslop redesigns a finished screen; Taste and Impeccable direct whole interfaces. Antialgorithm acts earlier, when the idea is chosen. Use one main design director, not all of them.
+
+**Prerequisites and cautions:** MIT. Scripts need Python 3; the optional `check.py` also needs NumPy, Pillow and `rsvg-convert` or CairoSVG. `seed.py` keeps a history file under `~/.local/state/antialgorithm/`. The README's comparison is not a controlled test: the plain row is one unselected batch of six, but the skill row is picked from about a dozen development runs.
+
+**Evidence:** [README.md](https://github.com/mankidev/antialgorithm/blob/8e00a8ef02820454e02553e4af3f2ab597122455/README.md) · [SKILL.md](https://github.com/mankidev/antialgorithm/blob/8e00a8ef02820454e02553e4af3f2ab597122455/SKILL.md) · [LICENSE](https://github.com/mankidev/antialgorithm/blob/8e00a8ef02820454e02553e4af3f2ab597122455/LICENSE). Not live-tested.
+
+## [Scrolltide AI Studio — Scrolltide](https://github.com/scrolltide/ai-studio-skill)
+
+Builds landing pages with one strong scroll moment: scroll-driven film, layered parallax, self-drawing paths and sideways reels.
+
+**Status:** Saved from a user-supplied Instagram Reel (DhDaodyoese), checked 2026-12-17 at `c8f31ea93ee21ffc1531f7acdcc9a76d9775f062`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Starts from the full source of one of nine Scrolltide builds, adapts it to the brief, then takes screenshots at five scroll positions on desktop and phone. It can also write a prompt for other AI site builders.
+
+**Overlap:** The GSAP ScrollTrigger skill gives the animation method without a ready-made design; juliobsz `awwwards` covers wider art direction. This one is template-led, so results can look like Scrolltide's own sites.
+
+**Prerequisites and cautions:** Two licences. The skill is MIT. The nine library builds and their assets are all rights reserved: use in own or client websites is allowed, but reselling or redistributing them as templates, prompts or kits is not, so do not copy `library/` into this public repository. Builds download assets into the project. Screenshot checks need Node, Playwright and Chromium. README links lead to Scrolltide's own site.
+
+**Evidence:** [README.md](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/README.md) · [SKILL.md](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/skills/scrolltide-ai-studio/SKILL.md) · [LICENSE](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/LICENSE). Not live-tested.

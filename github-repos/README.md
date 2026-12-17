@@ -7,7 +7,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | Category | Saved options |
 |---|---|
 | [Engineering and security skills](skills/engineering.md) | Matt Pocock — architecture subset; Addy Osmani — performance subset; Anthropic — MCP Builder only; Cloudflare Security Audit; shadcn/improve (optional audit/planning); Archify (interactive diagrams) |
-| [Design and motion skills](skills/design.md) | Vercel Agent Skills; UI/UX Pro Max; Taste — BrandKit and Image-to-Code only; Emil Kowalski — motion subset; Extract Design System; Ian Xiaohei Illustrations; Stageshow; Impeccable (restricted); Dimensional Drawing; Oil UI; Brand Identity; Unslop; Hairline |
+| [Design and motion skills](skills/design.md) | Vercel Agent Skills; UI/UX Pro Max; Taste — BrandKit and Image-to-Code only; Emil Kowalski — motion subset; Extract Design System; Ian Xiaohei Illustrations; Stageshow; Impeccable (restricted); Dimensional Drawing; Oil UI; Brand Identity; Unslop; Hairline; Antialgorithm; Scrolltide AI Studio |
 | [Marketing and writing skills](skills/marketing-and-writing.md) | Corey Haines Marketing Skills; Humanizer; Claude SEO; Instagram Agent Skills |
 | [Knowledge and image investigation skills](skills/knowledge-and-investigation.md) | Geo-Sleuth; Obsidian Skills |
 | [Design references](references/design.md) | Awesome Design MD; Meta Astryx (React design system) |
@@ -27,6 +27,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**17 December 2026 — Five Claude skills Reel:** saved [Antialgorithm](skills/design.md#antialgorithm--mankidev) (less predictable creative ideas), [Scrolltide AI Studio](skills/design.md#scrolltide-ai-studio--scrolltide) (scroll-driven landing pages; mixed licence), [Visualize](skills/video-and-3d.md#visualize--aaryan1524) (interactive 3D lessons), [Claude Shorts Skills](skills/video-and-3d.md#claude-shorts-skills--fahniazz) (code-made short videos) and [Sprite Stacking](skills/video-and-3d.md#sprite-stacking--daniel-white) (fake-3D pixel art). Catalog only; no installation.
 
 **15 December 2026 — Instagram web-design Reel:** saved [Unslop](skills/design.md#unslop--damir-sokolovsky) (redesigns AI-looking screens), [Hairline](skills/design.md#hairline--lucas-markes) (isometric pointer-reactive figures) and the [21st MCP](mcp/design-inspiration.md#21st-mcp-formerly-magic-mcp--21stdev) (React/Tailwind components; needs an account). Hallmark and Meta Astryx from the same reel were already saved. Catalog only; no installation.
 
