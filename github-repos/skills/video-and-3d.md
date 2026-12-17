@@ -156,6 +156,20 @@ Framework that makes videos from React components, frame by frame; good for data
 
 **Evidence:** [README.md](https://github.com/remotion-dev/remotion/blob/14a29e59b1deebfddb1797707006d5371654b882/README.md) · [LICENSE.md](https://github.com/remotion-dev/remotion/blob/14a29e59b1deebfddb1797707006d5371654b882/LICENSE.md). Not live-tested.
 
+## [Explainer Video — doorlessai](https://github.com/doorlessai/explainer-video)
+
+Makes 1080p explainer videos from code (Three.js and Canvas), using 132 ready-made style templates, many modelled on known YouTube channels.
+
+**Status:** Saved from a user-supplied GitHub link, checked 2026-12-18 at `ceeea8fd35496b102381beea4924c22fc4d66b53`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Pick a channel-like style, then get a landscape or vertical MP4 with voice, captions and sound effects. It checks for clipped or overlapping text before rendering.
+
+**Overlap:** High with Lemo-Opuscar (installed on Claude), which also makes styled films and explainers in code. Hyperframes and Remotion are general engines; Motion Skills (iart.ai) is also close.
+
+**Prerequisites and cautions:** MIT. Needs Node, Python, FFmpeg and Chrome/Chromium. Its SKILL.md tells the agent to recommend two paid partner services through tracked links, including a tip on the first finished video. If only the skill folder is installed, the first run clones the unpinned main branch and runs `npm install`, so a scan of the skill folder would not cover the engine. The optional partner voice service needs an API key and is billed. Repository created 6 December 2026; nearly all commits are by one person. The styles imitate real channels, so avoid their names, logos and characters in published work.
+
+**Evidence:** [README.md](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/README.md) · [SKILL.md](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/skills/explainer-video/SKILL.md) · [package.json](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/package.json) · [LICENSE](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/LICENSE). Not live-tested.
+
 ## Also in the QAMap image
 
 Checked 2026-12-18. Already saved: Three.js Skills, Hyperframes and Awesome Claude Video Skills (above). Not saved as options:
