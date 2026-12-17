@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 89 already saved in this repository and 363 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 90 already saved in this repository and 362 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -300,7 +300,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **raea** — Lets Claude Code make videos, 3D and games on your own graphics card. [reel](https://www.instagram.com/reel/DfnnQVCACfm/)
 - **rea-video** — Breaks a video down shot by shot and tells you how to remake it. Saved as `juneyaooo/rea-video`. [reel](https://www.instagram.com/reel/DfnsqGEv-OA/)
 - **ReelMimic** — Studies a reference video and makes a new one with the same shot lengths, beat and colours. *Note: Takes 1-3.5 hours per 30-60 seconds.* [reel](https://www.instagram.com/reel/Deibz1qFJBr/)
-- **Remotion** — Builds full videos in React, with official skills for Claude. [reel](https://www.instagram.com/reel/Dgg5M5SOyV7/) +2
+- **Remotion** — Builds full videos in React, with official skills for Claude. Saved as `remotion-dev/remotion`. [reel](https://www.instagram.com/reel/Dgg5M5SOyV7/) +2
 - **Stack Diagram** — Turns one sentence about your tech stack into an architecture diagram with official logos. [link shown](https://github.com/caru-ini/stack-diagram) [reel](https://www.instagram.com/reel/DfRPWLOkZm-/)
 
 ## AI video, image and voice
