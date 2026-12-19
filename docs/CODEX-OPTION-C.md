@@ -1,6 +1,6 @@
 # Option C for Codex on Windows
 
-2026-12-19. Phase 1 uses structured private notes through the existing helper. Context Mode and AgentMemory remain pending manual review. No third-party integration was activated. See [restore instructions](CODEX-FLOW.md#local-memory-and-project-notes) for another device.
+2026-12-19. Phase 1 uses structured private notes through the existing helper. Two MCP servers are enabled in one synthetic Windows trial project under a one-time exception. No global installation, plugin, automatic capture hook or restorable payload was added. See [restore instructions](CODEX-FLOW.md#local-memory-and-project-notes) for another device.
 
 ## What each component owns
 
@@ -61,11 +61,19 @@ Twelve ephemeral, read-only Codex CLI sessions used three synthetic problems, ea
 - Scoring checked constraint ID, revision, two filenames in either order, rejected and selected options, remaining failure and next action. Both methods also preserved the release hold and rejection reasons in manual inspection. Those details were outside the eight-field score.
 - Notes were 27.5% shorter by character count. Total tokens fell by 87 (0.083%). Keep the format for concise handoffs. There is no reliable evidence yet of lower costs, faster work or improved recall. Both methods hit the maximum score. One sample per case, fixed order, common startup overhead and small prompts limit inference. The deployed global wording differs slightly from the test prompt. The pilot excluded real tool use, automated note discovery, long sessions and actual compaction.
 
+## MCP trial checks
+
+The trial used Node 26.13.0 with separate data directories, restricted file access, no network or child process grants and a request for per-tool prompts. Context Mode required a worker for the journal. [Node permissions](https://nodejs.org/api/permissions.html) cannot contain hostile code. Use synthetic data only. The main package reviews were incomplete and rated critical. The exception applies only to this trial.
+
+- Context Mode 2.2.22 indexed a 10,000-line log into 59 chunks. After a fresh server start, a project search recovered all three failure IDs and source locations. Only ctx_index and ctx_search are listed for Codex.
+- AgentMemory 0.9.37 used the standalone local fallback store. Both memory_recall and memory_smart_search recovered the saved decision after restart. One unrelated project query excluded it. This check cannot establish a general isolation guarantee.
+- The CLI parsed both enabled entries and their five allowed tools from a copy of the project settings. The calls above used direct MCP clients. Verify project trust and actual prompts in a fresh desktop project session. Turn off both project entries to roll back. The user-wide configuration, rules and hooks were unchanged.
+
 ## Pending comparisons
 
 1. Native focused search recovered all three injected failures at lines 11, 5013 and 9996 in a 10,000-line synthetic log. Use that control when evaluating [Context Mode for Codex](https://github.com/mksglu/context-mode/blob/v2.2.22/docs/install/codex.md). Count indexing, tool overhead and verification. Check what hooks capture and which commands they redirect. Use synthetic data in an isolated profile.
 2. Separate roots named demo kept distinct markers. The note helper refused an outdated write. A deliberate replacement removed the prior decision from the current checkpoint. Compare a targeted search of permitted historical records with [AgentMemory tools only](https://github.com/rohitg00/agentmemory/tree/v0.9.37#readme) on the same old decisions. Check for stale results and cross-project leaks. Leave automatic capture off.
-3. These are local control checks. Neither integration has a measured token or retention result. Follow the [security review](SECURITY-HOOKS.md) for the exact payload before activation. Keep installation and trust manual. If review cannot cover a payload, leave it disabled. Test one component at a time and preserve normal approval checks.
+3. These are functional checks. A paired Codex token and long-context retention benchmark is still pending. Follow the [security review](SECURITY-HOOKS.md) for the exact payload before activation. Keep installation and trust manual. If review cannot cover a payload, leave it disabled. Test one component at a time and preserve normal approval checks.
 
 ## Why the design changed
 

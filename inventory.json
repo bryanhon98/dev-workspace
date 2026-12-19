@@ -700,6 +700,46 @@
       "setup_requirements": "Explicit scoped setup; npm install with scripts disabled and optional dependencies omitted. Codex rea setup --client codex --yes. Reconnect client."
     },
     {
+      "name": "context-mode",
+      "kind": "mcp",
+      "hosts": [
+        "codex"
+      ],
+      "source": "npm:context-mode@2.2.22",
+      "github_url": "https://github.com/mksglu/context-mode",
+      "version": "2.2.22",
+      "scope": "project-test-only",
+      "purpose": "Index and search synthetic log files in the Codex trial project only",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "One-time owner exception for a synthetic test project only. Incomplete static review with critical overall rating on the main package. No general installation approval.",
+      "restorable": false,
+      "restore_method": "manual-reviewed-setup",
+      "required_tools": [
+        "Node.js >=24.15.0"
+      ],
+      "setup_requirements": "MCP server entry only. Restrict to ctx_index and ctx_search. Requires a worker thread for its journal. No plugins, skills or automatic capture hooks. No sign-in. Keep out of normal restores."
+    },
+    {
+      "name": "agentmemory",
+      "kind": "mcp",
+      "hosts": [
+        "codex"
+      ],
+      "source": "npm:@agentmemory/mcp@0.9.37",
+      "github_url": "https://github.com/rohitg00/agentmemory",
+      "version": "0.9.37",
+      "scope": "project-test-only",
+      "purpose": "Save and recall synthetic decisions in the Codex trial project only",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "One-time owner exception for a synthetic test project only. Incomplete static review with critical overall rating on the main package. No general installation approval.",
+      "restorable": false,
+      "restore_method": "manual-reviewed-setup",
+      "required_tools": [
+        "Node.js >=20.0.0"
+      ],
+      "setup_requirements": "Standalone connector and @agentmemory/agentmemory 0.9.37 with zod 4.6.7 and picocolors 1.1.1. Restrict to memory_save, memory_recall and memory_smart_search. Separate local test store. No plugins, skills or automatic capture hooks. No sign-in. Keep out of normal restores."
+    },
+    {
       "name": "rea",
       "kind": "mcp",
       "source": "npm:rea-agents@6.7.0",
