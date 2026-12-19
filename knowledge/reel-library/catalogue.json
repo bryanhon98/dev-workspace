@@ -545,7 +545,7 @@
    "name": "Context Mode",
    "group": "Saving tokens and usage limits",
    "does": "Keeps raw tool output out of the chat to save context.",
-   "saved": "mksglu/context-mode",
+   "saved": "context-mode",
    "reels": [],
    "old_entries": [
     "context-mode"

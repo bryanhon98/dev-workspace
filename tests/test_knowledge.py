@@ -412,8 +412,11 @@ class KnowledgeTests(unittest.TestCase):
             (library / 'triage.json').write_text(json.dumps(real), encoding='utf-8')
             module.LIBRARY = library
             records = {r['id']: r for r in module.search_records()}
-            self.assertEqual(records['reel-batch:AbCdE12345']['tool'], 'mksglu/context-mode')
-            self.assertEqual(records['reel-batch:AbCdE12345:1']['tool'], 'mksglu/context-mode')
+            # The project trial added a single inventory component for this repository.
+            for key in ('reel-batch:AbCdE12345', 'reel-batch:AbCdE12345:1',
+                        'saved-github:mksglu/context-mode', 'inventory:context-mode'):
+                self.assertEqual(records[key]['repo'], 'mksglu/context-mode')
+                self.assertEqual(records[key]['tool'], 'context-mode')
 
     def load_knowledge(self):
         spec = importlib.util.spec_from_file_location('knowledge', SCRIPT)
@@ -490,7 +493,8 @@ class KnowledgeTests(unittest.TestCase):
         names = [line.split(' | ')[0] for line in self.load().tool_index()['lines']]
         self.assertEqual(len(names), len(set(names)))
         self.assertIn('graphify', names)
-        self.assertIn('mksglu/context-mode', names)
+        self.assertIn('context-mode', names)
+        self.assertNotIn('mksglu/context-mode', names)
 
     def test_empty_search_and_unknown_id_fail_clearly(self):
         for args in [('search', '   '), ('show', 'not-a-real-id')]:

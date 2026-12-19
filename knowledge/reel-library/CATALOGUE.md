@@ -80,7 +80,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **claude-usage** — Shows which sessions used the most tokens. [reel](https://www.instagram.com/reel/DfAGTK_twa5/)
 - **code-review-graph** — Maps your project so Claude goes straight to the right files. [reel](https://www.instagram.com/reel/DfAGTK_twa5/)
 - **Codebase Memory MCP** — Loads a whole repository into a knowledge graph that the agent can query. [reel](https://www.instagram.com/reel/Dct6Op3n6Zd/) +3
-- **Context Mode** — Keeps raw tool output out of the chat to save context. Saved as `mksglu/context-mode`. [reel](https://www.instagram.com/reel/DdXp8kCPveW/) +1
+- **Context Mode** — Keeps raw tool output out of the chat to save context. Saved as `context-mode`. [reel](https://www.instagram.com/reel/DdXp8kCPveW/) +1
 - **Free Claude Code proxy** — Points Claude Code at free or local models such as DeepSeek, Kimi, GLM, NVIDIA NIM or Ollama. *Note: Uses Claude Code with other models; quality claimed at 80-90%.* [reel](https://www.instagram.com/reel/DYfHXdPvBzQ/)
 - **FreeLLMAPI** — Pools free tiers from 600+ models and switches when one runs out, leaving a handoff note. *Note: Your prompts go through third-party providers.* Saved as `tashfeenahmed/freellmapi`. [reel](https://www.instagram.com/reel/DfTB2aCiCd1/) +2
 - **Graft** — Maps the codebase so agents spend less (claimed about 4 times cheaper and 3 times faster). [reel](https://www.instagram.com/reel/Dct6Op3n6Zd/) +3
