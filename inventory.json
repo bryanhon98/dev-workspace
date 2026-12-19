@@ -223,6 +223,26 @@
       "github_url": "https://github.com/obra/superpowers"
     },
     {
+      "name": "ktx-software",
+      "kind": "tool",
+      "source": "https://github.com/KhronosGroup/KTX-Software",
+      "version": "4.4.2",
+      "scope": "machine",
+      "restorable": true,
+      "restore_method": "official-signed-release-installer",
+      "purpose": "KTX2/Basis texture encoding (toktx, ktx) for glTF-Transform asset compression in the Peel Lane walkthrough",
+      "setup_requirements": "Ask Bryan first. Download KTX-Software-<version>-Windows-x64.exe from the official GitHub release, check the SHA-256 against the release digest and the Khronos Authenticode signature, then run it with /S (needs administrator). The installer does not add bin to PATH; call C:\\Program Files\\KTX-Software\\bin by full path.",
+      "github_url": "https://github.com/KhronosGroup/KTX-Software/releases/tag/v4.4.2",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-20T02:16:00+08:00",
+          "status": "installed-and-version-verified",
+          "version": "4.4.2",
+          "sha256": "1f323b0fec19794f5e6c0425a61d4b1da396872a10be862d105f4f4b2d2957fe"
+        }
+      }
+    },
+    {
       "name": "skillspector",
       "kind": "tool",
       "source": "https://github.com/NVIDIA/skillspector",
