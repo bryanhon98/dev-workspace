@@ -22,13 +22,15 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Codex Desktop appearance mods](tools/codex-appearance.md) | Codex Prism — optional Windows theme mod (unofficial) |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
-| [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron (Windows voice assistant); Freefall (voice-and-screen agent) |
+| [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron (Windows voice assistant); Freefall (voice-and-screen agent); Stardive (iPhone voice agent) |
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox — Android desk dashboard, optional; Argus — Windows Task Manager replacement, optional |
 | [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
 | [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**19 December 2026 — Stardive:** saved as an [iPhone voice agent](agents/persistent-assistant.md#stardive--danielou1208), an open-source "Skydive on iPhone". Setup needs a Mac with Xcode 27 and iOS 27. Catalog only; no installation.
 
 **19 December 2026 — Codex Prism:** saved as an [unofficial Codex Desktop theme mod](tools/codex-appearance.md#codex-prism--xiguaohh). Looks only; runs through a local debugging port. Catalog only; no installation.
 

@@ -54,3 +54,19 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 **Cautions:** Your screen goes to the chosen cloud model unless you use a local one. It controls the mouse and keyboard; Esc twice stops it. The README carries sponsor adverts and offers a `curl | sh` installer. Hosted-model use is billed by the provider.
 
 [Reviewed snapshot](https://github.com/walidboulanouar/freefall/tree/67d375713405aab12cea4bc5eadab121d822af71) · [README.md](https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md) · Not live-tested.
+
+## [Stardive — DanielOu1208](https://github.com/DanielOu1208/stardive)
+
+**Type:** Voice agent that runs on an iPhone and taps, types and swipes across apps ("Skydive, but on iPhone"). An iOS app, not a Claude skill or MCP server. Not affiliated with OpenAI.
+
+**Status:** Saved from a user mention, checked 2026-12-19 at `9b6167355567ea8e61b223c3ab4e98c788dea256` (beta 2, 2026-12-18). Apache-2.0, Swift. Created 2026-12-16; about 460 stars and 87 forks. Marked experimental. Catalog only; not installed, scanned or enabled.
+
+**Use:** Speak a request; it reads the screen (screenshot plus a numbered element list) and a vision model replies with action lines such as `tap 12` or `open "Maps"`. Starts acting before the sentence ends, can be interrupted by voice, and shows progress and a Stop button in the Dynamic Island. A 3-second countdown precedes detected sends, posts, payments and deletions.
+
+**Overlap:** Freefall and OpenUltron do the same on a computer; Mirroir MCP drives an iPhone from a Mac. Stardive is the only one here that runs on the phone itself.
+
+**Prerequisites:** iPhone on iOS 27+ with Developer Mode, and a Mac with Xcode 27 to sign and install both the app and its on-phone runner (iCTRL, vendored, Apache-2.0); prebuilt IPAs still need signing with your own Apple account. Windows/Linux setup is unverified, so the current Windows PC cannot set it up alone. The runner must be restarted from the Mac after each phone reboot. Needs an OpenRouter key (default models DeepSeek V4.1 Flash, fallback GPT-6.1 Terra); Soniox optional, Apple Speech otherwise. Keys stay in the iPhone Keychain; no Stardive server or account.
+
+**Cautions:** The model can do anything a finger can, makes mistakes, and on-screen text can mislead it; don't leave it unattended. The runner gives full phone control to anyone holding a paired key. Screenshots, on-screen text and transcripts go to the chosen cloud model; audio goes to the speech provider unless Apple recognises it on-device. iOS shows an "Automation Running" banner and dims the screen; nearby speech counts as instructions; a locked phone is not handled. Provider charges apply. Several same-name lookalike repos exist; this one is the original.
+
+[Reviewed snapshot](https://github.com/DanielOu1208/stardive/tree/9b6167355567ea8e61b223c3ab4e98c788dea256) · [README.md](https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/README.md) · Not live-tested.
