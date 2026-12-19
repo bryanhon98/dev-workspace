@@ -38,3 +38,19 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 **Cautions:** Its SECURITY-ASSESSMENT.md is the author's own review, not an independent audit. It says analytics, leaderboard and update pings inherited from OpenJarvis were turned off. Chat and tool results go to the cloud model unless you run Ollama only. Voice ID stops the TV or guests, not a determined attacker. A Gmail app password gives full mailbox access, and Pilot mode controls the whole desktop. Free model tiers are rate-limited.
 
 [Reviewed snapshot](https://github.com/codeWithNitish01/OpenUltron/tree/997ff412572217bbee62c4a698f50a8ea821abe8) · [README.md](https://github.com/codeWithNitish01/OpenUltron/blob/997ff412572217bbee62c4a698f50a8ea821abe8/README.md) · Not live-tested.
+
+## [Freefall — walidboulanouar](https://github.com/walidboulanouar/freefall)
+
+**Type:** Voice-and-screen desktop agent ("talk, it clicks"); an open-source alternative to OpenAI Skydive. Not a Claude skill, but it can run as an MCP server (`freefall mcp`) so Claude Code can start tasks through it.
+
+**Status:** Saved from a user question, checked 2026-12-19 at `67d375713405aab12cea4bc5eadab121d822af71` (v0.3.0, 2026-12-17). MIT. Created 2026-12-15; about 31,000 stars and 5,400 forks in four days, unusually fast. Catalog only; not installed, scanned or enabled.
+
+**Use:** Say what you want; it watches the screen and clicks and types. Modes: Dry-run, Background, Drive, and Guide (points and explains, never acts). Simple commands such as "scroll down" or "open Safari" run without a model.
+
+**Overlap:** OpenUltron's Pilot mode and Claude's own computer use. Freefall is screen control first; OpenUltron is a voice assistant with tools (calendar, Gmail, reminders).
+
+**Prerequisites:** Best on macOS 14+ on Apple silicon. Windows (unsigned MSI) and Linux are previews. Any model: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, or a ChatGPT plan through the Codex CLI; keys stored in the OS keychain. Optional local Whisper keeps voice on the machine.
+
+**Cautions:** Your screen goes to the chosen cloud model unless you use a local one. It controls the mouse and keyboard; Esc twice stops it. The README carries sponsor adverts and offers a `curl | sh` installer. Hosted-model use is billed by the provider.
+
+[Reviewed snapshot](https://github.com/walidboulanouar/freefall/tree/67d375713405aab12cea4bc5eadab121d822af71) · [README.md](https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md) · Not live-tested.

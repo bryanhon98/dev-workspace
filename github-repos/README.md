@@ -21,13 +21,15 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Running AI models locally](tools/local-ai-models.md) | Magnitude — optional engine for large local models (needs a strong GPU) |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
-| [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron (Windows voice assistant) |
+| [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron (Windows voice assistant); Freefall (voice-and-screen agent) |
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox — Android desk dashboard, optional; Argus — Windows Task Manager replacement, optional |
 | [Privacy and personal data protection](skills/privacy.md) | remove-your-data — optional privacy-sensitive skill |
 | [Device-control MCP tools](mcp/device-control.md) | Mirroir MCP — optional iPhone automation on macOS |
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**19 December 2026 — Freefall:** saved as a [voice-and-screen agent](agents/persistent-assistant.md#freefall--walidboulanouar), the largest open-source alternative to OpenAI Skydive; compared with OpenUltron. Catalog only; no installation.
 
 **19 December 2026 — OpenUltron:** saved as a [separate assistant runtime](agents/persistent-assistant.md#openultron--codewithnitish01). Free Windows voice assistant built on Stanford's OpenJarvis; overlaps tools already in this setup. Catalog only; no installation.
 
