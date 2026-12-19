@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-19",
+  "status": "200k auto-compaction selected and verified in saved settings. No memory tool selected or installed.",
+  "recommendation": "Keep project notes. Use structured file and test checkpoints. Evaluate Context Mode for noisy outputs or AgentMemory for cross-session recall separately. No savings measured.",
+  "sources": [
+    "https://learn.chatgpt.com/docs/customization/memories",
+    "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "https://github.com/thedotmack/claude-mem/tree/141b5da9f8d044c38d2b09dc0fe64daa16823a04",
+    "https://github.com/Gentleman-Programming/engram/tree/f575a0bbf96fb61a01fa94e8f59642d67cdc544c",
+    "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1/skills/context-compression",
+    "https://github.com/softaworks/agent-toolkit/tree/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/session-handoff",
+    "https://github.com/rohitg00/agentmemory/tree/4fa528776a47120755540fdc1d8cfe60ed2288f4",
+    "https://github.com/mksglu/context-mode/tree/057474953f530e532d7ad6b506f6ad0b7820588b",
+    "https://github.com/rtk-ai/rtk/tree/a73d9bb7546d175c1fcf2cf3bc9a0dd3e1bd6caa"
+  ],
+  "comparison": "Claude-Mem documents Codex CLI integration. Engram offers searchable SQLite memory. Desktop compatibility and savings untested.",
+  "findings": [
+    "Context Mode v2.2.21 release notes address #1526 and #1536. Local behavior untested.",
+    "AgentMemory documents Codex CLI hooks. Desktop and PreCompact require verification.",
+    "Session Handoff overlaps with project notes. Context Compression teaches structured summaries. RTK filters shell outputs."
+  ]
+}
