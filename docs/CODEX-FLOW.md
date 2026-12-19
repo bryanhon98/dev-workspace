@@ -33,12 +33,12 @@ Use `python scripts/setup.py --host codex --install-rules` and verify with `--ch
 
 The [Option C trial](CODEX-OPTION-C.md) describes a staged evaluation. A restore does not activate optional plugins, import private notes or transfer trust. Verify each integration separately on the target device.
 
-The assistant maintains a short private checkpoint after meaningful changes and before handoff. This relies on following the instructions during a session. It cannot run after an abrupt exit. Read-only reviews, casual questions and requests to omit memory skip updates. Older memories stay available for targeted lookup on request. Never bulk-import them.
+The assistant maintains a five-line private checkpoint at meaningful milestones and handoff. Each changed save archives its predecessor. Add a separate decision or failure record when knowing why will prevent repeat work. Capture depends on the assistant writing a note before interruption. A crash cannot trigger a write. Skip unchanged, read-only, trivial and no-memory work.
 
-- Run `python scripts/project_note.py "<absolute project root>"` to read the digest and current note. A missing note returns only the empty digest. Use the same root for later sessions. For a requested cross-project lookup, use that project's path.
-- Merge verified decisions, progress, open issues and next steps. Pipe at most 2,400 characters of UTF-8 Markdown to the same command with `--save <digest>`. A stale digest requires reading and merging again. Never store secrets or transcripts.
-- Notes live in `$CODEX_HOME/project-notes/` (default `~/.codex/project-notes/`), keyed by the resolved folder path. A different clone, a move or a different machine gets a separate note. Only the mechanism travels through Git. Do not publish notes or raw configurations.
-- Keep tool output focused, reuse fresh checks, batch independent reads and avoid unnecessary polling. Retain verification and the selective Foreman policy.
+- Run `python scripts/project_note.py "<absolute project root>"` to read the digest and active checkpoint. A missing note returns only the empty digest. Always use the actual project root.
+- Merge constraints, revision and files, decisions and reasons, evidence and open issues, then the next check. Preserve exact identifiers. Pipe up to 2,400 characters of UTF-8 Markdown to the same command with `--save <digest>`. On conflict, read again and merge. Report missed saves.
+- For a specific gap, use `--find "terms"` and inspect evidence before relying on history. Keep unrelated projects and older native memories out of scope unless explicitly requested. Never publish notes or store secrets, raw tool output, transcripts or private source.
+- Follow [Private project history and filtering](PROJECT-HISTORY.md) for record updates, retrieval, storage and rollback. Keep searches focused. Check original evidence for omissions and final failures.
 
 ## Astra Foreman
 

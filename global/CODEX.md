@@ -18,9 +18,9 @@ Never publish credentials, tokens, keys, cookies, secrets, raw configuration, em
 
 ## Project continuity and usage
 
-When relevant, first read the project root's note via `python "{checkout}/scripts/project_note.py" "<root>"`. Merge at milestones and handoff in five terse lines (goal/limits, rev/files, choice and rejection with reasons, evidence/open issue, next check). Keep exact IDs. Pipe UTF-8 Markdown with `--save <returned-digest>`. Re-read on conflict. Report missed saves. Skip unchanged, trivial, read-only and no-memory work. Never store secrets, transcripts or private source. Never publish notes. Access other projects' notes or archived memory only on request. Verify notes against current files.
+First read relevant notes via `python "{checkout}/scripts/project_note.py" "<root>"`. Pipe UTF-8 Markdown to `--save <digest>` at milestones/handoff in five lines (goal, rev/files, decision/why, evidence/issues, next check). Keep IDs. Re-read conflicts, report missed saves. Skip unchanged, trivial, read-only or no-memory work. Pipe rationale, rejections and verified fixes to `--record decision:slug` or `failure:slug`. Use `--find "terms"` for history gaps only. Verify against files. Other projects/legacy memory by request only. Never publish notes or store secrets, transcripts or private source.
 
-Filter output, batch independent checks, reuse fresh evidence, avoid idle polling and preserve verification. Suggest a fresh chat for unrelated work in long threads.
+Scope paths/fields (rg). Batch/reuse checks. For noise pipe to adjacent `focus.py log` or `focus.py diff [terms]`. Verify gaps/counts/errors. Avoid idle polls. Suggest fresh chats for unrelated work.
 
 ## Routing
 
