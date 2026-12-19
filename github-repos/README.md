@@ -19,6 +19,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill); 21st MCP — React/Tailwind components (not a skill, needs an account) |
 | [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor; CodeGraph — optional local code index |
 | [Running AI models locally](tools/local-ai-models.md) | Magnitude — optional engine for large local models (needs a strong GPU) |
+| [Codex Desktop appearance mods](tools/codex-appearance.md) | Codex Prism — optional Windows theme mod (unofficial) |
 | [Model routing software](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration software](tools/agent-orchestration.md) | Paperclip (library only) |
 | [Separate assistant runtimes](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron (Windows voice assistant); Freefall (voice-and-screen agent) |
@@ -28,6 +29,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**19 December 2026 — Codex Prism:** saved as an [unofficial Codex Desktop theme mod](tools/codex-appearance.md#codex-prism--xiguaohh). Looks only; runs through a local debugging port. Catalog only; no installation.
 
 **19 December 2026 — Freefall:** saved as a [voice-and-screen agent](agents/persistent-assistant.md#freefall--walidboulanouar), the largest open-source alternative to OpenAI Skydive; compared with OpenUltron. Catalog only; no installation.
 
