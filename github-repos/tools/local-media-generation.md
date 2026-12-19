@@ -23,3 +23,27 @@ Saved applications for **task-specific research only**. An application that runs
 **Evidence:** Official [README](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/README.md) · [Manual Windows/Linux installation guidance](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/docs/INSTALLATION.md) · [Windows installer script](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/scripts/install.bat) · [WanGP Community License 2.0](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/LICENSE.txt). Source head verified at commit `c8d47da27023476777a0874300bbc9a4126acca6` dated 2026-11-12. No local benchmark or device compatibility test performed.
 
 **Discovery aliases:** WanGP; Wan2GP; Wan GP; wangp; local AI video generation; local image-to-video; low VRAM; Wan 2.2; LTX video; WanGP MCP.
+
+## [Agnes Video Generator — lcy362](https://github.com/lcy362/agnes-video-generator)
+
+**Library status (2026-12-20):** User-saved optional reference, **not installed, run or security-approved**. Catalog only; no inventory or Tool Advisor change.
+
+**Classification:** Self-hosted **web application** (Python service with a browser UI, also shipped as Docker image and the `free-short-video` npm package), **not a skill and not local AI**. The app runs on a normal PC, but all AI generation happens in the cloud through Agnes AI's API (`agnes-video-2.5-flash`). A separate companion skill, [`agnes-video`](https://github.com/lcy362/agnes-video-generator-skills), drives the app from an agent; it is not reviewed here.
+
+**What it does:** Text-to-video and image-to-video clips of 4–12 s at 720p, and multi-shot "stories" (1–30 shots) with AI script writing, free text-to-speech narration and word-level subtitles. Six task types, up to 8 reference images, checkpoint resume and a 22-language UI. A hosted Web Version also exists at the author's site.
+
+**Why consider it:** Short AI videos with narration and subtitles without a GPU or a paid subscription, according to the project. Unlike [WanGP](#wangp-formerly-wan2gp--deepbeepmeep), it does not need a strong GPU, but prompts and images go to a cloud provider.
+
+**Cautions (from the README, not tested):**
+- "Free" depends on Agnes AI keeping its free API tier; needs a free Agnes AI API key. Limits, quality and data terms of Agnes AI were not checked.
+- Since v8.3.0 the app promotes a paid multi-model gateway (Infistar) through the author's referral link. Paid providers are optional; the free path is said to stay the default.
+- The companion skill's bootstrap installs and starts a service on `localhost:8765` under `~/.agnes-video`. Any install of that skill goes through the SkillSpector workflow; do not run its bootstrap directly.
+- Single-author project; the README contains heavy SEO text and the star count (about 1,080) was not judged.
+
+**Licence:** MIT for this repository. Generated video terms depend on Agnes AI (or any paid provider chosen).
+
+**Overlap:** Code-drawn video skills ([Lemo-Opuscar](../skills/video-and-3d.md), Hyperframes, Remotion) render animation from code, not diffusion video. Higgsfield (already connected as an MCP connector) covers cloud AI video generation with paid credits.
+
+**Evidence:** [README at `4b46af2`](https://github.com/lcy362/agnes-video-generator/blob/4b46af228b96d2f16a112f296f7a5121c3032a57/README.md) · [LICENSE](https://github.com/lcy362/agnes-video-generator/blob/4b46af228b96d2f16a112f296f7a5121c3032a57/LICENSE). Head commit `4b46af228b96d2f16a112f296f7a5121c3032a57` dated 2026-12-18 (README states v8.3.0, 2026-12-10). Only the README and repository metadata were read; no code audit or trial.
+
+**Discovery aliases:** Agnes Video; agnes-video-generator; free-short-video; FreeShortVideo Studio; free AI video generator; text-to-video; image-to-video; narrated short video; Agnes AI.
