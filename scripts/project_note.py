@@ -18,15 +18,20 @@ def note_path(root, home):
     return folder / (key + ".md")
 
 
+def normalize_lines(text):
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def read(path):
     if path.is_symlink():
         raise ValueError("Unexpected note symlink")
     data = path.read_bytes() if path.exists() else b""
-    return hashlib.sha256(data).hexdigest(), data.decode("utf-8")
+    # Keep the merge guard tied to the original bytes, even for Windows notes.
+    return hashlib.sha256(data).hexdigest(), normalize_lines(data.decode("utf-8"))
 
 
 def save(path, expected, text):
-    text = text.strip()
+    text = normalize_lines(text).strip()
     if not text or len(text) > 2400:
         raise ValueError("Supply 1 to 2400 characters")
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)

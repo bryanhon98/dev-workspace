@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-19-codex-option-c-review",
+  "recorded_at": "2026-12-19T08:52:37+00:00",
+  "task": "Review Option C before activation",
+  "constraints": [
+    "Windows Codex desktop",
+    "Preserve project privacy and approval behaviour"
+  ],
+  "device_alias": "unknown",
+  "candidates": [
+    {
+      "identity": "Context Compression",
+      "source": "https://github.com/muratcankoylan/agent-skills-for-context-engineering",
+      "skill_path": "skills/context-compression/SKILL.md",
+      "observed_revision": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "upstream_revision": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "checked_at": "2026-12-19T08:52:37+00:00",
+      "review_depth": "Source and documentation review only",
+      "fit": "Structured checkpoints",
+      "overlap": "Existing note",
+      "prerequisites": "Agent follows instructions",
+      "costs": "Summary tokens",
+      "uncertainties": "No automatic compactor replacement"
+    },
+    {
+      "identity": "Context Mode",
+      "source": "https://github.com/mksglu/context-mode",
+      "skill_path": null,
+      "observed_revision": "057474953f530e532d7ad6b506f6ad0b7820588b",
+      "upstream_revision": "057474953f530e532d7ad6b506f6ad0b7820588b",
+      "checked_at": "2026-12-19T08:52:37+00:00",
+      "review_depth": "Source and documentation review only",
+      "fit": "Long output retrieval",
+      "overlap": "Session journaling",
+      "prerequisites": "Compatible runtime and trusted integration",
+      "costs": "Index storage and hook delay",
+      "uncertainties": "Windows desktop continuity and capture scope untested"
+    },
+    {
+      "identity": "AgentMemory",
+      "source": "https://github.com/rohitg00/agentmemory",
+      "skill_path": null,
+      "observed_revision": "4fa528776a47120755540fdc1d8cfe60ed2288f4",
+      "upstream_revision": "4fa528776a47120755540fdc1d8cfe60ed2288f4",
+      "checked_at": "2026-12-19T08:52:37+00:00",
+      "review_depth": "Source and documentation review only",
+      "fit": "Explicit decision recall",
+      "overlap": "Automatic journal capture",
+      "prerequisites": "Isolated local tool connection",
+      "costs": "Storage and retrieved context",
+      "uncertainties": "Desktop and same-name projects untested"
+    }
+  ],
+  "decision": {
+    "keep": "Existing private notes and native memory settings",
+    "completed": "Normalized line endings in the helper. Documented the proposed pilot.",
+    "trial": "Structured notes, then isolated output filtering, then optional tool-only recall. No installations.",
+    "defer": "Overlapping automatic memory hooks and additional terminal filters"
+  },
+  "coverage": [
+    "Review of previously shortlisted tools against exact upstream main revisions, OpenAI hooks documentation and project_note.py. Prior search scope in the recall comparison. No new market survey.",
+    "See docs/CODEX-OPTION-C.md for component boundaries, fallback and trial criteria."
+  ],
+  "evidence": [
+    "https://learn.chatgpt.com/docs/hooks ignores plain text at PreCompact. AgentMemory plugin/scripts/pre-compact.mjs prints retrieved text.",
+    "AgentMemory src/hooks/_project.ts uses a basename fallback. Context Mode registers overlapping events.",
+    "Synthetic note round trips, same-name isolation, conflict detection, line limit and Windows regression verified. No third-party runtime or subscription measurements."
+  ],
+  "feedback": [
+    {
+      "kind": "stated preference",
+      "text": "Prefers Option C pending review."
+    },
+    {
+      "kind": "assessment",
+      "text": "Trial explicit retrieval before automatic capture."
+    }
+  ],
+  "revisit_when": [
+    "Desktop recovery, cost and isolation tested",
+    "Integration revisions change"
+  ],
+  "supersedes": []
+}

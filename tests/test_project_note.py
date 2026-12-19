@@ -43,3 +43,18 @@ class ProjectNotes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 notes.save(self.path, self.empty, value)
         self.assertFalse(self.path.exists())
+
+    def test_windows_line_endings_preserve_original_digest(self):
+        self.path.parent.mkdir(parents=True)
+        raw = b'first\r\nsecond\r\n'
+        self.path.write_bytes(raw)
+        digest, text = notes.read(self.path)
+        self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(text, 'first\nsecond\n')
+        notes.save(self.path, digest, text)
+        self.assertEqual(self.path.read_bytes(), raw)
+
+    def test_windows_input_counts_one_character_per_line_break(self):
+        body = 'x' * 2398 + '\r\ny'
+        notes.save(self.path, self.empty, body)
+        self.assertEqual(self.path.read_bytes(), b'x' * 2398 + b'\ny\n')
