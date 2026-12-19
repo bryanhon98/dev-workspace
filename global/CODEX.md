@@ -18,7 +18,7 @@ Never publish credentials, tokens, keys, cookies, secrets, raw configuration, em
 
 ## Project continuity and usage
 
-When relevant, read the actual project root's note via `python "{checkout}/scripts/project_note.py" "<root>"`. Automatically refresh before finishing meaningful changes or handoff. Read first, merge decisions, evidence, open work and next step. Pipe concise UTF-8 Markdown with `--save <returned-digest>`. Re-read on conflict. Report missed saves. Skip unchanged, trivial, read-only and no-memory work. Never store secrets, transcripts or private source. Never publish notes. Access other projects' notes or archived memory only on request. Verify notes against current files.
+When relevant, first read the project root's note via `python "{checkout}/scripts/project_note.py" "<root>"`. Merge at milestones and handoff in five terse lines (goal/limits, rev/files, choice and rejection with reasons, evidence/open issue, next check). Keep exact IDs. Pipe UTF-8 Markdown with `--save <returned-digest>`. Re-read on conflict. Report missed saves. Skip unchanged, trivial, read-only and no-memory work. Never store secrets, transcripts or private source. Never publish notes. Access other projects' notes or archived memory only on request. Verify notes against current files.
 
 Filter output, batch independent checks, reuse fresh evidence, avoid idle polling and preserve verification. Suggest a fresh chat for unrelated work in long threads.
 

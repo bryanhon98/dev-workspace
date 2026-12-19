@@ -17,17 +17,21 @@ Read [Rules that always apply](../global/RULES.md#rules-that-always-apply) befor
 
 ## Local memory and project notes
 
-When restoring Bryan's Codex setup, preserve existing memory files. Back up the target configuration locally and merge these two keys into the existing user configuration. Preserve comments, unrelated values and any other memory settings. Avoid duplicate tables.
+When restoring Bryan's Codex setup, preserve existing memory files. Back up the target configuration locally. Merge the compaction threshold at the TOML root, before any table, and merge the two memory flags into the existing memories table. Preserve comments and unrelated settings. Avoid duplicate keys or tables. Check that the target model's usable window exceeds 200,000 tokens before applying this threshold. Keep the model default if it does not and report the difference.
 
 ```toml
+model_auto_compact_token_limit = 200000
+
 [memories]
 generate_memories = false
 use_memories = false
 ```
 
-Verify both booleans in the parsed configuration. Start a fresh local Codex session to check the effective settings. The rules installer alone does not change TOML. Leave ChatGPT personalization, Claude and historical memories alone.
+Verify the root threshold and both booleans in the parsed configuration. Start a fresh local Codex session to check the effective settings. The rules installer alone does not change TOML. Leave ChatGPT personalization, Claude and historical memories alone.
 
 Use `python scripts/setup.py --host codex --install-rules` and verify with `--check`. The installer builds the Codex instructions from [the compact template](../global/CODEX.md) and the shared security sections in [RULES.md](../global/RULES.md). It resolves the helper location on each device. Keep the checkout available.
+
+The [Option C trial](CODEX-OPTION-C.md) describes a staged evaluation. A restore does not activate optional plugins, import private notes or transfer trust. Verify each integration separately on the target device.
 
 The assistant maintains a short private checkpoint after meaningful changes and before handoff. This relies on following the instructions during a session. It cannot run after an abrupt exit. Read-only reviews, casual questions and requests to omit memory skip updates. Older memories stay available for targeted lookup on request. Never bulk-import them.
 
