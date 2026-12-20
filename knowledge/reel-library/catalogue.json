@@ -3627,6 +3627,7 @@
    "group": "Rebuilding and reverse-engineering software",
    "does": "Records the requests a website makes and writes an API client for it.",
    "catch": "Many sites forbid this in their terms.",
+   "saved": "kalil0321/reverse-api-engineer",
    "reels": [],
    "old_entries": [
     "reverse-api-engineer",

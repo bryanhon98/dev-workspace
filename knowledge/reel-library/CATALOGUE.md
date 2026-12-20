@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 91 already saved in this repository and 361 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 92 already saved in this repository and 360 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -349,7 +349,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Floorplan** — Draws a plain-English map of your whole app and traces what happens step by step. *Note: Reel 166 describes the same thing without naming it.* [reel](https://www.instagram.com/reel/DfKC9sgoA6Z/) +2
 - **REA (Reverse Engineer Anything)** — Traces how an app or website works so you can understand it or rebuild a feature. *Note: Copying someone's design or code can break their terms or copyright.* Saved as `rea`, `reverse-engineer-anything`. [reel](https://www.instagram.com/reel/DfxKTJVBoHh/) +4
 - **Replica** — 11 skills that study an app you use, rank user complaints and rebuild the functions without copying its brand. Saved as `jakeschincariol/replica-skill`. [reel](https://www.instagram.com/reel/DfabJKwk2gw/) +4
-- **Reverse API Engineer** — Records the requests a website makes and writes an API client for it. *Note: Many sites forbid this in their terms.* [reel](https://www.instagram.com/reel/DeuPC8oPU8v/) +1
+- **Reverse API Engineer** — Records the requests a website makes and writes an API client for it. *Note: Many sites forbid this in their terms.* Saved as `kalil0321/reverse-api-engineer`. [reel](https://www.instagram.com/reel/DeuPC8oPU8v/) +1
 - **rust-anything** — Rewrites a Python or Node app in Rust one piece at a time, teaching you Rust as it goes. [reel](https://www.instagram.com/reel/DgNo_lQsni8/) +1
 - **Scan (foglamp.dev)** — One prompt turns a repository into an interactive map. [reel](https://www.instagram.com/reel/Da6Jl_jSEqW/)
 

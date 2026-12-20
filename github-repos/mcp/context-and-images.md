@@ -46,3 +46,19 @@ Early alpha, not established Photoshop parity. Use document copies: batches are 
 **Cautions:** BSD-3-Clause. It advertises bypassing bot checks, which can break a site's terms; obeying robots.txt is optional. The Reel's "never breaks" is marketing. The README carries many proxy and CAPTCHA-solving adverts. Browser fetching downloads extra browser files.
 
 [Reviewed snapshot](https://github.com/D4Vinci/Scrapling/tree/dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8) · [README.md](https://github.com/D4Vinci/Scrapling/blob/dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8/README.md) · Not live-tested.
+
+## [Reverse API Engineer (rae) — kalil0321](https://github.com/kalil0321/reverse-api-engineer)
+
+**Type:** Python command line (`reverse-api-engineer`, PyPI) with an agent skill; optional desktop preview.
+
+**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/DhKmDYNSFtm/), checked 2026-12-20 at `562e11efdb6d468d4d105b661ffe4ef4332bae2b`. Catalog only; not installed, scanned or enabled.
+
+**Use:** A browser (driven by you or an AI agent) visits a site, the network traffic is saved as a HAR file, and your configured model writes a typed client for the site's own internal endpoints.
+
+**Overlap:** api-anything (installed) learns site operations the same way; reverse-engineer-anything (installed) covers deeper tracing.
+
+**Fit with flights-finder: no.** The generated client calls the site's private endpoints and replays its requests, which the flights-finder rules forbid. Bryan already left api-anything out of that skill for the same reason, and the Kiwi connector already gives structured fares.
+
+**Cautions:** MIT. "Free" in the Reel means the tool; the model calls use your own LLM key. The default agent mode drives your real Chrome with your sessions. The Reel's "doesn't break when the site changes" holds only for layout changes; endpoint, token or bot-check changes still break a generated client. Calling private endpoints can break a site's terms.
+
+[Reviewed snapshot](https://github.com/kalil0321/reverse-api-engineer/tree/562e11efdb6d468d4d105b661ffe4ef4332bae2b) · [README.md](https://github.com/kalil0321/reverse-api-engineer/blob/562e11efdb6d468d4d105b661ffe4ef4332bae2b/README.md) · Not live-tested.
