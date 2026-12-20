@@ -39,6 +39,7 @@ The assistant maintains a five-line private checkpoint at meaningful milestones 
 - Merge constraints, revision and files, decisions and reasons, evidence and open issues, then the next check. Preserve exact identifiers. Pipe up to 2,400 characters of UTF-8 Markdown to the same command with `--save <digest>`. On conflict, read again and merge. Report missed saves.
 - For a specific gap, use `--find "terms"` and inspect evidence before relying on history. Keep unrelated projects and older native memories out of scope unless explicitly requested. Never publish notes or store secrets, raw tool output, transcripts or private source.
 - Follow [Private project history and filtering](PROJECT-HISTORY.md) for record updates, retrieval, storage and rollback. Keep searches focused. Check original evidence for omissions and final failures.
+- For automatic checkpoints on a local Codex host, follow [Continuity events](PROJECT-HISTORY.md#continuity-events). Verify the four events separately from the security hook. A fresh device needs its own trust review.
 
 ## Astra Foreman
 

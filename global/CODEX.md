@@ -18,7 +18,7 @@ Never publish credentials, tokens, keys, cookies, secrets, raw configuration, em
 
 ## Project continuity and usage
 
-First read relevant notes via `python "{checkout}/scripts/project_note.py" "<root>"`. Pipe UTF-8 Markdown to `--save <digest>` at milestones/handoff in five lines (goal, rev/files, decision/why, evidence/issues, next check). Keep IDs. Re-read conflicts, report missed saves. Skip unchanged, trivial, read-only or no-memory work. Pipe rationale, rejections and verified fixes to `--record decision:slug` or `failure:slug`. Use `--find "terms"` for history gaps only. Verify against files. Other projects/legacy memory by request only. Never publish notes or store secrets, transcripts or private source.
+Read `python "{checkout}/scripts/project_note.py" "<root>"` unless restored. At decisions, milestones, checkpoint cues and handoff pipe five UTF-8 lines to `--save <digest>` (goal, rev/files, choice/why, evidence/issues, next). Keep IDs. Re-read conflicts, report misses. Skip unchanged, trivial, read-only or no-memory work. Record reasons, rejections and fixes via `--record decision:slug` or `failure:slug`. Use `--find "terms"` for gaps. Verify against files. Other projects/legacy memory by request only. Never publish notes or store secrets, transcripts or private source.
 
 Scope paths/fields (rg). Batch/reuse checks. For noise pipe to adjacent `focus.py log` or `focus.py diff [terms]`. Verify gaps/counts/errors. Avoid idle polls. Suggest fresh chats for unrelated work.
 

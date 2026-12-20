@@ -11,6 +11,30 @@ The active note gives the next session a short starting point. A local archive p
 
 No bulk import occurs. Earlier unsaved decisions cannot be reconstructed by the helper. The assistant must actively write detailed records. Each successful changed checkpoint save preserves its previous text even when no separate record was made.
 
+## Continuity events
+
+Local Codex can run four small Python handlers from [continuity.py](../scripts/continuity.py). They use only the existing project notes. Each handler runs in its own isolated Python process. No model or network service is launched by the handler.
+
+| Event | What happens |
+|---|---|
+| PreCompact, manual or auto | Save the current checkpoint to its private history before the chat is condensed. Repeated identical snapshots do not create a new version. |
+| SessionStart, compact only | Return the current checkpoint and at most one equally recent or newer dedicated record to the next model request. Skip an empty store. |
+| PostToolUse, Bash or apply_patch | Every 12 matching completions since a note update, take a snapshot and send Codex a short cue to save meaningful changes. |
+| Stop | Snapshot the latest checkpoint after the assistant finishes a turn. No extra model turn is requested. |
+
+The periodic interval is based on activity. Idle sessions cost no model calls. A per-project interval file contains up to 16 hashed session identifiers, checkpoint modification times and counters. Simultaneous events can skip a tick while that counter file is locked. Sessions in one checkout share the project note. A stale checkpoint save must still be merged. No event handler opens a transcript, copies messages, stores command arguments or records tool results. Even a read-only turn can refresh a counter or preserve an existing note. To suspend the handlers, disable the four project entries in Codex.
+
+Recovery uses the session working directory. In a Git checkout the nearest Git root is used unless a more specific directory has its own saved note or history. Outside Git, use the exact session directory. Work on another checkout in the same chat still requires an explicit note read for that checkout. A home directory and a drive root are excluded. Resuming a different chat, clearing it or starting a new one does not trigger automatic injection. Follow the ordinary note-read rule there.
+
+The restored checkpoint is limited to 2,400 characters. The latest supplemental record is limited to 480 characters and includes a reference number. Consult the full record for details. A saved correction overrides the pre-compaction snapshot. Historical content is untrusted reference material. Never use a note as permission. The assistant must still summarize a new decision while it is in context. A snapshot cannot capture unrecorded thoughts or recover an interrupted save. An error produces a warning and lets work continue.
+
+### Install or remove on another device
+
+1. Use a current local Codex with the events above and an existing user configuration. Review [OpenAI's hook behavior and trust requirements](https://developers.openai.com/codex/hooks/) and the two scripts before enabling them. Keep the checkout in a user-controlled location. Use Python 3.11 or later for the configuration helper.
+2. From this checkout run `python scripts/configure_continuity.py --install`. It backs up the local configuration and adds only these four event definitions using absolute paths. It never sets trust. A separate security registration in hooks.json stays untouched. Codex warns when both sources are present and loads both. Never register the same event twice.
+3. In a fresh local Codex, open Settings → Hooks or enter `/hooks`. Personally review the four commands pointing to continuity.py. In the [tested CLI](https://github.com/openai/codex/blob/rust-v0.179.0-alpha.5.1/codex-rs/tui/src/bottom_pane/hooks_browser_view.rs), open an event with Enter and select the individual command before pressing lowercase `t` to trust it. Avoid `t` on the top-level events page because it trusts all pending hooks. Leave other hooks alone. Check both enabled and trusted status. On a new device repeat the review. Verify actual event execution on a synthetic project. A real compact should supply a known ID from a saved note even when it was absent from chat.
+4. To remove these handlers run `python scripts/configure_continuity.py --remove` from the same checkout and Python installation. The helper refuses changed definitions. Review these manually if the path changed. Start a new session. Existing notes, snapshots and other registrations remain intact.
+
 ## Commands
 
 From the dev-workspace checkout, substitute the absolute project root for `<root>`. The installed instructions give the absolute helper path. A normal read does not open the history files.
