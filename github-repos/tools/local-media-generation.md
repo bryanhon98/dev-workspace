@@ -47,3 +47,21 @@ Saved applications for **task-specific research only**. An application that runs
 **Evidence:** [README at `4b46af2`](https://github.com/lcy362/agnes-video-generator/blob/4b46af228b96d2f16a112f296f7a5121c3032a57/README.md) · [LICENSE](https://github.com/lcy362/agnes-video-generator/blob/4b46af228b96d2f16a112f296f7a5121c3032a57/LICENSE). Head commit `4b46af228b96d2f16a112f296f7a5121c3032a57` dated 2026-12-18 (README states v8.3.0, 2026-12-10). Only the README and repository metadata were read; no code audit or trial.
 
 **Discovery aliases:** Agnes Video; agnes-video-generator; free-short-video; FreeShortVideo Studio; free AI video generator; text-to-video; image-to-video; narrated short video; Agnes AI.
+
+## [TRELLIS — Microsoft](https://github.com/microsoft/TRELLIS)
+
+**Library status (2026-12-20):** Seen in an Instagram reel ("Claude as a 3D studio": Blender MCP, Poly Haven, TRELLIS, Mixamo, Three.js). Catalog only; **not installed, run or security-approved**. No inventory or Tool Advisor change.
+
+**Classification:** Open **image-to-3D and text-to-3D model** with Python inference code and a Gradio demo. Not a skill or MCP server. The newer [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) (4B parameters) is image-to-3D with higher detail.
+
+**What it does:** Turns one image (or a text prompt) into a 3D asset, exported as a mesh, 3D Gaussians or radiance field. The reel uses it to make a model from one picture and then place it in a Blender scene.
+
+**Hardware:** The README says it is tested only on Linux; Windows setup is "not fully tested". TRELLIS needs an NVIDIA GPU with at least 16 GB VRAM; TRELLIS.2 needs at least 24 GB. Bryan's windows-local PC has a GTX 950M with 2 GB VRAM (checked 2026-12-20), so local runs are not possible there. The Hugging Face demos ([TRELLIS](https://huggingface.co/spaces/Microsoft/TRELLIS), [TRELLIS.2](https://huggingface.co/spaces/microsoft/TRELLIS.2)) need no install, but uploaded images go to Hugging Face.
+
+**Overlap:** [Hunyuan3D](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) is already in the reel catalogue for the same job. MCP for Blender can call hosted 3D generators (its README names Meshy, Tripo, Hyper3D Rodin and Hunyuan3D, with their own accounts or credits) and has Poly Haven assets built in, so two of the reel's five tools are one install. Higgsfield (connected) has a `generate_3d` tool with paid credits.
+
+**Licence:** MIT for both repositories. Model weights on Hugging Face carry their own terms; not checked.
+
+**Evidence:** [TRELLIS README](https://github.com/microsoft/TRELLIS/blob/193e0502b5cb3eb5997ec457d5340e95d09b158e/README.md) at head `193e0502b5cb3eb5997ec457d5340e95d09b158e` (2026-10-27) · [TRELLIS.2 README](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/README.md) at head `75fbf0183001ed9876c8dbb35de6b68552ee08bd` (2026-06-05). README requirement sections and repository metadata only; no code audit or trial.
+
+**Discovery aliases:** TRELLIS; TRELLIS.2; Microsoft TRELLIS; structured 3D latents; image to 3D; text to 3D; one photo to 3D model; 3D asset generation.
