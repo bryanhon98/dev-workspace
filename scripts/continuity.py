@@ -12,9 +12,10 @@ if __name__ == "__main__":
 import project_note as notes
 
 
-INTERVAL = 12
-REMINDER = ("If meaningful work changed, save a short project_note.py checkpoint now. "
-            "Record decisions or verified fixes. Skip unchanged, read-only and no-memory work.")
+INTERVAL = 8
+REMINDER = ("Review recent user constraints, corrections, exact IDs, rejected options, fixes, "
+            "evidence, blockers and next step against the note. Save gaps now. "
+            "Skip unchanged, trivial, read-only and no-memory work.")
 
 
 def project(cwd, home):
@@ -63,7 +64,25 @@ def restore(path):
     if current:
         data["checkpoint"] = current[:2400]
     modified = path.stat().st_mtime_ns if current else 0
+    # Keep at most two durable constraints even across checkpoint replacements.
+    pinned = []
+    remaining = 480
+    for number, topic, item in notes.current_entries(path):
+        if not topic.startswith("critical:"):
+            continue
+        detail = notes.read(item)[1].partition("\n")[2].strip()
+        if not detail or detail in current or any(detail == p[2] for p in pinned):
+            continue
+        excerpt = detail if len(detail) <= remaining else detail[:remaining-3] + "..."
+        pinned.append([number, topic, excerpt])
+        remaining -= len(excerpt)
+        if len(pinned) == 2 or remaining < 60:
+            break
+    if pinned:
+        data["critical"] = pinned
     for number, topic, item in notes.entries(path):
+        if topic.startswith(("critical:", "temporary:")):
+            continue
         if topic == "checkpoint":
             continue
         if item.stat().st_mtime_ns < modified:

@@ -18,8 +18,8 @@ Local Codex can run four small Python handlers from [continuity.py](../scripts/c
 | Event | What happens |
 |---|---|
 | PreCompact, manual or auto | Save the current checkpoint to its private history before the chat is condensed. Repeated identical snapshots do not create a new version. |
-| SessionStart, compact only | Return the current checkpoint and at most one equally recent or newer dedicated record to the next model request. Skip an empty store. |
-| PostToolUse, Bash or apply_patch | Every 12 matching completions since a note update, take a snapshot and send Codex a short cue to save meaningful changes. |
+| SessionStart, compact only | Return the current checkpoint, bounded critical constraints and at most one equally recent or newer ordinary record to the next model request. Skip an empty store. |
+| PostToolUse, Bash or apply_patch | Every 8 matching completions since a note update, take a snapshot and send Codex a short cue to save meaningful changes. |
 | Stop | Snapshot the latest checkpoint after the assistant finishes a turn. No extra model turn is requested. |
 
 The periodic interval is based on activity. Idle sessions cost no model calls. A per-project interval file contains up to 16 hashed session identifiers, checkpoint modification times and counters. Simultaneous events can skip a tick while that counter file is locked. Sessions in one checkout share the project note. A stale checkpoint save must still be merged. No event handler opens a transcript, copies messages, stores command arguments or records tool results. Even a read-only turn can refresh a counter or preserve an existing note. To suspend the handlers, disable the four project entries in Codex.
@@ -34,6 +34,28 @@ The restored checkpoint is limited to 2,400 characters. The latest supplemental 
 2. From this checkout run `python scripts/configure_continuity.py --install`. It backs up the local configuration and adds only these four event definitions using absolute paths. It never sets trust. A separate security registration in hooks.json stays untouched. Codex warns when both sources are present and loads both. Never register the same event twice.
 3. In a fresh local Codex, open Settings → Hooks or enter `/hooks`. Personally review the four commands pointing to continuity.py. In the [tested CLI](https://github.com/openai/codex/blob/rust-v0.179.0-alpha.5.1/codex-rs/tui/src/bottom_pane/hooks_browser_view.rs), open an event with Enter and select the individual command before pressing lowercase `t` to trust it. Avoid `t` on the top-level events page because it trusts all pending hooks. Leave other hooks alone. Check both enabled and trusted status. On a new device repeat the review. Verify actual event execution on a synthetic project. A real compact should supply a known ID from a saved note even when it was absent from chat.
 4. To remove these handlers run `python scripts/configure_continuity.py --remove` from the same checkout and Python installation. The helper refuses changed definitions. Review these manually if the path changed. Start a new session. Existing notes, snapshots and other registrations remain intact.
+
+## What to keep
+
+At a decision, checkpoint reminder or handoff, compare the latest work with the previous note. Check the user’s requirements, exceptions, holds, time windows, corrections, exact identifiers and unfinished work. Preserve distinctions such as absent versus empty values. Record verified facts and label unknowns. Use these five fields.
+
+| Field | What to preserve |
+|---|---|
+| Limits | Requirements, bans, exceptions and prerequisites. Label each ID by role, such as required mode or probe ID. |
+| State | Current goal, revision, files and progress |
+| Choice | Decision, reason, correction and rejected alternatives |
+| Proof | Root cause, verified fix and test evidence |
+| Next | Current blocker and next action |
+
+A save warns about absent fields and omitted constraint IDs from the previous Limits line. Check each warning against the task. Intentional replacements can stand. The warning never blocks saving. Run `--review` to recheck field coverage. This catches missing structure and certain dropped IDs. It cannot detect an important instruction that never reached the note. Periodic reminders ask the active model to review the work. They do not launch another model or read transcripts.
+
+| Priority | Record type | Recovery |
+|---|---|---|
+| Critical | `--record critical:policy` | Up to two latest distinct constraints, sharing a 480-character budget, even when older than the checkpoint |
+| Important | `decision:slug`, `failure:slug`, `milestone:slug` | Latest eligible detail plus targeted search |
+| Temporary | `--record temporary:build` | Search when needed. Excluded from automatic supplemental recovery |
+
+Use the same topic key to correct a record. To retire a critical constraint, replace it under the same key with a short statement of its withdrawal. Review the current note too. Do not reuse a key for unrelated facts. Temporary records remain on disk. Recovery clips long content. Use the supplied number with `--show` to verify the full text.
 
 ## Commands
 
@@ -51,7 +73,7 @@ From the dev-workspace checkout, substitute the absolute project root for `<root
 
 A topic holds up to 8,000 characters per version. Repeating the latest identical text is a no-op. The last write wins for a topic, while older versions stay on disk. Checkpoints use a digest guard. A topic update is a separate append and does not require the checkpoint digest. Use distinct keys for different branches when decisions conflict.
 
-Search matches all supplied terms literally, ignoring case, with word boundaries. It does not infer synonyms. Dedicated records rank above checkpoint snapshots, then newest first. Up to three excerpts of 480 characters each are returned by default. The limit is 1–10. No matches produce empty output. Search reads local Markdown files, so larger histories take more time to search. Use exact IDs when known. Historical checkpoints can repeat a superseded decision even if the older dedicated version is hidden. Check the current files before acting.
+Search matches all supplied terms literally, ignoring case, with word boundaries. It does not infer synonyms. Matches rank critical, important, temporary, then snapshots. Newer entries come first within each group. Default search hides superseded topic versions and collapses matching bodies that differ only in whitespace. Use --history to inspect all copies. Consolidation is a filtered view. No originals are deleted. Up to three excerpts of 480 characters each are returned by default. The limit is 1–10. No matches produce empty output. At 32 eligible entries, eligible searches build a private .index.sqlite3 word filter beside the project note. The initial build reads the records. Later searches check file metadata, update changed filters and verify candidate text against Markdown. Unsupported terms, contention and cache errors fall back to scanning. The cache uses hashes and can reveal likely word membership. Treat it as private. It is disposable and can be rebuilt from Markdown. Search time and disk use still grow with archive size. Use exact IDs when known. Historical checkpoints can repeat a superseded decision even if the older dedicated version is hidden. Check the current files before acting.
 
 ## Privacy and rollback
 

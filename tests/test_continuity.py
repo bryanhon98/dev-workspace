@@ -88,13 +88,13 @@ class ContinuityTests(unittest.TestCase):
 
     def test_interleaved_interval_resets_after_save(self):
         self.save("start")
-        for i in range(1, 14):
+        for i in range(1, 10):
             for session in ("NEVER_KEEP_A", "NEVER_KEEP_B"):
-                self.assertEqual(bool(self.event("PostToolUse", session_id=session)), i == 12)
+                self.assertEqual(bool(self.event("PostToolUse", session_id=session)), i == 8)
         self.assertEqual(len(list(notes.entries(self.path))), 1)
         self.save("next")
-        for i in range(1, 13):
-            self.assertEqual(bool(self.event("PostToolUse", session_id="NEVER_KEEP_A")), i == 12)
+        for i in range(1, 9):
+            self.assertEqual(bool(self.event("PostToolUse", session_id="NEVER_KEEP_A")), i == 8)
         for path in self.home.rglob("*"):
             if path.is_file():
                 self.assertNotIn(b"NEVER_KEEP", path.read_bytes())

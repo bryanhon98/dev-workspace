@@ -18,9 +18,9 @@ Never publish credentials, tokens, keys, cookies, secrets, raw configuration, em
 
 ## Project continuity and usage
 
-Read `python "{checkout}/scripts/project_note.py" "<root>"` unless restored. At decisions, milestones, checkpoint cues and handoff pipe five UTF-8 lines to `--save <digest>` (goal, rev/files, choice/why, evidence/issues, next). Keep IDs. Re-read conflicts, report misses. Skip unchanged, trivial, read-only or no-memory work. Record reasons, rejections and fixes via `--record decision:slug` or `failure:slug`. Use `--find "terms"` for gaps. Verify against files. Other projects/legacy memory by request only. Never publish notes or store secrets, transcripts or private source.
+Read `python "{checkout}/scripts/project_note.py" "<root>"` unless restored. At decisions/cues/handoff audit corrections, constraints, holds, timing and exceptions. Pipe five UTF-8 lines to `--save <digest>`: Limits (musts/bans/prerequisites), State (rev/files), Choice (why/rejected), Proof (cause/fix/test), Next (blockers/action). Label IDs by role. Re-read conflicts, report misses. Skip unchanged/trivial/read-only/no-memory. `--record` critical:slug (limits), decision:slug or failure:slug. Verify files. `--find` gaps. Other projects/legacy memory on request. Never publish notes or store secrets, transcripts or private source.
 
-Scope paths/fields (rg). Batch/reuse checks. For noise pipe to adjacent `focus.py log` or `focus.py diff [terms]`. Verify gaps/counts/errors. Avoid idle polls. Suggest fresh chats for unrelated work.
+Scope/batch rg. Reuse checks. Pipe noise to adjacent focus.py log/diff. Verify gaps/errors. Avoid idle polls. Suggest fresh chats for unrelated work.
 
 ## Routing
 

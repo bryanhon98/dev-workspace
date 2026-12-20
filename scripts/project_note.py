@@ -55,8 +55,8 @@ def atomic_write(path, text):
         name.unlink(missing_ok=True)
 
 
-TOPIC = re.compile(r"(decision|failure|milestone):([a-z0-9][a-z0-9_-]{0,63})")
-ENTRY = re.compile(r"([0-9]{9})-(checkpoint|(?:decision|failure|milestone)\.[a-z0-9][a-z0-9_-]{0,63})\.md")
+TOPIC = re.compile(r"(decision|failure|milestone|critical|temporary):([a-z0-9][a-z0-9_-]{0,63})")
+ENTRY = re.compile(r"([0-9]{9})-(checkpoint|(?:decision|failure|milestone|critical|temporary)\.[a-z0-9][a-z0-9_-]{0,63})\.md")
 
 
 def folder_for(path):
@@ -101,7 +101,7 @@ def append_locked(path, topic, text):
 
 def record(path, topic, text):
     if not TOPIC.fullmatch(topic):
-        raise ValueError("Use decision:slug, failure:slug or milestone:slug")
+        raise ValueError("Use critical, decision, failure, milestone or temporary with :slug")
     text = normalize_lines(text).strip()
     if not 1 <= len(text) <= 8000:
         raise ValueError("Supply 1 to 8000 characters")
@@ -131,23 +131,62 @@ def show(path, number):
     raise ValueError("No such history entry")
 
 
+def review(text, previous=""):
+    """Advisory coverage checks. A label cannot establish semantic correctness."""
+    def clean(value):
+        return re.sub(r"(?m)^[ \t]*(?:[-*•] |\d+[.)] )?", "", value.replace("**", ""))
+    text, previous = clean(text), clean(previous)
+    missing = [label for label in ("Limits", "State", "Choice", "Proof", "Next")
+               if not re.search(r"(?im)^" + label + r"[ \t]*[-:—–][ \t]*\S", text)]
+    if missing:
+        yield "Check missing fields " + ", ".join(missing)
+    prior = re.search(r"(?im)^Limits[ \t]*[-:—–]([^\n]+)", previous)
+    if prior:
+        ids = set(re.findall(r"\b[A-Z][A-Z0-9]*-?\d+\b", prior[1]))
+        lost = ids.difference(re.findall(r"\b[A-Z][A-Z0-9]*-?\d+\b", text))
+        if lost:
+            yield f"Verify {len(lost)} omitted prior constraint ID(s) or confirm supersession"
+
+
+def current_entries(path, history=False):
+    seen = set()
+    for row in entries(path):
+        key = row[1]
+        if not history and key != "checkpoint":
+            if key in seen:
+                continue
+            seen.add(key)
+        yield row
+
+
+def priority(key):
+    if key.startswith("critical:"):
+        return 0
+    if key.startswith("temporary:"):
+        return 2
+    return 3 if key == "checkpoint" else 1
+
+
 def find(path, query, limit=3, history=False):
     """Prefer detailed records over snapshots, newest first within each group."""
     words = query.split()
     if not words or len(query) > 256 or not 1 <= limit <= 10:
         raise ValueError("Use 1 to 256 search characters and a limit from 1 to 10")
     terms = [re.compile(r"(?<!\w)" + re.escape(w) + r"(?!\w)", re.I) for w in words]
+    rows = list(current_entries(path, history))
+    if len(rows) >= 32:
+        from note_index import candidates
+        rows = candidates(path, words, rows)
     seen = set()
-    ordered = sorted(entries(path), key=lambda row: row[1] == "checkpoint")
-    for number, key, item in ordered:
-        if key in seen and not history:
-            continue
-        if key != "checkpoint":
-            seen.add(key)
+    for number, key, item in sorted(rows, key=lambda row: priority(row[1])):
         header, _, body = read(item)[1].partition("\n")
         body = body.strip()
         if not all(term.search(key) or term.search(body) for term in terms):
             continue
+        identity = " ".join(body.split())
+        if not history and identity in seen:
+            continue
+        seen.add(identity)
         stamp = header.rpartition(" | ")[2][:10]
         # Show a bounded excerpt. Exact IDs can occur near the end of a long entry.
         pos = next((m.start() for t in terms if (m := t.search(body))), 0)
@@ -167,6 +206,7 @@ def main():
     op = parser.add_mutually_exclusive_group()
     op.add_argument("--save", metavar="CURRENT_SHA256", help="replace checkpoint, preserve prior text")
     op.add_argument("--record", metavar="TYPE:SLUG", help="append a decision, failure or milestone from stdin")
+    op.add_argument("--review", action="store_true", help="check the active note for missing fields")
     op.add_argument("--find", metavar="TERMS", help="all literal terms, detailed records first")
     op.add_argument("--show", type=int, metavar="ID", help="read one full historical record")
     parser.add_argument("--history", action="store_true", help="include superseded topic versions in search")
@@ -179,7 +219,9 @@ def main():
         parser.error("--history and --limit require --find")
     try:
         path = note_path(args.root, os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-        if args.find is not None:
+        if args.review:
+            print("\n".join(review(read(path)[1])) or "Fields present. Verify limits, changes and IDs against the task.")
+        elif args.find is not None:
             limit = 3 if args.limit is None else args.limit
             for result in find(path, args.find, limit, args.history):
                 print(result)
@@ -189,8 +231,12 @@ def main():
             print(record(path, args.record, sys.stdin.buffer.read().decode("utf-8-sig")))
         else:
             if args.save is not None:
-                save(path, args.save, sys.stdin.buffer.read().decode("utf-8-sig"),
+                before = read(path)[1]
+                incoming = sys.stdin.buffer.read().decode("utf-8-sig")
+                save(path, args.save, incoming,
                      archive=not args.no_archive)
+                for warning in review(incoming, before):
+                    print(warning, file=sys.stderr)
             digest, text = read(path)
             print(digest)
             if args.save is None and text:
