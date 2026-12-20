@@ -243,6 +243,26 @@
       }
     },
     {
+      "name": "blendkit-blender-addon",
+      "kind": "tool",
+      "source": "https://github.com/BlenderKit/BlenderKit",
+      "version": "3.21.12-261213",
+      "scope": "user",
+      "restorable": true,
+      "restore_method": "official-github-release-extension-zip",
+      "purpose": "Blendkit (formerly BlenderKit) online asset library add-on for Blender 5.3: free CC0 / Royalty Free furniture models for the Peel Lane walkthrough",
+      "setup_requirements": "Ask Bryan first. Download blenderkit-v<version>.zip from the official GitHub release (built by the repo's github-actions), check its SHA-256, then run `blender --command extension install-file -r user_default -e <zip>`. Bryan signs in with his own free Blendkit account in Blender. Includes a bundled bk_client helper binary. The project was renamed BlenderKit to Blendkit in June 2026 (domain blendkit.com).",
+      "github_url": "https://github.com/BlenderKit/BlenderKit/releases/tag/v3.21.12.261213",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-20T21:51:00+08:00",
+          "status": "installed-and-enabled",
+          "version": "3.21.12-261213",
+          "sha256": "f827e3fc8afce152db4fbe187d377f017b8afd73adf16d5e5b0728ffb90d4e3e"
+        }
+      }
+    },
+    {
       "name": "skillspector",
       "kind": "tool",
       "source": "https://github.com/NVIDIA/skillspector",
