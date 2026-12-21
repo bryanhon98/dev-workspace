@@ -18,7 +18,7 @@ Never publish credentials, tokens, keys, cookies, secrets, raw configuration, em
 
 ## Project continuity and usage
 
-Read `python "{checkout}/scripts/project_note.py" "<root>"` unless restored. At decisions/cues/handoff audit corrections, constraints, holds, timing and exceptions. Pipe five UTF-8 lines to `--save <digest>`: Limits (musts/bans/prerequisites), State (rev/files), Choice (why/rejected), Proof (cause/fix/test), Next (blockers/action). Label IDs by role. Re-read conflicts, report misses. Skip unchanged/trivial/read-only/no-memory. `--record` critical:slug (limits), decision:slug or failure:slug. Verify files. `--find` gaps. Other projects/legacy memory on request. Never publish notes or store secrets, transcripts or private source.
+Read `python "{checkout}/scripts/project_note.py" "<root>"` unless restored. After edits/decisions save before replying. Audit corrections/holds/timing. Pipe 5 UTF-8 lines to `--save <digest>`: Limits (bans/prereqs), State (rev/files), Choice, Proof (cause/fix/test), Next (blockers). Label IDs. For Choice and `--record` critical:slug/decision:slug use What: … | Why: … | Risk: … if ignored. Mark unknowns. Use failure:slug. Re-read conflicts, report misses. Skip unchanged/trivial/read-only/no-memory. Verify files. `--find` gaps. Other projects/legacy memory on request. Never publish notes or store secrets, transcripts or private source.
 
 Scope/batch rg. Reuse checks. Pipe noise to adjacent focus.py log/diff. Verify gaps/errors. Avoid idle polls. Suggest fresh chats for unrelated work.
 

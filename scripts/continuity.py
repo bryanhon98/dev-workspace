@@ -13,9 +13,9 @@ import project_note as notes
 
 
 INTERVAL = 8
-REMINDER = ("Review recent user constraints, corrections, exact IDs, rejected options, fixes, "
-            "evidence, blockers and next step against the note. Save gaps now. "
-            "Skip unchanged, trivial, read-only and no-memory work.")
+REMINDER = ("Check constraints, holds, corrections, role IDs, evidence and next step. "
+            "Save meaningful gaps now. For each decision use What: action | Why: reason | Risk: "
+            "consequence if ignored. Mark unknowns. Skip unchanged, trivial, read-only and no-memory work.")
 
 
 def project(cwd, home):
@@ -66,19 +66,21 @@ def restore(path):
     modified = path.stat().st_mtime_ns if current else 0
     # Keep at most two durable constraints even across checkpoint replacements.
     pinned = []
-    remaining = 480
     for number, topic, item in notes.current_entries(path):
         if not topic.startswith("critical:"):
             continue
         detail = notes.read(item)[1].partition("\n")[2].strip()
         if not detail or detail in current or any(detail == p[2] for p in pinned):
             continue
-        excerpt = detail if len(detail) <= remaining else detail[:remaining-3] + "..."
-        pinned.append([number, topic, excerpt])
-        remaining -= len(excerpt)
-        if len(pinned) == 2 or remaining < 60:
+        pinned.append([number, topic, detail])
+        if len(pinned) == 2:
             break
     if pinned:
+        remaining = 480
+        for offset, row in enumerate(sorted(pinned, key=lambda row: len(row[2]))):
+            budget = remaining // (len(pinned) - offset)
+            row[2] = notes.excerpt(row[2], budget)
+            remaining -= len(row[2])
         data["critical"] = pinned
     for number, topic, item in notes.entries(path):
         if topic.startswith(("critical:", "temporary:")):
@@ -89,8 +91,7 @@ def restore(path):
             break
         detail = notes.read(item)[1].partition("\n")[2].strip()
         if detail and detail not in current:
-            data["recent"] = [number, topic, detail if len(detail) <= 480 else
-                              detail[:230] + " […] " + detail[-230:]]
+            data["recent"] = [number, topic, notes.excerpt(detail, 479)]
         break
     if not data:
         return {}
@@ -99,7 +100,7 @@ def restore(path):
                    + json.dumps(data, ensure_ascii=False))
 
 
-def tick(path, session):
+def tick(path, session, tool=None):
     # Retain bounded counters, never tool names, arguments or results.
     if not session:
         return {}
@@ -111,16 +112,21 @@ def tick(path, session):
             state = {}
             for line in notes.read(clock)[1].splitlines():
                 parts = line.split()
-                if (len(parts) == 3 and parts[1] == revision and len(parts[0]) == 64
+                if (len(parts) in (3, 4) and parts[1] == revision and len(parts[0]) == 64
                         and parts[2].isdigit() and len(parts[2]) <= 2):
-                    state[parts[0]] = int(parts[2])
-            count = state.pop(key, 0)
+                    state[parts[0]] = (int(parts[2]), parts[3:] == ["1"])
+            count, prompted = state.pop(key, (0, False))
+            first_edit = tool == "apply_patch" and revision == "0" and not prompted
             count = (count + 1) % INTERVAL
-            state[key] = count
+            state[key] = (count, prompted or first_edit)
             notes.atomic_write(clock, "\n".join(
-                f"{k} {revision} {n}" for k, n in list(state.items())[-16:]))
+                f"{k} {revision} {n} {int(done)}" for k, (n, done) in list(state.items())[-16:]))
     except FileExistsError:
         return {}
+    if first_edit:
+        return context("PostToolUse", "No active checkpoint yet. For substantive changes, "
+                       "use project_note.py to save the project checkpoint after verification, "
+                       "before replying. Include What, Why and Risk if ignored. Respect no-memory requests.")
     if count:
         return {}
     checkpoint(path)
@@ -142,7 +148,7 @@ def handle(event, home):
     if kind == "SessionStart":
         return restore(path)
     if kind == "PostToolUse":
-        return tick(path, event.get("session_id"))
+        return tick(path, event.get("session_id"), event.get("tool_name"))
     checkpoint(path)
     return {}
 

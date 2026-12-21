@@ -131,6 +131,55 @@ def show(path, number):
     raise ValueError("No such history entry")
 
 
+DECISION_LABEL = re.compile(
+    r"(?:^|[|;\n])\s*(?:[-*•]\s+)?(what|why|risk(?: if ignored)?)\s*[:—–-]\s*", re.I
+)
+
+
+def decision_fields(text):
+    """Recognize explicit fields without inferring missing reasons or risks."""
+    body = text.replace("**", "").strip()
+    labels = list(DECISION_LABEL.finditer(body))
+    fields = {}
+    for i, match in enumerate(labels):
+        name = match[1].lower().split()[0]
+        end = labels[i + 1].start() if i + 1 < len(labels) else len(body)
+        value = body[match.end():end].strip()
+        if value:
+            fields.setdefault(name, value)
+    return fields
+
+
+def decision_review(text):
+    fields = decision_fields(text)
+    missing = [key for key in ("what", "why", "risk") if key not in fields]
+    if missing:
+        yield ("Decision check: missing " + ", ".join(missing) +
+               ". Use What: action | Why: reason | Risk: consequence if ignored. "
+               "Use unknown for missing evidence.")
+
+
+def excerpt(text, budget):
+    """Fit the action, rationale and consequence together in a bounded preview."""
+    if len(text) <= budget:
+        return text
+    fields = decision_fields(text)
+    if len(fields) == 3 and budget >= 90:
+        labels = ("what", "why", "risk")
+        remaining = budget - len("What:  | Why:  | Risk: ")
+        lengths = {}
+        for key in sorted(labels, key=lambda k: len(fields[k])):
+            lengths[key] = min(len(fields[key]), remaining // (3 - len(lengths)))
+            remaining -= lengths[key]
+        def fit(key):
+            n = lengths[key]
+            value = fields[key]
+            return value if len(value) <= n else value[:n-3] + "..."
+        return " | ".join(k.title() + ": " + fit(k) for k in labels)
+    size = (budget - 5) // 2
+    return text[:size] + " […] " + text[-size:]
+
+
 def review(text, previous=""):
     """Advisory coverage checks. A label cannot establish semantic correctness."""
     def clean(value):
@@ -140,6 +189,9 @@ def review(text, previous=""):
                if not re.search(r"(?im)^" + label + r"[ \t]*[-:—–][ \t]*\S", text)]
     if missing:
         yield "Check missing fields " + ", ".join(missing)
+    choice = re.search(r"(?im)^Choice[ \t]*[-:—–]([^\n]+)", text)
+    if choice and choice[1].strip():
+        yield from decision_review(choice[1])
     prior = re.search(r"(?im)^Limits[ \t]*[-:—–]([^\n]+)", previous)
     if prior:
         ids = set(re.findall(r"\b[A-Z][A-Z0-9]*-?\d+\b", prior[1]))
@@ -228,7 +280,11 @@ def main():
         elif args.show is not None:
             print(show(path, args.show))
         elif args.record is not None:
-            print(record(path, args.record, sys.stdin.buffer.read().decode("utf-8-sig")))
+            incoming = sys.stdin.buffer.read().decode("utf-8-sig")
+            print(record(path, args.record, incoming))
+            if args.record.startswith(("critical:", "decision:")):
+                for warning in decision_review(incoming):
+                    print(warning, file=sys.stderr)
         else:
             if args.save is not None:
                 before = read(path)[1]

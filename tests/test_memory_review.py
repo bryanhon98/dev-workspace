@@ -16,7 +16,7 @@ class ReviewTests(unittest.TestCase):
         self.path = notes.note_path(tmp.name, Path(tmp.name) / "home")
 
     def test_fields_and_prior_constraint(self):
-        body = "Limits: no API-19\nState: rev7\nChoice: X over Y\nProof: OK\nNext: release"
+        body = "Limits: no API-19\nState: rev7\nChoice: What: X over Y | Why: simpler | Risk: delays\nProof: OK\nNext: release"
         self.assertEqual(list(notes.review(body)), [])
         self.assertEqual(list(notes.review(body.replace(":", " —"))), [])
         self.assertEqual(list(notes.review(body.replace("Limits:", "- **Limits:**"))), [])

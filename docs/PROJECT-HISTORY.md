@@ -19,7 +19,7 @@ Local Codex can run four small Python handlers from [continuity.py](../scripts/c
 |---|---|
 | PreCompact, manual or auto | Save the current checkpoint to its private history before the chat is condensed. Repeated identical snapshots do not create a new version. |
 | SessionStart, compact only | Return the current checkpoint, bounded critical constraints and at most one equally recent or newer ordinary record to the next model request. Skip an empty store. |
-| PostToolUse, Bash or apply_patch | Every 8 matching completions since a note update, take a snapshot and send Codex a short cue to save meaningful changes. |
+| PostToolUse, Bash or apply_patch | Prompt once at the first apply_patch event in a session with no active note. Every eight matching completions since a note update, snapshot the note and prompt for meaningful gaps. |
 | Stop | Snapshot the latest checkpoint after the assistant finishes a turn. No extra model turn is requested. |
 
 The periodic interval is based on activity. Idle sessions cost no model calls. A per-project interval file contains up to 16 hashed session identifiers, checkpoint modification times and counters. Simultaneous events can skip a tick while that counter file is locked. Sessions in one checkout share the project note. A stale checkpoint save must still be merged. No event handler opens a transcript, copies messages, stores command arguments or records tool results. Even a read-only turn can refresh a counter or preserve an existing note. To suspend the handlers, disable the four project entries in Codex.
@@ -43,9 +43,19 @@ At a decision, checkpoint reminder or handoff, compare the latest work with the 
 |---|---|
 | Limits | Requirements, bans, exceptions and prerequisites. Label each ID by role, such as required mode or probe ID. |
 | State | Current goal, revision, files and progress |
-| Choice | Decision, reason, correction and rejected alternatives |
+| Choice | What to do, why it matters and what can go wrong if ignored. Keep corrections and relevant rejections. |
 | Proof | Root cause, verified fix and test evidence |
 | Next | Current blocker and next action |
+
+For each material choice, include the action, its rationale and the consequence of ignoring it. Use the same three labels for critical and decision records. A short example follows.
+
+```text
+Choice: What: Disable retries on job EX12 | Why: The receiver cannot detect duplicates | Risk: A retry can ship the same order twice
+```
+
+When evidence is missing, say unknown. Keep one decision per topic. Keep the rule and its scope together, such as staging only or until a specific approval. The checker warns about missing labels without blocking the write. It checks the Choice line and new critical or decision records. It cannot determine whether a reason is correct. The first-edit cue can be ignored by a model. It does not read the patch or generate a note by itself. Successful hook events alone cannot prove any information was saved.
+
+When space is tight, recovery divides the existing character budget between up to two critical records. It keeps the three labeled parts together by shortening long values. Use the record ID for the original text. The old note format remains readable.
 
 A save warns about absent fields and omitted constraint IDs from the previous Limits line. Check each warning against the task. Intentional replacements can stand. The warning never blocks saving. Run `--review` to recheck field coverage. This catches missing structure and certain dropped IDs. It cannot detect an important instruction that never reached the note. Periodic reminders ask the active model to review the work. They do not launch another model or read transcripts.
 
