@@ -2785,6 +2785,31 @@
           "observed_at": "2026-12-16T05:54:11+08:00"
         }
       }
+    },
+    {
+      "name": "OpenUltron",
+      "kind": "tool",
+      "source": "https://github.com/codeWithNitish01/OpenUltron",
+      "version": "1.1.0",
+      "scope": "user",
+      "restorable": false,
+      "purpose": "Windows voice assistant with a local browser interface.",
+      "setup_requirements": "Manual approval for app and locked dependencies. Direct local GUI. A model is required for answers. No account or desktop automation setup.",
+      "github_url": "https://github.com/codeWithNitish01/OpenUltron/releases/tag/ultron-v1.1.0",
+      "required_tools": [
+        "Python 3.12",
+        "uv",
+        "Node.js",
+        "npm"
+      ],
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-22T02:18:23+08:00",
+          "status": "installed",
+          "version": "1.1.0",
+          "revision": "8ee93c965993322ed755903ffefd3825f989a131"
+        }
+      }
     }
   ]
 }
