@@ -200,8 +200,8 @@ def check(path, event, output, row, recover=None):
                     "Automatic private checkpoint check. Finish only the memory step for this turn. "
                     "If this was substantive project work or a new decision, save now using the trusted "
                     "project_note.py helper from your global instructions. Read the note for the actual project that changed, even if different from the starting folder, "
-                    "and pipe a merged five-line UTF-8 summary to --save with its digest. Verify by reading "
-                    "it back. Include Limits, State, Choice (What, Why, Risk), Proof and Next. Keep corrected "
+                    "and pipe a merged five-line UTF-8 summary to --save <digest> --with decision:slug. "
+                    "Use the local verification receipt. Include Limits, State, Choice (What, Why, Risk), Proof and Next. Keep corrected "
                     "IDs, exceptions and holds. Never copy messages, code or secrets. Honor no-memory, "
                     "read-only and other user restrictions. Skip trivial work, unchanged facts and unrelated projects. Never copy notes between projects. No other actions. Preserve the original answer if no save is needed. Report a failed save briefly.")}
             row["save"] = "unverified"

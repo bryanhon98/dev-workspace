@@ -11,6 +11,23 @@ The active note gives the next session a short starting point. A local archive p
 
 No bulk import occurs. Earlier unsaved decisions cannot be reconstructed by the helper. The assistant must actively write detailed records. Each successful changed checkpoint save preserves its previous text even when no separate record was made.
 
+## One verified save
+
+After reading the current digest, pipe the five checkpoint lines to `python scripts/project_note.py ROOT --save DIGEST --with critical:dispatch`. Substitute the actual root, digest and topic. Use a stable topic for corrections. The one command writes the checkpoint and a separate record, then reads both back locally. Its short receipt gives the digest, checkpoint status and record number. A successful receipt removes the need for another model request just to inspect formatting.
+
+```text
+Limits: Hold shipment until ticket T1 clears
+State: Ready for staging
+Choice: What: Wait for clearance | Why: Printer is live | Risk: Duplicate labels
+Proof: Staging test passed
+Next: Check T1
+Detail: Only the simulator is isolated
+```
+
+The final Detail line is optional and stays in the archive. A decision record contains Choice. A critical record adds Limits. A failure record adds Proof. Include supporting details in Detail when needed. Keep separate topics for unrelated decisions. The combined command requires all five ordered fields and a complete What, Why and Risk. Use unknown for missing evidence. Standalone saves and records remain available.
+
+The helper normalizes field labels, separator spacing and the placement of bracketed critical or decision ID references. It keeps case and spacing inside values. It skips equivalent checkpoint rewrites and reuses the latest identical record on the same topic. A changed identifier or reason creates a revision. The existing stale-digest check applies before either write. Both operations use the same lock, with separate file replacements. If the archive step fails, the checkpoint can already be on disk. The command reports the partial result. Read the current note, merge any changes and retry with its digest.
+
 ## Continuity events
 
 Local Codex can run four small Python handlers from [continuity.py](../scripts/continuity.py). They use project notes and bounded local verification data from [checkpoint_guard.py](../scripts/checkpoint_guard.py). Each handler runs in its own isolated Python process. No model or network service is launched by the handler.
@@ -61,11 +78,11 @@ For each material choice, include the action, its rationale and the consequence 
 Choice: What: Disable retries on job EX12 | Why: The receiver cannot detect duplicates | Risk: A retry can ship the same order twice
 ```
 
-When evidence is missing, say unknown. Keep one decision per topic. Keep the rule and its scope together, such as staging only or until a specific approval. The checker warns about missing labels without blocking the write. It checks the Choice line and new critical or decision records. It cannot determine whether a reason is correct. The first-edit cue can be ignored by a model. It does not read the patch or generate a note by itself. Successful hook events alone cannot prove any information was saved.
+When evidence is missing, say unknown. Keep one decision per topic. Keep the rule and its scope together, such as staging only or until a specific approval. On standalone writes the checker warns about missing labels without blocking the write. It checks the Choice line and new critical or decision records. It cannot determine whether a reason is correct. The first-edit cue can be ignored by a model. It does not read the patch or generate a note by itself. Successful hook events alone cannot prove any information was saved.
 
 When space is tight, recovery divides the existing character budget between up to two critical records. It keeps the three labeled parts together by shortening long values. Use the record ID for the original text. The old note format remains readable.
 
-A save warns about absent fields and omitted constraint IDs from the previous Limits line. Check each warning against the task. Intentional replacements can stand. The warning never blocks saving. Run `--review` to recheck field coverage. This catches missing structure and certain dropped IDs. It cannot detect an important instruction that never reached the note. Periodic reminders ask the active model to review the work. They do not launch another model or read transcripts.
+A standalone save warns about absent fields and omitted constraint IDs from the previous Limits line. Check each warning against the task. Intentional replacements can stand. The warning never blocks saving. Run `--review` to recheck field coverage. This catches missing structure and certain dropped IDs. It cannot detect an important instruction that never reached the note. Periodic reminders ask the active model to review the work. They do not launch another model or read transcripts.
 
 | Priority | Record type | Recovery |
 |---|---|---|

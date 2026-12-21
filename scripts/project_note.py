@@ -111,19 +111,91 @@ def record(path, topic, text):
         return append_locked(path, topic, text)
 
 
-def save(path, expected, text, *, archive=True):
-    text = normalize_lines(text).strip()
+# Canonicalize labels and reference placement only. Never fold case or spaces
+# inside values, reorder facts, or infer a missing reason.
+FIELD = re.compile(r"^(?:[-*] )?(?:\*\*)?(Limits|State|Choice|Proof|Next)(?:\*\*)? *:(?:\*\*)?[ \t]*(.+)$", re.I)
+REF = re.compile(r"^\[(critical|decision) ID ([0-9]+)\]\s*(?=What\s*:)", re.I)
+PART = re.compile(r"^(?:\*\*)?(What|Why|Risk)(?:\*\*)? *:(?:\*\*)?[ \t]*(.+)$", re.I)
+
+
+def format_choice(value):
+    ref = REF.match(value)
+    parts = [PART.fullmatch(p.strip()) for p in value[ref.end() if ref else 0:].split("|")]
+    if len(parts) != 3 or not all(parts) or [m[1].lower() for m in parts] != ["what", "why", "risk"]:
+        return value
+    fields = [m[2] for m in parts]
+    if ref:
+        fields[0] = f"({ref[1].lower()} ID {ref[2]}) " + fields[0]
+    return " | ".join(k + ": " + v for k, v in zip(("What", "Why", "Risk"), fields))
+
+
+def formatted(text):
+    # Preserve legacy prefixes and free-form history exactly.
+    lines = normalize_lines(text).strip().split("\n")
+    fields = [FIELD.fullmatch(line) for line in lines[-5:]]
+    if len(fields) == 5 and all(fields) and [m[1].lower() for m in fields] == [
+            "limits", "state", "choice", "proof", "next"]:
+        lines[-5:] = [m[1].title() + ": " + (format_choice(m[2]) if i == 2 else m[2])
+                      for i, m in enumerate(fields)]
+    return "\n".join(lines)
+
+
+def save_checked(path, expected, incoming, *, archive=True, topic=None):
+    extra = ""
+    if topic:
+        incoming = normalize_lines(incoming)
+        # A legacy prefix may itself contain a Detail line.
+        for marker in re.finditer(r"(?m)^Detail:", incoming):
+            prefix = incoming[:marker.start()].rstrip()
+            if formatted(prefix).split("\n")[-1].startswith("Next: "):
+                incoming, extra = prefix, incoming[marker.end():]
+                break
+    text = formatted(incoming)
     if not text or len(text) > 2400:
         raise ValueError("Supply 1 to 2400 characters")
+    if topic:
+        if not TOPIC.fullmatch(topic) or not topic.startswith(("critical:", "decision:", "failure:")):
+            raise ValueError("Use --with critical:slug, decision:slug or failure:slug")
+        lines = text.split("\n")[-5:]
+        issues = list(review("\n".join(lines)))
+        if issues or [line.partition(":")[0] for line in lines] != ["Limits", "State", "Choice", "Proof", "Next"]:
+            raise ValueError("Need five ordered fields. " + " ".join(issues))
+        detail = lines[2][len("Choice: "):]
+        if topic.startswith("critical:"):
+            detail += "\n" + lines[0]
+        if topic.startswith("failure:"):
+            detail += "\n" + lines[3]
+        if extra.strip():
+            detail += "\n" + extra.strip()
+        if len(detail) > 8000:
+            raise ValueError("Record exceeds 8000 characters")
     with locked(path):
         digest, old = read(path)
         if digest != expected:
             raise ValueError("Note changed. Read and merge again")
-        if old.strip() == text:
-            return
-        if archive and old.strip():
+        changed = formatted(old) != text
+        if changed and archive and old.strip():
             append_locked(path, "checkpoint", old.strip())
-        atomic_write(path, text)
+        if changed:
+            atomic_write(path, text)
+        current, body = read(path)
+        if body.strip() != (text if changed else old.strip()):
+            raise ValueError("Checkpoint read-back failed")
+        number = None
+        if topic:
+            # The checkpoint remains usable if a separate archive write fails.
+            # Retrying with its new digest is safe even for an unchanged note.
+            try:
+                number = append_locked(path, topic, detail)
+                if show(path, number).partition("\n")[2].strip() != detail:
+                    raise ValueError("Record read-back failed")
+            except (OSError, ValueError) as error:
+                raise ValueError(f"Checkpoint verified {current}, record unverified: {error}") from error
+        return current, body, old, number
+
+
+def save(path, expected, text, *, archive=True):
+    save_checked(path, expected, text, archive=archive)
 
 
 def show(path, number):
@@ -276,6 +348,8 @@ def main():
     parser.add_argument("root")
     op = parser.add_mutually_exclusive_group()
     op.add_argument("--save", metavar="CURRENT_SHA256", help="replace checkpoint, preserve prior text")
+    parser.add_argument("--with", dest="topic", metavar="TYPE:SLUG",
+                        help="with --save, archive Choice and optional trailing Detail: text")
     op.add_argument("--record", metavar="TYPE:SLUG", help="append a decision, failure or milestone from stdin")
     op.add_argument("--review", action="store_true", help="check the active note for missing fields")
     op.add_argument("--find", metavar="TERMS", help="all literal terms, detailed records first")
@@ -284,6 +358,8 @@ def main():
     parser.add_argument("--limit", type=int, help="search result limit, 1 to 10 (default 3)")
     parser.add_argument("--no-archive", action="store_true", help="replace without preserving the previous checkpoint")
     args = parser.parse_args()
+    if args.topic is not None and (args.save is None or not args.topic or args.no_archive):
+        parser.error("--with requires --save and normal archiving")
     if args.no_archive and args.save is None:
         parser.error("--no-archive requires --save")
     if args.find is None and (args.limit is not None or args.history):
@@ -306,18 +382,22 @@ def main():
                     print(warning, file=sys.stderr)
         else:
             if args.save is not None:
-                before = read(path)[1]
                 incoming = sys.stdin.buffer.read().decode("utf-8-sig")
-                save(path, args.save, incoming,
-                     archive=not args.no_archive)
-                for warning in review(incoming, before):
+                digest, text, before, number = save_checked(
+                    path, args.save, incoming, archive=not args.no_archive, topic=args.topic)
+                for warning in review(text, before):
                     print(warning, file=sys.stderr)
-            digest, text = read(path)
-            if args.save is not None:
-                publish_save(path, args.save, incoming, digest, text)
-            print(digest)
-            if args.save is None and text:
-                print(text.rstrip())
+                publish_save(path, args.save, text, digest, text)
+                if number is not None:
+                    action = "saved" if digest != args.save else "unchanged"
+                    print(f"{digest} {action} verified record={number}")
+                else:
+                    print(digest)
+            else:
+                digest, text = read(path)
+                print(digest)
+                if text:
+                    print(text.rstrip())
     except (ValueError, OSError) as error:
         parser.error(str(error))
 

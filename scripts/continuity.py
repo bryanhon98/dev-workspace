@@ -126,7 +126,7 @@ def tick(path, session, tool=None):
         return {}
     if first_edit:
         return context("PostToolUse", "No active checkpoint yet. For substantive changes, "
-                       "use project_note.py to save the project checkpoint after verification, "
+                       "use project_note.py --save <digest> --with decision:slug for one verified save, "
                        "before replying. Include What, Why and Risk if ignored. Respect no-memory requests.")
     if count:
         return {}
