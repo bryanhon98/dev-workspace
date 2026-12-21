@@ -100,13 +100,54 @@ def update(path, remove):
     return True
 
 
+def check_settings(home):
+    """Report saved settings only. No tool execution, trust changes or note reads."""
+    config = home / "config.toml"
+    if not config.is_file():
+        return ["Missing user config.toml"]
+    settings = tomllib.loads(config.read_text(encoding="utf-8-sig"))
+    issues = []
+    if settings.get("model_auto_compact_token_limit") != 200000:
+        issues.append("Threshold differs from 200000. Check the target model window first.")
+    memory = settings.get("memories", {})
+    for name in ("generate_memories", "use_memories"):
+        if memory.get(name) is not False:
+            issues.append("Expected memories." + name + " = false")
+    if settings.get("features", {}).get("hooks") is False:
+        issues.append("Hooks explicitly disabled in user settings")
+    expected = tomllib.loads(render())["hooks"]
+    hooks = settings.get("hooks", {})
+    for name, entries in expected.items():
+        if hooks.get(name, []).count(entries[0]) != 1:
+            issues.append("Missing, duplicated or changed local handler for " + name)
+    other = home / "hooks.json"
+    if other.is_file() and "continuity.py" in other.read_text(encoding="utf-8-sig"):
+        issues.append("Review possible duplicate continuity handler in hooks.json")
+    for name in ("continuity.py", "checkpoint_guard.py", "project_note.py", "note_index.py"):
+        if not Path(__file__).resolve().with_name(name).is_file():
+            issues.append("Missing helper " + name)
+    return issues
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     action = cli.add_mutually_exclusive_group(required=True)
     action.add_argument("--install", action="store_true")
     action.add_argument("--remove", action="store_true")
+    action.add_argument("--check", action="store_true", help="Check saved memory settings and hook paths")
     args = cli.parse_args()
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    if args.check:
+        try:
+            problems = check_settings(home)
+        except (OSError, ValueError, TypeError, AttributeError):
+            cli.error("Cannot read Codex memory settings. Check file access and TOML structure.")
+        for issue in problems:
+            print(issue)
+        if not problems:
+            print("Saved memory settings and four local hook registrations match.")
+        print("Check rules separately. Trust and live execution require review in Codex.")
+        raise SystemExit(int(bool(problems)))
     changed = update(home / "config.toml", args.remove)
     print("Configuration updated." if changed else "No change.")
     if args.install:

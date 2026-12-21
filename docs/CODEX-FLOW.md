@@ -17,6 +17,12 @@ Read [Rules that always apply](../global/RULES.md#rules-that-always-apply) befor
 
 ## Local memory and project notes
 
+Include this section in every full Codex restore. For a memory-only request, limit changes to these steps. Use the target device's own checkout, Codex home and Python 3.11+ interpreter. Keep the checkout in a stable location. The rules and hook commands reference it. On systems where the interpreter is called `python3`, use that command throughout and verify the helper invocation in the installed rules works on that host. Use the same interpreter for install and checks.
+
+Git provides the code and instructions. It carries no private checkpoints, transcripts, trust approvals or device permissions. Do not copy another device's configuration or approval data. Each new project path starts with its own local note.
+
+### Restore the settings and rules
+
 When restoring Bryan's Codex setup, preserve existing memory files. Back up the target configuration locally. Merge the compaction threshold at the TOML root, before any table, and merge the two memory flags into the existing memories table. Preserve comments and unrelated settings. Avoid duplicate keys or tables. Check that the target model's usable window exceeds 200,000 tokens before applying this threshold. Keep the model default if it does not and report the difference.
 
 ```toml
@@ -33,10 +39,30 @@ Use `python scripts/setup.py --host codex --install-rules` and verify with `--ch
 
 The [Option C trial](CODEX-OPTION-C.md) describes a staged evaluation. A restore does not activate optional plugins, import private notes or transfer trust. Verify each integration separately on the target device.
 
-The assistant maintains a five-line private checkpoint at meaningful milestones and handoff. Each changed save archives its predecessor. Add a separate decision or failure record when knowing why will prevent repeat work. Capture depends on the assistant writing a note before interruption. A crash cannot trigger a write. Skip unchanged, read-only, trivial and no-memory work.
+### Register and verify the four memory hooks
+
+From the checkout, follow [device installation and removal](PROJECT-HISTORY.md#install-or-remove-on-another-device). Check for existing registrations before installing. Do not duplicate an existing handler or overwrite a local modification. If moving the checkout, remove the old managed block using its original checkout and interpreter before reinstalling. Preserve unrelated hooks and security settings.
+
+```sh
+python scripts/configure_continuity.py --install
+python scripts/setup.py --host codex --check
+python scripts/configure_continuity.py --check
+python -m unittest discover -s tests -p test_memory_restore.py
+```
+
+The first command backs up an existing user configuration when changes are needed. Use `CODEX_HOME` consistently when customized. For setup.py pass the matching directory with `--home`. Check the rules separately from the saved TOML and hook commands. The settings check flags any difference from 200,000 even when a smaller model requires the default. Document that exception. The tests use a temporary home and simulated events. They cannot grant trust or prove live execution.
+
+1. Have Bryan personally review the four commands pointing to `continuity.py` in a fresh Codex session. Check PreCompact, SessionStart, PostToolUse and Stop individually. Leave the separate security hook alone. Never transfer trust or approve on his behalf.
+2. Once authorized for live testing, use a disposable project. Request a small edit and a decision with a reason, a named hold and a consequence, without a save reminder. Check the actual project note and archive for those details. Verify that a read-only explanation leaves the checkpoint unchanged and causes no extra response.
+3. Test a chat launched in another folder. Verify the receipt against the actual project and leave the launcher empty. On Windows ensure the desktop account can read a new sandbox-written note. If access fails, report it and obtain permission before changing access. Do not grant broad access.
+4. For a live compaction check, add a synthetic reference to the archive outside the test chat, compact the test chat, then check recall without tools. Report configuration, local tests, owner trust and live results separately. Mark pending checks explicitly. Never use real project details for this test.
+
+### Use the combined saver
+
+The assistant maintains a five-line private checkpoint at meaningful milestones and handoff. Each changed save archives its predecessor. The same command stores a detailed record and verifies both files locally. Capture depends on the assistant writing a note before interruption. A crash cannot trigger a write. Skip unchanged, read-only, trivial and no-memory work.
 
 - Run `python scripts/project_note.py "<absolute project root>"` to read the digest and active checkpoint. A missing note returns only the empty digest. Always use the actual project root.
-- Merge constraints, revision and files, decisions and reasons, evidence and open issues, then the next check. Preserve exact identifiers. Pipe up to 2,400 characters of UTF-8 Markdown to the same command with `--save <digest>`. On conflict, read again and merge. Report missed saves.
+- Merge constraints, revision and files, decisions and reasons, evidence and open issues, then the next check. Preserve exact identifiers. Pipe up to 2,400 characters of UTF-8 Markdown to the same command with `--save <digest> --with critical:slug`, choosing `decision:slug` or `failure:slug` when appropriate. Use What, Why and Risk in Choice. Add an optional Detail line for archive-only information. Use the [worked example](PROJECT-HISTORY.md#one-verified-save). Accept the verified receipt without another formatting pass. On conflict, read again and merge. Report partial failures. The guard can request one retry for a missed save.
 - For a specific gap, use `--find "terms"` and inspect evidence before relying on history. Keep unrelated projects and older native memories out of scope unless explicitly requested. Never publish notes or store secrets, raw tool output, transcripts or private source.
 - Follow [Private project history and filtering](PROJECT-HISTORY.md) for record updates, retrieval, storage and rollback. Keep searches focused. Check original evidence for omissions and final failures.
 - For automatic checkpoints on a local Codex host, follow [Continuity events](PROJECT-HISTORY.md#continuity-events). Verify the four events separately from the security hook. A fresh device needs its own trust review.

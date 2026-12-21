@@ -56,6 +56,12 @@ or
 
 The `workspace-setup` skill lists the saved skills, plugins and MCPs for that host, asks which ones you want, restores the global rules, configures the local `skill_security` MCP, and installs your chosen skills through the security gate. Third-party plugins and MCPs stay manual: you get the links and steps. Verified changes are logged with the `workspace-sync` skill.
 
+The Codex setup includes [private project memory](docs/CODEX-FLOW.md#local-memory-and-project-notes). Use Python 3.11+ for this part. The checkout supplies the combined saver, local verification, retry checks and recovery hooks. Each device needs local paths and your personal hook review. Git carries the setup only. Your private notes and previous chats stay on the original device.
+
+To restore just this part on another computer, open this checkout in Codex and say
+
+> Restore only my Codex project memory from this repo. Follow the local memory section in docs/CODEX-FLOW.md, check the combined saver and all four hooks, and tell me what still needs my review.
+
 To reproduce Bryan's Codex settings, ask "Set up Codex from this repo with my saved Astra Foreman preferences, including Tool Advisor in manual mode." See [Astra Foreman](docs/CODEX-FLOW.md#astra-foreman) for the model, delegation rules and per-device review.
 
 ### 3. Install the core advisor skills
