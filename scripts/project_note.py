@@ -254,6 +254,23 @@ def find(path, query, limit=3, history=False):
             return
 
 
+def receipt_path(path, session, call):
+    token = hashlib.sha256((session + "\0" + call).encode()).hexdigest()
+    return path.parent / ("save-" + token + ".dat")
+
+
+def publish_save(path, expected, incoming, digest, text):
+    session = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
+    call = os.environ.get("CODEX_TOOL_CALL_ID")
+    if (not session or not call or digest == expected or text.strip() != normalize_lines(incoming).strip()
+            or list(review(text))):
+        return
+    try:
+        atomic_write(receipt_path(path, session, call), path.stem + " " + digest)
+    except OSError:
+        print("Checkpoint saved but tool receipt unavailable", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root")
@@ -296,6 +313,8 @@ def main():
                 for warning in review(incoming, before):
                     print(warning, file=sys.stderr)
             digest, text = read(path)
+            if args.save is not None:
+                publish_save(path, args.save, incoming, digest, text)
             print(digest)
             if args.save is None and text:
                 print(text.rstrip())
