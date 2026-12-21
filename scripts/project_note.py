@@ -92,7 +92,9 @@ def append_locked(path, topic, text):
     if newest >= 999999999:
         raise ValueError("History full")
     folder = folder_for(path)
-    folder.mkdir(mode=0o700, exist_ok=True)
+    # On Windows inherit the private notes directory ACL. A new owner-only
+    # ACL here would separate the sandbox writer from the desktop reader.
+    folder.mkdir(mode=0o777 if os.name == "nt" else 0o700, exist_ok=True)
     item = folder / f"{newest + 1:09d}-{topic.replace(':', '.')}.md"
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     atomic_write(item, f"# {topic} | {stamp}\n\n{text}")

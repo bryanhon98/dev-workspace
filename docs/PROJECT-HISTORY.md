@@ -13,14 +13,20 @@ No bulk import occurs. Earlier unsaved decisions cannot be reconstructed by the 
 
 ## Continuity events
 
-Local Codex can run four small Python handlers from [continuity.py](../scripts/continuity.py). They use only the existing project notes. Each handler runs in its own isolated Python process. No model or network service is launched by the handler.
+Local Codex can run four small Python handlers from [continuity.py](../scripts/continuity.py). They use project notes and bounded local verification data from [checkpoint_guard.py](../scripts/checkpoint_guard.py). Each handler runs in its own isolated Python process. No model or network service is launched by the handler.
 
 | Event | What happens |
 |---|---|
 | PreCompact, manual or auto | Save the current checkpoint to its private history before the chat is condensed. Repeated identical snapshots do not create a new version. |
-| SessionStart, compact only | Return the current checkpoint, bounded critical constraints and at most one equally recent or newer ordinary record to the next model request. Skip an empty store. |
+| SessionStart, compact only | Return the current checkpoint, bounded critical constraints and at most one equally recent or newer ordinary record to the next model request. Compare the outgoing checkpoint with the live file. Warn if an expected checkpoint disappeared. Skip an empty store. |
 | PostToolUse, Bash or apply_patch | Prompt once at the first apply_patch event in a session with no active note. Every eight matching completions since a note update, snapshot the note and prompt for meaningful gaps. |
-| Stop | Snapshot the latest checkpoint after the assistant finishes a turn. No extra model turn is requested. |
+| Stop | Archive the checkpoint and check for a missed save. Request at most one continuation for a likely gap in a turn. This uses model tokens. |
+
+A completed patch marks the project for review. At Stop, the guard also looks for common English edit, decision and hold phrases in the latest assistant reply in memory. It compares note digests and checks required fields, including What, Why and Risk. When a save appears missing, Codex gets one request to merge and write a private summary, respecting no-memory instructions. A failed retry generates a warning. No transcript is opened. Interruptions, shell-only edits, other languages, brief replies, concurrent sessions or a missed signal can leave gaps. Harmless replies may trigger an extra check. The guard cannot judge factual accuracy or force a model to write.
+
+A private .verification.dat file retains up to 16 session entries per project. It holds hashes, flags and verification status. A verified save means a changed, readable checkpoint with the required structure. Prepared recovery means the outgoing text matched the current file. This alone cannot establish that the model used it. Verify end-to-end delivery with a synthetic record whose reference is unknown to the chat before compaction. Account for any reference added by the tester separately from automatic saves.
+
+On Windows, check that newly created note files are readable by the desktop account as well as the sandbox writer. History folders inherit the private notes directory permissions on Windows. No hook grants permissions. If access fails, review that directory with its owner. Existing files may have different permissions.
 
 The periodic interval is based on activity. Idle sessions cost no model calls. A per-project interval file contains up to 16 hashed session identifiers, checkpoint modification times and counters. Simultaneous events can skip a tick while that counter file is locked. Sessions in one checkout share the project note. A stale checkpoint save must still be merged. No event handler opens a transcript, copies messages, stores command arguments or records tool results. Even a read-only turn can refresh a counter or preserve an existing note. To suspend the handlers, disable the four project entries in Codex.
 

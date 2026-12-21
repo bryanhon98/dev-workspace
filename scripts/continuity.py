@@ -10,6 +10,7 @@ if __name__ == "__main__":
     # The installed command uses isolated Python. Import only from this checkout.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import project_note as notes
+import checkpoint_guard as guard
 
 
 INTERVAL = 8
@@ -146,11 +147,18 @@ def handle(event, home):
         return {}
     path = notes.note_path(root, home)
     if kind == "SessionStart":
-        return restore(path)
-    if kind == "PostToolUse":
-        return tick(path, event.get("session_id"), event.get("tool_name"))
-    checkpoint(path)
-    return {}
+        output = restore(path)
+    elif kind == "PostToolUse":
+        output = tick(path, event.get("session_id"), event.get("tool_name"))
+    else:
+        checkpoint(path)
+        output = {}
+    try:
+        return guard.inspect_event(path, event, output, restore)
+    except (OSError, ValueError, TypeError, AttributeError):
+        # Receipt failures must not discard valid recovery data.
+        output["systemMessage"] = "Project checkpoint verification unavailable. Check note access."
+        return output
 
 
 def main():
