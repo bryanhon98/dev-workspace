@@ -319,7 +319,8 @@ class GlobalSetupTests(unittest.TestCase):
 
     def test_codex_defers_setup_but_keeps_permissions_and_skill_routes(self):
         rules = self.mod.saved_rules('codex')
-        self.assertLess(len(rules.encode()), 5800)
+        # The checkout path differs per machine, so it does not count towards the budget.
+        self.assertLess(len(rules.replace(str(self.mod.ROOT), '').encode()), 5800)
         for recipe in ('During Claude setup', 'skill-approval-card', 'pip, npm',
                        '## Load the matching skill before acting', 'reinstall the rules'):
             self.assertNotIn(recipe, rules)
