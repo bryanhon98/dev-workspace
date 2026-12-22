@@ -2820,7 +2820,7 @@
       "scope": "user",
       "restorable": false,
       "purpose": "Local model router for OpenUltron.",
-      "setup_requirements": "Manual setup. Loopback port 20128. Keep storage encryption key private and stable. Configure NVIDIA and optional OpenRouter in ultron-free combo. Exclude secrets and databases from backups.",
+      "setup_requirements": "Manual setup. Loopback port 20128. Keep storage encryption key private and stable. In the ultron-free combo put fast pinned models first (FreeLLMAPI gpt-oss-20b, qwen3.8-27b, gpt-oss-120b) and auto last; auto alone took up to 110 s. Exclude secrets and databases from backups.",
       "github_url": "https://github.com/cheaper-inference/OmniRoute",
       "required_tools": [
         "Node.js",
