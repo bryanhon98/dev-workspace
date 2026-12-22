@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Flight search · Skydive prompt builder</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3a;--green:#006756;--muted:#516b73;--line:#d6e1e1;--wash:#f0f5f4}
+body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.48 'Segoe UI',system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 32px 30px}
+header,.row,.switcher,.route,.grid,.split{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.4px;line-height:1.23;font-weight:670}
+header p{margin-top:6px;color:var(--muted)}
+h2{font-size:20px;letter-spacing:-.45px;font-weight:650}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+input,select,textarea{border:1px solid #c7d5d7;border-radius:8px;width:100%;min-width:0;background:#fff;padding:9px 10px;line-height:1.4}
+input,select{height:43px}
+label{display:block;font-size:13px;font-weight:620}
+label>input,label>select{display:block;font-size:15px;font-weight:400;margin-top:5px}
+button{border:0;background:transparent;padding:9px 12px;border-radius:8px;font-weight:600;line-height:1.3}
+button:hover{background:#deece9}
+:focus-visible{outline:3px solid #249986;outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+.plain{color:var(--green);font-size:14px}
+.grid{align-items:start;gap:22px}
+.panel{border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:0 3px 12px #06272c05;min-width:0;flex:1;overflow:hidden}
+form,.content{padding:24px}
+.switcher{border-radius:10px;padding:4px;background:var(--wash);gap:3px}
+.switcher button{flex:1;color:var(--muted);font-size:14px;padding:9px 8px;white-space:nowrap}
+.switcher button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #233f4720}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px;margin-top:17px}
+.split>*{min-width:0}
+.cities{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+#swap{color:var(--green);width:32px;padding:10px 4px;font-size:20px}
+.detail{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.detail .split{margin-top:13px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.options{margin-top:16px}
+.check{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:550}
+.check input{width:17px;height:17px;flex:none;accent-color:var(--green);margin:0}
+.options .hint{margin:5px 0 0 26px}
+.boarding{background:#123d46;color:white;padding:20px 24px}
+.caps{letter-spacing:1.7px;text-transform:uppercase;font-size:11px;font-weight:700;color:#a3e5d7}
+.route{font-size:29px;font-weight:650;letter-spacing:-.8px;margin:9px 0;gap:16px}
+.route span{min-width:0;overflow-wrap:anywhere;line-height:1.18}
+.route .path{flex:1;min-width:48px;display:flex;align-items:center;justify-content:center;color:#a3e5d7;font-size:22px}
+.path:before,.path:after{content:'';flex:1;border-top:1px dashed #9dcbc4;margin:0 6px}
+#summary{font-size:14px;color:#e0f0ec;overflow-wrap:anywhere}
+.content{padding:20px 24px 23px}
+#explain{margin:11px 0 12px}
+textarea{display:block;height:277px;resize:vertical;line-height:1.56;font-size:14px;background:#f9fbfa;padding:13px 15px}
+.cta{display:flex;align-items:center;gap:8px;margin-top:14px}
+#copy{flex:1;background:var(--green);color:white;padding:13px}
+#copy:hover{background:#005344}
+#status{font-size:13px;color:var(--green);margin-top:8px}
+#status:empty{display:none}
+#status.error{color:#a22a12}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:14px}
+summary{font-weight:650;cursor:pointer;color:var(--green)}
+details p{margin-top:7px;color:var(--muted)}
+a{color:var(--green)}
+footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:980px){main{padding:24px 18px}.grid{gap:14px}form,.content,.boarding{padding:18px}.switcher button{font-size:13px;padding:9px 5px}}
+@media(max-width:840px){main{max-width:620px}.grid{display:block}.panel+.panel{margin-top:18px}header{margin-bottom:16px}}
+@media(max-width:470px){main{padding:19px 10px}form,.content,.boarding{padding:15px}.split{gap:12px 10px}.cities{gap:3px}.route{font-size:24px}.switcher button{font-size:12px;padding:9px 4px}input,select{padding:7px;font-size:14px!important}.row{gap:5px}.row h2{font-size:17px}.check{font-size:13px}.hint{font-size:12.5px}header{padding:0 4px}.cta button{font-size:14px}}
+@media(max-width:365px){.split{grid-template-columns:1fr}.cities{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.row{flex-wrap:wrap}.switcher{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Flight search for Skydive</h1>
+<p>Set your trip details, copy the prompt and paste it into Skydive to search live fares.</p></div></header>
+<div class="grid">
+<form class="panel" id="trip" autocomplete="off">
+<div class="row"><h2>Your trip</h2>
+<div class="switcher" role="group" aria-label="Journey type">
+<button type="button" id="one" aria-pressed="true">One way</button>
+<button type="button" id="both" aria-pressed="false">Return</button>
+</div></div>
+<div class="split cities">
+<label>From<input id="from" value="KCH" maxlength="55" placeholder="Kuching" required></label>
+<button id="swap" type="button" aria-label="Swap origin and destination" title="Swap airports">⇄</button>
+<label>To<input id="to" value="KUL" maxlength="55" placeholder="Seoul" required></label>
+</div>
+<p class="hint" style="margin-top:6px">Enter a city, country or airport code. A code fixes the airport.</p>
+<div class="split">
+<label>Earliest departure<input id="start" type="date" required></label>
+<label>Latest departure<input id="end" type="date" required></label>
+</div>
+<div id="inbound" class="split" hidden>
+<label>Earliest return<input id="back" type="date"></label>
+<label>Latest return<input id="last" type="date"></label>
+</div>
+<p class="hint" style="margin-top:6px">For a fixed date, use the same day in both fields.</p>
+<div class="detail"><h2>Passengers and bags</h2>
+<div class="split">
+<label>Adults<input id="adults" type="number" value="1" min="1" max="99" step="1" required></label>
+<label>Cabin<select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
+<label>Cabin bag per adult<select id="hand"><option>Personal item only</option><option selected>7 kg</option><option>8 kg</option><option>10 kg</option><option>12 kg</option></select></label>
+<label>Checked bag per adult<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
+<label>Flight stops<select id="stops"><option>Nonstop only</option><option>Up to 1 stop</option><option selected>Any number</option></select></label>
+<label>Compare prices in<select id="currency"><option>MYR</option><option>SGD</option><option>USD</option><option>JPY</option><option>KRW</option><option>THB</option><option>IDR</option><option>EUR</option><option>GBP</option><option>AUD</option><option>HKD</option><option>CNY</option><option>INR</option></select></label>
+</div></div>
+<div class="options">
+<label class="check"><input type="checkbox" id="wide" checked>Search more booking sites</label>
+<p class="hint">Include regional agencies, extra comparison sites and public promotions.</p>
+</div>
+<div class="options"><label class="check"><input type="checkbox" id="separate">Also show self-transfers separately</label>
+<p class="hint">Separate tickets can leave you paying for a missed connection.</p></div>
+<label class="options">Other preferences (optional)<input id="extra" placeholder="e.g. Arrive before 6 pm, avoid overnight stops" maxlength="450"></label>
+</form>
+<section class="panel" aria-label="Search instructions">
+<div class="boarding">
+<div class="row"><span class="caps" id="kind">One way</span><span class="caps" id="fare">MYR</span></div>
+<div class="route"><span id="origin"></span><span class="path" aria-hidden="true">✈</span><span id="dest"></span></div>
+<p id="summary"></p>
+</div>
+<div class="content">
+<div class="switcher" role="group" aria-label="Select text to copy">
+<button id="full" aria-pressed="true">Full prompt</button>
+<button id="rules" aria-pressed="false">Saved rules</button>
+<button id="short" aria-pressed="false">Trip only</button>
+</div>
+<p class="hint" id="explain"></p>
+<textarea id="preview" readonly aria-label="Text to paste into Skydive" spellcheck="false"></textarea>
+<div class="cta"><button id="copy">Copy full prompt</button><button id="download" class="plain">Save .txt</button></div>
+<p id="status" role="status"></p>
+<details><summary>How to reuse the same rules</summary>
+<p>In Skydive settings, select <b>Custom instructions → Edit</b>. Append the text from <b>Saved rules</b> to your existing instructions. Keep your other preferences intact.</p>
+<p>For each new trip, fill in the form and paste <b>Trip only</b> into Skydive. You can also say the trip details aloud. For a single search, use <b>Full prompt</b> and skip setup.</p>
+<p><a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener noreferrer" target="_blank">Open Skydive help ↗</a></p></details>
+<details><summary>How to check a cheaper app price</summary>
+<p>Compare the same flights and the same bags in your app. Then tell Skydive, “I found [seller] at [total] for [flight and date], including [bags and fees]. Compare it with your shortlist and flag anything that differs.”</p>
+<p>Leave payment details, membership numbers and passwords out of the prompt.</p></details>
+</div>
+</section>
+</div>
+<footer>This page builds text locally. It sends no trip data, fetches no fares and makes no bookings. Skydive runs the search after you submit the prompt.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), val=id=>el(id).value.trim();
+const firstDay=new Date();
+function day(d,offset=0){
+  const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate()+offset,12);
+  return [dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
+}
+const today=day(firstDay);
+const sample=today<"2027-01-12"?"2027-01-12":day(firstDay,21);
+el('start').value=el('end').value=sample;
+for(const id of ['start','end','back','last'])el(id).min=today;
+function dateText(s){return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function range(a,b){return val(a)===val(b)?dateText(val(a)):dateText(val(a))+' to '+dateText(val(b));}
+let round=false,mode='full';
+const guidance={
+ full:'Paste this into Skydive for one search. No settings changes needed.',
+ rules:'Add these flight rules once to Skydive’s custom instructions. They contain no trip dates or destinations.',
+ short:'Use this after saving the rules. Otherwise, choose Full prompt.'
+};
+const common=[
+ "Only for flight searches, find the lowest total for my party. Clarify missing route, dates, passenger or bag details. Use Malaysia as the sales market unless I specify otherwise. Keep airport codes exact. For cities or countries, identify practical airports and disclose which you checked.",
+ "Compare the dates on Google Flights (Cheapest) and Skyscanner, via FlightsFinder or directly. Identify the airlines that actually operate the route. Check their own fares and compare the leading agency links with a fresh search on Trip.com and relevant local sellers. For a wider search, add KAYAK or Cheapflights, Wego, Traveloka where relevant, other local agencies and public offers. Avoid repeating identical results.",
+ "Verify the leaders at the seller. Include taxes, mandatory fees and required bags on every leg. Keep estimates, uncertain bag allowances, self-transfers and conditional discounts separate. Group codeshares by actual flight and retain distinct sellers and fare conditions.",
+  "Show up to 3 lowest verified totals and the best airline-direct price. Include dates, local times, airports, operators, flight numbers, sellers, bags, totals, public links and time checked. List airlines and sellers discovered, which were checked directly, and any skipped dates or blocked sources. Never claim universal coverage. Use public pages only. No logins, personal data, bookings or payments."
+];
+function getTrip(){
+ const people=Number(val('adults')),hand=val('hand')==='Personal item only'?'personal item only':'one '+val('hand')+' cabin bag';
+ const bag=val('bag')==='None'?'no checked bag required':'one '+val('bag')+' checked bag';
+ const dates='Depart '+range('start','end')+(round?'. Return '+range('back','last'):'')+'.';
+ const stop=val('stops')==='Any number'?'Any number of stops allowed':val('stops')+' each way';
+ return [
+ 'Find the cheapest '+(round?'return':'one-way')+' flights from '+val('from')+' to '+val('to')+'. '+dates,
+ people+' adult'+(people===1?'':'s')+', '+val('cabin')+'. Per adult on every leg, '+hand+' and '+bag+'.',
+ stop+'. '+(el('separate').checked?'Show self-transfers separately with risks.':'Exclude self-transfers and unprotected separate tickets.'),
+ 'Use Malaysia as the sales market. Compare the total for everyone in '+val('currency')+'. '+(el('wide').checked?'Run a wider search.':'Run a standard search.'),
+ val('extra')?'Other preferences — '+val('extra'):'',
+ 'Search only. Use public pages. No account access or purchases.'
+ ].filter(Boolean).join(' ');
+}
+function fullText(){
+ return [getTrip(),
+ '1. Search the full date window, including both endpoints. Keep airport codes exact. For a city or country, compare practical airports and list the ones checked. Use Google Flights (Cheapest) and Skyscanner via FlightsFinder or directly. Check actual operating airlines, including low-cost carriers, against public route or airport schedules. Treat calendar fares as estimates. Check exact dates for promising options.'+(round?' Compare return fares and pairs of one-way tickets covering the same dates.':''),
+ '2. Compare the leading offers with the airlines’ own sites. Open the agency links and search the same itinerary directly at Trip.com and the most competitive sellers. '+(el('wide').checked?'Check KAYAK or Cheapflights, Wego, Traveloka where relevant and other agencies serving this route. Look for public offers. Identify any member, app or card discounts I should check separately.':'Prioritise the most promising options.'),
+ '3. Recheck the leaders at the seller, as far as public pages allow. Include taxes, mandatory fees and the cost to meet the bag weight on every leg. Check cheaper basic fares plus bags against bundles. Never count a missing fee as zero. Group shared flights by the operating airline, flight number and time. Keep different sellers, bags and ticket rules visible. Keep conditional offers, currency estimates and unconfirmed totals outside the verified ranking.',
+ '4. Give up to three cheapest confirmed options plus the best airline-direct alternative. Show total for the whole party, dates, airports, local times, flight numbers, operator, stops, seller, baggage, fare rules, public links and time checked in Malaysia. If nothing is confirmed, label the best leads as estimates. Call the winner the lowest verified among those checked.',
+ '5. Include a short coverage table. List all distinct airlines, sellers and comparison sites you found on this route, even outside the top three. Show which you checked directly, where each offer appeared, which dates you checked and any gaps or blocks. Distinguish blocked sources from searches with no flights.',
+ 'Use public, signed-out pages only. Skip blocked pages. Do not enter personal information, log in, reserve, subscribe or pay.'
+ ].join('\n\n');
+}
+function status(text,error=false){el('status').textContent=text;el('status').classList.toggle('error',error);}
+function check(){
+ if(!val('from')||!val('to'))return 'Enter an origin and destination.';
+ if(val('from').toLowerCase()===val('to').toLowerCase())return 'Choose two different locations.';
+ const fields=round?['start','end','back','last']:['start','end'];
+ if(fields.some(id=>!val(id)||val(id)<today||!el(id).validity.valid))return 'Select valid dates from today onwards.';
+ if(val('start')>val('end'))return 'The last departure date must be on or after the first.';
+ if(round && val('back')>val('last'))return 'The last return date must be on or after the first.';
+ if(round && val('last')<val('start'))return 'The return window ends before the first possible departure.';
+ if(!el('adults').validity.valid)return 'Enter a whole number of adults from 1 to 99.';
+ return '';
+}
+function render(){
+ const issue=check(),blocked=Boolean(issue)&&mode!=='rules';
+ el('origin').textContent=val('from')||'From';el('dest').textContent=val('to')||'To';
+ el('kind').textContent=round?'Return trip':'One way';el('fare').textContent=val('currency')+' · '+val('cabin');
+ el('summary').textContent=issue?'Check trip details':range('start','end')+(round?'  /  '+range('back','last'):'')+'  ·  '+val('adults')+' adult'+(val('adults')==='1'?'':'s');
+ el('preview').value=blocked?'':mode==='rules'?common.join('\n\n'):mode==='short'?getTrip():fullText();
+ el('explain').textContent=guidance[mode];
+ el('copy').textContent={full:'Copy full prompt',rules:'Copy rules',short:'Copy trip request'}[mode];
+ el('download').disabled=el('copy').disabled=blocked;
+ status(blocked?issue:'',blocked);
+}
+function changeType(rt){
+ round=rt;
+ el('inbound').hidden=!rt;
+ el('one').setAttribute('aria-pressed',String(!rt));el('both').setAttribute('aria-pressed',String(rt));
+ if(rt&&!val('back')&&val('end'))el('back').value=el('last').value=day(new Date(val('end')+'T12:00:00'),7);
+ render();
+}
+el('trip').onsubmit=e=>e.preventDefault();
+el('trip').oninput=render;
+el('one').onclick=()=>changeType(false);el('both').onclick=()=>changeType(true);
+el('swap').onclick=()=>{const a=el('from').value;el('from').value=el('to').value;el('to').value=a;render();};
+for(const key of Object.keys(guidance))el(key).onclick=()=>{
+ mode=key;for(const k of Object.keys(guidance))el(k).setAttribute('aria-pressed',String(k===mode));render();
+};
+el('copy').onclick=async()=>{
+ const area=el('preview');
+ try{await navigator.clipboard.writeText(area.value);status('Copied. '+(mode==='rules'?'Append these rules in Skydive settings.':'Paste into Skydive to start.'));}
+ catch{area.focus();area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}
+ status(ok?'Copied.':'Text selected. Press Ctrl+C or use Copy on your device.');}
+};
+el('download').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([el('preview').value],{type:'text/plain;charset=utf-8'}));
+ link.download='Flight-search-'+mode+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+render();
+</script>
+</body>
+</html>

@@ -2423,6 +2423,29 @@
       "note": "2026-12-09 windows-local (claude): installed after MEDIUM review (RP1 unpinned npx; 2 unresolved reference links) with host approval. Trending status on GitHub not verified."
     },
     {
+      "name": "flight-finder",
+      "kind": "skill",
+      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
+      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
+      "version": "1.0.0",
+      "scope": "user",
+      "purpose": "Open the offline Skydive flight prompt builder for a single trip, saved rules or trip details. Live fare lookup remains separate in flights-finder.",
+      "audit_status": "reviewed-clean",
+      "audit_detail": "SkillSpector LOW/SAFE on all three files, no findings or coverage gaps. Saved for later installation.",
+      "restorable": true,
+      "restore_method": "saved-custom-source",
+      "bundle": "skills/custom/flight-finder",
+      "required_tools": [
+        "Browser with local HTML and JavaScript support"
+      ],
+      "setup_requirements": "No credentials or network required to build prompts. Paste the text into Skydive separately to run a search. Re-scan before installing on either host.",
+      "sha256": {
+        "SKILL.md": "36c20383a4d2a21c175f838a459a312dc9aae46266ddfad03513eb27b74056de",
+        "agents/openai.yaml": "f225c2c27fc1eeefb0a0d3bcadf070f5b12f04e3682e9801b83c1a04ec200413",
+        "assets/Flight-search.html": "6671aca5ef0cc6bf28674c50e5b90316c18c6dcba4165d4726fa82de06c3d93a"
+      }
+    },
+    {
       "name": "flights-finder",
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
