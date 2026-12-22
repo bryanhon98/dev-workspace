@@ -2794,7 +2794,7 @@
       "scope": "user",
       "restorable": false,
       "purpose": "Windows voice assistant with a local browser interface.",
-      "setup_requirements": "Manual approval for app and dependencies. Windows shortcut uses a local chat adapter with FreeLLMAPI Desktop 0.16.15. Keep Desktop running. Tray mode uses Windows offline English speech recognition, the Ultron wake word and dedicated inbox commands. Uncertain follow-up speech uses local Whisper base when ready, with one prompted retry. Ultron Mic Test is available in Start. OpenUltron and Kenos shortcuts share one listener. No sign-in startup. Microsoft online speech reads responses. Desktop automation disabled. Optional Kenos Gmail uses a dedicated Google Desktop OAuth client and manual read-only consent. Exclude OAuth credentials from workspace backups.",
+      "setup_requirements": "Manual approval for app and dependencies. Windows shortcut uses a local chat adapter with FreeLLMAPI Desktop 0.16.15. Keep Desktop running. Tray mode uses Windows offline English speech recognition, the Ultron wake word and dedicated inbox commands. General follow-up speech uses local Whisper base when ready. Transcript labels the recognition engine and local Gmail or AI chat route. Ultron Mic Test is available in Start. OpenUltron and Kenos shortcuts share one listener. No sign-in startup. Microsoft online speech reads responses. Desktop automation disabled. Optional Kenos Gmail uses a dedicated Google Desktop OAuth client and manual read-only consent. Exclude OAuth credentials from workspace backups.",
       "github_url": "https://github.com/codeWithNitish01/OpenUltron/releases/tag/ultron-v1.1.0",
       "required_tools": [
         "Python 3.12",
@@ -2804,7 +2804,7 @@
       ],
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-22T04:02:04+08:00",
+          "timestamp": "2026-12-22T13:39:34+08:00",
           "status": "installed",
           "version": "1.1.0",
           "revision": "8ee93c965993322ed755903ffefd3825f989a131"
