@@ -1,0 +1,95 @@
+{
+  "id": "2026-12-23-flight-finder-comparison",
+  "recorded_at": "2026-12-23T06:42:23Z",
+  "task": "Compare the two existing flight skills for accurate baggage-inclusive airfare comparisons.",
+  "constraints": [
+    "Public searches only",
+    "Compare existing local skills without activation, purchases or changing either skill",
+    "Separate prompt generation and provisional results from seller verification"
+  ],
+  "device_alias": "windows-local",
+  "candidates": [
+    {
+      "identity": "flights-finder",
+      "version": "0.3.8",
+      "observed_revision": "a43649c8563f100d57d12a6df2aae2a5beca5b99",
+      "review_depth": "Read workflow, inspected installed Python and local source, compared files, tested parser and link construction offline.",
+      "fit": "Secondary fixed-date leads. Installed on Claude Code. The script uses a local checkout path in the instructions.",
+      "overlap": "Search requirements, seller and airline comparisons",
+      "prerequisites": "Python, Playwright and browser for scripted searches. Other sources depend on host tools.",
+      "costs": "Local tests used existing tools. Host usage may apply.",
+      "uncertainties": "Availability of individual sources, actual live results and seller totals.",
+      "official_source": "https://github.com/bryanhon98/dev-workspace/tree/1f689be4f7ca5fbc878f2e25bb1b5ead06c1d3f0/skills/custom/flights-finder",
+      "skill_path": "skills/custom/flights-finder",
+      "upstream_revision": "1f689be4f7ca5fbc878f2e25bb1b5ead06c1d3f0",
+      "checked_at": "2026-12-23T06:42:23Z"
+    },
+    {
+      "identity": "flight-finder",
+      "version": "1.0.0",
+      "observed_revision": "1f689be4f7ca5fbc878f2e25bb1b5ead06c1d3f0",
+      "review_depth": "Checked workflow, prompt templates and browser behaviour of the identical standalone HTML.",
+      "fit": "Primary trip input and prompt for a supervised search. Saved only.",
+      "overlap": "Search requirements, seller and airline comparisons",
+      "prerequisites": "JavaScript browser for the form. Skydive access for execution in that interface.",
+      "costs": "Offline form. Assistant usage may apply.",
+      "uncertainties": "Native invocation and live agent adherence untested.",
+      "official_source": "https://github.com/bryanhon98/dev-workspace/tree/1f689be4f7ca5fbc878f2e25bb1b5ead06c1d3f0/skills/custom/flight-finder",
+      "skill_path": "skills/custom/flight-finder",
+      "upstream_revision": "1f689be4f7ca5fbc878f2e25bb1b5ead06c1d3f0",
+      "checked_at": "2026-12-23T06:42:23Z"
+    }
+  ],
+  "coverage": {
+    "scope": "The two specified custom skills, workspace search and installed skills, local tests, current host schemas and official provider documentation. No third-party skill selection.",
+    "queries": [
+      "flight search",
+      "flight fares",
+      "flight prompt"
+    ],
+    "jobs": [
+      {
+        "job": "Capture requirements",
+        "chosen": "flight-finder",
+        "reason": "Supports date windows, airport constraints, per-adult bags and stop rules. Shared bags require editing."
+      },
+      {
+        "job": "Retrieve offers",
+        "chosen": "Supervised searches using available provider tools. Use flights-finder for additional leads.",
+        "reason": "The standalone HTML retrieves no prices. The script needs manual city mappings on some routes."
+      },
+      {
+        "job": "Verify the total",
+        "chosen": "Check each shortlisted seller and airline. Neither tool provides an automatic guarantee.",
+        "reason": "The page-wide price minimum can include fees or quotes for unrelated journeys."
+      }
+    ]
+  },
+  "decision": {
+    "proposed": "Keep both roles separate. Verify offers before ranking. For future automation, use one record per flight, fare and seller with validated party and bag totals.",
+    "completed": "Compared existing versions only. No skill or installation changes."
+  },
+  "evidence": {
+    "tests": [
+      "All 29 existing flight tests passed. Ran 15 controlled page cases through the installed run_engine function with mocked browser text, URLs and waits. These are counterexamples, not a failure rate.",
+      "The parser selected a 65 MYR bag fee instead of a 215 MYR fare. An incorrect destination and a wrong day passed the checks. A selected two-adult total could be labelled per person. The parser excludes prices below 50 MYR.",
+      "Tested 11 route pairs for URL creation, not live coverage. Tokyo airport codes produced an identical Google link. Only one default engine generated a link for some destinations.",
+      "Offline Chromium retained fixed dates, flexible return dates and bag weights in prompts. Conflicting shared-bag notes were appended without reconciliation."
+    ],
+    "sources": [
+      "tests/test_flight_search.py",
+      "tests/test_flight_finder_form.py",
+      "https://support.google.com/travel/answer/9074247?hl=en",
+      "https://developers.skyscanner.net/docs/flights-indicative-prices/overview",
+      "https://help.skyscanner.net/hc/en-gb/articles/202381632-Why-does-the-price-sometimes-change-when-I-am-redirected-to-a-flight-provider",
+      "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+    ],
+    "unperformed": "No live agent race, checkout, authenticated offer or proof of a historical missed price."
+  },
+  "feedback": [],
+  "revisit_when": [
+    "After itinerary-level price extraction or route coverage changes",
+    "After a controlled same-trip seller verification trial"
+  ],
+  "supersedes": []
+}
