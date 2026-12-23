@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-23",
+  "goal": "Reduce routine reasoning overhead while preserving security and quality.",
+  "decision": "Restore Astra Medium for the main agent. Set Sol Medium for unspecified workers. Keep explicit choices and direct handling for routine tasks.",
+  "evidence": "Both local Codex clients resolved the old and proposed settings in isolated configuration reads. Verified the saved change against a private backup. Global rules, memory settings and four continuity registrations checked. Two memory restore tests passed.",
+  "review": "Independent Sol reviewer defaults_review supported the narrow change after comparing default handling of routine work and complex tasks. Retain higher effort when retries could outweigh savings.",
+  "limits": "No live model benchmark or proof of quota savings. No change to approval, security, hook, sandbox or memory policies. Current threads may retain prior choices.",
+  "rollback": "Remove only the two worker overrides and restore the prior reasoning level. Preserve other preferences.",
+  "sources": ["https://learn.chatgpt.com/docs/models?surface=app", "https://learn.chatgpt.com/docs/agent-configuration/subagents"]
+}

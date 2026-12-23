@@ -73,7 +73,7 @@ Bryan chose these Codex defaults on 2026-12-16. A request to install Astra Forem
 
 - Keep `model = "gpt-6.3-astra"` and `model_reasoning_effort = "medium"` at the top level of the user Codex configuration. For a matching setup, merge only those keys if needed and preserve unrelated settings. Verify the effective selection. If Astra is unavailable, report the gap before substituting a model.
 - Use the managed Codex rules from [host_profiles.py](../scripts/host_profiles.py). They override the skill's preference for delegating implementation. Do routine and tightly coupled work directly without worker checks. Delegate only when the expected time, usage or correctness benefit justifies coordination and review. When unsure, work directly.
-- Use the fewest qualified Codex workers available and verify their work. Keep Jev off. Other providers require an explicit request for that task. No fixed worker model is required.
+- Use the fewest qualified Codex workers available and verify their work. Keep Jev off. Other providers require an explicit request for that task. For a matching restore on a supported client, set `agents.default_subagent_model` to `gpt-6.2-sol` and `agents.default_subagent_reasoning_effort` to `medium`. Merge those fields into the existing agents table. Explicit worker selections take precedence. Verify availability before applying these defaults. Keep higher effort available for difficult work.
 - Keep Tool Advisor manual. Verify `allow_implicit_invocation: false` in its `agents/openai.yaml` when installed. Only `$tool-advisor` or explicit menu selection starts its workflow. Do not run Foreman alongside it.
 
 ### Installation and verification
