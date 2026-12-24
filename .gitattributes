@@ -11,3 +11,6 @@ knowledge/reel-library/imports/** -text
 
 # Superpowers skills - ensure LF line endings on all platforms
 skills/external/superpowers/** text eol=lf
+
+# Hashed flight-finder page
+skills/custom/flight-finder/assets/*.html text eol=lf
