@@ -1,0 +1,123 @@
+{
+  "id": "2026-12-24-flight-finder-live-check",
+  "recorded_at": "2026-12-24T06:23:44Z",
+  "task": "Check the flight-finder skill with a live flight search in Economy and Business, and write Freefall tasks instead of Skydive prompts.",
+  "constraints": [
+    "Public pages only. No sign-in, personal details, reservation or payment. The browser profile was already signed in to Google.",
+    "Test trip chosen by the assistant, not by the owner: Kuching (KCH) to Kuala Lumpur (KUL), one way, any day from 1 to 14 January 2027, 1 adult, 7 kg cabin bag, no checked bag, any stops, MYR.",
+    "Independent runs by agents without earlier context."
+  ],
+  "device_alias": "windows-local",
+  "candidates": [
+    {
+      "identity": "flight-finder",
+      "version": "4.0.0",
+      "observed_revision": null,
+      "review_depth": "Read and changed the workflow, script and form. Tested offline and in live searches.",
+      "fit": "Finds the cheapest dates in both cabins, then checks the best fare at a seller.",
+      "overlap": "None on this device since flights-finder was retired.",
+      "prerequisites": "A browser tool. Python 3.10+ for links and comparison.",
+      "costs": "Assistant usage.",
+      "uncertainties": "Live results cover one route and one-way trips only.",
+      "official_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
+      "skill_path": "skills/custom/flight-finder",
+      "upstream_revision": null,
+      "checked_at": "2026-12-24T06:23:44Z"
+    },
+    {
+      "identity": "walidboulanouar/freefall",
+      "version": "0.3.1",
+      "observed_revision": "88520b21c6afdb85ad616d3486ca6cf988a40eeb",
+      "review_depth": "Read the README, Windows guide, release notes, source for the Windows client and open issues. Not installed.",
+      "fit": "Open-source screen agent that the owner chose to replace Skydive. The skill writes one short task for each page.",
+      "overlap": "OpenUltron Pilot mode and Claude computer use.",
+      "prerequisites": "Windows preview: unsigned MSI with an administrator prompt, and a model that reads pictures.",
+      "costs": "Free program. The chosen model can cost money. Screen pictures go to that model.",
+      "uncertainties": "Windows 10 22H2 capture problem while the window is in front (issue 2538, open). No live result.",
+      "official_source": "https://github.com/walidboulanouar/freefall",
+      "skill_path": null,
+      "upstream_revision": "88520b21c6afdb85ad616d3486ca6cf988a40eeb",
+      "checked_at": "2026-12-24T06:23:44Z"
+    },
+    {
+      "identity": "saadkamal/opensky",
+      "version": "0.9.12",
+      "observed_revision": "043b4f610f9a5b9529c1a77592c85c98987f9661",
+      "review_depth": "Read the README and release page. Not installed.",
+      "fit": "Alternative if Freefall fails on this PC. Signed Windows installer and its own browser window.",
+      "overlap": "Same job as Freefall.",
+      "prerequisites": "187 MB installer. 1.9 GB more for the free local model.",
+      "costs": "Free with the local model.",
+      "uncertainties": "Windows 10 limits are not stated. Not tested.",
+      "official_source": "https://github.com/saadkamal/opensky",
+      "skill_path": null,
+      "upstream_revision": "043b4f610f9a5b9529c1a77592c85c98987f9661",
+      "checked_at": "2026-12-24T06:23:44Z"
+    }
+  ],
+  "coverage": {
+    "scope": "The saved flight-finder skill, live comparison and seller pages, the saved catalogue and the two official repositories. No new skill search.",
+    "queries": [
+      "flight search",
+      "freefall",
+      "open-source Skydive alternative"
+    ],
+    "jobs": [
+      {
+        "job": "Find the cheapest dates",
+        "chosen": "Cheapflights pages with 7 dates each, then Google Flights for the cheapest dates",
+        "reason": "Few pages cover every date with real flights. A page can miss an airline on one date, so Google confirms the best dates."
+      },
+      {
+        "job": "Confirm a fare",
+        "chosen": "The seller's own page, opened from Google's booking options",
+        "reason": "The page shows the flight, total with taxes and bags before any passenger details."
+      },
+      {
+        "job": "Screen agent for pages that need a person",
+        "chosen": "Freefall",
+        "reason": "Owner's choice. Opensky stays the fallback."
+      }
+    ]
+  },
+  "decision": {
+    "proposed": "Install Freefall 0.3.1 if the owner agrees, then try it on one flight page.",
+    "completed": "flight-finder 4.0.0 compares Economy and Business, opens pages with 7 dates first, names a finish line at the seller and writes Freefall tasks. Freefall is not installed."
+  },
+  "evidence": {
+    "tests": [
+      "Assistant's own check, 24 December 2026, 13:40 to 14:26 Malaysia time. All 28 Google pages read after loading. Lowest Economy RM 214 on 9 January. Lowest Business RM 721 on 6 and 8 January.",
+      "Economy, Batik Air OD1637, 9 January, 19:40: hutchgo.com RM 213.67 (page does not mention a cabin bag), Agoda RM 216.13 (7 kg, total includes a discount that can depend on the payment method), Traveloka RM 227 (7 kg, no refund or date change).",
+      "Business, AirBorneo MY5003, 6 January, 07:10: Traveloka RM 721 (10 kg cabin, 33 kg checked), AirBorneo's own site RM 735.60 (15 kg cabin, 33 kg checked). At 14:26 the Google link to Traveloka still gave RM 721, while Traveloka's own search page showed RM 738 for the same flight.",
+      "Run A, earlier draft of the skill: Economy RM 217, Business RM 739, no seller page opened. Run B, by hand without the skill: Economy RM 217, Business RM 721. Both missed RM 214.",
+      "Run C, second draft: found RM 214 but stopped before any seller page and left RM 721 unresolved. Fixed with a finish line and an exact rule for the Cheapest tab.",
+      "Run D, third draft: found both best fares and opened them at sellers, Economy RM 213.67 at hutchgo.com and Business RM 721 at Traveloka, in about 58 browser calls. It gave 5 January as the Business date. A recheck found no Traveloka offer for that date on Google and RM 741 on Traveloka's own search page, so only 6 January counts as confirmed. Its remarks led to clearer wording in five places.",
+      "Google opens on the Best list. For Business on 6 January that list started at RM 832 while the Cheapest tab said RM 721. The right list appeared about one second after the click.",
+      "On 9 January Google's price calendar showed RM 254 in Economy and RM 1,135 in Business. The flight lists had RM 214 and RM 739.",
+      "Offline: week links match between script and form for one-way and return trips and all cabins. A test proves that every date pair is on a page."
+    ],
+    "sources": [
+      "tests/test_hybrid_fares.py",
+      "tests/test_flight_finder_form.py",
+      "tests/test_flight_search.py",
+      "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.1",
+      "https://github.com/walidboulanouar/freefall/issues/2538",
+      "https://github.com/saadkamal/opensky/releases/tag/v0.9.12"
+    ],
+    "unperformed": "A live rerun after the last wording changes. Payment fees, which appear only after passenger details. Batik Air and AirAsia own sites, because of robot checks. Live return trips, checked bags and larger groups. Any Freefall run. The ten-route check in docs/FLIGHTS-FINDER-BLIND-CHECK.md."
+  },
+  "feedback": {
+    "user_reported": [
+      "Wants the cheapest flight without ruling out Business.",
+      "Has no Skydive and wants Freefall in its place, installed and tried."
+    ],
+    "observed": [],
+    "inferred": []
+  },
+  "revisit_when": [
+    "After the owner decides on the Freefall install, or after its first live task",
+    "When Google Flights or Cheapflights changes its pages",
+    "After the ten-route blind check"
+  ],
+  "supersedes": []
+}

@@ -30,6 +30,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 
 ## Later user-saved library additions
 
+**24 December 2026 — Freefall:** checked again at [v0.3.1](agents/persistent-assistant.md#freefall--walidboulanouar). The flight-finder skill now writes short tasks for it instead of Skydive prompts. Windows support is a preview. Not installed.
+
 **24 December 2026 — Obscura:** saved as a [lightweight headless browser](mcp/context-and-images.md#obscura--h4ckf0r0day) with an MCP server. Overlaps the browser and scraping tools already in this setup. Installed on windows-local the same day at Bryan's request; no MCP registration.
 
 **20 December 2026 — Agnes Video Generator:** saved as a [self-hosted video app](tools/local-media-generation.md#agnes-video-generator--lcy362). Makes short AI clips and narrated, subtitled stories with Agnes AI's free cloud models; no GPU needed. It now promotes a paid gateway through a referral link. Catalog only; no installation.

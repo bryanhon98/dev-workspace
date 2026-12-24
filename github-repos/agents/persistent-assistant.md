@@ -43,17 +43,19 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 **Type:** Voice-and-screen desktop agent ("talk, it clicks"); an open-source alternative to OpenAI Skydive. Not a Claude skill, but it can run as an MCP server (`freefall mcp`) so Claude Code can start tasks through it.
 
-**Status:** Saved from a user question, checked 2026-12-19 at `67d375713405aab12cea4bc5eadab121d822af71` (v0.3.0, 2026-12-17). MIT. Created 2026-12-15; about 31,000 stars and 5,400 forks in four days, unusually fast. Catalog only; not installed, scanned or enabled.
+**Status:** Saved from a user question on 2026-12-19. Checked again 2026-12-24 at `88520b21c6afdb85ad616d3486ca6cf988a40eeb` (v0.3.1, 2026-12-23). MIT. Created 2026-12-15; about 41,900 stars and 7,000 forks in nine days, unusually fast. Not installed. The flight-finder skill writes short tasks for it (since 4.0.0).
 
 **Use:** Say what you want; it watches the screen and clicks and types. Modes: Dry-run, Background, Drive, and Guide (points and explains, never acts). Simple commands such as "scroll down" or "open Safari" run without a model.
 
 **Overlap:** OpenUltron's Pilot mode and Claude's own computer use. Freefall is screen control first; OpenUltron is a voice assistant with tools (calendar, Gmail, reminders).
 
-**Prerequisites:** Best on macOS 14+ on Apple silicon. Windows (unsigned MSI) and Linux are previews. Any model: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, or a ChatGPT plan through the Codex CLI; keys stored in the OS keychain. Optional local Whisper keeps voice on the machine.
+**Prerequisites:** Best on macOS 14+ on Apple silicon. Windows (unsigned MSI, administrator prompt) and Linux are previews. Any model that reads pictures: OpenAI, Anthropic, Gemini, OpenRouter, Ollama or another compatible server. The ChatGPT plan route through the Codex CLI does not work on Windows in 0.3.1 ([#282](https://github.com/walidboulanouar/freefall/issues/282)). Optional local Whisper keeps voice on the machine.
 
-**Cautions:** Your screen goes to the chosen cloud model unless you use a local one. It controls the mouse and keyboard; Esc twice stops it. The README carries sponsor adverts and offers a `curl | sh` installer. Hosted-model use is billed by the provider.
+**Windows limits (read from the 0.3.1 source and issues, not live-tested):** The Start menu entry only shows a plan. Clicking needs `freefall-windows --mode background --private APP`, which works in one app, cannot open apps or links, and refuses Ctrl and Alt shortcuts. A task stops after 6 turns or 120 seconds by default. On Windows 10 22H2, Background mode can fail while the target window is in front ([#2538](https://github.com/walidboulanouar/freefall/issues/2538), open).
 
-[Reviewed snapshot](https://github.com/walidboulanouar/freefall/tree/67d375713405aab12cea4bc5eadab121d822af71) · [README.md](https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md) · Not live-tested.
+**Cautions:** Your screen goes to the chosen cloud model unless you use a local one. It controls the mouse and keyboard; Esc twice stops it. `--private` shares every window of that app, not only one tab. A copied project, `freefall-desktop/freefall`, spread malware ([#2629](https://github.com/walidboulanouar/freefall/issues/2629)): use only the official releases page. The README carries sponsor adverts and offers a `curl | sh` installer. Hosted-model use is billed by the provider.
+
+[Reviewed snapshot](https://github.com/walidboulanouar/freefall/tree/88520b21c6afdb85ad616d3486ca6cf988a40eeb) · [README.md](https://github.com/walidboulanouar/freefall/blob/88520b21c6afdb85ad616d3486ca6cf988a40eeb/README.md) · [Windows guide](https://github.com/walidboulanouar/freefall/blob/88520b21c6afdb85ad616d3486ca6cf988a40eeb/clients/windows/README.md) · Not live-tested.
 
 ## [Stardive — DanielOu1208](https://github.com/DanielOu1208/stardive)
 

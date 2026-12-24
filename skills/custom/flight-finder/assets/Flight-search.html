@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Flight search · Skydive prompt builder</title>
+<title>Flight search · Freefall task builder</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102f3a;--green:#006756;--muted:#516b73;--line:#d6e1e1;--wash:#f0f5f4}
@@ -65,6 +65,7 @@ details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-s
 summary{font-weight:650;cursor:pointer;color:var(--green)}
 details p{margin-top:7px;color:var(--muted)}
 a{color:var(--green)}
+code{font-size:12.5px;overflow-wrap:anywhere}
 footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
 @media(max-width:980px){main{padding:24px 18px}.grid{gap:14px}form,.content,.boarding{padding:18px}.switcher button{font-size:13px;padding:9px 5px}}
@@ -75,8 +76,8 @@ footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 </head>
 <body>
 <main>
-<header><div><h1>Flight search for Skydive</h1>
-<p>Set your trip details, copy the prompt and paste it into Skydive to search live fares.</p></div></header>
+<header><div><h1>Flight search for Freefall</h1>
+<p>Set your trip details, then copy short tasks for Freefall to run on open flight pages.</p></div></header>
 <div class="grid">
 <form class="panel" id="trip" autocomplete="off">
 <div class="row"><h2>Your trip</h2>
@@ -102,7 +103,7 @@ footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 <div class="detail"><h2>Passengers and bags</h2>
 <div class="split">
 <label>Adults<input id="adults" type="number" value="1" min="1" max="99" step="1" required></label>
-<label>Cabin<select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
+<label>Cabin<select id="cabin"><option selected>Economy and Business</option><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
 <label>Cabin bag per adult<select id="hand"><option>Personal item only</option><option selected>7 kg</option><option>8 kg</option><option>10 kg</option><option>12 kg</option></select></label>
 <label>Checked bag<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
 <label>Checked bag allocation<select id="allocation"><option>Per adult</option><option>One bag for the party</option></select></label>
@@ -125,25 +126,29 @@ footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 </div>
 <div class="content">
 <div class="switcher" role="group" aria-label="Select text to copy">
-<button id="full" aria-pressed="true">Full prompt</button>
-<button id="rules" aria-pressed="false">Saved rules</button>
+<button id="full" aria-pressed="true">Freefall tasks</button>
+<button id="rules" aria-pressed="false">Freefall notes</button>
 <button id="short" aria-pressed="false">Trip only</button>
 </div>
 <p class="hint" id="explain"></p>
-<textarea id="preview" readonly aria-label="Text to paste into Skydive" spellcheck="false"></textarea>
-<div class="cta"><button id="copy">Copy full prompt</button><button id="download" class="plain">Save .txt</button></div>
+<textarea id="preview" readonly aria-label="Text to copy" spellcheck="false"></textarea>
+<div class="cta"><button id="copy">Copy tasks</button><button id="download" class="plain">Save .txt</button></div>
 <p id="status" role="status"></p>
-<details><summary>How to reuse the same rules</summary>
-<p>In Skydive settings, select <b>Custom instructions → Edit</b>. Append the text from <b>Saved rules</b> to your existing instructions. Keep your other preferences intact.</p>
-<p>For each new trip, fill in the form and paste <b>Trip only</b> into Skydive. You can also say the trip details aloud. For a single search, use <b>Full prompt</b> and skip setup.</p>
-<p><a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener noreferrer" target="_blank">Open Skydive help ↗</a></p></details>
+<details><summary>How to run a task on Windows</summary>
+<p>Freefall’s Windows version is a preview. Open the flight page in a browser that has only flight pages open, because Freefall sends every window of that browser to the AI model you chose. For Microsoft Edge, run this in a terminal with your task text:</p>
+<p><code>freefall-windows --mode background --private msedge --text "TASK"</code></p>
+<p>Press Esc twice to stop. The Start menu entry only shows a plan and does not click.</p>
+<p><a href="https://github.com/walidboulanouar/freefall" rel="noopener noreferrer" target="_blank">Open the official Freefall page ↗</a></p></details>
+<details><summary>How to save the notes</summary>
+<p>Notes keep the same rules for one browser. Save each line of <b>Freefall notes</b> once, with your browser’s app name:</p>
+<p><code>&amp; "C:\Program Files\Freefall\brain\python\python.exe" -I -B -m freefall.cli notes add msedge "NOTE"</code></p></details>
 <details><summary>How to check a cheaper app price</summary>
-<p>Compare the same flights and the same bags in your app. Then tell Skydive, “I found [seller] at [total] for [flight and date], including [bags and fees]. Compare it with your shortlist and flag anything that differs.”</p>
-<p>Leave payment details, membership numbers and passwords out of the prompt.</p></details>
+<p>Compare the same flights and the same bags in your app. Then tell Claude or Codex, “I found [seller] at [total] for [flight and date], including [bags and fees]. Compare it with your shortlist and flag anything that differs.”</p>
+<p>Leave out payment details, membership numbers and passwords.</p></details>
 </div>
 </section>
 </div>
-<footer>This page builds text locally. It sends no trip data, fetches no fares and makes no bookings. Skydive runs the search after you submit the prompt.</footer>
+<footer>This page builds text locally. It sends no trip data, fetches no fares and makes no bookings.</footer>
 </main>
 <script>
 "use strict";
@@ -161,17 +166,17 @@ function dateText(s){return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{
 function range(a,b){return val(a)===val(b)?dateText(val(a)):dateText(val(a))+' to '+dateText(val(b));}
 let round=false,mode='full';
 const guidance={
- full:'Paste this into Skydive for one search. No settings changes needed.',
- rules:'Add these flight rules once to Skydive’s custom instructions. They contain no trip dates or destinations.',
- short:'Use this after saving the rules. Otherwise, choose Full prompt.'
+ full:'Open the page for each task first. Then give Freefall the text after “Task:”, one task at a time.',
+ rules:'Save each line once as a Freefall note for your browser. The notes contain no trip details.',
+ short:'Paste this into Claude or Codex with the flight-finder skill.'
 };
-const discovery="Start with FlightsFinder. Compare its available tabs including Jetradar, Google Flights (Cheapest), Skyscanner, KAYAK, Cheapflights, Momondo and Kiwi. Open seller lists. Compare referral prices with fresh local searches at Trip.com, relevant agencies and airlines. In a wider search check every date at the seller, starting with the lowest calendar estimates and ties. Record gaps by date. Verify combined cabin allowance, checked weights and fees. Separate FPX, card, app and member deals. Reopen the winner and flag expired or changed fares.";
-const common=[
- discovery,
- "Only for flight searches, find the lowest total for my party. Clarify missing route, dates, passenger or bag details. Use Malaysia as the sales market unless I specify otherwise. Keep airport codes exact. For cities or countries, identify practical airports and disclose which you checked.",
- "Compare the dates on Google Flights (Cheapest) and Skyscanner, via FlightsFinder or directly. Identify the airlines that actually operate the route. Check their own fares and compare the leading agency links with a fresh search on Trip.com and relevant local sellers. For a wider search, add KAYAK or Cheapflights, Wego, Traveloka where relevant, other local agencies and public offers. Avoid repeating identical results.",
- "Verify the leaders at the seller. Include taxes, mandatory fees and required bags on every leg. Keep estimates, uncertain bag allowances, self-transfers and conditional discounts separate. Group codeshares by actual flight and retain distinct sellers and fare conditions.",
-  "Show up to 3 lowest verified totals and the best airline-direct price. Include dates, local times, airports, operators, flight numbers, sellers, bags, totals, public links and time checked. List airlines and sellers discovered, which were checked directly, and any skipped dates or blocked sources. Never claim universal coverage. Use public pages only. No logins, personal data, bookings or payments."
+// Freefall keeps at most 5 notes for one app and 200 characters in each.
+const notes=[
+ "Flight pages: read only. Never sign in, reserve, pay, accept offers or type personal details. Stop at a robot check.",
+ "First check the route, dates, passengers, cabin and currency on the page. If one differs from the task, say so and stop.",
+ "On Google Flights, open Cheapest before you read prices. The Best list can leave out the lowest fare.",
+ "For each fare, report airline, flight number, date, local time, airports, stops, cabin, seller, currency and price.",
+ "Say 'not shown' for missing details. Never guess a fee, a bag allowance or a total."
 ];
 function getTrip(){
  const people=Number(val('adults')),hand=val('hand')==='Personal item only'?'personal item only':'one '+val('hand')+' cabin bag';
@@ -180,22 +185,51 @@ function getTrip(){
  const stop=val('stops')==='Any number'?'Any number of stops allowed':val('stops')+' each way';
  return [
  'Find the cheapest '+(round?'return':'one-way')+' flights from '+val('from')+' to '+val('to')+'. '+dates,
- people+' adult'+(people===1?'':'s')+', '+val('cabin')+'. Per adult on every leg, '+hand+(val('allocation')==='Per adult'?' and '+bag+'.':'. For the entire party on every leg, '+bag+'.'),
+ people+' adult'+(people===1?'':'s')+', '+val('cabin')+(val('cabin')==='Economy and Business'?', compared separately':'')+'. Per adult on every leg, '+hand+(val('allocation')==='Per adult'?' and '+bag+'.':'. For the entire party on every leg, '+bag+'.'),
  stop+'. '+(el('separate').checked?'Show self-transfers separately with risks.':'Exclude self-transfers and unprotected separate tickets.'),
  'Use Malaysia as the sales market. Compare the total for everyone in '+val('currency')+'. '+(el('wide').checked?'Run a wider search.':'Run a standard search.'),
  val('extra')?'Other preferences — '+val('extra'):'',
  'Search only. Use public pages. No account access or purchases.'
  ].filter(Boolean).join(' ');
 }
-function fullText(){
- return [getTrip(),discovery,
- '1. Search the full date window, including both endpoints. Keep airport codes exact. For a city or country, compare practical airports and list the ones checked. Use Google Flights (Cheapest) and Skyscanner via FlightsFinder or directly. Check actual operating airlines, including low-cost carriers, against public route or airport schedules. Treat calendar fares as estimates. Check exact dates for promising options.'+(round?' Compare return fares and pairs of one-way tickets covering the same dates.':''),
- '2. Compare the leading offers with the airlines’ own sites. Open the agency links and search the same itinerary directly at Trip.com and the most competitive sellers. '+(el('wide').checked?'Check KAYAK or Cheapflights, Wego, Traveloka where relevant and other agencies serving this route. Look for public offers. Identify any member, app or card discounts I should check separately.':'Prioritise the most promising options.'),
- '3. Recheck the leaders at the seller, as far as public pages allow. Include taxes, mandatory fees and the cost to meet the bag weight on every leg. Check cheaper basic fares plus bags against bundles. Never count a missing fee as zero. Group shared flights by the operating airline, flight number and time. Keep different sellers, bags and ticket rules visible. Keep conditional offers, currency estimates and unconfirmed totals outside the verified ranking.',
- '4. Give up to three cheapest confirmed options plus the best airline-direct alternative. Show total for the whole party, dates, airports, local times, flight numbers, operator, stops, seller, baggage, fare rules, public links and time checked in Malaysia. If nothing is confirmed, label the best leads as estimates. Call the winner the lowest verified among those checked.',
- '5. Include a short coverage table. List all distinct airlines, sellers and comparison sites you found on this route, even outside the top three. Show which you checked directly, where each offer appeared, which dates you checked and any gaps or blocks. Distinguish blocked sources from searches with no flights.',
- 'Use public, signed-out pages only. Skip blocked pages. Do not enter personal information, log in, reserve, subscribe or pay.'
- ].join('\n\n');
+function pageLink(cabin,out,back){
+ // Google opens its start page when a link asks for premium economy, so that task sets the cabin on the page.
+ const words=['Flights from',val('from'),'to',val('to'),'on',out,back?'returning '+back:'one way',
+  /^(Business|First)$/.test(cabin)?cabin.toLowerCase()+' class':'',val('adults'),'adults'].filter(Boolean).join(' ');
+ return 'https://www.google.com/travel/flights?q='+encodeURIComponent(words).replace(/%20/g,'+')+'&curr='+val('currency')+'&hl=en';
+}
+const ahead=(d,n)=>day(new Date(d+'T12:00:00'),n);
+function dayList(a,b){
+ const list=[];
+ for(let d=val(a);d<=val(b);d=ahead(d,1))list.push(d);
+ return list;
+}
+function weekPages(cabin){
+ // Each page shows the flights 3 days either side of its date, so one page covers 7 dates.
+ const starts=(a,b)=>dayList(a,b).filter((d,i)=>i%7===0),near=d=>ahead(d,3)+'-flexible-3days/';
+ const path={'Premium economy':'premium/',Business:'business/',First:'first/'}[cabin]||'';
+ const weeks=starts('start','end').flatMap(out=>round?starts('back','last').filter(back=>ahead(back,6)>=out).map(back=>[out,back<out?out:back]):[[out]]);
+ return weeks.map(legs=>legs.map(d=>dateText(d)+' to '+dateText(ahead(d,6))).join(', return ')
+  +': https://www.cheapflights.com.my/flight-search/'+(val('from')+'-'+val('to')).toUpperCase()+'/'+legs.map(near).join('')+path+val('adults')+'adults?sort=price_a');
+}
+function tasks(){
+ // Week pages first. Then one Google page for each date, because Google's price calendar can leave out airlines.
+ const most=31,end=' Do not sign in, select a flight or book.',people=val('adults')+' adult'+(val('adults')==='1'?'':'s');
+ const cut=(rows,kind)=>rows.slice(0,most).join('\n')+(rows.length>most?'\nOnly the first '+most+' of '+rows.length+' '+kind+' are listed. Choose shorter date ranges for the rest.':'');
+ const trip=cabin=>'check that it shows '+val('from')+' to '+val('to')+', '+(round?'round trip':'one way')+', '+people+', '+cabin+'. ';
+ const what='airline, departure time, airports, stops, cabin and price.'+end;
+ const pairs=dayList('start','end').flatMap(out=>round?dayList('back','last').filter(back=>back>=out).map(back=>[out,back]):[[out,'']]);
+ const cabins=val('cabin')==='Economy and Business'?['Economy','Business']:[val('cabin')];
+ const weekly=pairs.length>1&&['from','to'].every(id=>/^[a-z]{3}$/i.test(val(id)));
+ const list=weekly?cabins.map(cabin=>cabin+' by week. Each page shows 7 departure dates'+(round?' and 7 return dates':'')+'. Open each page and repeat the task.\n'
+  +cut(weekPages(cabin),'week pages')
+  +'\nTask: On the open page, '+trip(cabin)+'Report the lowest price for each departure date in the Flexible dates table. Then report the 5 lowest fares with date, '+what):[];
+ list.push(...cabins.map(cabin=>cabin+' on Google Flights. '+(weekly?'Open only the cheapest dates from the week pages':'Open each page')+' and repeat the task.\n'
+  +cut(pairs.map(([out,back])=>dateText(out)+(back?' to '+dateText(back):'')+': '+pageLink(cabin,out,back)),'date pairs')
+  +'\nTask: On the open Google Flights page, '+(cabin==='Premium economy'?'set the cabin to Premium economy. Then ':'')+trip(cabin)
+  +'Click Cheapest and wait until a flight shows the price on that tab. Report the date and the 5 lowest fares with '+what));
+ list.push('Best fare at the seller. Open the page of the best flight at the airline or seller, before any passenger details.\nTask: On the open page, report the seller, flight number, date, times, airports, cabin, total price, fees, cabin bag and checked bag allowance. Say "not shown" for missing details.'+end);
+ return list.map((text,i)=>(i+1)+'. '+text).join('\n\n')+'\n\nThen give the replies to Claude or Codex to compare. Trip: '+getTrip();
 }
 function status(text,error=false){el('status').textContent=text;el('status').classList.toggle('error',error);}
 function check(){
@@ -214,9 +248,9 @@ function render(){
  el('origin').textContent=val('from')||'From';el('dest').textContent=val('to')||'To';
  el('kind').textContent=round?'Return trip':'One way';el('fare').textContent=val('currency')+' · '+val('cabin');
  el('summary').textContent=issue?'Check trip details':range('start','end')+(round?'  /  '+range('back','last'):'')+'  ·  '+val('adults')+' adult'+(val('adults')==='1'?'':'s');
- el('preview').value=blocked?'':mode==='rules'?common.join('\n\n'):mode==='short'?getTrip():fullText();
+ el('preview').value=blocked?'':mode==='rules'?notes.join('\n\n'):mode==='short'?getTrip():tasks();
  el('explain').textContent=guidance[mode];
- el('copy').textContent={full:'Copy full prompt',rules:'Copy rules',short:'Copy trip request'}[mode];
+ el('copy').textContent={full:'Copy tasks',rules:'Copy notes',short:'Copy trip request'}[mode];
  el('download').disabled=el('copy').disabled=blocked;
  status(blocked?issue:'',blocked);
 }
@@ -236,7 +270,7 @@ for(const key of Object.keys(guidance))el(key).onclick=()=>{
 };
 el('copy').onclick=async()=>{
  const area=el('preview');
- try{await navigator.clipboard.writeText(area.value);status('Copied. '+(mode==='rules'?'Append these rules in Skydive settings.':'Paste into Skydive to start.'));}
+ try{await navigator.clipboard.writeText(area.value);status('Copied.');}
  catch{area.focus();area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}
  status(ok?'Copied.':'Text selected. Press Ctrl+C or use Copy on your device.');}
 };

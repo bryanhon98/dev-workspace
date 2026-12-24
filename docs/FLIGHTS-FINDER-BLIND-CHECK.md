@@ -1,4 +1,4 @@
-# flights-finder blind check
+# flight-finder blind check
 
 Why: the 2026-12-12 council found "best flight finder" unproven. All benchmarks so far compared the skill's engines with each other. None compared the skill with a person searching by hand or with the airline's checkout price. This check does that, with the rules fixed before any data is collected.
 
@@ -6,7 +6,8 @@ Why: the 2026-12-12 council found "best flight finder" unproven. All benchmarks 
 
 - **Routes:** 10 real routes you might actually fly. Vary them: at least 3 not from Kuala Lumpur, at least 3 one-way, at least 3 return, at least 2 with 2 or more passengers, at least 2 long-haul, dates 3 to 10 weeks away.
 - **Blind order:** for each route, you search by hand first, about 10 minutes, Google Flights plus the airline's own site (and Skyscanner if you like). Write down your lowest price and its airline before you see the skill's answer. Then run the skill on the same trip, within 30 minutes.
-- **Checkout price:** for the cheapest fare each side found, open the airline's own booking page and read the price at the payment step (stop before paying). Record it with no bag, because the skill does not read bags. If the airline site cannot be reached, mark the route "not verified" and leave it out of the scoring.
+- **Checkout price:** for the cheapest fare each side found, open the airline's own booking page and read the price at the payment step (stop before paying). Record it with the bags that the trip needs, for both sides. (Changed on 2026-12-24, before any data. The first version said no bag, because the old skill could not read bags.) If the airline site cannot be reached, mark the route "not verified" and leave it out of the scoring.
+- **Cabin:** check Economy on every route. On at least 3 routes, check Business as well and score it as its own row. (Added on 2026-12-24, before any data.)
 - **Same time:** do the manual search, the skill run and both checkout reads within one hour, so price movement does not look like an error.
 
 ## Pass rule (both parts must hold)

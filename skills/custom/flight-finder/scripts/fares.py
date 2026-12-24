@@ -5,6 +5,22 @@ import sys
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
+# Cheapflights address piece per cabin. All opened and checked on 2026-12-24.
+CABINS = {"Economy": "", "Premium economy": "premium/", "Business": "business/", "First": "first/"}
+
+
+def cabins(q):
+    names = q["cabin"] if isinstance(q["cabin"], list) else [q["cabin"]]
+    if not names or len(set(names)) != len(names) or any(x not in CABINS for x in names):
+        raise ValueError("Use cabins Economy, Premium economy, Business or First")
+    return names
+
+
+def search_key(q, d, r, cabin):
+    """One search: the dates, plus the cabin when the query lists cabins."""
+    key = d + ("/"+r if r else "")
+    return key + " " + cabin if isinstance(q["cabin"], list) else key
+
 
 def days(bounds):
     start, end = map(date.fromisoformat, bounds)
@@ -31,27 +47,54 @@ def plan(q):
     number(q["kg"])
     out = days(q["dates"])
     back = days(q["return"]) if q.get("return") else [None]
-    if len(out)*len(back) > 2000:
+    if len(out)*len(back)*len(cabins(q)) > 2000:
         raise ValueError("Split long return ranges")
     result = {}
     for d in out:
         for r in back:
             if r and r < d:
                 continue
-            key = d + ("/"+r if r else "")
-            result[key] = {
-                "cheapflights": f"https://www.cheapflights.com.my/flight-search/{a}-{b}/{key}/{n}adults?sort=price_a",
-                "google": f"https://www.google.com/travel/flights?q=Flights+from+{a}+to+{b}+on+{d}+" +
-                          ("returning+"+r if r else "one+way") + f"+{n}+adults&curr={q['currency']}&hl=en",
-            }
+            for cabin in cabins(q):
+                path = d + ("/"+r if r else "") + "/" + CABINS[cabin]
+                links = {"cheapflights": f"https://www.cheapflights.com.my/flight-search/{a}-{b}/{path}{n}adults?sort=price_a"}
+                if cabin != "Premium economy":  # Google drops the whole search when a link asks for it
+                    words = "" if cabin == "Economy" else f"+{cabin.lower()}+class"
+                    links["google"] = (f"https://www.google.com/travel/flights?q=Flights+from+{a}+to+{b}+on+{d}+" +
+                                       ("returning+"+r if r else "one+way") +
+                                       f"{words}+{n}+adults&curr={q['currency']}&hl=en")
+                result[search_key(q, d, r, cabin)] = links
     if not result:
         raise ValueError("No valid dates")
     return result
 
 
+def weeks(q):
+    """Pages that each show 7 departure dates, or 7 by 7 date pairs for a return. Checked on 2026-12-24."""
+    a, b = q["route"]
+    side = timedelta(days=3)
+
+    def starts(bounds):
+        return [date.fromisoformat(d) for d in days(bounds)[::7]]
+
+    result = {}
+    if all(start == end for start, end in [q["dates"], q.get("return") or [0, 0]]):
+        return result  # a fixed date needs only its exact page
+    for cabin in cabins(q):
+        for d in starts(q["dates"]):
+            for r in starts(q["return"]) if q.get("return") else [None]:
+                if r and r + 2*side < d:
+                    continue  # this return week ends before the departure week starts
+                legs = [d, max(r, d)] if r else [d]
+                label = " / ".join(f"{x} to {x + 2*side}" for x in legs)
+                path = "".join(f"{x + side}-flexible-3days/" for x in legs)
+                result[f"{label} {cabin}"] = (f"https://www.cheapflights.com.my/flight-search/{a}-{b}/"
+                                              f"{path}{CABINS[cabin]}{q['adults']}adults?sort=price_a")
+    return result
+
+
 def classify(q, row, searches):
-    key = row["date"] + ("/"+row["return"] if row.get("return") else "")
-    if (key not in searches or any(row[k] != q[k] for k in ("route","adults","cabin"))
+    key = search_key(q, row["date"], row.get("return"), row["cabin"])
+    if (key not in searches or any(row[k] != q[k] for k in ("route","adults")) or row["cabin"] not in cabins(q)
             or type(row["adults"]) is not int or row.get("kind") != "ticket"):
         raise ValueError("Wrong itinerary, passengers or quote type")
     if type(row.get("stops")) is not int or not 0 <= row["stops"] <= q.get("max_stops", 99):
@@ -75,7 +118,7 @@ def classify(q, row, searches):
     for field in ("seller_confirmed","conditions_met"):
         if row.get(field) is not True:
             issues.append(field)
-    for field in ("payment_only","expired","price_changed","self_transfer"):
+    for field in ("payment_only","expired","price_changed","self_transfer","mixed_cabin"):
         if row.get(field):
             issues.append(field)
     if number(q.get("cabin_kg",0)):
@@ -122,13 +165,16 @@ def compare(q, rows):
             rejected.append({"index":i, "reason":str(exc)})
     verified.sort(key=lambda x: Decimal(x["total"]))
     leads.sort(key=lambda x: (x["currency"],Decimal(x["quoted_party"])))
-    checked = {x["date"] + ("/"+x["return"] if x.get("return") else "") for x in verified}
-    return {"without_verified_total":sorted(set(searches)-checked),
+    checked = {search_key(q, x["date"], x.get("return"), x["cabin"]) for x in verified}
+    return {"lowest_verified_by_cabin":{c: next((x["total"] for x in verified if x["cabin"] == c), None)
+                                        for c in cabins(q)},
+            "without_verified_total":sorted(set(searches)-checked),
             "verified":verified, "leads":leads, "rejected":rejected,
             "without_quotes":sorted(set(searches)-covered)}
 
 
 if __name__ == "__main__":
     data = json.load(sys.stdin)
-    print(json.dumps(compare(data["query"], data["offers"]) if "offers" in data
-                     else plan(data["query"]), indent=2))
+    searches = plan(data["query"])
+    print(json.dumps(compare(data["query"], data["offers"]) if data.get("offers")
+                     else {"weeks": weeks(data["query"]), "dates": searches}, indent=2))

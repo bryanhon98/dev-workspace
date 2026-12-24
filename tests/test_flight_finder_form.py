@@ -51,3 +51,9 @@ class FlightFinderFormTests(unittest.TestCase):
             for control in controls.split():
                 with self.subTest(control=control):
                     self.assertEqual(markup.ids.get(control), [tag])
+
+    def test_freefall_notes_fit_its_limits(self):
+        page = (SKILL / "assets" / "Flight-search.html").read_text(encoding="utf-8")
+        notes = json.loads(page.split("const notes=", 1)[1].split("];", 1)[0] + "]")
+        self.assertTrue(1 <= len(notes) <= 5)
+        self.assertLessEqual(max(map(len, notes)), 200)

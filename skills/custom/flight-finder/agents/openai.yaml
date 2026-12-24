@@ -1,4 +1,4 @@
 interface:
   display_name: "Flight Finder"
   short_description: "Compare flights, checked bags and seller totals"
-  default_prompt: "Use $flight-finder to compare live fares or write a complete Skydive prompt directly in chat."
+  default_prompt: "Use $flight-finder to compare live Economy and Business fares or write short Freefall tasks for open flight pages."

@@ -76,6 +76,14 @@ class UrlTests(unittest.TestCase):
         self.assertIn("cabinclass=business", fs.urls("skyscanner", "KUL", "BKK", "2027-02-11", cabin="business"))
         self.assertIn("business/1adults", fs.urls("kayak", "KUL", "BKK", "2027-02-11", cabin="business"))
 
+    def test_google_has_no_premium_economy_link(self):
+        self.assertIsNone(fs.urls("google", "KUL", "BKK", "2027-02-11", cabin="premium"))
+        self.assertIn("one+way+business+1+passenger", fs.urls("google", "KUL", "BKK", "2027-02-11", cabin="business"))
+
+    def test_google_start_page_is_not_a_result(self):
+        self.assertTrue(fs.start_page("Find Cheap Flights Worldwide & Book Your Ticket - Google Flights"))
+        self.assertFalse(fs.start_page("Kuching to Federal Territory of Kuala Lumpur | Google Flights"))
+
     def test_url_has_no_nested_f_string_error_on_return(self):
         self.assertIn("/2027-02-11/2027-02-21/1adults", fs.urls("cheapflights", "KUL", "BKK", "2027-02-11", "2027-02-21"))
 

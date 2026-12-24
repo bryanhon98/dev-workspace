@@ -1,4 +1,8 @@
 import importlib.util
+import json
+import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -60,3 +64,63 @@ class HybridTests(unittest.TestCase):
         result = fares.compare(self.q,[row])
         self.assertEqual(len(result["without_verified_total"]),13)
         self.assertEqual(len(result["verified"]),1)
+
+    def test_links_carry_the_cabin(self):
+        self.q["dates"] = ["2028-03-01","2028-03-01"]
+        plain, = fares.plan(self.q).values()
+        self.assertTrue(plain["cheapflights"].endswith("/2028-03-01/1adults?sort=price_a"))
+        self.assertNotIn("class", plain["google"])
+        links = fares.plan(dict(self.q,cabin=["Economy","Business","Premium economy"]))
+        self.assertEqual(links["2028-03-01 Economy"], plain)
+        business = links["2028-03-01 Business"]
+        self.assertIn("/2028-03-01/business/1adults", business["cheapflights"])
+        self.assertIn("one+way+business+class+1+adults", business["google"])
+        # Google opens its start page for premium economy, so there is no Google link.
+        self.assertEqual(list(links["2028-03-01 Premium economy"]), ["cheapflights"])
+        self.q["return"] = ["2028-03-09","2028-03-09"]
+        links, = fares.plan(dict(self.q,cabin="First",adults=2)).values()
+        self.assertIn("/2028-03-01/2028-03-09/first/2adults", links["cheapflights"])
+        self.assertIn("returning+2028-03-09+first+class+2+adults", links["google"])
+
+    def test_script_plans_until_there_are_offers(self):
+        def run(data):
+            return json.loads(subprocess.run([sys.executable, "-B", str(ROOT / "skills/custom/flight-finder/scripts/fares.py")],
+                                             input=json.dumps(data), capture_output=True, text=True, check=True).stdout)
+        for data in ({"query":self.q}, {"query":self.q, "offers":[]}):
+            self.assertEqual(set(run(data)), {"weeks","dates"})
+        self.assertEqual(run({"query":self.q, "offers":[self.row]})["lowest_verified_by_cabin"], {"Economy":"280"})
+
+    def test_week_pages_cover_every_date(self):
+        links = fares.weeks(dict(self.q,cabin=["Economy","Business"]))
+        self.assertEqual(list(links)[:2],["2028-03-01 to 2028-03-07 Economy","2028-03-08 to 2028-03-14 Economy"])
+        self.assertEqual(len(links),4)
+        self.assertTrue(links["2028-03-08 to 2028-03-14 Business"].endswith(
+            "/AAA-BBB/2028-03-11-flexible-3days/business/1adults?sort=price_a"))
+        self.assertEqual(fares.weeks(dict(self.q,dates=["2028-03-01"]*2)),{})
+        # Return dates may overlap the departure dates. Every valid pair must still be on a page.
+        q = dict(self.q,**{"return":["2028-03-05","2028-03-20"]})
+        pages = [re.findall(r"\d{4}-\d\d-\d\d",label) for label in fares.weeks(q)]
+        self.assertEqual(len(pages),6)
+        for out, back in (key.split("/") for key in fares.plan(q)):
+            with self.subTest(out=out,back=back):
+                self.assertTrue(any(a <= out <= b and c <= back <= d for a,b,c,d in pages))
+
+    def test_business_stays_visible_beside_economy(self):
+        q = dict(self.q,cabin=["Economy","Business"],kg=0,dates=["2028-03-01","2028-03-02"])
+        business = dict(self.row,cabin="Business",fare=749)
+        result = fares.compare(q,[business,self.row,dict(self.row,fare=230,flight="XY9")])
+        self.assertEqual([x["total"] for x in result["verified"]],["215","230","749"])
+        self.assertEqual(result["lowest_verified_by_cabin"],{"Economy":"215","Business":"749"})
+        self.assertEqual(result["without_verified_total"],["2028-03-02 Business","2028-03-02 Economy"])
+        # A Business price with an Economy segment is a lead, and an unchecked cabin shows as a gap.
+        result = fares.compare(q,[self.row,dict(business,mixed_cabin=True)])
+        self.assertEqual(result["leads"][0]["issues"],["mixed_cabin"])
+        self.assertIsNone(result["lowest_verified_by_cabin"]["Business"])
+        self.assertIn("2028-03-01 Business",result["without_verified_total"])
+
+    def test_wrong_cabin_is_refused(self):
+        business = dict(self.row,cabin="Business")
+        self.assertEqual(len(fares.compare(self.q,[business])["rejected"]),1)
+        for bad in ("business class",[],["Economy","Economy"],["Any"]):
+            with self.subTest(cabin=bad), self.assertRaises(ValueError):
+                fares.plan(dict(self.q,cabin=bad))

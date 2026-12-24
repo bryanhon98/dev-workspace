@@ -14,7 +14,7 @@ CABINS = ("economy", "premium", "business", "first")
 SKYSCANNER_CITY = {"KUL": "kulm", "BKK": "bkkt", "KCH": "kch", "PEK": "bjsa"}
 KIWI_SLUG = {"KUL": "kuala-lumpur-malaysia", "BKK": "bangkok-thailand",
              "KCH": "kuching-malaysia", "PEK": "beijing-china"}
-# Google takes plain city names, so this map is safe to extend. Airport codes alone hide AirAsia and Batik.
+# Google takes plain city names, so this map is safe to extend. City names also find nearby airports (Subang for KUL).
 GOOGLE_CITY = {"KUL": "Kuala Lumpur", "BKK": "Bangkok", "DMK": "Bangkok", "KCH": "Kuching", "PEK": "Beijing",
                "SIN": "Singapore", "HKG": "Hong Kong", "TPE": "Taipei", "NRT": "Tokyo", "HND": "Tokyo",
                "ICN": "Seoul", "DPS": "Bali", "CGK": "Jakarta", "MNL": "Manila", "SGN": "Ho Chi Minh City",
@@ -89,6 +89,11 @@ def is_settled(reads, waited, need=4, min_wait=12):
     return waited >= min_wait and len(reads) >= need and reads[-1] is not None and len(set(reads[-need:])) == 1
 
 
+def start_page(title):
+    """Google opens a "Find cheap flights" page when it does not run a search. Prices there are for other trips."""
+    return title.lower().startswith("find cheap flights")
+
+
 def price_basis(snippet):
     low = snippet.lower()
     if re.search(r"per person|per traveller|per traveler|/person|\bpp\b", low):
@@ -100,7 +105,7 @@ def urls(engine, o, d, day, ret=None, adults=1, cabin="economy", maps=None):
     y, m, dd = day.split("-")
     mapped = (maps or {}).get(engine, {})
     back = "/" + ret if ret else ""
-    cabin_seg = "" if cabin == "economy" else cabin + "/"  # unverified path form: the echo check guards it
+    cabin_seg = "" if cabin == "economy" else cabin + "/"
     if engine in ("cheapflights", "kayak"):
         host = ("https://www.cheapflights.com.my/flight-search/" if engine == "cheapflights"
                 else "https://www.kayak.com.my/flights/")
@@ -118,16 +123,15 @@ def urls(engine, o, d, day, ret=None, adults=1, cabin="economy", maps=None):
         if not a or not b:
             return None
         return (f"https://www.kiwi.com/en/search/results/{a}/{b}/{day}/{ret or 'no-return'}/"
-                f"?adults={adults}&cabinClass={cabin}")  # unverified query form: the echo check guards it
+                f"?adults={adults}&cabinClass={cabin}")
     if engine == "google":
         a, b = mapped.get(o, GOOGLE_CITY.get(o)), mapped.get(d, GOOGLE_CITY.get(d))
-        if not a or not b:
-            return None  # Google drops AirAsia and Batik on bare airport codes: use city names only
+        if not a or not b or cabin == "premium":
+            return None  # city names also find nearby airports; a premium economy link opens the start page
         trip = f"returning+{ret}" if ret else "one+way"
-        cab = "premium+economy" if cabin == "premium" else cabin
         pax = f"{adults}+passenger" + ("s" if adults > 1 else "")
         return ("https://www.google.com/travel/flights?q=Flights+from+"
-                f"{a.replace(' ', '+')}+to+{b.replace(' ', '+')}+on+{day}+{trip}+{cab}+{pax}&hl=en&curr=MYR")
+                f"{a.replace(' ', '+')}+to+{b.replace(' ', '+')}+on+{day}+{trip}+{cabin}+{pax}&hl=en&curr=MYR")
     return None
 
 
@@ -193,7 +197,7 @@ def parse(text, adults=1):
 async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cabin="economy", maps=None):
     url = urls(engine, o, d, day, ret, adults, cabin, maps)
     if url is None:
-        return {"engine": engine, "status": "skipped", "note": "no verified link or code for this city; use --map"}
+        return {"engine": engine, "status": "skipped", "note": "no working link for this city or cabin; for a city use --map"}
     ctx = browser if hasattr(browser, "pages") else await browser.new_context(
         locale="en-MY", viewport={"width": 1280, "height": 900})
     page = await ctx.new_page()
@@ -222,7 +226,7 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
                     "page_text_start": " ".join(text.split())[:160],
                     "note": "bot check shown; not worked around"}
         for _ in range(2):  # no price yet: wait on the same page, up to 2 x 10 s, never a reload
-            if parse(text, adults)[0] is not None:
+            if parse(text, adults)[0] is not None or start_page(await page.title()):
                 break
             await page.wait_for_timeout(10000)
             text = await page.inner_text("body")
@@ -231,6 +235,8 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
                 return {"engine": engine, "status": "blocked", "trigger": hit,
                         "page_text_start": " ".join(text.split())[:160],
                         "note": "bot check shown; not worked around"}
+        if start_page(await page.title()):
+            return {"engine": engine, "status": "no_search", "note": "the site opened its start page, not this search"}
         price, airline, snippet = parse(text, adults)
         if price is None:
             usd = "$" in text and "RM" not in text

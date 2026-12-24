@@ -2427,11 +2427,11 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "scope": "user",
-      "purpose": "Compare cheap flights, airfare and return trip totals including checked suitcases. Use interactive public browsing, optional MYR discovery and validation, or generate a complete Skydive prompt directly in chat.",
+      "purpose": "Compare cheap flights, airfare and return trip totals in Economy and Business, including checked suitcases. Use interactive public browsing, optional MYR discovery and validation, or write short Freefall screen-agent tasks directly in chat.",
       "audit_status": "reviewed-clean",
-      "audit_detail": "SkillSpector LOW/SAFE, complete coverage of the hybrid skill with no findings or gaps.",
+      "audit_detail": "SkillSpector LOW/SAFE for 4.0.0 on both hosts. All five files covered, no findings or gaps.",
       "restorable": true,
       "restore_method": "saved-custom-source",
       "bundle": "skills/custom/flight-finder",
@@ -2439,13 +2439,13 @@
         "Public browser or flight connectors for live searches",
         "Python 3.10+ for optional comparison and Playwright for optional MYR browser discovery"
       ],
-      "setup_requirements": "No accounts or HTML needed for prompts. Optional offline form uses JavaScript. Re-scan before installation.",
+      "setup_requirements": "No accounts or HTML needed for searches. Freefall is optional and installed separately. Optional offline form uses JavaScript. Re-scan before installation.",
       "sha256": {
-        "agents/openai.yaml": "31fe5bc2866b5f6b2571041b5b4efda8608897780d9d4919e0de04d382c96d29",
-        "assets/Flight-search.html": "423172b94705c055c45b069a120c03b785cd3560ebdeadbf67af6b4f53d80758",
-        "scripts/fares.py": "177bbdf779a45a02253ea76ce6c60dc0ad1be3939b44f294d03781d764bc7715",
-        "scripts/flight_search.py": "273aedb4e6e87f0f56f1d8736be84b161bb8fa9dc0820559663ed2cb0e86f306",
-        "SKILL.md": "e744c486708a26c394fafa693965ee1deb42957a7e2b3e006e1e4da847166161"
+        "agents/openai.yaml": "2c9c11920afa5c1269b61cab6f7ecc4980c604bf95103580ae8b067b4da0f0e7",
+        "assets/Flight-search.html": "698febfecf4336a0ee43695cfcef8cde05091a64f88d4904ef181458026f5143",
+        "scripts/fares.py": "a983b3b877c382bed239f7eb9ceba36d68b85911c10fc66b53d4e36e5bd24193",
+        "scripts/flight_search.py": "165603371785d2dfbfd7fddf9688be0724e6a4c75e364f9a37c382cd19464746",
+        "SKILL.md": "25df87a3dc153ed49cf5279dc5120e406babb8131caa42ed98db5ca591c99704"
       }
     },
     {
