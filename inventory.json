@@ -2838,6 +2838,25 @@
           "version": "3.8.55"
         }
       }
+    },
+    {
+      "name": "obscura",
+      "kind": "tool",
+      "source": "https://github.com/h4ckf0r0day/obscura",
+      "github_url": "https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.9",
+      "version": "0.2.9",
+      "scope": "user",
+      "restorable": false,
+      "purpose": "Lightweight headless browser for agent browsing and scraping tests.",
+      "setup_requirements": "Ask Bryan first. Download obscura-x86_64-windows.zip (no stealth) from the official release, check it against SHA256SUMS, unpack to %USERPROFILE%\\Tools\\obscura-<version>. Not on PATH; not registered as an MCP server.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-24T10:37:45+08:00",
+          "status": "installed-and-smoke-tested",
+          "version": "0.2.9",
+          "sha256": "3f0b770e5eee4aa2f3de8c0fff871cab47f5ec3c315312f7659b420acc9554e9"
+        }
+      }
     }
   ]
 }

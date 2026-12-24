@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 92 already saved in this repository and 360 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 93 already saved in this repository and 359 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -384,7 +384,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Jev and Jev Ultrafast** — A model that returns decisions (category, urgency, score) with a confidence level instead of text. A browser-agent version is claimed to be far faster and cheaper than Claude. *Note: Benchmarks come from the reels only.* [reel](https://www.instagram.com/reel/DdrNuZNETR2/) +4
 - **Laya** — A free local alternative to Jev for small decisions such as lead scoring. Saved as `nandhakishorm/laya`. [reel](https://www.instagram.com/reel/DeNNEKkCZfX/) +1
 - **n8n with Claude** — n8n MCP gives Claude knowledge of 2,000+ n8n nodes. Another reel builds a workflow from example JSON files. [reel](https://www.instagram.com/reel/DemNWrcvzCI/) +2
-- **Obscura** — Open-source headless browser (one with no window) built for AI agents and web scraping; lighter than running Chrome. *Note: The reel promotes getting past bot protection; respect each site's rules.* [link shown](https://github.com/h4ckf0r0day/obscura) [reel](https://www.instagram.com/reel/DfOnojTRLbF/)
+- **Obscura** — Open-source headless browser (one with no window) built for AI agents and web scraping; lighter than running Chrome. *Note: The reel promotes getting past bot protection; respect each site's rules.* Saved as `obscura`. [link shown](https://github.com/h4ckf0r0day/obscura) [reel](https://www.instagram.com/reel/DfOnojTRLbF/)
 - **Page Agent (Alibaba)** — An agent inside your web page that users control in plain language. [reel](https://www.instagram.com/reel/DeT7eDXvFvB/)
 - **Perplexity connector** — Live web research inside Claude. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +6
 - **Playwright** — Lets Claude control a browser, fill forms, take screenshots and test an app. Available as a CLI and an MCP server. Saved as `microsoft/playwright`. [reel](https://www.instagram.com/reel/DfdVA14ShoG/) +11

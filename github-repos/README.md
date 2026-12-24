@@ -15,7 +15,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [Document and video tools](tools/documents-and-video.md) | AnyDoc; Watch (claude-video); rea-video (video breakdown/remake planning) |
 | [Local generative-media applications](tools/local-media-generation.md) | WanGP / Wan2GP — optional local AI video, image, audio and 3D runtime (not a skill); Agnes Video Generator — self-hosted app using free cloud Agnes AI models (not a skill) |
 | [3D modeling tools](tools/3d-modeling.md) | Sculta — optional AI-driven 3D part modeling (CLI and MCP) |
-| [Context, image and web MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft; Scrapling (web scraping) |
+| [Context, image and web MCP tools](mcp/context-and-images.md) | Context Mode; PhotoCraft; Scrapling (web scraping); Obscura (lightweight headless browser) |
 | [Design-inspiration MCP tools](mcp/design-inspiration.md) | Awwwards MCP — site reference, motion and optional browser evidence (not a skill); 21st MCP — React/Tailwind components (not a skill, needs an account) |
 | [AI coding token efficiency](tools/token-efficiency.md) | RTK — optional local shell-output compressor; CodeGraph — optional local code index |
 | [Running AI models locally](tools/local-ai-models.md) | Magnitude — optional engine for large local models (needs a strong GPU) |
@@ -29,6 +29,8 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 | [iOS development without a Mac](tools/ios-development.md) | xtool — optional Xcode replacement (Linux, macOS, Windows via WSL) |
 
 ## Later user-saved library additions
+
+**24 December 2026 — Obscura:** saved as a [lightweight headless browser](mcp/context-and-images.md#obscura--h4ckf0r0day) with an MCP server. Overlaps the browser and scraping tools already in this setup. Installed on windows-local the same day at Bryan's request; no MCP registration.
 
 **20 December 2026 — Agnes Video Generator:** saved as a [self-hosted video app](tools/local-media-generation.md#agnes-video-generator--lcy362). Makes short AI clips and narrated, subtitled stories with Agnes AI's free cloud models; no GPU needed. It now promotes a paid gateway through a referral link. Catalog only; no installation.
 

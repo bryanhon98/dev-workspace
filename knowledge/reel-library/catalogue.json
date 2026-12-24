@@ -4131,6 +4131,7 @@
   {
    "id": "obscura",
    "name": "Obscura",
+   "saved": "obscura",
    "group": "Web access, browsers and connectors",
    "does": "Open-source headless browser (one with no window) built for AI agents and web scraping; lighter than running Chrome.",
    "catch": "The reel promotes getting past bot protection; respect each site's rules.",
