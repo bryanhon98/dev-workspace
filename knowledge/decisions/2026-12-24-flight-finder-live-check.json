@@ -11,7 +11,7 @@
   "candidates": [
     {
       "identity": "flight-finder",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "observed_revision": null,
       "review_depth": "Read and changed the workflow, script and form. Tested offline and in live searches.",
       "fit": "Finds the cheapest dates in both cabins, then checks the best fare at a seller.",
@@ -82,16 +82,16 @@
   },
   "decision": {
     "proposed": "Install Freefall 0.3.1 if the owner agrees, then try it on one flight page.",
-    "completed": "flight-finder 4.0.0 compares Economy and Business, opens pages with 7 dates first, names a finish line at the seller and writes Freefall tasks. Freefall is not installed."
+    "completed": "flight-finder 4.0.1 compares Economy and Business, opens pages with 7 dates first, names a finish line at the seller and writes Freefall tasks. Freefall is not installed."
   },
   "evidence": {
     "tests": [
       "Assistant's own check, 24 December 2026, 13:40 to 14:26 Malaysia time. All 28 Google pages read after loading. Lowest Economy RM 214 on 9 January. Lowest Business RM 721 on 6 and 8 January.",
       "Economy, Batik Air OD1637, 9 January, 19:40: hutchgo.com RM 213.67 (page does not mention a cabin bag), Agoda RM 216.13 (7 kg, total includes a discount that can depend on the payment method), Traveloka RM 227 (7 kg, no refund or date change).",
-      "Business, AirBorneo MY5003, 6 January, 07:10: Traveloka RM 721 (10 kg cabin, 33 kg checked), AirBorneo's own site RM 735.60 (15 kg cabin, 33 kg checked). At 14:26 the Google link to Traveloka still gave RM 721, while Traveloka's own search page showed RM 738 for the same flight.",
+      "Business, AirBorneo MY5003, 6 January, 07:10: Traveloka RM 721 (10 kg cabin, 33 kg checked), AirBorneo's own site RM 735.60 (15 kg cabin, 33 kg checked). At 14:26 the Google link to Traveloka still gave RM 721, while Google's flight list showed RM 739 and Traveloka's own search page RM 738 for the same flight. Version 4.0.1 therefore compares sellers on every leading date.",
       "Run A, earlier draft of the skill: Economy RM 217, Business RM 739, no seller page opened. Run B, by hand without the skill: Economy RM 217, Business RM 721. Both missed RM 214.",
       "Run C, second draft: found RM 214 but stopped before any seller page and left RM 721 unresolved. Fixed with a finish line and an exact rule for the Cheapest tab.",
-      "Run D, third draft: found both best fares and opened them at sellers, Economy RM 213.67 at hutchgo.com and Business RM 721 at Traveloka, in about 58 browser calls. It gave 5 January as the Business date. A recheck found no Traveloka offer for that date on Google and RM 741 on Traveloka's own search page, so only 6 January counts as confirmed. Its remarks led to clearer wording in five places.",
+      "Run D, third draft: opened sellers in both cabins in about 58 browser calls. Its Economy fare, RM 213.67 at hutchgo.com for 9 January, was right. Its Business fare, RM 721 at Traveloka for 5 January, did not hold on recheck: Google listed no Traveloka offer for that date and Traveloka's own search page showed RM 741. It saw RM 721 for 6 January but did not open that seller. The script confirmed no total in either cabin, because the agent left conditions_met false. Its remarks led to clearer wording in five places.",
       "Google opens on the Best list. For Business on 6 January that list started at RM 832 while the Cheapest tab said RM 721. The right list appeared about one second after the click.",
       "On 9 January Google's price calendar showed RM 254 in Economy and RM 1,135 in Business. The flight lists had RM 214 and RM 739.",
       "Offline: week links match between script and form for one-way and return trips and all cabins. A test proves that every date pair is on a page."
@@ -104,7 +104,7 @@
       "https://github.com/walidboulanouar/freefall/issues/2538",
       "https://github.com/saadkamal/opensky/releases/tag/v0.9.12"
     ],
-    "unperformed": "A live rerun after the last wording changes. Payment fees, which appear only after passenger details. Batik Air and AirAsia own sites, because of robot checks. Live return trips, checked bags and larger groups. Any Freefall run. The ten-route check in docs/FLIGHTS-FINDER-BLIND-CHECK.md."
+    "unperformed": "A live rerun with the final wording. No agent without earlier context has yet produced a confirmed total through the script. Payment fees, which appear only after passenger details. Batik Air and AirAsia own sites, because of robot checks. Live return trips, checked bags and larger groups. Any Freefall run. The ten-route check in docs/FLIGHTS-FINDER-BLIND-CHECK.md."
   },
   "feedback": {
     "user_reported": [

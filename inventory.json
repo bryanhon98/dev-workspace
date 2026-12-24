@@ -2427,11 +2427,11 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "scope": "user",
       "purpose": "Compare cheap flights, airfare and return trip totals in Economy and Business, including checked suitcases. Use interactive public browsing, optional MYR discovery and validation, or write short Freefall screen-agent tasks directly in chat.",
       "audit_status": "reviewed-clean",
-      "audit_detail": "SkillSpector LOW/SAFE for 4.0.0 on both hosts. All five files covered, no findings or gaps.",
+      "audit_detail": "SkillSpector LOW/SAFE for 4.0.1 on both hosts. All five files covered, no findings or gaps.",
       "restorable": true,
       "restore_method": "saved-custom-source",
       "bundle": "skills/custom/flight-finder",
@@ -2445,7 +2445,7 @@
         "assets/Flight-search.html": "698febfecf4336a0ee43695cfcef8cde05091a64f88d4904ef181458026f5143",
         "scripts/fares.py": "a983b3b877c382bed239f7eb9ceba36d68b85911c10fc66b53d4e36e5bd24193",
         "scripts/flight_search.py": "165603371785d2dfbfd7fddf9688be0724e6a4c75e364f9a37c382cd19464746",
-        "SKILL.md": "25df87a3dc153ed49cf5279dc5120e406babb8131caa42ed98db5ca591c99704"
+        "SKILL.md": "d6ea70e44196fc5ff9ad415913a1431a920c84cfcd7f3ccf4ef8adb280101788"
       }
     },
     {
