@@ -170,6 +170,20 @@ Makes 1080p explainer videos from code (Three.js and Canvas), using 132 ready-ma
 
 **Evidence:** [README.md](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/README.md) · [SKILL.md](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/skills/explainer-video/SKILL.md) · [package.json](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/package.json) · [LICENSE](https://github.com/doorlessai/explainer-video/blob/ceeea8fd35496b102381beea4924c22fc4d66b53/LICENSE). Not live-tested.
 
+## [Earshot](https://github.com/Leonxlnx/earshot)
+
+Makes sound effects from a plain-words request by rendering them in code, from a catalogue of 922 designs. It can also build missing sounds from recorded parts and describe an audio file for an agent that cannot hear.
+
+**Status:** Saved from a user-shared reel, checked 2026-12-24 at `613c86743cc912c1dbbbf7a8c54ac472184b5b05`. Catalog only; not installed, scanned or enabled.
+
+**Distinct job:** Sound effects for interfaces, games and films on the local CPU. Ships a command line, a Python package, an MCP server, a Claude Code plugin and two agent skills.
+
+**Overlap:** Lemo-Opuscar (installed on Claude) and Explainer Video add sound to their own films. Earshot is a sound tool that any project can call.
+
+**Prerequisites and cautions:** Python 3.10 or newer; about 350 MB for the base install; ffmpeg for formats other than WAV and FLAC. Listening is an optional extra that downloads about 1.1 GB of models. The optional `llm` extra uses your own Gemini API key. Install from GitHub: the README says the `earshot` name on PyPI belongs to another project.
+
+**Evidence:** [README.md](https://github.com/Leonxlnx/earshot/blob/613c86743cc912c1dbbbf7a8c54ac472184b5b05/README.md). Not live-tested.
+
 ## Also in the QAMap image
 
 Checked 2026-12-18. Already saved: Three.js Skills, Hyperframes and Awesome Claude Video Skills (above). Not saved as options:

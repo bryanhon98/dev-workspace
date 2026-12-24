@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 93 already saved in this repository and 359 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 94 already saved in this repository and 358 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -306,7 +306,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 ## AI video, image and voice
 
 - **Coucou** — Free dictation and a note-taker for calls. [reel](https://www.instagram.com/reel/Dfa5nZSIMeS/)
-- **Earshot** — Creates a fitting sound effect with code. [reel](https://www.instagram.com/reel/Df4YHpkDppm/)
+- **Earshot** — Creates a fitting sound effect with code. Saved as `leonxlnx/earshot`. [reel](https://www.instagram.com/reel/Df4YHpkDppm/)
 - **Generate skill** — Claude picks the image or video model, finds the cheapest provider and saves the results, with spending limits. [reel](https://www.instagram.com/reel/DdolgdJjHMc/)
 - **Genjutsu open-source workflow** — Free GitHub tool that swaps the person in a clip for a new character and keeps the scene and sound. *Note: The tool is free, but each Seedance video costs money. Use only with the person's consent.* [link shown](https://github.com/sirioberati/Genjustsu-Open-Source-Workflow) [reel](https://www.instagram.com/reel/DgN5IJwKPap/)
 - **Handy** — Free offline speech-to-text for Mac. [reel](https://www.instagram.com/reel/DfIM7fyIZXI/)

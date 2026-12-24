@@ -3437,6 +3437,7 @@
    "name": "Earshot",
    "group": "AI video, image and voice",
    "does": "Creates a fitting sound effect with code.",
+   "saved": "leonxlnx/earshot",
    "reels": [
     "Df4YHpkDppm"
    ],
