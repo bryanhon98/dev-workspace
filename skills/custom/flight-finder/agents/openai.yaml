@@ -1,4 +1,4 @@
 interface:
   display_name: "Flight Finder"
-  short_description: "Open the offline Skydive flight prompt builder"
-  default_prompt: "Use $flight-finder to open my Skydive flight search form."
+  short_description: "Compare flights, checked bags and seller totals"
+  default_prompt: "Use $flight-finder to compare fares across my dates including bags, or open the form if I gave no trip."

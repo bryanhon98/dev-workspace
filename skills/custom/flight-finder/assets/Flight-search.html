@@ -104,7 +104,8 @@ footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 <label>Adults<input id="adults" type="number" value="1" min="1" max="99" step="1" required></label>
 <label>Cabin<select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
 <label>Cabin bag per adult<select id="hand"><option>Personal item only</option><option selected>7 kg</option><option>8 kg</option><option>10 kg</option><option>12 kg</option></select></label>
-<label>Checked bag per adult<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
+<label>Checked bag<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
+<label>Checked bag allocation<select id="allocation"><option>Per adult</option><option>One bag for the party</option></select></label>
 <label>Flight stops<select id="stops"><option>Nonstop only</option><option>Up to 1 stop</option><option selected>Any number</option></select></label>
 <label>Compare prices in<select id="currency"><option>MYR</option><option>SGD</option><option>USD</option><option>JPY</option><option>KRW</option><option>THB</option><option>IDR</option><option>EUR</option><option>GBP</option><option>AUD</option><option>HKD</option><option>CNY</option><option>INR</option></select></label>
 </div></div>
@@ -177,7 +178,7 @@ function getTrip(){
  const stop=val('stops')==='Any number'?'Any number of stops allowed':val('stops')+' each way';
  return [
  'Find the cheapest '+(round?'return':'one-way')+' flights from '+val('from')+' to '+val('to')+'. '+dates,
- people+' adult'+(people===1?'':'s')+', '+val('cabin')+'. Per adult on every leg, '+hand+' and '+bag+'.',
+ people+' adult'+(people===1?'':'s')+', '+val('cabin')+'. Per adult on every leg, '+hand+(val('allocation')==='Per adult'?' and '+bag+'.':'. For the entire party on every leg, '+bag+'.'),
  stop+'. '+(el('separate').checked?'Show self-transfers separately with risks.':'Exclude self-transfers and unprotected separate tickets.'),
  'Use Malaysia as the sales market. Compare the total for everyone in '+val('currency')+'. '+(el('wide').checked?'Run a wider search.':'Run a standard search.'),
  val('extra')?'Other preferences — '+val('extra'):'',
