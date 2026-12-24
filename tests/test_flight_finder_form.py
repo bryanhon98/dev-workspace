@@ -33,7 +33,7 @@ class FlightFinderFormTests(unittest.TestCase):
         entry, = (c for c in components if c["name"] == SKILL.name)
         self.assertEqual(ROOT / entry["bundle"], SKILL)
         files = {p.relative_to(SKILL).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                 for p in SKILL.rglob("*") if p.is_file()}
+                 for p in SKILL.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
         self.assertEqual(files, entry["sha256"])
 
     def test_offline_form_and_trip_controls(self):
