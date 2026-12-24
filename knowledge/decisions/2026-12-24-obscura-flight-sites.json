@@ -1,9 +1,9 @@
 {
   "id": "2026-12-24-obscura-flight-sites",
-  "recorded_at": "2026-12-24T10:59:07Z",
+  "recorded_at": "2026-12-24T12:20:19Z",
   "task": "Test the Obscura headless browser on flight sites, and find fares whose checked bag is part of the ticket.",
   "constraints": [
-    "Obscura 0.2.9 in normal mode. Stealth stayed off, because using it to get past a site's robot check is not allowed here. Each site was left at its first challenge or refusal.",
+    "Obscura 0.2.9 in normal mode on every flight site. Stealth stayed off there, because getting past a site's robot check is not allowed for the assistant. It ran only on a test page served on this device. Each site was left at its first challenge or refusal.",
     "Public pages only. No sign-in, personal details, reservation or payment.",
     "Test trip: Kuching (KCH) to Kuala Lumpur (KUL), one way, 1 adult, one checked bag of 10 kg or more included in the fare, MYR. The dates, 1 to 14 January 2027, were chosen by the assistant."
   ],
@@ -14,7 +14,7 @@
       "version": "0.2.9",
       "observed_revision": "508d54ebe01904df040f5952761a2c1b672dff4a",
       "review_depth": "Live test through its command line and its MCP server.",
-      "fit": "Fast first pass over many dates on sites that accept it.",
+      "fit": "Fast first pass over many dates on the sites that accept it: hutchgo.com, Booking.com and Kiwi.com.",
       "overlap": "Claude in Chrome, which opened more sellers on the same day.",
       "prerequisites": "Installed on this device. Claude Code has the MCP entry.",
       "costs": "Free program. Assistant usage.",
@@ -22,24 +22,24 @@
       "official_source": "https://github.com/h4ckf0r0day/obscura",
       "skill_path": null,
       "upstream_revision": "508d54ebe01904df040f5952761a2c1b672dff4a",
-      "checked_at": "2026-12-24T10:59:07Z"
+      "checked_at": "2026-12-24T12:20:19Z"
     }
   ],
   "coverage": {
-    "scope": "Seventeen flight sites in Obscura and the Kiwi.com connector. No new skill or tool search.",
+    "scope": "Twenty-three flight sites in Obscura, in two rounds, and the Kiwi.com connector. No new skill or tool search.",
     "queries": [
       "KCH to KUL, 1 to 14 January 2027, checked bag included"
     ],
     "jobs": [
       {
         "job": "Read every date in both cabins",
-        "chosen": "Booking.com lists in Obscura",
-        "reason": "Each fare card says whether a checked bag is included. One page was read for each date and cabin, 28 in total, four of them on a second try. Economy pages hold only the 15 cheapest of 36 to 50 results. Business lists were complete, except for 2 results on 9 January."
+        "chosen": "Booking.com and hutchgo.com lists in Obscura",
+        "reason": "Both say whether a checked bag is included. Booking.com: one page for each date and cabin. Its Economy pages hold the 15 cheapest results of each date, and the dearest fare on every page was RM 387 or more, so later pages cannot hold a cheaper one. Ticket types were opened on 13 dates; the lowest fare on 8 January was already RM 301. hutchgo.com: all 14 dates in both cabins, sorted by price, with the bag line read for 173 Economy flights up to RM 345. Flights behind its More Flight Options link were not opened; they share the price of their row."
       },
       {
         "job": "Confirm price and bag weight",
-        "chosen": "Booking.com fare details and Kiwi.com's booking page in Obscura",
-        "reason": "Both show the total and the weight of the included bag before any passenger details."
+        "chosen": "hutchgo.com's selected-flight page, Kiwi.com's booking page and Booking.com's fare details in Obscura",
+        "reason": "Each shows the total and the weight of the included bag before any passenger details."
       },
       {
         "job": "Sellers that refuse Obscura",
@@ -49,33 +49,41 @@
     ]
   },
   "decision": {
-    "proposed": "Add an included-bag check and this Obscura first pass to flight-finder, and keep Chrome for sellers that refuse Obscura. Waits for the owner.",
+    "proposed": "Add an included-bag check and an Obscura first pass (hutchgo.com, Booking.com, Kiwi.com) to flight-finder, and keep Chrome for sellers that refuse Obscura. Waits for the owner.",
     "completed": "Live test only. The skill is unchanged."
   },
   "evidence": {
     "tests": [
-      "Time: 24 December 2026, 18:35 to 18:59 Malaysia time. These are the lowest fares found, not proof of the lowest fare for the dates.",
-      "Bag in the basic fare: Economy, Firefly FY2813, 12 January, 20:20, Kiwi.com booking page RM 300.99 with all fees, 7 kg cabin bag and one 10 kg checked bag included. Kiwi's search gave the same price with and without a bag. Firefly's own page says every traveller gets 10 kg of checked baggage free.",
-      "Lead only: Google's list, opened in Chrome at 13:15, showed RM 252 for a flight at the same time, marked Firefly and Malaysia Airlines. Neither the seller nor the bag was checked.",
-      "Dearer ticket type with a bag in it: Economy, Batik Air OD1637, 9 January, 19:40, Traveloka RM 303 for Baggage Bundle 15kg. Read in Chrome at about 14:12 the same day and not rechecked, because Traveloka refuses Obscura. Its basic ticket was RM 227.",
-      "Dearer ticket type with a bag in it: Economy, AirAsia AK5237, 12 January, 17:30, Booking.com RM 310.58 for Value Pack Lite, 15 kg checked bag included. Its basic ticket was RM 253. Fare options were opened for this one AirAsia flight only.",
-      "Bag in the basic fare: Economy, MH4738 operated by Firefly, 13 January, 09:00, Booking.com RM 349.82, 10 kg checked bag included.",
-      "Business, AirBorneo MY5003, 12 January, 07:10: Booking.com RM 757.97, 33 kg checked bag included. Traveloka had RM 721 for 6 January at 14:26 the same day, read in Chrome.",
-      "Fares readable in Obscura: Booking.com and Kiwi.com. Kiwi.com's pages timed out twice from the command line and loaded through the MCP server.",
-      "Robot check or refusal: Traveloka, Trip.com, AirAsia, Batik Air, Tiket.com, Airpaz, Cheapflights, Firefly's booking page and AirBorneo's booking page.",
-      "No fares for another or unknown reason: Google Flights answered with an empty result, Wego and Malaysia Airlines stayed empty, Agoda failed to load. On hutchgo.com the form worked, but Obscura did not pass on the cabin and passenger choices, so the site found nothing. The Gotogate link did not exist, so no search ran there.",
-      "Speed: 14 dates in one cabin took about 97 seconds with five pages at a time."
+      "Time: 24 December 2026, 18:35 to 18:59 and 19:57 to 20:20 Malaysia time. These are the lowest fares found, not proof of the lowest fare for the dates.",
+      "Lowest fare with a bag: Economy, Firefly FY2813, 12 January, 20:20, hutchgo.com RM 271.89 with taxes, one 10 kg checked bag included. Read three times between 20:03 and 20:17, once on the page for the selected flight. 3 seats left. The fare rules say no changes and no refunds. The payment page needs passenger details, so a payment fee is not ruled out.",
+      "Same flight at other sellers: Kiwi.com RM 300.99 with all fees, 7 kg cabin bag and one 10 kg checked bag; its search still gave RM 301 at about 20:20. Google Flights showed RM 298, seller not opened. The RM 252 that Google showed in Chrome at 13:15 was gone. Firefly's own page says every traveller gets 10 kg of checked baggage free.",
+      "Other dates at hutchgo.com: Firefly RM 309.15 on 5, 6, 12, 13 and 14 January, 10 kg checked bag included, and FY7539 at 21:00 on 7 January for RM 340.29 with 20 kg. No bag was seen in the fares opened up to RM 345 on 1 to 4 and 8 to 11 January.",
+      "Dearer ticket type with a bag in it: Batik Air OD1637, 9 January, 19:40, Traveloka RM 303 for Baggage Bundle 15kg, read in Chrome at about 14:12 and not rechecked, because Traveloka refuses Obscura. AirAsia Value Pack Lite with 15 kg, Booking.com, RM 310 on 7 and 10 January and RM 310.58 on 12 January.",
+      "Business: AirBorneo MY5003, 12 January, 07:10, Booking.com RM 757.97, 33 kg checked bag included. Traveloka had RM 721 for 6 January at 14:26, read in Chrome. The lowest Business fare on hutchgo.com was RM 878.76.",
+      "Fares readable in Obscura: Booking.com, Kiwi.com and hutchgo.com. Kiwi.com's pages timed out twice from the command line and loaded through the MCP server. Kiwi.com's connector left out the Firefly fares unless the airline was named.",
+      "Google Flights gave its list on 2 of 3 page loads, only after its own Reload button was pressed. Its Cheapest tab did not load. No robot check was seen.",
+      "hutchgo.com needed a fix inside the page. A browser reports an error for selectors that only jQuery knows, such as :eq(0), and jQuery then takes over. Obscura returns an empty list instead. It also marks no option as selected in a select box without a preset choice. Restoring the first behaviour was enough to make the search form work. Other sites built on jQuery can fail in the same way.",
+      "Robot check or refusal, 16 sites: Traveloka, Trip.com, AirAsia, Batik Air, Tiket.com, Airpaz, Cheapflights, Firefly's booking page, AirBorneo's booking page, Wego, Skyscanner, Expedia, Skiplagged, Aviasales, eDreams and ixigo. At least six of them showed Cloudflare's check or block: AirAsia, Batik Air, Tiket.com, Firefly's booking page, eDreams and Skiplagged.",
+      "No fares for another reason: Agoda's page did not finish loading in two tries. Gotogate said its page was not working. Malaysia Airlines' home page loaded, but no search was run there.",
+      "Stealth mode on a test page served on this device: of the values read, the Chrome version, core count, screen size and order of the browser names changed. Platform, languages, plugins and time zone did not. navigator.webdriver was already false in normal mode, and WebGL was missing in both modes. Canvas, audio, tracker blocking and the network handshake were not measured, so this does not show whether stealth would pass a robot check.",
+      "Reports in the project's issues, from older or other builds and not confirmed here for 0.2.9 on Windows: with stealth, a Cloudflare check box that never appears (844, open, 0.2.1 on Linux), a DDoS-Guard page that stays unsolved (925, open, an August build), a failure on Kasada that the maintainer called hard (21, closed) and failed connections to several large sites (1893, open, 0.2.9 on ARM Linux).",
+      "Speed: Booking.com took about 97 seconds for 14 dates in one cabin with five pages at a time. hutchgo.com took about 185 seconds with three at a time."
     ],
     "sources": [
       "https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.9",
-      "https://www.fireflyz.com.my/my/en/plan-a-trip/travel-add-ons.html"
+      "https://www.fireflyz.com.my/my/en/plan-a-trip/travel-add-ons.html",
+      "https://github.com/h4ckf0r0day/obscura/issues/844",
+      "https://github.com/h4ckf0r0day/obscura/issues/925",
+      "https://github.com/h4ckf0r0day/obscura/issues/21",
+      "https://github.com/h4ckf0r0day/obscura/issues/1893"
     ],
-    "unperformed": "Firefly's own price. The seller and bag behind Google's RM 252. Economy results after the first 15 on each date, and fare options on other flights. Return trips, larger groups and other routes. Payment fees, which appear only after passenger details."
+    "unperformed": "Stealth mode on any flight site. Firefly's own price, and the seller behind Google's RM 298. hutchgo.com's payment page. Malaysia Airlines' own search. Return trips, larger groups and other routes."
   },
   "feedback": {
     "user_reported": [
       "Asked for headless Obscura instead of Chrome in this test.",
-      "Wants a checked bag that is part of the ticket, not an add-on. 10 kg is enough."
+      "Wants a checked bag that is part of the ticket, not an add-on. 10 kg is enough.",
+      "Asked whether stealth mode would work, for research."
     ],
     "observed": [],
     "inferred": []

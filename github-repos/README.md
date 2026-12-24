@@ -30,7 +30,7 @@ Choose by the job you actually do: AnyDoc for documents, Watch for videos, Emil 
 
 ## Later user-saved library additions
 
-**24 December 2026 — Freefall:** checked again at [v0.3.1](agents/persistent-assistant.md#freefall--walidboulanouar). The flight-finder skill now writes short tasks for it instead of Skydive prompts. Windows support is a preview. Not installed.
+**24 December 2026 — Freefall:** checked again at [v0.3.1](agents/persistent-assistant.md#freefall--walidboulanouar). The flight-finder skill now writes short tasks for it instead of Skydive prompts. Windows support is a preview that cannot open websites yet, so the install is on hold. Not installed.
 
 **24 December 2026 — Obscura:** saved as a [lightweight headless browser](mcp/context-and-images.md#obscura--h4ckf0r0day) with an MCP server. Overlaps the browser and scraping tools already in this setup. Installed on windows-local the same day at Bryan's request, and connected to Claude Code as an MCP server.
 
