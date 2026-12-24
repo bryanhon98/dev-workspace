@@ -51,7 +51,7 @@ Early alpha, not established Photoshop parity. Use document copies: batches are 
 
 **Type:** Headless browser engine written in Rust (not Chromium), with a command line, a CDP (Chrome DevTools Protocol) endpoint for Puppeteer and Playwright, and an MCP server.
 
-**Status:** Saved from a user-supplied link (also in the Reel library), checked 2026-12-24 at `508d54ebe01904df040f5952761a2c1b672dff4a`, latest release v0.2.9 (2026-12-10). About 43,000 stars seen. Installed on 2026-12-24 at Bryan's request on windows-local (standard build, no stealth); not registered as an MCP server.
+**Status:** Saved from a user-supplied link (also in the Reel library), checked 2026-12-24 at `508d54ebe01904df040f5952761a2c1b672dff4a`, latest release v0.2.9 (2026-12-10). About 43,000 stars seen. Installed on 2026-12-24 at Bryan's request on windows-local (stealth build, on the user PATH, with its Claude skill); not registered as an MCP server.
 
 **Use:** Lightweight page fetching, scraping or agent browsing without starting Chrome. Windows x86_64, Linux, macOS and Docker builds.
 
