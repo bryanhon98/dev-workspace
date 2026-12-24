@@ -165,7 +165,9 @@ const guidance={
  rules:'Add these flight rules once to Skydive’s custom instructions. They contain no trip dates or destinations.',
  short:'Use this after saving the rules. Otherwise, choose Full prompt.'
 };
+const discovery="Start with FlightsFinder. Compare its available tabs including Jetradar, Google Flights (Cheapest), Skyscanner, KAYAK, Cheapflights, Momondo and Kiwi. Open seller lists. Compare referral prices with fresh local searches at Trip.com, relevant agencies and airlines. In a wider search check every date at the seller, starting with the lowest calendar estimates and ties. Record gaps by date. Verify combined cabin allowance, checked weights and fees. Separate FPX, card, app and member deals. Reopen the winner and flag expired or changed fares.";
 const common=[
+ discovery,
  "Only for flight searches, find the lowest total for my party. Clarify missing route, dates, passenger or bag details. Use Malaysia as the sales market unless I specify otherwise. Keep airport codes exact. For cities or countries, identify practical airports and disclose which you checked.",
  "Compare the dates on Google Flights (Cheapest) and Skyscanner, via FlightsFinder or directly. Identify the airlines that actually operate the route. Check their own fares and compare the leading agency links with a fresh search on Trip.com and relevant local sellers. For a wider search, add KAYAK or Cheapflights, Wego, Traveloka where relevant, other local agencies and public offers. Avoid repeating identical results.",
  "Verify the leaders at the seller. Include taxes, mandatory fees and required bags on every leg. Keep estimates, uncertain bag allowances, self-transfers and conditional discounts separate. Group codeshares by actual flight and retain distinct sellers and fare conditions.",
@@ -186,7 +188,7 @@ function getTrip(){
  ].filter(Boolean).join(' ');
 }
 function fullText(){
- return [getTrip(),
+ return [getTrip(),discovery,
  '1. Search the full date window, including both endpoints. Keep airport codes exact. For a city or country, compare practical airports and list the ones checked. Use Google Flights (Cheapest) and Skyscanner via FlightsFinder or directly. Check actual operating airlines, including low-cost carriers, against public route or airport schedules. Treat calendar fares as estimates. Check exact dates for promising options.'+(round?' Compare return fares and pairs of one-way tickets covering the same dates.':''),
  '2. Compare the leading offers with the airlines’ own sites. Open the agency links and search the same itinerary directly at Trip.com and the most competitive sellers. '+(el('wide').checked?'Check KAYAK or Cheapflights, Wego, Traveloka where relevant and other agencies serving this route. Look for public offers. Identify any member, app or card discounts I should check separately.':'Prioritise the most promising options.'),
  '3. Recheck the leaders at the seller, as far as public pages allow. Include taxes, mandatory fees and the cost to meet the bag weight on every leg. Check cheaper basic fares plus bags against bundles. Never count a missing fee as zero. Group shared flights by the operating airline, flight number and time. Keep different sellers, bags and ticket rules visible. Keep conditional offers, currency estimates and unconfirmed totals outside the verified ranking.',

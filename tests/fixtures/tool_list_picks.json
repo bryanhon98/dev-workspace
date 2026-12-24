@@ -55,7 +55,7 @@
     "session-bar"
    ],
    "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
-    "flights-finder",
+    "flight-finder",
     "roundtable-bot/cheap-flight-finder",
     "api-anything"
    ],
@@ -221,7 +221,7 @@
     "session-bar"
    ],
    "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
-    "flights-finder",
+    "flight-finder",
     "roundtable-bot/cheap-flight-finder",
     "api-anything"
    ],
@@ -391,7 +391,7 @@
     "session-bar"
    ],
    "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.": [
-    "flights-finder",
+    "flight-finder",
     "roundtable-bot/cheap-flight-finder"
    ],
    "I have a folder of Word files, slide decks and ebooks; turn their contents into plain readable files that my assistant can search locally.": [

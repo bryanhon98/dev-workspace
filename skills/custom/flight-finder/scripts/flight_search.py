@@ -1,28 +1,6 @@
-#!/usr/bin/env python3
-"""Read-only flight price check across several engines, in MYR, in parallel.
-
-Each engine is loaded ONCE in its own page. The script reads the text the page itself
-shows. It does not call private endpoints, replay cookies or tokens, or hide that it is
-automated. On a CAPTCHA or bot check it reports "blocked".
-
-Usage:
-  python skills/custom/flights-finder/scripts/flight_search.py KUL BKK 2027-02-11
-  python ...flight_search.py KUL BKK 2027-02-11 --return-date 2027-02-21 --adults 2
-  python ...flight_search.py KUL PEK 2027-02-04 --cabin business --engines cheapflights,kayak
-Options:
-  --return-date YYYY-MM-DD   round trip (every engine builds a return link)
-  --adults N                 1 to 9 adults (default 1)
-  --cabin economy|premium|business|first
-  --map ENGINE:CODE=VALUE    give an engine's own city value for a code, e.g. --map kiwi:SIN=singapore-singapore
-  --headed / --chrome / --profile / --wait   see the options in --help
-
-Each result has "search_confirmed". The script looks for the dates, the number of
-travellers and the cabin in the page text. If one is missing, the status is "unconfirmed":
-the price may belong to a different search, so do not report it as a checked fare.
-This is a weak text check, not proof. Bags cannot be set or read here.
-Setup (run once yourself):
-  python -m pip install playwright
-  python -m playwright install chromium
+"""Optional public MYR discovery for one date. Never supplies verified offers.
+Run from the skill folder with Python and an existing Playwright browser.
+Use --help for options. Temporary, signed-out contexts only.
 """
 import argparse
 import asyncio
@@ -32,7 +10,7 @@ import sys
 from datetime import date
 
 CABINS = ("economy", "premium", "business", "first")
-# Verified in tests (see flights-finder). Add a city only after checking its codes.
+# Verified in tests. Add a city only after checking its codes.
 SKYSCANNER_CITY = {"KUL": "kulm", "BKK": "bkkt", "KCH": "kch", "PEK": "bjsa"}
 KIWI_SLUG = {"KUL": "kuala-lumpur-malaysia", "BKK": "bangkok-thailand",
              "KCH": "kuching-malaysia", "PEK": "beijing-china"}
@@ -45,7 +23,7 @@ GOOGLE_CITY = {"KUL": "Kuala Lumpur", "BKK": "Bangkok", "DMK": "Bangkok", "KCH":
 AIRLINES = ["AirAsia X", "Thai AirAsia", "Indonesia AirAsia", "AirAsia", "Batik Air", "Malaysia Airlines",
             "Firefly", "Thai Vietjet Air", "Thai Airways", "Scoot", "Singapore Airlines",
             "China Southern", "Cathay Pacific", "Malindo Air"]
-BLOCK_WORDS = ("captcha", "are you a human", "person or a robot", "are you a robot", "not a robot",
+BLOCK_WORDS = ("confirm that you are a real user", "you have been blocked", "captcha", "are you a human", "person or a robot", "are you a robot", "not a robot",
                "access denied", "unusual traffic", "verify you are", "press & hold", "press and hold",
                "just a moment", "checking your browser", "performing security verification",
                "security service to protect")
@@ -159,9 +137,11 @@ def parse_prices(text):
     for mt in PRICE.finditer(text):
         amount = float(mt.group(1).replace(",", ""))
         price = int(amount) if amount.is_integer() else amount
-        if price < 50:  # ignore fees and stray numbers
+        if price <= 0:
             continue
         before = text[max(0, mt.start() - 40):mt.start()].lower()
+        if re.search(r"(?:fee|baggage|bag|add-on|discount|seat)(?:\s*\d+\s*kg)?\s*[:+]?\s*$", before):
+            continue
         if "travel on" in before or "any dates" in before:  # hint for another date, not a fare
             continue
         if text[mt.end():mt.end() + 1] == "%":  # "MYR 75% complete" is a progress bar
@@ -172,7 +152,7 @@ def parse_prices(text):
             continue
         if before.rstrip().endswith(("save", "saving", "off")):  # promo text, not a fare
             continue
-        found.append((price, mt.start(), text[mt.end():mt.end() + 12].lower().lstrip().startswith("total")))
+        found.append((price, mt.start(), before.rstrip().endswith("total") or text[mt.end():mt.end() + 12].lower().lstrip().startswith("total")))
     return found
 
 
@@ -258,18 +238,10 @@ async def run_engine(browser, engine, o, d, day, wait_s, ret=None, adults=1, cab
                     "note": "prices shown in another currency" if usd else "no MYR price found",
                     "page_text_start": " ".join(text.split())[:160]}
         checks = echo_check(text, day, ret, adults, cabin, page.url)
-        confirmed = all(checks.values())
-        note = "heuristic: lowest RM price on the page; check airline and bags on the seller page"
-        if lowest_seen is not None and lowest_seen < price:
-            note = (f"a lower price ({lowest_seen}) was seen while the page loaded and then disappeared; "
-                    "treat this result with care. " + note)
-        if not confirmed:
-            note = ("page text does not repeat: " + ", ".join(k for k, v in checks.items() if not v)
-                    + ". The price may belong to a different search; confirm in the page before using it.")
-        return {"engine": engine, "status": "ok" if confirmed else "unconfirmed", "cheapest_price_myr": price,
-                "airline": airline, "price_basis": price_basis(snippet), "search_confirmed": confirmed,
-                "settled": is_settled(reads, waited), "lowest_seen_myr": lowest_seen,
-                "checks": checks, "context_snippet": snippet, "note": note}
+        return {"engine": engine, "status": "lead", "amount_hint_myr": price,
+                "airline_hint": airline, "checks": checks, "context_snippet": snippet,
+                "settled": is_settled(reads + [price], waited) and bool(reads) and reads[-1] == price,
+                "lowest_seen_myr": lowest_seen, "note": "Inspect the offer in the browser. Page amounts may be fees."}
     except Exception as exc:  # report, never retry in a loop
         return {"engine": engine, "status": "error", "note": type(exc).__name__}
     finally:
@@ -303,7 +275,6 @@ def main_args(argv=None):
     ap.add_argument("--map", action="append", metavar="ENGINE:CODE=VALUE", help="engine's own value for a city code")
     ap.add_argument("--headed", action="store_true", help="show a normal browser window instead of hidden")
     ap.add_argument("--chrome", action="store_true", help="use your installed Google Chrome")
-    ap.add_argument("--profile", action="store_true", help="keep cookies between runs in .flight_browser_profile/")
     ap.add_argument("--wait", type=int, default=40, help="max seconds to wait for prices")
     a = ap.parse_args(argv)
     if not 1 <= a.adults <= 9:
@@ -312,6 +283,8 @@ def main_args(argv=None):
         ap.error("departure date is in the past")
     if a.return_date and date.fromisoformat(a.return_date) < date.fromisoformat(a.date):
         ap.error("return date is before departure")
+    if not all(re.fullmatch("[A-Za-z]{3}", code) for code in (a.origin, a.destination)):
+        ap.error("Use three-letter airport codes")
     a.maps = parse_maps(a.map)
     return a
 
@@ -321,27 +294,19 @@ async def main():
     try:
         from playwright.async_api import async_playwright
     except ImportError:
-        sys.exit("Playwright is not installed. Run: python -m pip install playwright ; python -m playwright install chromium")
+        sys.exit("Playwright unavailable. Use interactive browsing or the prompt.")
     async with async_playwright() as p:
         opts = {"channel": "chrome"} if a.chrome else {}
-        if a.profile:  # one shared context (and its cookies) for all engines
-            browser = await p.chromium.launch_persistent_context(
-                ".flight_browser_profile", headless=not a.headed, locale="en-MY", **opts)
-        else:
-            browser = await p.chromium.launch(headless=not a.headed, **opts)
+        browser = await p.chromium.launch(headless=not a.headed, **opts)
         engines = [e.strip() for e in a.engines.split(",") if e.strip()]
         results = await asyncio.gather(*[
             run_engine(browser, e, a.origin.upper(), a.destination.upper(), a.date, a.wait, a.return_date,
                        a.adults, a.cabin, a.maps) for e in engines])
         await browser.close()
-    by_price = lambda r: r["cheapest_price_myr"]  # noqa: E731
-    ok = sorted([r for r in results if r["status"] == "ok"], key=by_price)
-    unconfirmed = sorted([r for r in results if r["status"] == "unconfirmed"], key=by_price)
-    rest = [r for r in results if r["status"] not in ("ok", "unconfirmed")]
     print(json.dumps({"route": f"{a.origin.upper()}-{a.destination.upper()}", "date": a.date,
                       "return_date": a.return_date, "adults": a.adults, "cabin": a.cabin,
                       "bags": "not set or read by this script",
-                      "results": ok + unconfirmed + rest}, indent=2))
+                      "results": results}, indent=2))
 
 
 if __name__ == "__main__":

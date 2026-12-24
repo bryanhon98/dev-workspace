@@ -2427,46 +2427,25 @@
       "kind": "skill",
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "scope": "user",
-      "purpose": "Hybrid flight search with the offline Skydive form, live provider checks by the host, date planning and baggage-inclusive party totals.",
+      "purpose": "Compare cheap flights, airfare and return trip totals including checked suitcases. Use interactive public browsing, optional MYR discovery and validation, or generate a complete Skydive prompt directly in chat.",
       "audit_status": "reviewed-clean",
-      "audit_detail": "SkillSpector LOW/SAFE, complete coverage, no findings or gaps. Saved only.",
+      "audit_detail": "SkillSpector LOW/SAFE, complete coverage of the hybrid skill with no findings or gaps.",
       "restorable": true,
       "restore_method": "saved-custom-source",
       "bundle": "skills/custom/flight-finder",
       "required_tools": [
-        "Python 3.10+ for fare comparison",
-        "Browser for the optional local form",
-        "Public browser or flight tools for live search"
+        "Public browser or flight connectors for live searches",
+        "Python 3.10+ for optional comparison and Playwright for optional MYR browser discovery"
       ],
-      "setup_requirements": "No accounts required. Live source availability varies. Review again before activation.",
+      "setup_requirements": "No accounts or HTML needed for prompts. Optional offline form uses JavaScript. Re-scan before installation.",
       "sha256": {
-        "agents/openai.yaml": "4d0cfe201f6ee2435a92ee7601fbfc0c59bed94090de5f7931e6ffe545894cea",
-        "assets/Flight-search.html": "1381a82dae0d194c250a282f926648ce2decd970deea89067ec3582285d5951c",
-        "scripts/fares.py": "0e2d21135a7b55851f82c7c478c4f233ecb41705ef76e61b5512d7274b93792e",
-        "SKILL.md": "328f5cca2e4dc682d92738fc3599bcb9ab8a8ab544b334019d5bcc27e7690837"
-      }
-    },
-    {
-      "name": "flights-finder",
-      "kind": "skill",
-      "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
-      "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flights-finder",
-      "version": "0.3.8",
-      "scope": "user",
-      "purpose": "Cheap-flight comparison for Malaysia in MYR: runs Bryan's local skills/custom/flights-finder/scripts/flight_search.py (Google, Kiwi, Cheapflights Malaysia; headed Playwright) and reads Skyscanner Malaysia and Trip.com in the browser pane; whole-city airport searches, airline-site check, one bag-adjusted table; editable settings table; api-anything and stealth tools deliberately not used",
-      "audit_status": "needs-review",
-      "audit_detail": "0.3.0 (as malaysia-flight-finder) installed after medium coverage-gap review; 0.3.4 (script scanned with the skill) installed 2026-12-12 after the same medium review (reference_missing x3); 0.3.8 installed 2026-12-12 (LOW/SAFE, 100% coverage, same 3 gaps)",
-      "restorable": true,
-      "restore_method": "saved-custom-source",
-      "bundle": "skills/custom/flights-finder",
-      "required_tools": [
-        "Browser tool (Claude in Chrome or built-in browser)"
-      ],
-      "setup_requirements": "No credentials. Hand-tested on KUL to BKK one-way and return (2026-12-09); flexible dates, Kayak/Kiwi/Trip.com pane JSON and other routes untested. Re-scan before restoration.",
-      "sha256": {
-        "SKILL.md": "50ce55145a4387b482bfd7d93a624fa3f78c89a8b956f354419af4477e57c45b"
+        "agents/openai.yaml": "31fe5bc2866b5f6b2571041b5b4efda8608897780d9d4919e0de04d382c96d29",
+        "assets/Flight-search.html": "423172b94705c055c45b069a120c03b785cd3560ebdeadbf67af6b4f53d80758",
+        "scripts/fares.py": "177bbdf779a45a02253ea76ce6c60dc0ad1be3939b44f294d03781d764bc7715",
+        "scripts/flight_search.py": "273aedb4e6e87f0f56f1d8736be84b161bb8fa9dc0820559663ed2cb0e86f306",
+        "SKILL.md": "e744c486708a26c394fafa693965ee1deb42957a7e2b3e006e1e4da847166161"
       }
     },
     {

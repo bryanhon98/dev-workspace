@@ -48,3 +48,15 @@ class HybridTests(unittest.TestCase):
         result = fares.compare(self.q,[row,dict(row,kg_each_leg=[10])])
         self.assertEqual(result["verified"][0]["total"],"451.20")
         self.assertEqual(len(result["leads"]),1)
+
+    def test_missing_cabin_weight_and_recheck(self):
+        self.q["cabin_kg"] = 7
+        row = dict(self.row,cabin_kg_each_leg=[7])
+        alternatives = [dict(row,**{k:True}) for k in
+                        ("payment_only","expired","price_changed","self_transfer")]
+        result = fares.compare(self.q,[self.row,dict(row,cabin_kg_each_leg=[5]),*alternatives])
+        self.assertFalse(result["verified"])
+        self.assertEqual(len(result["without_verified_total"]),14)
+        result = fares.compare(self.q,[row])
+        self.assertEqual(len(result["without_verified_total"]),13)
+        self.assertEqual(len(result["verified"]),1)

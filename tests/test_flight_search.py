@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "custom" / "flights-finder" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "custom" / "flight-finder" / "scripts"))
 import flight_search as fs  # noqa: E402
 
 
@@ -29,8 +29,11 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(fs.parse("Fare RM 361.50")[0], 361.5)
         self.assertEqual(fs.parse("Fare MYR 1,210.50")[0], 1210.5)
 
-    def test_prices_below_50_are_ignored(self):
+    def test_cheap_fares_survive_and_fees_are_ignored(self):
         self.assertIsNone(fs.parse("Fee RM 45")[0])
+        self.assertEqual(fs.parse("AirAsia RM49 Firefly RM89")[0],49)
+        self.assertEqual(fs.parse("Flight RM215 Checked bag 20 kg RM65")[0],215)
+        self.assertEqual(fs.parse("RM193 per person Total RM386", adults=2)[0],386)
 
 
 class BlockTests(unittest.TestCase):

@@ -431,7 +431,7 @@
       "family": "travel",
       "query": "cheapest airfare for a trip",
       "primary": [
-        "flights-finder"
+        "flight-finder"
       ],
       "acceptable": [
         "roundtable-bot/cheap-flight-finder"
@@ -656,7 +656,7 @@
     {
       "query": "Find me a good return fare from Kuala Lumpur to Tokyo and compare the final prices after adding a checked suitcase.",
       "primary": [
-        "flights-finder"
+        "flight-finder"
       ],
       "acceptable": [
         "roundtable-bot/cheap-flight-finder"

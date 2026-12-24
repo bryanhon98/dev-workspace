@@ -75,6 +75,14 @@ def classify(q, row, searches):
     for field in ("seller_confirmed","conditions_met"):
         if row.get(field) is not True:
             issues.append(field)
+    for field in ("payment_only","expired","price_changed","self_transfer"):
+        if row.get(field):
+            issues.append(field)
+    if number(q.get("cabin_kg",0)):
+        bags = row.get("cabin_kg_each_leg")
+        if not isinstance(bags,list) or len(bags) != (2 if q.get("return") else 1) or any(
+                w is None or number(w) < number(q["cabin_kg"]) for w in bags):
+            issues.append("cabin weight")
     if row.get("conditional") is not False:
         issues.append("discount eligibility")
     if row.get("fees") is None:
@@ -85,7 +93,7 @@ def classify(q, row, searches):
     need = number(q["kg"])
     if need:
         weights = row.get("kg_each_leg") or []
-        if len(weights) != (2 if q.get("return") else 1) or any(
+        if not isinstance(weights,list) or len(weights) != (2 if q.get("return") else 1) or any(
                 w is None or number(w) < need for w in weights):
             issues.append("checked weight")
             total = None
@@ -114,7 +122,9 @@ def compare(q, rows):
             rejected.append({"index":i, "reason":str(exc)})
     verified.sort(key=lambda x: Decimal(x["total"]))
     leads.sort(key=lambda x: (x["currency"],Decimal(x["quoted_party"])))
-    return {"verified":verified, "leads":leads, "rejected":rejected,
+    checked = {x["date"] + ("/"+x["return"] if x.get("return") else "") for x in verified}
+    return {"without_verified_total":sorted(set(searches)-checked),
+            "verified":verified, "leads":leads, "rejected":rejected,
             "without_quotes":sorted(set(searches)-covered)}
 
 
