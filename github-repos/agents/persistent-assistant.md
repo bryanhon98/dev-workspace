@@ -41,7 +41,7 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 ## [Freefall — walidboulanouar](https://github.com/walidboulanouar/freefall)
 
-**Type:** Voice-and-screen desktop agent ("talk, it clicks"); an open-source alternative to OpenAI Skydive. Not a Claude skill, but it can run as an MCP server (`freefall mcp`) so Claude Code can start tasks through it.
+**Type:** Voice-and-screen desktop agent ("talk, it clicks"); an open-source alternative to OpenAI Skydive. Not a Claude skill, but it can run as an MCP server (`freefall mcp`) so Claude Code can start tasks through it. In the Windows version 0.3.1 that connection can only look and rehearse, not click ([#1510](https://github.com/walidboulanouar/freefall/issues/1510)); clicking there needs a model key of its own.
 
 **Status:** Saved from a user question on 2026-12-19. Checked again 2026-12-24 at `88520b21c6afdb85ad616d3486ca6cf988a40eeb` (v0.3.1, 2026-12-23). MIT. Created 2026-12-15; about 41,900 stars and 7,000 forks in nine days, unusually fast. Not installed. The flight-finder skill writes short tasks for it (since 4.0.0).
 

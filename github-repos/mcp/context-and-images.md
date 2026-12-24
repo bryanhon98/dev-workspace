@@ -51,13 +51,13 @@ Early alpha, not established Photoshop parity. Use document copies: batches are 
 
 **Type:** Headless browser engine written in Rust (not Chromium), with a command line, a CDP (Chrome DevTools Protocol) endpoint for Puppeteer and Playwright, and an MCP server.
 
-**Status:** Saved from a user-supplied link (also in the Reel library), checked 2026-12-24 at `508d54ebe01904df040f5952761a2c1b672dff4a`, latest release v0.2.9 (2026-12-10). About 43,000 stars seen. Installed on 2026-12-24 at Bryan's request on windows-local (stealth build, on the user PATH, with its Claude skill); not registered as an MCP server.
+**Status:** Saved from a user-supplied link (also in the Reel library), checked 2026-12-24 at `508d54ebe01904df040f5952761a2c1b672dff4a`, latest release v0.2.9 (2026-12-10). About 43,000 stars seen. Installed on 2026-12-24 at Bryan's request on windows-local (stealth build, on the user PATH, with its Claude skill). Claude Code also has it as an MCP server, started without stealth.
 
 **Use:** Lightweight page fetching, scraping or agent browsing without starting Chrome. Windows x86_64, Linux, macOS and Docker builds.
 
 **Overlap:** High. Playwright, Chrome DevTools, Firecrawl, api-anything, Scrapling and the built-in browser already cover these jobs. It does not replace a real Chrome for checking a page's look: the README says CDP coverage is partial, rendering can differ from Chromium, and WebGL is a Linux-only preview.
 
-**Cautions:** Apache-2.0. Speed and memory figures are the maintainer's own. The optional stealth build disguises automation (fingerprint randomisation), which can break a site's terms; it is off in the default build. The CDP token is optional, so keep the port on this computer only. Telemetry is not mentioned in the README or environment-variable notes; source not audited. Releases include `SHA256SUMS`. The README carries paid proxy adverts. Windows smoke test: version and one page fetch passed.
+**Cautions:** Apache-2.0. Speed and memory figures are the maintainer's own. The optional stealth build disguises automation (fingerprint randomisation), which can break a site's terms; it is off in the default build. The CDP token is optional, so keep the port on this computer only. Telemetry is not mentioned in the README or environment-variable notes; source not audited. Releases include `SHA256SUMS`. The README carries paid proxy adverts. Windows smoke test: version and one page fetch passed. On flight sites in normal mode it read Booking.com and Kiwi.com, but the other sellers refused it or showed no fares ([test](../../knowledge/decisions/2026-12-24-obscura-flight-sites.json)).
 
 [Reviewed snapshot](https://github.com/h4ckf0r0day/obscura/tree/508d54ebe01904df040f5952761a2c1b672dff4a) · [README.md](https://github.com/h4ckf0r0day/obscura/blob/508d54ebe01904df040f5952761a2c1b672dff4a/README.md)
 
