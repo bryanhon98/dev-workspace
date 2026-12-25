@@ -9,8 +9,5 @@ knowledge/reel-library/imports/** -text
 *.yml text eol=lf
 **/LICENSE text eol=lf
 
-# Superpowers skills - ensure LF line endings on all platforms
-skills/external/superpowers/** text eol=lf
-
-# Hashed flight-finder page
-skills/custom/flight-finder/assets/*.html text eol=lf
+# Every saved skill file is hashed, so no file type may get Windows line endings.
+skills/** text=auto eol=lf
