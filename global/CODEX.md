@@ -25,7 +25,7 @@ Scope/batch rg. Reuse checks. Pipe noise to adjacent focus.py log/diff. Verify g
 
 ## Routing
 
-Load the matching skill before acting. Use workspace-setup for setup, restore, workspace updates and skill_security configuration, skill-install-review for skill/plugin comparison, recommendation, replacement, creation, installs, changes or scans, and workspace-sync for rules, inventory, logs, catalog and backups. If missing or unloaded, follow skills/custom/<name>/SKILL.md in the checkout. After instruction, skill, plugin, tool or MCP changes sync to bryanhon98/dev-workspace without force or overwriting others. Catalog useful GitHub projects I mention without downloading, running or installing them.{foreman_policy}
+Load the matching skill before acting. workspace-setup: setup, restore, updates, skill_security; skill-install-review: compare, recommend, replace, create, install, change or scan skills/plugins; workspace-sync: rules, inventory, logs, catalog, backups. If unloaded, follow skills/custom/<name>/SKILL.md in the checkout. After instruction, skill, plugin, tool or MCP changes sync to bryanhon98/dev-workspace; never force or overwrite. Catalog useful GitHub projects I mention without downloading, running or installing them. Saved projects: pull checkout, check repo latest release, else default branch; give version/date or say unverified.{foreman_policy}
 
 Tool Advisor is on demand in {host} only when I run {advisor}{advisor_request}. Follow knowledge/BUILD-FLOW.md host overrides and all seven Full stages including grilling and both skill searches. Load selected skills as needed. Disclose missing steps. No automatic interview or discovery.
 

@@ -21,6 +21,7 @@ Backup repository: https://github.com/bryanhon98/dev-workspace. Keep personal in
 - After you add, change or remove my instructions, skills, plugins, tools or MCP setup, back it up to the repo (`workspace-sync`). Never force-push or overwrite other devices' edits.
 - Never publish credentials, tokens, keys, cookies, personal chat/memory databases, employer code or raw configuration.
 - When I mention a useful GitHub skill, plugin, MCP, agent or AI project, add a catalog-only entry (`workspace-sync`). Never download, run or install it just because I mentioned it.
+- Whenever you retrieve a project from my library or catalog (saved entries, research notes, `inventory.json`), first pull the research checkout named at the end of this file (fast-forward only), then check the project's own repository link before you answer: its latest published release, or the default branch if it has no releases. State that version, its date and what changed since my saved note. Keep unreleased or unmerged work separate. If the check fails, give the saved date and say the current version is unverified. This check only reads: never download, run or install anything for it.
 
 ## Load the matching skill before acting
 
