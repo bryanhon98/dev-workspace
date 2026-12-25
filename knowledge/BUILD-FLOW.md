@@ -126,7 +126,7 @@ Candidates are selected by requirements, not all activated at every step. Extern
 
 ## Keep the choice for later chats
 
-A confirmed combination is known only in the chat that confirmed it. A new chat sees every installed skill and nothing that says which ones were chosen for this project. When the work will continue in later chats, offer once, right after the confirmation, to save the choice in the project file that this host loads at the start of every chat:
+A confirmed combination is known only in the chat that confirmed it. A new chat sees every installed skill and nothing that says which ones were chosen for this project. When the work will continue in later chats, offer once to save the choice in the project file that this host loads at the start of every chat. Put the offer at the end of your first reply after the confirmation. The work does not wait for the answer.
 
 - Claude Code: `CLAUDE.md`, or `AGENTS.md` if the project has no `CLAUDE.md`. Do not add a `CLAUDE.md` to a project that has only `AGENTS.md`: Claude Code would then stop loading the `AGENTS.md`.
 - Codex: `AGENTS.md`.
