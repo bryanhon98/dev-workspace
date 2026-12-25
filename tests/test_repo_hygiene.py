@@ -182,6 +182,12 @@ class RepoHygieneTests(unittest.TestCase):
                     missing.append(f"{rel}: {name}")
         self.assertEqual(missing, [], "Add the page or project to the table in github-repos/README.md")
 
+    def test_every_catalog_page_can_be_found_by_search(self):
+        silent = [rel for path, rel in saved_files("*.md")
+                  if rel.startswith("github-repos/") and path.name not in {"README.md", "not-selected.md"}
+                  and not re.search(r"^#{2,3} \[[^\]]+\]\(https://github\.com/", path.read_text(encoding="utf-8"), re.M)]
+        self.assertEqual(silent, [], "Start each entry with ## [Name](https://github.com/owner/repo)")
+
     def test_saved_records_point_to_files_that_exist(self):
         wrong = []
         show = "python scripts/knowledge.py show "

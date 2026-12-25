@@ -18,11 +18,17 @@ Saved applications for **task-specific research only**. An application that runs
 
 **Licence — important distinction:** [WanGP Community License 2.0](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/LICENSE.txt) is a **custom, source-available licence**, not standard MIT/Apache or assumed unrestricted open source. Its summary permits free local personal/work use and use/sale of generated outputs subject to applicable terms; it restricts selling/repackaging WanGP or offering paid hosted/API/SaaS access without a separate agreement. Third-party model weights/code have **their own licences**. Review full binding terms before commercial redistribution, service operation or use of third-party outputs.
 
-**Alternatives and overlap:** [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI) can use WanGP/Wan2GP as a separately installed *local* inference backend; Open Generative AI also provides a distinct MuAPI-based cloud path that may consume paid credits. Other already-cataloged video tools include [Hyperframes](../skills/video-and-3d.md#hyperframes) for code-driven motion-graphics rendering and [Watch](documents-and-video.md#watch-claude-video) for *analysis* of existing footage; neither is a drop-in local diffusion video model runner. Avoid conflating generation, editing and analysis capabilities.
+**Alternatives and overlap:** [Open Generative AI](#open-generative-ai--anil-matcha) can use WanGP as its local engine. Other already-cataloged video tools include [Hyperframes](../skills/video-and-3d.md#hyperframes) for code-driven motion-graphics rendering and [Watch](documents-and-video.md#watch-claude-video) for *analysis* of existing footage; neither is a drop-in local diffusion video model runner. Avoid conflating generation, editing and analysis capabilities.
 
 **Evidence:** Official [README](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/README.md) · [Manual Windows/Linux installation guidance](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/docs/INSTALLATION.md) · [Windows installer script](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/scripts/install.bat) · [WanGP Community License 2.0](https://github.com/deepbeepmeep/WanGP/blob/c8d47da27023476777a0874300bbc9a4126acca6/LICENSE.txt). Source head verified at commit `c8d47da27023476777a0874300bbc9a4126acca6` dated 2026-11-12. No local benchmark or device compatibility test performed.
 
 **Discovery aliases:** WanGP; Wan2GP; Wan GP; wangp; local AI video generation; local image-to-video; low VRAM; Wan 2.2; LTX video; WanGP MCP.
+
+## [Open Generative AI — Anil-matcha](https://github.com/Anil-matcha/Open-Generative-AI)
+
+**Status:** noted while checking WanGP (13 November 2026); not installed, and its code and privacy were not reviewed. Its GitHub page was checked again on 25 December 2026 at `55dc2d8a90f77de130bd0c3795feb5be257e2fbd`.
+
+Self-hosted image and video generation app, MIT licence. It can use WanGP/Wan2GP as a separately installed *local* inference backend, and it also provides a distinct MuAPI-based cloud path that may consume paid credits. Its page advertises no content filters.
 
 ## [Agnes Video Generator — lcy362](https://github.com/lcy362/agnes-video-generator)
 

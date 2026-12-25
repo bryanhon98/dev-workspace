@@ -1,5 +1,9 @@
 # ECC agent roster — 2026-11-02
 
+[Catalog](../README.md)
+
+## [ECC — affaan-m](https://github.com/affaan-m/ECC)
+
 Count: **71** top-level Markdown agent definitions in `agents/` at [b38be6a](https://github.com/affaan-m/ECC/tree/b38be6a7f6350964d59328b52f0624e1d1d552d1/agents). Count excludes skills, commands, translations and integration copies. The recursive Git tree response was complete.
 
 All 71 frontmatters were read. Role summaries below follow the declared descriptions; they are discovery metadata, not proof of competence. Full instruction bodies were read for planner, harness-optimizer, agent-evaluator, e2e-runner, a11y-architect, react-reviewer and performance-optimizer. Other bodies were fetched but not substantively reviewed. No agent was installed, invoked, benchmarked or security-cleared by this review.

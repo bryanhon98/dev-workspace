@@ -2242,9 +2242,20 @@
       "status": "installed",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-06T02:19:15.842578+08:00",
+          "timestamp": "2026-12-25T14:43:18+08:00",
           "status": "installed-files-verified",
-          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+          "verification": "Updated on Claude Code via skill_security install_reviewed after a full static scan and the host prompt. LOW/SAFE; the three gaps are links to files in this repository, as before. Installed file matches the saved copy."
+        }
+      },
+      "host_overrides": {
+        "codex": {
+          "version": "1.0.0",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-25T14:43:18+08:00",
+          "sha256": {
+            "SKILL.md": "b1c39df964d3d2343ce55a3dc5dc4ff739d115c309d74b17852d6cebcaf92402"
+          }
         }
       }
     },

@@ -25,7 +25,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Design-inspiration MCP](mcp/design-inspiration.md) | Awwwards MCP; 21st MCP |
 | [Device-control MCP](mcp/device-control.md) | Mirroir MCP (iPhone, needs a Mac) |
 | [Documents and video](tools/documents-and-video.md) | AnyDoc; Watch; rea-video |
-| [Image, video and 3D generation](tools/local-media-generation.md) | WanGP; Agnes Video Generator; TRELLIS; cc-nano-banana |
+| [Image, video and 3D generation](tools/local-media-generation.md) | WanGP; Open Generative AI; Agnes Video Generator; TRELLIS; cc-nano-banana |
 | [3D modeling](tools/3d-modeling.md) | Sculta |
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox; Argus; agent-desktop |
 | [Mobile automation](tools/mobile-automation.md) | Automata; Appium |
@@ -47,7 +47,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Agency Agents and OpenMontage, 8 November](research/2026-11-08-agency-agents-openmontage.md) | Agency Agents (never the bulk install); OpenMontage |
 | [Browser apartment walkthrough, 30 November](research/2026-11-30-apartment-walkthrough.md) | Three.js Skills; Blender Skills / archviz; Pascal Editor; MCP for Blender; Blender Kiln; Blueprint3D |
 | [ECC agent roster, 2 November](research/2026-11-02-ecc-agent-roster.md) | All 71 ECC agent roles |
-| [Task tracking options, 2 November](research/2026-11-02-task-tracking-options.md) | Why Tool Advisor uses its own small ledger |
+| [Task tracking options, 2 November](research/2026-11-02-task-tracking-options.md) | Superpowers; Planning with Files; Task Master; Beads; and why Tool Advisor uses its own small ledger |
 | [Not selected](not-selected.md) | Projects turned down, with reasons |
 | [reviews.json](reviews.json) | The October 2026 review: exact revision, evidence and decision for each project. It covers the 50 links that could be recovered from a longer shared chat; the rest of that chat was never supplied. |
 
