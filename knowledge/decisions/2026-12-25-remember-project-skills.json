@@ -1,7 +1,7 @@
 {
   "id": "2026-12-25-remember-project-skills",
   "recorded_at": "2026-12-25T11:13:32+00:00",
-  "status": "Tested on Claude Code and passed by an independent reviewer. On branch feature/remember-project-skills. Not merged and not active: it waits for the user's yes.",
+  "status": "Tested on Claude Code and passed by an independent reviewer. The user approved the merge on 2026-12-26. Active for Claude Code and Codex from main. Not tested on Codex yet.",
   "task": "Let later chats in a project know which skills Tool Advisor and the user already chose for it",
   "device_alias": "windows-local",
   "constraints": [
@@ -43,7 +43,7 @@
       "knowledge/BUILD-FLOW.md",
       "docs/WORKFLOW-REGRESSION-CASES.md (case W11)"
     ],
-    "completed": "Text, test case and tests on Claude Code. Not merged."
+    "completed": "Text, test case and tests on Claude Code. Merged into main on 2026-12-26 after the user's yes."
   },
   "evidence": {
     "method": "Real new Claude Code chats in throwaway folders, with the normal ask-first permission mode and the security hook on, on two Claude models. An independent agent ran the first round and spot checks later. The author checked its raw files, corrected the text and ran the other chats.",
@@ -71,7 +71,7 @@
     "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. Two new chats there, with all tools off, named all five skills. That shows only that the list is loaded. No skill was opened, and no real task there has been observed yet.",
     "repository_tests": "They pass on this branch, but they do not check routing text.",
     "not_tested": [
-      "Codex",
+      "Codex: five short test chats were started on 2026-12-25, but the account's usage limit was reached, so none gave an answer. The limit resets on 2026-12-27.",
       "Memory plugins: they were left out of the test chats",
       "A full run with a complete tool search: the test chats could not reach the web or the saved lists",
       "Whether a listed skill gives a better result"
@@ -137,16 +137,17 @@
       ],
       "step_4": "The reviewer agreed that its wish for a stricter yes in step 4 is a separate question and no reason to hold this change."
     },
-    "how_to_read": "Use git diff or git show. Do not check this branch out in the live folder: both hosts read BUILD-FLOW.md from there."
+    "how_to_read": "Use git diff or git show. While it was a draft, the branch was not checked out in the live folder, because both hosts read BUILD-FLOW.md from there."
   },
   "feedback": {
-    "user_reported": "Agreed to the manual example on 2026-12-25.",
+    "user_reported": "Agreed to the manual example on 2026-12-25. Approved turning this on for both hosts on 2026-12-26, after being told that Codex was not tested.",
     "inferred": "Prefers a simple, automatic result over a new system."
   },
   "rollback": "Revert the commit. A list already written into a project is removed by hand.",
   "revisit_when": [
     "The independent review finds a problem",
     "A new chat ignores the list",
+    "The Codex usage limit has reset: run the same checks there",
     "The user wants the same for skills chosen without Tool Advisor"
   ],
   "supersedes": [],
