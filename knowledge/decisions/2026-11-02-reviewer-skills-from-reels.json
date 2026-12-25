@@ -222,25 +222,25 @@
     "reel_sources": [
       {
         "url": "https://www.instagram.com/reel/DekKa_Jsdjr/",
-        "local_ref": "knowledge/reel-library/entities/c.md#claude-code-code-review",
+        "local_ref": "python scripts/knowledge.py show claude-code-code-review",
         "claim": "Four Anthropic reviewers and confidence cutoff 80.",
         "finding": "Current command still launches four primary reviewers but uses fresh issue validation; numeric cutoff is not current behavior."
       },
       {
         "url": "https://www.instagram.com/reel/DeRmBnKArLJ/",
-        "local_ref": "knowledge/reel-library/entities/o.md#open-code-review",
+        "local_ref": "python scripts/knowledge.py show open-code-review",
         "claim": "Alibaba review workflow and rapid popularity.",
         "finding": "Official skill confirms CLI/provider-dependent code review; popularity/quality claims not independently established."
       },
       {
         "url": "https://www.instagram.com/reel/DeHxga7qJcy/",
-        "local_ref": "knowledge/reel-library/entities/s.md#security-audit-skill",
+        "local_ref": "python scripts/knowledge.py show security-audit-skill",
         "claim": "Cloudflare security audit.",
         "finding": "Main source confirms distinct guidance and full audit modes with independent validation."
       },
       {
         "url": "https://www.instagram.com/reel/Dew5OaVgfmG/",
-        "local_ref": "knowledge/reel-library/entities/s.md#security-audit",
+        "local_ref": "python scripts/knowledge.py show security-audit",
         "claim": "Countdown includes Trail of Bits Skills.",
         "finding": "Specific differential-review skill identified through upstream research; star rankings not validated."
       }

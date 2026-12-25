@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 import functools
 import glob
 import hashlib
-import html
 import json
 import math
 import os
@@ -235,52 +234,10 @@ def verify():
 
 
 def generated():
-    marks = triage()
-    all_items, groups = entities(), categories()
-    items = [e for e in all_items if triage_status(marks, e['id']) != 'skip']
-    counts = Counter(triage_status(marks, e['id']) for e in all_items)
-    index = ['# Reel research index', '',
-             f"Generated from the {len(all_items):,} supplied entity records. {counts['skip']} records (off-topic, or stray words that are not tools) are hidden",
-             '(see [triage.json](triage.json)); the archive under `imports/` is unchanged.',
-             f"**{counts['followed-up']} followed up** (already saved, reviewed or installed) and **{counts['lead']} open leads**",
-             '(unverified ideas, concepts and showcases; not a list of verified tools).',
-             'Categories preserve the supplied index; uncategorized entries remain explicit.',
-             '**Start with the [reel catalogue](CATALOGUE.md): one entry per tool, merged from every import.** This page is the older raw list.',
-             'Read [coverage and limitations](REVIEW.md) and the [advisor workflow](../ADVISOR.md).', '']
-    heading = ['# Supplied entity details', '',
-               'Source wording, except that requests to comment for a link are left out. All descriptions below are **unverified reel claims**.',
-               '“Latest”, mention counts and outcomes are source labels, not independent verification.',
-               'Some descriptions and source lists were already truncated in the supplied export.',
-               'Use `python3 scripts/knowledge.py show ID` for the full record and related report rows.', '']
-    by_category = defaultdict(list)
-    catalogs = {}
-    for e in sorted(items, key=lambda x: x['id']):
-        catalog = catalogs.setdefault(e['id'][0], list(heading))
-        for group in groups.get(e['id'], ['Uncategorized in supplied index']):
-            by_category[group].append(e)
-        mark = marks.get(e['id'], {})
-        status = (f"followed up → `{mark['ref']}`" if mark.get('status') == 'followed-up' else 'open lead')
-        catalog.extend([f"## {e['id']}", '', f"**{html.escape(e['display_name'])}** · Source outcome: {e['outcome']} · Triage: {status}", '',
-                        f"Reported mentions: {e['mention_count']}; supplied source records: {len(e['sources'])}.", '',
-                        html.escape(e['latest_insight']), '', f"Primary: {e['primary_source_id']} — {e['primary_url']}", '',
-                        'Supplied URLs:', '', *('- ' + u for u in e['all_urls']), '', 'Supplied source snippets:', ''])
-        for source in e['sources']:
-            catalog.extend([f"- {source['source_id']} ({source['outcome']}) — {source['url']}",
-                            '  ' + html.escape(source['insight_snippet'])])
-        catalog.append('')
-    for group, entries in sorted(by_category.items()):
-        index.extend([f'## {group} ({len(entries)})', ''])
-        for e in entries:
-            tag = (f"**followed up** → `{marks[e['id']]['ref']}`" if triage_status(marks, e['id']) == 'followed-up'
-                   else 'lead')
-            index.append(f"- [{html.escape(e['display_name'])}](entities/{e['id'][0]}.md#{e['id']}) — `{e['id']}` — {e['outcome']} — {tag}")
-        index.append('')
-    output = {LIBRARY / 'index.md': '\n'.join(index),
-              LIBRARY / 'coverage.json': json.dumps(stats(), indent=2, ensure_ascii=False) + '\n'}
+    """Readable views made from the saved data; `show ID` prints the full record of one old entry."""
+    output = {LIBRARY / 'coverage.json': json.dumps(stats(), indent=2, ensure_ascii=False) + '\n'}
     if catalogue():
         output[LIBRARY / 'CATALOGUE.md'] = catalogue_page()
-    output.update({LIBRARY / 'entities' / (letter + '.md'): '\n'.join(line.rstrip() for line in lines)
-                   for letter, lines in catalogs.items()})
     return output
 
 
@@ -707,7 +664,7 @@ def search_records():
                         'evidence_status': 'unverified-reel-claim', 'triage': status,
                         **({'followed_up_ref': marks[e['id']]['ref']} if status == 'followed-up' else {}),
                         'purpose': e['latest_insight'],
-                        'source': e['primary_url'], 'details': f'knowledge/reel-library/entities/{e["id"][0]}.md#{e["id"]}',
+                        'source': e['primary_url'], 'details': 'python scripts/knowledge.py show ' + e['id'],
                         '_body': e})
     for e in read_json(ROOT / 'inventory.json')['components']:
         records.append({'id': 'inventory:' + e['name'], 'name': e['name'], 'collection': 'inventory',

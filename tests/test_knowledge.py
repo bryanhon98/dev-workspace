@@ -112,12 +112,19 @@ class KnowledgeTests(unittest.TestCase):
     def test_triage_hides_off_topic_reels_and_marks_followed_up_ones(self):
         library = ROOT / 'knowledge/reel-library'
         marks = json.loads((library / 'triage.json').read_text(encoding='utf-8'))['entries']
-        skipped = [i for i, m in marks.items() if m['status'] == 'skip']
+        skipped = {i for i, m in marks.items() if m['status'] == 'skip'}
         self.assertIn('texas-bbq', skipped)
-        index = (library / 'index.md').read_text(encoding='utf-8')
-        for entity_id in skipped:
-            self.assertNotIn('`' + entity_id + '`', index)
-        self.assertNotIn('## texas-bbq\n', (library / 'entities/t.md').read_text(encoding='utf-8'))
+        shown = set()
+        for r in self.load_knowledge().search_records():
+            if r['collection'] in ('reels', 'reel-batch'):
+                shown.add(r['id'].split(':')[1])
+            elif r['collection'] == 'reel-catalogue':
+                shown.update(r['sources'])
+        self.assertIn('graphify', shown)
+        self.assertEqual(skipped & shown, set())
+        names = {e['id']: e['display_name'] for e in json.loads(
+            (library / 'imports/2026-11-01-meta/entities.json').read_text(encoding='utf-8'))['entities']}
+        self.assertNotIn(f"**{names['texas-bbq']}**", (library / 'CATALOGUE.md').read_text(encoding='utf-8'))
         self.assertEqual(self.run_cli('search', 'brisket', '--limit', '50')['results'], [])
         graphify = self.run_cli('show', 'graphify')
         self.assertEqual(graphify['triage']['status'], 'followed-up')
@@ -125,16 +132,21 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(hit['triage'], 'followed-up')
         self.assertEqual(hit['tool'], 'graphify')
 
-    def test_every_index_link_has_a_readable_detail_target(self):
-        library = ROOT / 'knowledge/reel-library'
-        links = re.findall(r'\]\(([^)]+)\)', (library / 'index.md').read_text())
-        for link in links:
-            path, _, anchor = link.partition('#')
-            target = library / path
-            self.assertTrue(target.is_file(), link)
-            self.assertLess(target.stat().st_size, 500_000, link)
-            if anchor:
-                self.assertIn('## ' + anchor + '\n', target.read_text())
+    def test_every_group_link_in_the_catalogue_page_works(self):
+        page = (ROOT / 'knowledge/reel-library/CATALOGUE.md').read_text(encoding='utf-8')
+        module = self.load_knowledge()
+        links = re.findall(r'\]\(#([^)]+)\)', page)
+        groups = [module.heading_anchor(line) for line in page.splitlines() if line.startswith('## ')]
+        self.assertGreater(len(groups), 1)
+        self.assertEqual(links, groups)
+
+    def test_old_entries_open_with_the_command_search_gives(self):
+        module = self.load_knowledge()
+        with mock.patch.object(module, 'catalogue', lambda: []):
+            lead = next(r for r in module.search_records() if r['collection'] == 'reels')
+        command = lead['details'].split()
+        self.assertEqual(command[:3], ['python', 'scripts/knowledge.py', 'show'])
+        self.assertEqual(self.run_cli(*command[2:])['entity']['id'], lead['id'].removeprefix('reel:'))
 
     def test_exact_tool_search_prioritizes_identity_not_mentions(self):
         result = self.run_cli('search', 'graphify', '--limit', '5')
