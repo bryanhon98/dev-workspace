@@ -164,6 +164,23 @@ class RepoHygieneTests(unittest.TestCase):
         self.assertEqual([rel for rel in checked if rel not in linked], [],
                          "Link each document from a README or a related page, or remove it")
 
+    def test_every_skill_script_and_mod_is_on_its_page(self):
+        found = defaultdict(set)
+        for path, rel in saved_files():
+            parts = rel.split("/")
+            if re.match(r"skills/(custom/[^/]+|external/[^/]+/[^/]+)/", rel):
+                found["skills/README.md"].add("/".join(parts[:3 if parts[1] == "custom" else 4]))
+            elif parts[0] == "scripts" and path.suffix in {".py", ".ps1"}:
+                found["scripts/README.md"].add(rel)
+            elif parts[0] == "plugins" and len(parts) > 2:
+                found["README.md"].add("/".join(parts[:2]))
+        self.assertEqual(len(found), 3)
+        missing = {}
+        for page, wanted in found.items():
+            listed = {target for target, _ in links(page, (ROOT / page).read_text(encoding="utf-8"))}
+            missing[page] = sorted(wanted - listed)
+        self.assertEqual({page: names for page, names in missing.items() if names}, {}, "Add a line to that page")
+
     def test_catalog_index_lists_every_page_and_project(self):
         index = "github-repos/README.md"
         text = (ROOT / index).read_text(encoding="utf-8")
