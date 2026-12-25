@@ -161,8 +161,10 @@ def check_plugins(components, claude_home):
         elif versions != [str(record.get('version'))]:
             problems.append({'plugin': key, 'problem': 'installed version ' + ', '.join(versions) +
                              ', but inventory.json says ' + str(record.get('version'))})
+    # Mods built into Claude Code (name@builtin) are never in the installed list.
     problems += [{'plugin': key, 'problem': 'turned on in settings but not installed'}
-                 for key, on in sorted(enabled.items()) if on and key not in installed]
+                 for key, on in sorted(enabled.items())
+                 if on and key not in installed and not key.endswith('@builtin')]
     return {'checked': len(installed), 'problems': problems}
 
 

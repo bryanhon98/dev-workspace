@@ -151,7 +151,8 @@ class SkillUpdateCheckTests(unittest.TestCase):
     def test_plugins_that_the_backup_does_not_describe_are_reported(self):
         home = self.device({'good@market': '1.0', 'new@market': '1.0', 'stopped@market': '1.0', 'old@market': '2.0',
                             'gone@market': '1.0', 'good@elsewhere': '1.0', 'codex-only@market': '1.0'},
-                           {'good@market': True, 'missing@market': True, 'off@market': False})
+                           {'good@market': True, 'missing@market': True, 'off@market': False,
+                            'part-of-claude@builtin': True})
         plugin = lambda name, **more: {'kind': 'plugin', 'name': name, 'plugin_id': name + '@market', 'version': '1.0', **more}
         result = self.mod.check_plugins([
             plugin('good'), plugin('stopped', audit_status='blocked'), plugin('old'), plugin('gone', status='retired'),

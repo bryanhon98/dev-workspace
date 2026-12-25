@@ -25,7 +25,7 @@ Three files record what Bryan has and where it is installed.
 
 These entries carry two extra fields: `plugin_id` (`name@marketplace`, exactly as Claude lists it) and `marketplace` (the GitHub repository to add first). They stay manual. Bryan adds the marketplace, then installs the `plugin_id`, with the same two commands as "My Claude Code mods" in the [README](../README.md). `device_observations` says whether a plugin was turned on or off on each device.
 
-`python scripts/check_skill_updates.py --host claude` compares this device's plugins with these entries. It reports a plugin that is not recorded, is recorded as `blocked`, `deferred` or retired, has a different version, or is turned on but not installed. It reads local files only and changes nothing.
+`python scripts/check_skill_updates.py --host claude` compares this device's plugins with these entries. It reports a plugin that is not recorded, is recorded as `blocked`, `deferred` or retired, has a different version, or is turned on but not installed. Mods built into Claude Code (`name@builtin`) have nothing to install, so it skips them. It reads local files only and changes nothing.
 
 ## Updating
 

@@ -3089,15 +3089,44 @@
         "Claude Code with mods (plugin hooks modules)"
       ],
       "setup_requirements": "Bryan's own step, then restart Claude. See Third-party Claude plugins in docs/INVENTORY.md.",
-      "note": "No security review is recorded. Overlaps with stop-looping.",
+      "note": "No security review is recorded. Turned off on 2026-12-25: it only reports, and stop-looping already blocks the third identical failing call.",
       "hosts": [
         "claude"
       ],
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-25T11:18:18+08:00",
-          "status": "installed-and-on",
+          "timestamp": "2026-12-25T12:47:46+08:00",
+          "status": "installed-but-off",
           "version": "0.1.3"
+        }
+      }
+    },
+    {
+      "name": "cc-plugin-you-should-know",
+      "kind": "plugin",
+      "plugin_id": "cc-plugin-you-should-know@builtin",
+      "source": "https://code.claude.com/docs/en/interactive-mode#you-should-know-suggestions",
+      "github_url": "https://github.com/anthropics/claude-code",
+      "version": "built-in",
+      "scope": "user",
+      "audit_status": "needs-review",
+      "audit_detail": "built-into-claude-code",
+      "restorable": false,
+      "restore_method": "manual-marketplace-setup",
+      "purpose": "Now and then a side agent rereads a long task and shows one short note above the prompt about something Bryan may have missed.",
+      "required_tools": [
+        "Claude Code 2.1.287 or later"
+      ],
+      "setup_requirements": "Nothing to install. At the Claude Code prompt: /plugin enable cc-plugin-you-should-know@builtin, then restart Claude.",
+      "note": "Made by Anthropic and part of Claude Code, so there is nothing to scan. Each check is an extra request to the session's model and counts toward the plan's usage limits. The enable command accepts any name; the right one ends in @builtin.",
+      "hosts": [
+        "claude"
+      ],
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-25T12:47:46+08:00",
+          "status": "built-in-and-on",
+          "version": "built-in"
         }
       }
     },
