@@ -35,5 +35,6 @@ For a change to the shared security hook only, use the skill_security MCP tool `
 
 ## Before committing
 
-- Run `python -m unittest discover -s tests` and `git diff --check` after changing scripts, tests or saved payloads.
+- Run `python -m unittest discover -s tests` and `git diff --check` after changing scripts, tests, saved payloads, documents or folders.
+- `tests/test_repo_hygiene.py` keeps the layout tidy: it fails on broken links, documents nobody links to, files saved twice, skills outside `skills/external/<author or collection>/<skill>/`, and catalog projects missing from `github-repos/README.md`. Fix the cause instead of loosening the check.
 - Publish sanitized, verified changes (standing authorization). Read the remote head first, keep other devices' edits and never force-push.

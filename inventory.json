@@ -803,7 +803,7 @@
       "required_tools": [
         "Node.js ^22.19.0 || ^24.11.0 || >=26.0.0"
       ],
-      "setup_requirements": "Explicit scoped setup; npm install with scripts disabled and optional dependencies omitted. Codex rea setup --client codex --yes. Reconnect client."
+      "setup_requirements": "Explicit scoped setup; npm install with scripts disabled and optional dependencies omitted. Codex rea setup --client codex --yes. Or merge this into the Codex config by hand, without replacing existing settings: [mcp_servers.rea] command = \"rea\", args = [\"mcp\"]. Reconnect client."
     },
     {
       "name": "animation-performance",
@@ -1251,7 +1251,7 @@
         "ffprobe",
         "yt-dlp"
       ],
-      "setup_requirements": "Re-scan on restore; prior exception applies only to recorded hashes/findings. Cloud-workspace Instagram access blocked. Windows-local link download and frame extraction verified; use recorded launcher for tool paths, local engine and captions-only operation. Windows-local Claude copy uses the Gemini engine (GEMINI_API_KEY in ~/.config/watch/.env, WATCH_GEMINI_MODEL=gemini-3.6-flash); --engine local with WhisperX remains available.",
+      "setup_requirements": "Re-scan on restore; prior exception applies only to recorded hashes/findings. Cloud-workspace Instagram access blocked. Windows-local link download and frame extraction verified; on Codex, use the launcher scripts/windows/run-watch.ps1 for tool paths, local engine and captions-only operation. Windows-local Claude copy uses the Gemini engine (GEMINI_API_KEY in ~/.config/watch/.env, WATCH_GEMINI_MODEL=gemini-3.6-flash); --engine local with WhisperX remains available.",
       "exception_ref": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-03ceb42-20261101/exception.json",
       "device_audits": {
         "windows-local": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-windows-local-20261101/review.json"

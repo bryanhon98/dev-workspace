@@ -4,7 +4,7 @@
 
 These 26 entries were considered and left out of the chosen catalog. Some are useful alternatives or specialized projects; omission is a fit/overlap judgment, not proof of copying or poor quality. No existing inventory entry was removed and nothing was uninstalled.
 
-Karpathy Guidelines was subsequently [saved to the library](skills/user-saved-capabilities.md) at the user’s request on 3 November. Its historical baseline deferral below remains applicable; library inclusion does not mean activation.
+Karpathy Guidelines was subsequently [saved to the library](skills/engineering.md#multica-aiandrej-karpathy-skills) at the user’s request on 3 November. Its historical baseline deferral below remains applicable; library inclusion does not mean activation.
 
 ## Engineering
 
@@ -65,3 +65,10 @@ Karpathy Guidelines was subsequently [saved to the library](skills/user-saved-ca
 ## Earlier exclusions preserved
 
 Your prior exclusions remain excluded: cctop, Secret Redactor, Agent Flow Mod, Context Lens Mod, Oh My Claude, SkillUI, SecuritySweep, Composer, Manifest, Text Observer and Recall. These were not silently reintroduced or counted among the 50 reviewed candidates. Alternative implementations superseded by your chosen parent repositories were not added as duplicates.
+
+## Later additions
+
+| Repository | Why it is not selected |
+|---|---|
+| [netdata/netdata](https://github.com/netdata/netdata) | Server monitoring; no current server need. From the "Top 10 MCP servers" Reel, 18 December 2026. |
+| [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | World news dashboard; its hosted MCP allows 5 free calls a day. From the same Reel. |

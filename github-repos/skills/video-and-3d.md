@@ -38,7 +38,7 @@ Turns a one-line question, such as how a jet engine works, into an interactive v
 
 **Distinct job:** Teaching how a machine, algorithm or system works, with a voice guide and practice questions.
 
-**Overlap:** [Teardown](user-saved-capabilities.md#elvarofficialteardown) also makes interactive 3D cutaways and exploded views; compare the two on the same subject before choosing. Archify covers architecture diagrams.
+**Overlap:** [Teardown](#elvarofficialteardown) also makes interactive 3D cutaways and exploded views; compare the two on the same subject before choosing. Archify covers architecture diagrams.
 
 **Prerequisites and cautions:** MIT. Needs Node 24+, `npm install` inside the skill folder and Chrome or Chromium for checks; narration downloads about 90 MB once. Desktop first. The README says checks and narration take time, so one line of input does not mean a quick result. Very active (pushed on the day checked, 24 open issues and pull requests), so pin a revision.
 
@@ -183,6 +183,16 @@ Makes sound effects from a plain-words request by rendering them in code, from a
 **Prerequisites and cautions:** Python 3.10 or newer; about 350 MB for the base install; ffmpeg for formats other than WAV and FLAC. Listening is an optional extra that downloads about 1.1 GB of models. The optional `llm` extra uses your own Gemini API key. Install from GitHub: the README says the `earshot` name on PyPI belongs to another project.
 
 **Evidence:** [README.md](https://github.com/Leonxlnx/earshot/blob/613c86743cc912c1dbbbf7a8c54ac472184b5b05/README.md). Not live-tested.
+
+## [elvarofficial/teardown](https://github.com/elvarofficial/teardown)
+
+User-saved on 3 November 2026 for library discovery only. Not installed, scanned or activated; refresh the source and scan before any install. [Source assessment](../../knowledge/decisions/2026-11-03-four-popular-capability-candidates.json).
+
+Interactive 3D mechanical simulators, cutaways, exploded views and recorded explainers.
+
+Specialist for interactive machine simulations, cutaways and recorded explainers. Bundled Three.js runtime/build/capture/sound; Node20+, Playwright Chromium, optional ffmpeg/Python. Not a turnkey cloth/book-scroll specialist. Fixed1600x900 overlay and prescribed pale studio style may need explicit adaptation for responsive product sites.
+
+Last checked revision: `a91262ac1109051e014662d42ecb0b7bc1f113b1`. [README](https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/README.md) · [Skill instructions](https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/SKILL.md)
 
 ## Also in the QAMap image
 

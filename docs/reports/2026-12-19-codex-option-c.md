@@ -1,6 +1,6 @@
 # Option C for Codex on Windows
 
-2026-12-19. Phase 1 uses structured private notes through the existing helper. Two MCP servers are enabled in one synthetic Windows trial project under a one-time exception. No global installation, plugin, automatic capture hook or restorable payload was added. See [restore instructions](CODEX-FLOW.md#local-memory-and-project-notes) for another device.
+2026-12-19. Phase 1 uses structured private notes through the existing helper. Two MCP servers are enabled in one synthetic Windows trial project under a one-time exception. No global installation, plugin, automatic capture hook or restorable payload was added. See [restore instructions](../CODEX-FLOW.md#local-memory-and-project-notes) for another device.
 
 ## What each component owns
 
@@ -73,7 +73,7 @@ The trial used Node 26.13.0 with separate data directories, restricted file acce
 
 1. Native focused search recovered all three injected failures at lines 11, 5013 and 9996 in a 10,000-line synthetic log. Use that control when evaluating [Context Mode for Codex](https://github.com/mksglu/context-mode/blob/v2.2.22/docs/install/codex.md). Count indexing, tool overhead and verification. Check what hooks capture and which commands they redirect. Use synthetic data in an isolated profile.
 2. Separate roots named demo kept distinct markers. The note helper refused an outdated write. A deliberate replacement removed the prior decision from the current checkpoint. Compare a targeted search of permitted historical records with [AgentMemory tools only](https://github.com/rohitg00/agentmemory/tree/v0.9.37#readme) on the same old decisions. Check for stale results and cross-project leaks. Leave automatic capture off.
-3. These are functional checks. A paired Codex token and long-context retention benchmark is still pending. Follow the [security review](SECURITY-HOOKS.md) for the exact payload before activation. Keep installation and trust manual. If review cannot cover a payload, leave it disabled. Test one component at a time and preserve normal approval checks.
+3. These are functional checks. A paired Codex token and long-context retention benchmark is still pending. Follow the [security review](../SECURITY-HOOKS.md) for the exact payload before activation. Keep installation and trust manual. If review cannot cover a payload, leave it disabled. Test one component at a time and preserve normal approval checks.
 
 ## Why the design changed
 

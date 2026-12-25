@@ -93,3 +93,25 @@ Fable or Opus assigns builds and independent verification. Full delegation needs
 2026-12-16 · [v0.2.0](https://github.com/olsenbrands/opus-foreman/releases/tag/v0.2.0) · [Observed HEAD](https://github.com/olsenbrands/opus-foreman/tree/440aadfb215601fd936f21ab0f7fd2751e44c798) · MIT
 
 Opus coordinates coding work, checks available workers and verifies delivery. Codex and Grok are optional. Requires Claude Code and access to the chosen models. Overlaps Tool Advisor delegation and review. Catalog only. No installation, security assessment or runtime test.
+
+## [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
+
+User-saved on 3 November 2026 for library discovery only. Not installed, scanned or activated; refresh the source and scan before any install. [Source assessment](../../knowledge/decisions/2026-11-03-four-popular-capability-candidates.json).
+
+Coding guidance: clarify assumptions, simplify, change narrowly and verify goals.
+
+Same revision as prior review. Four sound general coding principles overlap existing guidance/Superpowers; broad activation adds little distinctive capability. Karpathy-inspired, not established as authored/endorsed by him; no reasoning-capability benchmark established.
+
+Last checked revision: `2c606141936f1eeef17fa3043a72095b4765b9c2`. [README](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md) · [Skill instructions](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md)
+
+## [pstack — in-your-own-words](https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/in-your-own-words)
+
+**Status (2026-12-02):** User-saved optional skill for explicit understanding confirmation; not installed or selected as a mandatory core skill. Canonical upstream: Cursor's official plugins repository, pstack by Lauren Tan (manifest version 0.15.50). Reviewed pinned revision `398a4386fc824cb5e5aa538b156fccc93c73857a`, complete seven-line SKILL.md, plugin manifest and pstack MIT license. Repository active; no skill-specific runtime test or outcome benchmark verified. Last skill-file change observed 2026-10-13 at `dbf49813a39c1a5389c5e28cb8e4c1c2379e2454`.
+
+**Purpose:** Restate what the agent understands about the user's goals and problem. This is a prompt-only skill, not an interview, executable, memory system or token compressor. Original frontmatter sets `disable-model-invocation: true` for explicit invocation in Cursor; equivalent behavior in Codex/Claude Code requires host-specific verification. No dependencies, network calls, scripts or paid API specified by the individual skill; ordinary model usage still applies. MIT license verified within pstack directory.
+
+**Fit:** Complements Grilling's requirement discovery but overlaps the existing Tool Advisor requirement-understanding confirmation. Consider explicitly invoking the original skill on a consequential task when useful; do not add another mandatory stage or truncate detailed requirements merely to restate the goal. Keep authoritative evidence and approved requirements intact.
+
+**Scope/security:** Save only this individual skill, not the entire pstack collection, its agents, hooks or standalone ports. No installer execution, runtime changes or installation approval. Any future activation must use the existing staged security scan and approval flow. No evidence that the skill improves token usage or task success on this setup.
+
+[Original skill](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/in-your-own-words/SKILL.md) · [Plugin manifest](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/.cursor-plugin/plugin.json) · [License](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE).

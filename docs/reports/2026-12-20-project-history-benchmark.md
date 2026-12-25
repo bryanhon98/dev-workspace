@@ -60,4 +60,4 @@ The three pairs used one run per setup per task, with the same model (gpt-6.3-as
 
 Across both model turns, totals were 122,711 and 118,267 tokens. The identical initial prompts had different reported totals (57,514 and 56,295). Generated summaries can also vary. The app server reported no separate increase in cumulative usage at compaction, so compaction cost cannot be isolated. The post-compaction comparison is the most relevant observation here. It cannot predict a monthly saving.
 
-See the [project history guide](PROJECT-HISTORY.md) for normal use, privacy limits and recovery.
+See the [project history guide](../PROJECT-HISTORY.md) for normal use, privacy limits and recovery.

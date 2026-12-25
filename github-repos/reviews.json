@@ -1343,7 +1343,7 @@
       "selection_reason": "User requested library inclusion only. Same revision as prior review. Four sound general coding principles overlap existing guidance/Superpowers; broad activation adds little distinctive capability. Karpathy-inspired, not established as authored/endorsed by him; no reasoning-capability benchmark established.",
       "library_status": "user-saved-not-installed",
       "library_added_date": "2026-11-03",
-      "library_page": "github-repos/skills/user-saved-capabilities.md"
+      "library_page": "github-repos/skills/engineering.md"
     },
     {
       "repo": "musistudio/claude-code-router",
@@ -2039,7 +2039,7 @@
       "catalog_decision": "library-only",
       "library_status": "user-saved-not-installed",
       "library_added_date": "2026-11-03",
-      "library_page": "github-repos/skills/user-saved-capabilities.md",
+      "library_page": "github-repos/skills/knowledge-and-investigation.md",
       "selection_reason": "User requested library inclusion only. Conditional research access when native search/read cannot retrieve required text/comments/subtitles. CLI/runtime plus channels; not just a prompt. Instagram experimental; no claim of full reel perception. Login/session reuse and transcription provider keys require specific setup."
     },
     {
@@ -2066,7 +2066,7 @@
       "catalog_decision": "library-only",
       "library_status": "user-saved-not-installed",
       "library_added_date": "2026-11-03",
-      "library_page": "github-repos/skills/user-saved-capabilities.md",
+      "library_page": "github-repos/tools/desktop-monitoring.md",
       "selection_reason": "User requested library inclusion only. Useful for local desktop GUI tasks; native binary plus OS permissions/session required. Prefer current connectors/browser tools when sufficient. Accessibility tree does not describe 3D canvas geometry; visual verification remains necessary."
     },
     {
@@ -2093,7 +2093,7 @@
       "catalog_decision": "library-only",
       "library_status": "user-saved-not-installed",
       "library_added_date": "2026-11-03",
-      "library_page": "github-repos/skills/user-saved-capabilities.md",
+      "library_page": "github-repos/skills/video-and-3d.md",
       "selection_reason": "User requested library inclusion only. Specialist for interactive machine simulations, cutaways and recorded explainers. Bundled Three.js runtime/build/capture/sound; Node20+, Playwright Chromium, optional ffmpeg/Python. Not a turnkey cloth/book-scroll specialist. Fixed1600x900 overlay and prescribed pale studio style may need explicit adaptation for responsive product sites."
     },
     {

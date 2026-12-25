@@ -29,3 +29,13 @@ No installation, activation, device change, inventory or baseline change authori
 **Setup:** winget package `Ray-lea.Argus`. Not covered by SkillSpector, which scans skills only.
 
 [README](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/readme/README.en.md) · [Privacy policy](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/PRIVACY.md) · [Known issues](https://github.com/Ray-lea/Argus/blob/dec6d37c7575e5ddd979758cdac750ebd8629aa4/docs-en/known-issues.md)
+
+## [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
+
+User-saved on 3 November 2026 for library discovery only. Not installed, scanned or activated; refresh the source and scan before any install. [Source assessment](../../knowledge/decisions/2026-11-03-four-popular-capability-candidates.json).
+
+Operate local desktop applications through native accessibility interfaces.
+
+Useful for local desktop GUI tasks; native binary plus OS permissions/session required. Prefer current connectors/browser tools when sufficient. Accessibility tree does not describe 3D canvas geometry; visual verification remains necessary.
+
+Last checked revision: `93ae89e86fb849eeb5fc265b0b8e37eca56aaf72`. [README](https://github.com/vercel-labs/agent-desktop/blob/93ae89e86fb849eeb5fc265b0b8e37eca56aaf72/README.md) · [Skill instructions](https://github.com/vercel-labs/agent-desktop/blob/93ae89e86fb849eeb5fc265b0b8e37eca56aaf72/skills/agent-desktop/SKILL.md)

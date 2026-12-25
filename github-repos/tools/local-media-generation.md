@@ -1,4 +1,4 @@
-# Local generative-media applications
+# Image, video and 3D generation
 
 [Catalog](../README.md) · [Video and 3D skill discovery](../skills/video-and-3d.md) · [Document/video analysis](documents-and-video.md)
 
@@ -65,3 +65,13 @@ Saved applications for **task-specific research only**. An application that runs
 **Evidence:** [TRELLIS README](https://github.com/microsoft/TRELLIS/blob/193e0502b5cb3eb5997ec457d5340e95d09b158e/README.md) at head `193e0502b5cb3eb5997ec457d5340e95d09b158e` (2026-10-27) · [TRELLIS.2 README](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/README.md) at head `75fbf0183001ed9876c8dbb35de6b68552ee08bd` (2026-06-05). README requirement sections and repository metadata only; no code audit or trial.
 
 **Discovery aliases:** TRELLIS; TRELLIS.2; Microsoft TRELLIS; structured 3D latents; image to 3D; text to 3D; one photo to 3D model; 3D asset generation.
+
+## [kkoppenhaver/cc-nano-banana](https://github.com/kkoppenhaver/cc-nano-banana)
+
+Generate and edit images (icons, diagrams, patterns, photo restoration) through Google's Gemini CLI and its nanobanana extension.
+
+Added at the user's request on 12 December 2026 for library discovery only. Not downloaded, scanned or installed; source reading only. Single MIT-licensed skill (SKILL.md, README, LICENSE; 394 stars, last push 20 May 2026). It is a wrapper: it needs the Gemini CLI, the `gemini-cli-extensions/nanobanana` extension (Apache-2.0, 1,147 stars, last push 25 June 2026) and a Gemini API key. Images cost about $0.04 each on the default model, and prompts and edited photos go to Google. The Gemini CLI, the extension and the key were not present on windows-local when checked.
+
+**Security and next evaluation:** The skill tells the agent to always run `gemini --yolo` (auto-approves every Gemini tool action) under `allowed-tools: Bash(gemini:*)`. Its description claims "REQUIRED for all image generation" and forbids other image methods, so it would take over every image request. The README sets `NANOBANANA_GEMINI_API_KEY` but the skill checks `GEMINI_API_KEY`. Before any install: stage and scan the exact revision, reword the trigger, drop or confine `--yolo`, fix the key variable, and ask in chat before installing the CLI and extension.
+
+Last checked revision: `3b136993b1218c3f3bb5d1489b3c1ecb441dc842`. [README](https://github.com/kkoppenhaver/cc-nano-banana/blob/3b136993b1218c3f3bb5d1489b3c1ecb441dc842/README.md) · [Skill instructions](https://github.com/kkoppenhaver/cc-nano-banana/blob/3b136993b1218c3f3bb5d1489b3c1ecb441dc842/SKILL.md) · [License](https://github.com/kkoppenhaver/cc-nano-banana/blob/3b136993b1218c3f3bb5d1489b3c1ecb441dc842/LICENSE)

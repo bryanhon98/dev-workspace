@@ -23,3 +23,13 @@ Choose format skills first. CLI, Defuddle and Knap are separate optional depende
 **Cost and license:** MIT skills; no skill license fee. Codex/model usage remains. Optional external app/services retain their own licensing/pricing; Sync/Publish are not required by the format-editing skills.
 
 [Reviewed snapshot](https://github.com/kepano/obsidian-skills/tree/3ccff5338ea700537839b21900aa5358a0402c98) · [Source](https://github.com/kepano/obsidian-skills/blob/3ccff5338ea700537839b21900aa5358a0402c98/skills/obsidian-bases/SKILL.md) · [Additional evidence](https://github.com/kepano/obsidian-skills/issues/146)
+
+## [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
+
+User-saved on 3 November 2026 for library discovery only. Not installed, scanned or activated; refresh the source and scan before any install. [Source assessment](../../knowledge/decisions/2026-11-03-four-popular-capability-candidates.json).
+
+Read/search platform content, comments and subtitles when existing research tools cannot retrieve them.
+
+Conditional research access when native search/read cannot retrieve required text/comments/subtitles. CLI/runtime plus channels; not just a prompt. Instagram experimental; no claim of full reel perception. Login/session reuse and transcription provider keys require specific setup.
+
+Last checked revision: `7a38047acf26a729cbb27851e3cb81639da86b29`. [README](https://github.com/Panniantong/Agent-Reach/blob/7a38047acf26a729cbb27851e3cb81639da86b29/README.md) · [Skill instructions](https://github.com/Panniantong/Agent-Reach/blob/7a38047acf26a729cbb27851e3cb81639da86b29/agent_reach/skill/SKILL.md)

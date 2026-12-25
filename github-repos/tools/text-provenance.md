@@ -1,6 +1,8 @@
 # Text hygiene and provenance research
 
-## guillaumemeyer/watermarks-remover
+[Catalog](../README.md)
+
+## [watermarks-remover — guillaumemeyer](https://github.com/guillaumemeyer/watermarks-remover)
 
 - Official repository: https://github.com/guillaumemeyer/watermarks-remover
 - Observed 2026-11-15 (Asia/Kuala_Lumpur), default-branch revision `5a62be6338d2812372b1da440e55c82922f97d53`.

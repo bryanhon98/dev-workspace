@@ -8,6 +8,15 @@ Three files record what Bryan has and where it is installed.
 | `inventory.json` → `advisor` | Core advisor install data, formerly `advisor-bundle.json` and `advisor-baseline.json`. `required_skills` (tool-advisor, grilling, find-skills) are installed on every new device. `payloads` lists the exact reviewed saved copies that `scripts/install_advisor.py` and the `skill_security` MCP scan and install; it also keeps older optional entries so existing device receipts can be migrated. |
 | `installations/<device>.jsonl` | A per-device diary: one line per install, update or removal, with version, source and how it was verified. Nothing reads it automatically; it is history. |
 
+## Where saved copies live
+
+- Bryan's own skills: `skills/custom/<skill>/`.
+- Downloaded skills: `skills/external/<author or collection>/<skill>/`, one copy each. A new revision replaces the old one; Git history keeps it.
+- `council` is the exception: Claude and Codex use different versions, so `0xnyk/council` is the Codex copy and `0xnyk/council-claude` is the Claude copy.
+- No second copy of an untouched original when it can be downloaded from the recorded revision.
+
+`tests/test_repo_hygiene.py` checks the folders and finds files saved twice.
+
 ## `audit_status` values
 
 `audit_status` records the review outcome only. Which device has a component installed is in `installations/`. `audit_detail` keeps the older, longer label.

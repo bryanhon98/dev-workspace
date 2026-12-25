@@ -51,7 +51,7 @@
   ],
   "decision": {
     "status": "All four saved as library-only candidates, including previously deferred Karpathy Guidelines.",
-    "sources": "github-repos/reviews.json and github-repos/skills/user-saved-capabilities.md"
+    "sources": "github-repos/reviews.json; the four entries moved from github-repos/skills/user-saved-capabilities.md to their job pages on 2026-12-25"
   },
   "evidence": {
     "refs": [

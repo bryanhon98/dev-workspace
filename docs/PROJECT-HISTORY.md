@@ -129,4 +129,4 @@ Diff mode expects Git patch headers. It includes both additions and removals mat
 
 Check the original exit status and unfiltered summary separately. A downstream filter can hide the upstream exit status. Reopen original evidence when a line was clipped, results were omitted, counts differ or no match was found. Use the full diff for broad reviews and the full source for permission, security and release decisions.
 
-[Benchmark and limitations](PROJECT-HISTORY-BENCHMARK.md)
+[Benchmark and limitations](reports/2026-12-20-project-history-benchmark.md)

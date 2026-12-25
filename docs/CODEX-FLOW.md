@@ -37,7 +37,7 @@ Verify the root threshold and both booleans in the parsed configuration. Start a
 
 Use `python scripts/setup.py --host codex --install-rules` and verify with `--check`. The installer builds the Codex instructions from [the compact template](../global/CODEX.md) and the shared security sections in [RULES.md](../global/RULES.md). It resolves the helper location on each device. Keep the checkout available.
 
-The [Option C trial](CODEX-OPTION-C.md) describes a staged evaluation. A restore does not activate optional plugins, import private notes or transfer trust. Verify each integration separately on the target device.
+The [Option C trial](reports/2026-12-19-codex-option-c.md) describes a staged evaluation. A restore does not activate optional plugins, import private notes or transfer trust. Verify each integration separately on the target device.
 
 ### Register and verify the four memory hooks
 

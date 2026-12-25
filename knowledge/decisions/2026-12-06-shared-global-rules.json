@@ -10,6 +10,6 @@
     "scripts/host_profiles.py",
     "scripts/setup.py",
     "tests/test_setup.py",
-    "docs/plans/global-rules-before-after.md"
+    "docs/reports/2026-12-06-global-rules-before-after.md"
   ]
 }
