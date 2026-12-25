@@ -27,7 +27,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Documents and video](tools/documents-and-video.md) | AnyDoc; Watch; rea-video |
 | [Image, video and 3D generation](tools/local-media-generation.md) | WanGP; Open Generative AI; Agnes Video Generator; TRELLIS; cc-nano-banana |
 | [3D modeling](tools/3d-modeling.md) | Sculta |
-| [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox; Argus; agent-desktop |
+| [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox; Argus; agent-desktop; Hover |
 | [Mobile automation](tools/mobile-automation.md) | Automata; Appium |
 | [iOS apps without a Mac](tools/ios-development.md) | xtool |
 | [AI coding token use](tools/token-efficiency.md) | RTK; CodeGraph |
