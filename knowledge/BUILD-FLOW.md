@@ -119,10 +119,27 @@ Candidates are selected by requirements, not all activated at every step. Extern
 1. **Interview through the skill.** Load `grilling`, read the project and conversation, and settle missing decisions about goals, audience, deliverables, inputs/assets, constraints and success. Reuse answers already supplied. Capture open questions and explicit assumptions; a complete brief needs no repeated questioning. Scope unknowns block only dependent work. Clarify shared understanding before execution.
 2. **Map strategy and necessary jobs.** Establish user journeys and acceptance, then identify all required expertise across design, usability, data, implementation, integration, operations and independent verification. Consult every matching [route](ROUTING.md), not just the most familiar technology.
 3. **Find and verify candidates.** Load `find-skills` and follow [ADVISOR.md](ADVISOR.md). Search the repo's research, accessible installed capabilities, dated decisions and external sources for each job. Read serious candidates' full instructions and needed usage references at checked revisions; use the current scan-first installation policy rather than requiring a separate full source audit. Creator summaries help discovery; they do not override instructions or prove results. Resolve material claims and use dated evidence efficiently.
-4. **Propose a compatible combination and wait.** Explain the role for each selected skill, specialist, agent or tool; its source/version, readiness, overlap, costs and alternatives. Save the brief and dependency-aware task plan, then show the concrete proposal for the user's confirmation. A broad task request does not confirm an unseen combination. Record an already-given confirmation when it covers this exact proposal. Materially changed scope or selected capabilities require a new confirmation; routine implementation details within the approved combination do not.
+4. **Propose a compatible combination and wait.** Explain the role for each selected skill, specialist, agent or tool; its source/version, readiness, overlap, costs and alternatives. Save the brief and dependency-aware task plan, then show the concrete proposal for the user's confirmation. A broad task request does not confirm an unseen combination. Record an already-given confirmation when it covers this exact proposal. Materially changed scope or selected capabilities require a new confirmation; routine implementation details within the approved combination do not. After the confirmation, [keep the choice for later chats](#keep-the-choice-for-later-chats).
 5. **Prepare the selected capabilities.** Check the actual target device and host. Install missing selected skills only under existing inspection rules. Credentials, account setup, charges, replacements/removals and publication retain their applicable authorization requirements. Record readiness evidence, including unperformed runtime checks. An unavailable tool remains a blocker or an explicitly revised proposal.
 6. **Delegate, integrate and verify.** The coordinator owns the shared plan and integration. Use genuine native fresh-context workers when available, useful and authorized; otherwise disclose sequential execution. Assign bounded skills, interfaces, owners and acceptance checks. Validate integrated outputs with appropriate independent review; do not equate worker reports with completion.
 7. **Save outcomes and improve.** Retain what worked, failed or changed in sanitized dated decisions with exact source revisions and user feedback. Keep raw project state local. Future advice uses that evidence and refreshes relevant sources. This is maintained knowledge, not model training or background monitoring.
+
+## Keep the choice for later chats
+
+A confirmed combination is known only in the chat that confirmed it. A new chat sees every installed skill and nothing that says which ones were chosen for this project. When the work will continue in later chats, offer once, right after the confirmation, to save the choice in the file that this host reads at the start of every chat in the project: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex.
+
+```markdown
+## Skills to use here
+- <When this happens>: use `<exact installed skill name>`.
+```
+
+- Show the exact lines first. Write them only after the user says yes, and do not ask again in the same chat after a no.
+- List only confirmed skills that are installed on this host, one line each. The list never authorizes an install.
+- Keep one list. A later change edits it, and a dropped skill leaves it.
+- If other people use the repository, say that they will see the list.
+- Skip the offer for one-off work.
+
+The list is a reminder. It does not prove that a skill was loaded, and it does not replace the ledger or the search on a later Tool Advisor run.
 
 ## Fresh-context workers, integration and independent reviews
 

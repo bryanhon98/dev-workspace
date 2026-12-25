@@ -1,0 +1,71 @@
+{
+  "id": "2026-12-25-remember-project-skills",
+  "recorded_at": "2026-12-25T06:47:23+00:00",
+  "status": "Draft on branch feature/remember-project-skills. Not merged and not active: blocked-independent-review.",
+  "task": "Let later chats in a project know which skills Tool Advisor and the user already chose for it",
+  "device_alias": "windows-local",
+  "constraints": [
+    "Host-neutral: the same step for Claude Code and Codex",
+    "No new tool, skill or background service",
+    "Nothing is written into a project without the user's yes"
+  ],
+  "observed_problem": {
+    "expected": "The user expected a later chat to know the skills that Tool Advisor had already chosen for a project.",
+    "actual": "The choice stays in the chat where it was confirmed. BUILD-FLOW saved it in the task ledger and in dated decisions, which a new chat does not read at its start.",
+    "evidence": "Local chat files, read for counts and first messages only: Tool Advisor was invoked in three chats across all projects. In one private project, a separate later chat began with the user naming the skill to use."
+  },
+  "root_cause": "Confirmed by reading BUILD-FLOW: no step puts the confirmed skills in a file that the host loads in every chat. That a short list there makes a new chat use them more often is a hypothesis.",
+  "scope": "Tool Advisor only. global/RULES.md is unchanged, so chats that never use Tool Advisor get nothing new.",
+  "candidates": [
+    {
+      "identity": "One optional step in BUILD-FLOW that writes a short list into the project's CLAUDE.md or AGENTS.md",
+      "fit": "Uses a file that both hosts already load",
+      "costs": "One extra question for work that continues, and a few lines loaded in each chat of that project",
+      "uncertainties": "The effect on skill use is not measured"
+    },
+    {
+      "identity": "A rule in global/RULES.md",
+      "fit": "Would also cover skills chosen without Tool Advisor",
+      "costs": "Loaded in every chat of every project",
+      "uncertainties": "No evidence yet that it is needed there"
+    },
+    {
+      "identity": "A per-project kit that also hides other skills",
+      "fit": "Would shorten the skill list in each chat",
+      "costs": "More setup and upkeep for every project",
+      "uncertainties": "The user preferred something simpler"
+    }
+  ],
+  "decision": {
+    "proposed": "The first option",
+    "files": [
+      "knowledge/BUILD-FLOW.md",
+      "docs/WORKFLOW-REGRESSION-CASES.md (case W11)"
+    ],
+    "completed": "Draft and test case only"
+  },
+  "evidence": {
+    "tests": "The repository tests pass on this branch. They do not check routing text.",
+    "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. No later chat has been observed yet.",
+    "unperformed": [
+      "Independent fresh-context review",
+      "Case W11, one unrelated project type and one simple task, before and after",
+      "A new chat in a project that has the list"
+    ]
+  },
+  "independent_review": {
+    "status": "blocked-independent-review",
+    "reason": "It needs a separate reviewer agent, and the user has not been asked yet."
+  },
+  "feedback": {
+    "user_reported": "Agreed to the manual example on 2026-12-25.",
+    "inferred": "Prefers a simple, automatic result over a new system."
+  },
+  "rollback": "Revert the commit. A list already written into a project is removed by hand.",
+  "revisit_when": [
+    "The independent review finds a problem",
+    "A new chat ignores the list",
+    "The user wants the same for skills chosen without Tool Advisor"
+  ],
+  "supersedes": []
+}
