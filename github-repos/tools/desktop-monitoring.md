@@ -44,9 +44,11 @@ Last checked revision: `93ae89e86fb849eeb5fc265b0b8e37eca56aaf72`. [README](http
 
 **Status (2026-12-26):** Catalog-only desktop application; not a skill. Not downloaded, run, installed or security-audited. Documentation checked at `cfbc3a775b2f6aa10e6754c69a2ff5c31719b101`; latest release 0.9.13 (2026-12-25). MIT. Repository created 2026-12-18, about 155 stars, one main developer (Mark Kashef's video project).
 
-**Use:** Floating bar that controls desktop apps by voice or text: click, type, open tabs, research, make images. Asks before sensitive actions; moving the mouse pauses it. Can use a Claude Code or Codex sign-in, an API key or a local model. Also offers a local MCP bridge so those agents can request desktop actions. Overlaps the computer-use tools in the Claude desktop app and OpenUltron-style assistants.
+**Use:** Floating bar that controls desktop apps by voice or text: click, type, open tabs, research, make images. Asks before sensitive actions; moving the mouse pauses it. Can use a Claude Code or Codex sign-in, an API key or a local model (the project warns that automated use of a subscription sign-in is subject to the vendor's terms). Also offers a local MCP bridge so those agents can request desktop actions. Overlaps the computer-use tools in the Claude desktop app and [agent-desktop](https://github.com/vercel-labs/agent-desktop): that one lets an agent operate apps, while Hover is an app you speak or type to yourself.
 
 **Windows:** Marked experimental by the project. CI checks build and launch; one contributor reported a test click. Typing, voice and physical takeover are unverified; tab, display and system commands are not available. Installers have no publisher signature. macOS 14+ is the tested platform.
+
+**Limits:** Open macOS reports, not reproduced here: often replies with text or stops without acting ([#13](https://github.com/promptadvisers/hover/issues/13), on 0.8.10), desktop control stops after permission approval ([#31](https://github.com/promptadvisers/hover/issues/31)), and window detection fails with TextEdit or Finder on 0.9.10 ([#32](https://github.com/promptadvisers/hover/issues/32)).
 
 **Cost and privacy:** The app is free; voice (Gemini or Fish Audio), Google Decision 2, research (Firecrawl) and API models are billed by their providers. Window titles, control labels and on-screen text may go to the chosen model even with screenshots off. Leave YOLO mode and the phone companion off in any pilot.
 
