@@ -6,9 +6,12 @@ nothing checked them. These tests fail as soon as that happens again.
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import unittest
 from collections import defaultdict
+from fnmatch import fnmatchcase
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -19,15 +22,21 @@ from knowledge import entities, heading_anchor  # noqa: E402
 PATH_KEYS = ("bundle", "payload_path", "backup_path", "upstream_backup_path")
 # Third-party skills and original imports are kept exactly as supplied, broken links included.
 AS_SUPPLIED = ("skills/external/", "knowledge/reel-library/imports/")
-LOCAL_ONLY = {".git", ".local", ".staging", ".tool-advisor", "__pycache__", "node_modules"}
+
+
+@lru_cache(maxsize=1)
+def git_files():
+    """Tracked and new files, as Git sees them: nothing that .gitignore leaves out."""
+    listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            cwd=ROOT, check=True, capture_output=True).stdout.decode("utf-8")
+    return sorted({name for name in listed.split("\0") if name and (ROOT / name).is_file()})
 
 
 def saved_files(pattern="*"):
-    """Every file in the checkout as (path, repository path), without local-only folders."""
-    for path in sorted(ROOT.rglob(pattern)):
-        rel = path.relative_to(ROOT)
-        if path.is_file() and not LOCAL_ONLY.intersection(rel.parts):
-            yield path, rel.as_posix()
+    """Every file that Git saves or would save, as (path, repository path)."""
+    for name in git_files():
+        if fnmatchcase(name.rsplit("/", 1)[-1], pattern):
+            yield ROOT / name, name
 
 
 def own_documents():
@@ -163,6 +172,23 @@ class RepoHygieneTests(unittest.TestCase):
         checked = [rel for rel in documents if rel.startswith(("docs/", "github-repos/", "knowledge/", "tests/"))]
         self.assertEqual([rel for rel in checked if rel not in linked], [],
                          "Link each document from a README or a related page, or remove it")
+
+    def test_every_skill_script_and_mod_is_on_its_page(self):
+        found = defaultdict(set)
+        for path, rel in saved_files():
+            parts = rel.split("/")
+            if re.match(r"skills/(custom/[^/]+|external/[^/]+/[^/]+)/", rel):
+                found["skills/README.md"].add("/".join(parts[:3 if parts[1] == "custom" else 4]))
+            elif parts[0] == "scripts" and path.suffix in {".py", ".ps1"}:
+                found["scripts/README.md"].add(rel)
+            elif parts[0] == "plugins" and len(parts) > 2:
+                found["README.md"].add("/".join(parts[:2]))
+        self.assertEqual(len(found), 3)
+        missing = {}
+        for page, wanted in found.items():
+            listed = {target for target, _ in links(page, (ROOT / page).read_text(encoding="utf-8"))}
+            missing[page] = sorted(wanted - listed)
+        self.assertEqual({page: names for page, names in missing.items() if names}, {}, "Add a line to that page")
 
     def test_catalog_index_lists_every_page_and_project(self):
         index = "github-repos/README.md"

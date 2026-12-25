@@ -6,8 +6,7 @@ Bryan's portable Claude Code and Codex setup: his rules, skills and mods, a secu
 
 | Folder or file | What it holds |
 |---|---|
-| [`skills/custom/`](skills/custom) | Bryan's own skills |
-| [`skills/external/`](skills/external) | Downloaded skills, one folder each: `<author or collection>/<skill>/` |
+| [`skills/`](skills/README.md) | Bryan's own skills in `custom/`, downloaded ones in `external/` |
 | [`plugins/`](plugins) | Bryan's own Claude Code mods; `.claude-plugin/` is their marketplace listing |
 | [`global/`](global) | His rules for every project: [RULES.md](global/RULES.md) for both hosts, [CODEX.md](global/CODEX.md) for Codex |
 | [`knowledge/`](knowledge/README.md) | How Tool Advisor works, the reel library and past decisions |
@@ -15,7 +14,7 @@ Bryan's portable Claude Code and Codex setup: his rules, skills and mods, a secu
 | [`docs/`](docs/README.md) | Guides for setup, security, records and Codex |
 | [`inventory.json`](inventory.json) | Every skill, plugin, MCP server and tool: source, version and review result ([how to read it](docs/INVENTORY.md)) |
 | [`installations/`](installations) | What was installed on each device, and when |
-| [`scripts/`](scripts) | Setup, the install check, library search and update checks |
+| [`scripts/`](scripts/README.md) | Setup, the install check, library search and update checks |
 | [`tests/`](tests) | Automatic checks for the scripts and for this layout |
 | [`AGENTS.md`](AGENTS.md) | Instructions for an AI agent working in this repository |
 
@@ -41,7 +40,18 @@ Keep the folder: Tool Advisor reads its library from here. Update it with `git p
 
 ### My Claude Code mods
 
-`skill-approval-card`, `session-bar`, `explain-commands`, `help-me-decide`, `stop-looping` and `remember-this` live in `plugins/`. Install them one command at a time, then restart Claude:
+Small additions to Claude Code, saved in `plugins/`:
+
+| Mod | What it does |
+|---|---|
+| [`skill-approval-card`](plugins/skill-approval-card) | Shows a skill's security review as a card before you choose Allow or Deny. Always install it: it is half of the install approval layout (see "Approval layout" in [docs/NATIVE-APPROVAL.md](docs/NATIVE-APPROVAL.md)). |
+| [`session-bar`](plugins/session-bar) | Shows your goal, progress, context use and usage limits above the message box |
+| [`explain-commands`](plugins/explain-commands) | Adds a plain-English line to every permission prompt |
+| [`help-me-decide`](plugins/help-me-decide) | Shows one card per option when Claude asks you to choose |
+| [`stop-looping`](plugins/stop-looping) | Stops Claude from trying the same failing step a third time |
+| [`remember-this`](plugins/remember-this) | Saves your corrections and preferences after you press Save |
+
+Install them one command at a time, then restart Claude:
 
 ```sh
 claude plugin marketplace add bryanhon98/dev-workspace
@@ -49,7 +59,7 @@ claude plugin install skill-approval-card@dev-workspace
 claude plugin install session-bar@dev-workspace
 ```
 
-`skill-approval-card` is always needed: it is half of the install approval layout (see "Approval layout" in [docs/NATIVE-APPROVAL.md](docs/NATIVE-APPROVAL.md)). `session-bar` shows the goal, progress, context use and usage limits. Update with `claude plugin marketplace update dev-workspace`, then `claude plugin update <name>@dev-workspace`.
+Update with `claude plugin marketplace update dev-workspace`, then `claude plugin update <name>@dev-workspace`.
 
 ## Everyday use
 
@@ -81,6 +91,6 @@ python -m unittest discover -s tests
 git diff --check
 ```
 
-The tests also fail on broken links, documents nobody links to, files saved twice and skills in the wrong folder. The `workspace-sync` skill publishes changes. Passwords, tokens, raw settings, chats and private project data are never published.
+The tests also fail on broken links, documents nobody links to, files saved twice, skills in the wrong folder, and skills, scripts or mods missing from their page. The `workspace-sync` skill publishes changes. Passwords, tokens, raw settings, chats and private project data are never published.
 
 This is a personal repository without an overall license. Skills under `skills/external/` keep their own licenses.
