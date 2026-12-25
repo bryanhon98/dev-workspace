@@ -217,7 +217,7 @@
   },
   "evidence": [
     {
-      "local_ref": "skills/external/find-skills/SKILL.md",
+      "local_ref": "skills/external/vercel-labs/find-skills/SKILL.md",
       "finding": "Saved instruction content exactly matches current upstream at 92a9a34. Existing candidate was available in the repo before this question."
     },
     {

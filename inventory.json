@@ -38,7 +38,7 @@
       },
       {
         "name": "find-skills",
-        "path": "skills/external/find-skills",
+        "path": "skills/external/vercel-labs/find-skills",
         "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
         "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
         "extra_files": [],
@@ -178,7 +178,7 @@
       },
       {
         "name": "council",
-        "path": "skills/external/council",
+        "path": "skills/external/0xnyk/council",
         "version": "14d398f44771be1fc49488ab1b8a348ed76ca172",
         "source": "https://github.com/0xNyk/council-of-high-intelligence/tree/14d398f44771be1fc49488ab1b8a348ed76ca172",
         "extra_files": [],
@@ -442,7 +442,7 @@
       "audit_detail": "packaged-requires-fresh-scan",
       "restorable": true,
       "restore_method": "core-advisor-payload",
-      "bundle": "skills/external/council",
+      "bundle": "skills/external/0xnyk/council",
       "purpose": "Council of High Intelligence: 3-18 thinker personas debate a hard decision in blind, anonymized rounds and vote; a separate Chairman writes the verdict. Codex and Claude use different upstream versions (see host_overrides).",
       "required_tools": [
         "skillspector",
@@ -480,13 +480,13 @@
           "live_workflow_execution_verified": false
         }
       },
-      "payload_path": "skills/external/pinned/council/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+      "payload_path": "skills/external/0xnyk/council-claude",
       "host_overrides": {
         "claude": {
           "version": "e2563c6b2763a62c70e65a0117cfb225401bed0c",
           "source": "https://github.com/0xNyk/council-of-high-intelligence/tree/e2563c6b2763a62c70e65a0117cfb225401bed0c",
           "status": "installed-files-verified",
-          "payload_path": "skills/external/pinned/council/e2563c6b2763a62c70e65a0117cfb225401bed0c",
+          "payload_path": "skills/external/0xnyk/council-claude",
           "layout": "Upstream Claude SKILL.md unmodified (no real-workers host override, by Bryan's choice 2026-12-07). Skill folder holds SKILL.md, scripts/detect-providers.sh, configs/ and agents/; the 18 persona files are also copied into Claude's user agents folder as council-*.md, which the upstream SKILL.md requires.",
           "runtime_notes": "Auto-routing may run detected Codex/Gemini/Cursor/Ollama CLIs (Codex seats use auto_approve=true) and, if NVIDIA_API_KEY or a configured api_key_env is set, send prompts to that provider. Use --no-auto-route or no_auto_route: true in .council.yaml for Claude-only runs.",
           "sha256": {
@@ -655,7 +655,7 @@
       "audit_detail": "installed-with-reviewed-concerns",
       "restorable": true,
       "restore_method": "core-advisor-payload",
-      "bundle": "skills/external/find-skills",
+      "bundle": "skills/external/vercel-labs/find-skills",
       "purpose": "Discover candidate agent skills through skills.sh and assess sources before recommending them",
       "required_tools": [
         "skillspector",
@@ -717,11 +717,11 @@
         "skillspector"
       ],
       "setup_requirements": "Run SkillSpector before restoration; retain exception only for exact hashes and findings. Install reviewed rea-agents 6.7.0 CLI and configure Codex MCP; reconnect client. Optional engines separate.",
-      "note": "Reviewed payload saved under skills/external/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration. windows-local (2026-12-06): installed newer upstream revision 1b983b4 (skill metadata v63) via SkillSpector HIGH review and host approval; skill text only, REA CLI/MCP not installed there. The saved payload in this repo is still 6.7.0.",
+      "note": "Reviewed payload saved under skills/external/morluto/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration. windows-local (2026-12-06): installed newer upstream revision 1b983b4 (skill metadata v63) via SkillSpector HIGH review and host approval; skill text only, REA CLI/MCP not installed there. The saved payload in this repo is still 6.7.0.",
       "exceptions": [
         "rea-6.7.0-20261024-user-approved"
       ],
-      "payload_path": "skills/external/reverse-engineer-anything",
+      "payload_path": "skills/external/morluto/reverse-engineer-anything",
       "host_overrides": {
         "codex": {
           "version": "7.1.0",
@@ -821,7 +821,7 @@
         "skillspector"
       ],
       "setup_requirements": "Fresh complete static SkillSpector scan before restoration. GSAP runtime is a separate dependency. No paid account required.",
-      "bundle": "skills/external/pinned/animation-performance/f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "bundle": "skills/external/emilkowalski/animation-performance",
       "sha256": {
         "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
         "SKILL.md": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80"
@@ -904,7 +904,7 @@
         "skillspector"
       ],
       "setup_requirements": "Fresh complete static SkillSpector scan before restoration. GSAP runtime is a separate dependency. No paid account required.",
-      "bundle": "skills/external/pinned/gsap-core/aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "bundle": "skills/external/greensock/gsap-core",
       "sha256": {
         "LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
         "SKILL.md": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
@@ -943,7 +943,7 @@
         "skillspector"
       ],
       "setup_requirements": "Stage exact source, review dependencies and scan before restoration. Current observed install does not certify security.",
-      "bundle": "skills/external/pinned/gsap-performance/aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "bundle": "skills/external/greensock/gsap-performance"
     },
     {
       "name": "gsap-plugins",
@@ -995,7 +995,7 @@
         "skillspector"
       ],
       "setup_requirements": "Fresh complete static SkillSpector scan before restoration. GSAP runtime is a separate dependency. No paid account required.",
-      "bundle": "skills/external/pinned/gsap-scrolltrigger/aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "bundle": "skills/external/greensock/gsap-scrolltrigger",
       "sha256": {
         "LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
         "SKILL.md": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
@@ -1017,7 +1017,7 @@
         "skillspector"
       ],
       "setup_requirements": "Fresh complete static SkillSpector scan before restoration. GSAP runtime is a separate dependency. No paid account required.",
-      "bundle": "skills/external/pinned/gsap-timeline/aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "bundle": "skills/external/greensock/gsap-timeline",
       "sha256": {
         "LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
         "SKILL.md": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
@@ -1219,7 +1219,9 @@
       "archive_sha256": "51c22da2bc35aa2fc90ffe44a2d72293afabf2d46442b192d4cc2c77bb82cdda",
       "scope": "user",
       "purpose": "Default Codex coordination with selective delegation and independent review.",
-      "hosts": ["codex"],
+      "hosts": [
+        "codex"
+      ],
       "audit_status": "reviewed-with-exceptions",
       "restorable": true,
       "restore_method": "agent-reviewed-source",
@@ -1254,7 +1256,7 @@
       "device_audits": {
         "windows-local": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-windows-local-20261101/review.json"
       },
-      "payload_path": "skills/external/watch"
+      "payload_path": "skills/external/bradautomates/watch"
     },
     {
       "name": "reel-knowledge-extractor",
@@ -1836,7 +1838,7 @@
       "audit_detail": "reviewed-with-disclosed-incomplete-scan",
       "restorable": false,
       "note": "Installed on windows-local; skill byte equality and local Markdown cleaning verified. Future restoration needs fresh review.",
-      "payload_path": "skills/external/remove-ai-marks",
+      "payload_path": "skills/external/guillaumemeyer/remove-ai-marks",
       "host_overrides": {
         "codex": {
           "version": "c88e396a49cc95633d8c88fc94552fbb31237653",
@@ -1894,9 +1896,8 @@
       "restore_method": "fresh-scan-reviewed-install",
       "required_tools": [],
       "setup_requirements": "No credentials or external service required for prose editing. Optional package validator uses Python 3; built-in skill-creator validation requires PyYAML. Restart/start a new host session to discover updated instructions.",
-      "note": "Customized from upstream 4.0.0 plus unreleased changes at the recorded revision. All 15 installed files match the staged payload after reviewed MCP installation. Customization contains only two prose preferences; document layout constraints are task-specific. Structural and coordinator behavior checks passed; independent behavior benchmark and new-session discovery unverified. Native prompt display is not independently attested by the tool result.",
+      "note": "Customized from upstream 4.0.0 plus unreleased changes at the recorded revision; compare with GitHub at that revision (the identical saved original was removed on 2026-12-25). All 15 installed files match the staged payload after reviewed MCP installation. Customization contains only two prose preferences; document layout constraints are task-specific. Structural and coordinator behavior checks passed; independent behavior benchmark and new-session discovery unverified. Native prompt display is not independently attested by the tool result.",
       "custom_source_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/humanizer",
-      "upstream_backup_path": "skills/external/humanizer",
       "host_overrides": {
         "codex": {
           "version": "4.0.0+bryan.3",

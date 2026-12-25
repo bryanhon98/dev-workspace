@@ -22,7 +22,7 @@
   ],
   "decision": {
     "current": "Revision bryan.3: the two preferences live directly in SKILL.md; the separate reference file is removed. Original output modes, all 26 patterns, code and MIT license stay identical to the pinned upstream.",
-    "layout": "Upstream snapshot in skills/external/humanizer; deployable customization in skills/custom/humanizer. Inventory distinguishes the two.",
+    "layout": "Deployable customization in skills/custom/humanizer. The upstream snapshot in skills/external/humanizer was removed on 2026-12-25: it was byte-identical to blader/humanizer at a32f24407364c74c812b43c15926d638bee1e072.",
     "history": [
       "2026-12-02 bryan.1: added final-only pasted output and an audience/detail/format reference.",
       "2026-12-03 bryan.2: Bryan rejected the inferred final-only output, automatic term explanations and duplicate sentence-opening guidance; original output modes restored.",
