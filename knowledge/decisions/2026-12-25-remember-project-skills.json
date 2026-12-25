@@ -1,6 +1,6 @@
 {
   "id": "2026-12-25-remember-project-skills",
-  "recorded_at": "2026-12-25T06:47:23+00:00",
+  "recorded_at": "2026-12-25T07:02:03+00:00",
   "status": "Draft on branch feature/remember-project-skills. Not merged and not active: blocked-independent-review.",
   "task": "Let later chats in a project know which skills Tool Advisor and the user already chose for it",
   "device_alias": "windows-local",
@@ -11,14 +11,15 @@
   ],
   "observed_problem": {
     "expected": "The user expected a later chat to know the skills that Tool Advisor had already chosen for a project.",
-    "actual": "The choice stays in the chat where it was confirmed. BUILD-FLOW saved it in the task ledger and in dated decisions, which a new chat does not read at its start.",
-    "evidence": "Local chat files, read for counts and first messages only: Tool Advisor was invoked in three chats across all projects. In one private project, a separate later chat began with the user naming the skill to use."
+    "actual": "By the current text, the choice is saved in the task ledger and in dated decisions. A new chat does not load either of them at its start.",
+    "evidence": "The user's own question on 2026-12-25, and the BUILD-FLOW text. Local chat files, counted without reading out their text: the Tool Advisor command was typed in three chats, one on Claude Code (2026-12-19) and two on Codex (2026-11-29 and 2026-12-23).",
+    "not_reproduced": "No chat was found in which a Tool Advisor choice was lost. In the private project that led to the question, the user mentioned an advisor in two messages, but no Tool Advisor start was found."
   },
-  "root_cause": "Confirmed by reading BUILD-FLOW: no step puts the confirmed skills in a file that the host loads in every chat. That a short list there makes a new chat use them more often is a hypothesis.",
+  "root_cause": "From reading BUILD-FLOW: no step puts the confirmed skills in a file that the host loads in every chat. That a short list there makes a new chat use them more often is a hypothesis.",
   "scope": "Tool Advisor only. global/RULES.md is unchanged, so chats that never use Tool Advisor get nothing new.",
   "candidates": [
     {
-      "identity": "One optional step in BUILD-FLOW that writes a short list into the project's CLAUDE.md or AGENTS.md",
+      "identity": "One optional step in BUILD-FLOW that writes a short list into the project's existing instruction file (CLAUDE.md or AGENTS.md)",
       "fit": "Uses a file that both hosts already load",
       "costs": "One extra question for work that continues, and a few lines loaded in each chat of that project",
       "uncertainties": "The effect on skill use is not measured"
@@ -55,7 +56,8 @@
   },
   "independent_review": {
     "status": "blocked-independent-review",
-    "reason": "It needs a separate reviewer agent, and the user has not been asked yet."
+    "reason": "It needs a separate reviewer agent, which the user has to allow first.",
+    "how_to_read": "Use git diff or git show. Do not check this branch out in the live folder: both hosts read BUILD-FLOW.md from there."
   },
   "feedback": {
     "user_reported": "Agreed to the manual example on 2026-12-25.",
@@ -67,5 +69,6 @@
     "A new chat ignores the list",
     "The user wants the same for skills chosen without Tool Advisor"
   ],
-  "supersedes": []
+  "supersedes": [],
+  "limits": "Tool Advisor is rarely used so far, so the benefit is small until it is used more. Skills opened directly, without Tool Advisor, get no list from this step."
 }

@@ -126,7 +126,7 @@ Candidates are selected by requirements, not all activated at every step. Extern
 
 ## Keep the choice for later chats
 
-A confirmed combination is known only in the chat that confirmed it. A new chat sees every installed skill and nothing that says which ones were chosen for this project. When the work will continue in later chats, offer once, right after the confirmation, to save the choice in the file that this host reads at the start of every chat in the project: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex.
+A confirmed combination is known only in the chat that confirmed it. A new chat sees every installed skill and nothing that says which ones were chosen for this project. When the work will continue in later chats, offer once, right after the confirmation, to save the choice in the project's instruction file: the one that already exists and that this host loads at the start of every chat (`CLAUDE.md` or `AGENTS.md`). Create one only if there is none that this host loads.
 
 ```markdown
 ## Skills to use here
@@ -135,7 +135,7 @@ A confirmed combination is known only in the chat that confirmed it. A new chat 
 
 - Show the exact lines first. Write them only after the user says yes, and do not ask again in the same chat after a no.
 - List only confirmed skills that are installed on this host, one line each. The list never authorizes an install.
-- Keep one list. A later change edits it, and a dropped skill leaves it.
+- Keep one list. A later change edits it, and a dropped skill leaves it. If the two hosts load different files, each file has its own list.
 - If other people use the repository, say that they will see the list.
 - Skip the offer for one-off work.
 
