@@ -17,12 +17,13 @@ Routine sanitized backup publishing to `bryanhon98/dev-workspace` is already aut
 
 ## One component, one saved copy
 
-Old scan archives and second copies of the same skill once piled up because nobody removed the previous copy. `tests/test_repo_hygiene.py` now fails when that happens. To keep it green:
+Old scan archives and second copies of the same skill once piled up because nobody removed the previous copy. `tests/test_repo_hygiene.py` now fails when that happens, and on broken links and files in the wrong folder. To keep it green:
 
-- Save skills under `skills/custom/<name>/` (his own) or `skills/external/<owner>/<name>/` / `skills/external/pinned/<name>/<revision>/` (downloaded).
+- Save skills under `skills/custom/<name>/` (his own) or `skills/external/<author or collection>/<name>/` (downloaded), one copy each. Git history keeps older revisions.
 - When saving a new revision or layout, delete the old copy in the same commit and point the inventory entry at the new path (`bundle`, `payload_path`, `backup_path` or `upstream_backup_path`).
 - Do not save scan reports, audit archives or per-skill approval ledgers. Scan evidence lives in the review output and Git history.
 - When a policy change retires a file type, delete the existing files in the same change.
+- Link every new document from its folder's README. Finished, dated write-ups go in `docs/reports/`.
 
 ## inventory.json and installation logs
 
@@ -34,7 +35,7 @@ Old scan archives and second copies of the same skill once piled up because nobo
 
 ## Catalog of mentioned GitHub projects
 
-When he mentions a potentially useful GitHub skill, plugin, MCP, agent or AI project, save a small, deduplicated entry in the right `github-repos/` category if its official identity can be verified: official link, observed revision/date, purpose, use case, overlap, prerequisites and unverified status. This is catalog-only: never download, execute or install it, add it to `inventory.json`, or claim security approval. An application is not a skill just because it contains skills. If offline, report the deferred save.
+When he mentions a potentially useful GitHub skill, plugin, MCP, agent or AI project, save a small, deduplicated entry in the right `github-repos/` category if its official identity can be verified: official link, observed revision/date, purpose, use case, overlap, prerequisites and unverified status. This is catalog-only: never download, execute or install it, add it to `inventory.json`, or claim security approval. An application is not a skill just because it contains skills. Start the entry with a linked heading, `## [Name — author](https://github.com/owner/repo)`, on the page for its job, and add the name to the table in `github-repos/README.md`. If offline, report the deferred save.
 
 ## Rule edits
 
