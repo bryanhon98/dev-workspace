@@ -1,7 +1,7 @@
 {
   "id": "2026-12-25-remember-project-skills",
-  "recorded_at": "2026-12-25T07:02:03+00:00",
-  "status": "Draft on branch feature/remember-project-skills. Not merged and not active: blocked-independent-review.",
+  "recorded_at": "2026-12-25T11:05:08+00:00",
+  "status": "Tested on Claude Code. Draft on branch feature/remember-project-skills. Not merged and not active: the final text waits for the reviewer's second check and for the user's yes.",
   "task": "Let later chats in a project know which skills Tool Advisor and the user already chose for it",
   "device_alias": "windows-local",
   "constraints": [
@@ -13,16 +13,16 @@
     "expected": "The user expected a later chat to know the skills that Tool Advisor had already chosen for a project.",
     "actual": "By the current text, the choice is saved in the task ledger and in dated decisions. A new chat does not load either of them at its start.",
     "evidence": "The user's own question on 2026-12-25, and the BUILD-FLOW text. Local chat files, counted without reading out their text: the Tool Advisor command was typed in three chats, one on Claude Code (2026-12-19) and two on Codex (2026-11-29 and 2026-12-23).",
-    "not_reproduced": "No chat was found in which a Tool Advisor choice was lost. In the private project that led to the question, the user mentioned an advisor in two messages, but no Tool Advisor start was found."
+    "reproduced": "In throwaway projects without a list, a new chat could not name the earlier choice (1 of 1) and did not open the chosen skill for a matching request (0 of 4). No real chat was found in which a Tool Advisor choice was lost."
   },
-  "root_cause": "From reading BUILD-FLOW: no step puts the confirmed skills in a file that the host loads in every chat. That a short list there makes a new chat use them more often is a hypothesis.",
+  "root_cause": "No step in BUILD-FLOW puts the confirmed skills in a file that the host loads in every chat.",
   "scope": "Tool Advisor only. global/RULES.md is unchanged, so chats that never use Tool Advisor get nothing new.",
   "candidates": [
     {
-      "identity": "One optional step in BUILD-FLOW that writes a short list into the project's existing instruction file (CLAUDE.md or AGENTS.md)",
+      "identity": "One optional step in BUILD-FLOW that writes a short list into the project file that the host loads (CLAUDE.md or AGENTS.md)",
       "fit": "Uses a file that both hosts already load",
       "costs": "One extra question for work that continues, and a few lines loaded in each chat of that project",
-      "uncertainties": "The effect on skill use is not measured"
+      "uncertainties": "Codex is not tested"
     },
     {
       "identity": "A rule in global/RULES.md",
@@ -43,20 +43,58 @@
       "knowledge/BUILD-FLOW.md",
       "docs/WORKFLOW-REGRESSION-CASES.md (case W11)"
     ],
-    "completed": "Draft and test case only"
+    "completed": "Text, test case and tests on Claude Code. Not merged."
   },
   "evidence": {
-    "tests": "The repository tests pass on this branch. They do not check routing text.",
-    "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. No later chat has been observed yet.",
-    "unperformed": [
-      "Independent fresh-context review",
-      "Case W11, one unrelated project type and one simple task, before and after",
-      "A new chat in a project that has the list"
+    "method": "Real new Claude Code chats in throwaway folders, with the normal ask-first permission mode and the security hook on, on two Claude models. An independent agent ran the first round. The author checked its raw files, corrected the text and ran the second round.",
+    "list_effect": "The same request to plan a feature opened the listed skill in 0 of 4 chats without a list, 4 of 4 with the list in CLAUDE.md, and 4 of 4 with the list only in AGENTS.md.",
+    "fault_found_in_the_first_draft": "It saved lines about one task, such as 'Planning the lamp repair booking feature'. A later chat about a different feature then opened no skill (0 of 3). The final text asks for the kind of work, such as 'When you plan a new feature': 6 of 6 later chats about a different feature opened the skill.",
+    "final_text": [
+      "Work that continues: the chat showed the exact lines and wrote nothing before a yes (7 of 7).",
+      "After a yes: only the right file changed (6 of 6). In 3 projects with only AGENTS.md, no CLAUDE.md was added.",
+      "One-off work: no offer (1 of 1).",
+      "One full run from the Tool Advisor command to a later chat: questions, proposal, wait for a yes, build, offer, yes, saved, and the later chat opened the listed skill.",
+      "Project types: a small website and a small Python script."
+    ],
+    "first_draft_only": [
+      "After a no, the chat did not ask again (1 of 1).",
+      "A chosen skill that was not installed stayed out of the list (1 of 1).",
+      "A one-word fix in a project with a list changed only that file and asked nothing (2 of 2).",
+      "Dropping a skill edited the same list. The old text gave the same result, so this shows no improvement."
+    ],
+    "old_text": "In the same situation the chat made no offer and saved nothing (1 of 1).",
+    "which_file_loads": "With both files, Claude Code loaded only CLAUDE.md (2 of 2). With an @AGENTS.md import in CLAUDE.md it loaded both (2 of 2). Its guide says the same: https://code.claude.com/docs/en/memory.md, section AGENTS.md, read 2026-12-25.",
+    "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. Two new chats there named all five skills. No real task there has been observed yet.",
+    "repository_tests": "They pass on this branch, but they do not check routing text.",
+    "not_tested": [
+      "Codex",
+      "Memory plugins: they were left out of the test chats",
+      "A full run with a complete tool search: the test chats could not reach the web or the saved lists",
+      "Whether a listed skill gives a better result"
     ]
   },
   "independent_review": {
-    "status": "blocked-independent-review",
-    "reason": "It needs a separate reviewer agent, which the user has to allow first.",
+    "status": "First round done. The final text waits for the second check.",
+    "reviewer": "A separate agent with a clean context that did not write the change. It read the diff, the review rules and the raw chats, and ran its own chats.",
+    "first_verdict": "Pass after changes",
+    "objections": [
+      {
+        "objection": "With CLAUDE.md and AGENTS.md both present, the text did not say which file to use. The reviewer believed that Claude Code loads both.",
+        "disposition": "The text now names the file for each host. The belief was wrong, see which_file_loads. The suggested rule 'never keep a list in both' was not used, because Codex would then see no list."
+      },
+      {
+        "objection": "One chat built the page after the reply 'pick them yourself', before a clear confirmation. The reviewer suggested an extra sentence in step 4.",
+        "disposition": "Not changed. The proposal was already shown, and the reply came from a fixed script, so it could be read as a yes. Seen once and not part of this change. Reopen it if it happens in a real chat."
+      },
+      {
+        "objection": "Dropping a skill gave the same result with the old text.",
+        "disposition": "Agreed, and recorded as no improvement."
+      },
+      {
+        "objection": "The text did not say that the offer is skipped when no skill was chosen.",
+        "disposition": "Added."
+      }
+    ],
     "how_to_read": "Use git diff or git show. Do not check this branch out in the live folder: both hosts read BUILD-FLOW.md from there."
   },
   "feedback": {
