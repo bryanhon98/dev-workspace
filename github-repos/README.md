@@ -44,6 +44,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | Page | What it covers |
 |---|---|
 | [Nine projects, 8 November](research/2026-11-08-nine-projects.md) | Playwright; Chrome DevTools MCP; Firecrawl; whatsmyagentdoing; Claude-Mem; Hallmark; Last30Days; Watch; Graphify |
+| [Carousel of seven, 26 December](research/2026-12-26-carousel-seven.md) | Pipecat; Cline; Postiz; AnythingLLM; CrewAI; Browser Use |
 | [Agency Agents and OpenMontage, 8 November](research/2026-11-08-agency-agents-openmontage.md) | Agency Agents (never the bulk install); OpenMontage |
 | [Browser apartment walkthrough, 30 November](research/2026-11-30-apartment-walkthrough.md) | Three.js Skills; Blender Skills / archviz; Pascal Editor; MCP for Blender; Blender Kiln; Blueprint3D |
 | [ECC agent roster, 2 November](research/2026-11-02-ecc-agent-roster.md) | All 71 ECC agent roles |
