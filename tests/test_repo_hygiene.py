@@ -62,5 +62,24 @@ class RepoHygieneTests(unittest.TestCase):
         self.assertEqual(dupes, [], "Same SKILL.md saved twice")
 
 
+    def test_recorded_hashes_match_the_saved_files(self):
+        data = json.loads((ROOT / "inventory.json").read_text(encoding="utf-8"))
+        wrong = []
+        for c in data["components"]:
+            folder = next((c[key] for key in PATH_KEYS if c.get(key)), None)
+            for name, digest in (c.get("sha256") or {}).items() if folder and isinstance(c.get("sha256"), dict) else ():
+                saved = ROOT / folder / name
+                if not saved.is_file() or hashlib.sha256(saved.read_bytes()).hexdigest() != digest:
+                    wrong.append(f"{c['name']}: {name}")
+        self.assertEqual(wrong, [])
+
+    def test_core_skill_records_name_the_pinned_revision(self):
+        data = json.loads((ROOT / "inventory.json").read_text(encoding="utf-8"))
+        advisor = data["advisor"]
+        pinned = {p["name"]: p["version"] for p in advisor["payloads"] if p["name"] in advisor["required_skills"]}
+        recorded = {c["name"]: c["version"] for c in data["components"] if c["kind"] == "skill" and c["name"] in pinned}
+        self.assertEqual(recorded, pinned)
+
+
 if __name__ == "__main__":
     unittest.main()

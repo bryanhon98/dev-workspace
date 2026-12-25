@@ -13,6 +13,12 @@ inventory.json and compares the recorded version with its source:
 - Bryan's own skills in this repo: changed when the installed files differ
   from the repo copy.
 
+Core advisor skills are pinned to their saved copy, so they are compared by the
+pinned revision and marked as pinned.
+
+On Claude it also compares the installed plugins with inventory.json, because a
+plugin that is not recorded there cannot be restored on another device.
+
 It never downloads, scans or installs anything. Updates still go through the
 skill-install-review workflow (scan, then Bryan's Allow).
 """
@@ -127,7 +133,40 @@ def check_one(name, entry, skills_root, fetch=fetch_json, cache=None):
         return {**result, 'status': 'error', 'note': str(exc)[:200]}
 
 
-def check(host, skills_root=None, fetch=fetch_json):
+def _device_json(path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
+def check_plugins(components, claude_home):
+    """Claude plugins on this device that inventory.json does not describe correctly. Local files only."""
+    installed = _device_json(Path(claude_home) / 'plugins/installed_plugins.json').get('plugins') or {}
+    enabled = _device_json(Path(claude_home) / 'settings.json').get('enabledPlugins') or {}
+    by_id, by_name = {}, {}
+    for item in components:
+        if item.get('kind') == 'plugin' and 'claude' in item.get('hosts', ['claude']):
+            # A plugin_id names the exact marketplace; a namesake from elsewhere is a different plugin.
+            if item.get('plugin_id'):
+                by_id[item['plugin_id']] = item
+            else:
+                by_name[item['name']] = item
+    problems = []
+    for key, copies in sorted(installed.items()):
+        record = by_id.get(key) or by_name.get(key.split('@')[0])
+        versions = sorted({str(copy.get('version')) for copy in copies})
+        if record is None:
+            problems.append({'plugin': key, 'problem': 'installed but not in inventory.json'})
+        elif record.get('audit_status') in ('blocked', 'deferred') or record.get('status') == 'retired':
+            state = 'retired' if record.get('status') == 'retired' else record['audit_status']
+            problems.append({'plugin': key, 'problem': 'installed but recorded as ' + state})
+        elif versions != [str(record.get('version'))]:
+            problems.append({'plugin': key, 'problem': 'installed version ' + ', '.join(versions) +
+                             ', but inventory.json says ' + str(record.get('version'))})
+    problems += [{'plugin': key, 'problem': 'turned on in settings but not installed'}
+                 for key, on in sorted(enabled.items()) if on and key not in installed]
+    return {'checked': len(installed), 'problems': problems}
+
+
+def check(host, skills_root=None, fetch=fetch_json, claude_home=None):
     skills_root = Path(skills_root or host_profiles.default_skills_root(host))
     inventory = json.loads((ROOT / 'inventory.json').read_text(encoding='utf-8'))
     entries = {}
@@ -141,12 +180,24 @@ def check(host, skills_root=None, fetch=fetch_json):
                 if key in override:
                     selected[key] = override[key]
             entries.setdefault(item['name'], selected)
+    advisor = inventory.get('advisor') or {}
+    pinned = {p['name']: p for p in advisor.get('payloads', [])
+              if p['name'] in advisor.get('required_skills', [])}
+    for name, payload in pinned.items():
+        entries[name] = {**entries.get(name, {}), 'name': name,
+                         'version': payload['version'], 'source': payload['source']}
     cache = {}
     results = [check_one(name, entries.get(name), skills_root, fetch, cache)
                for name in installed_skills(skills_root)]
-    return {'host': host, 'checked': len(results),
-            'updates': [r['name'] for r in results if r['status'] == 'update'],
-            'results': results}
+    for r in results:
+        if r['name'] in pinned and r['status'] == 'update' and source_of(entries[r['name']])['kind'] != 'own':
+            r['note'] = 'core skill, pinned: save and review the new version in the repo first'
+    report = {'host': host, 'checked': len(results),
+              'updates': [r['name'] for r in results if r['status'] == 'update'],
+              'results': results}
+    if host == 'claude' and claude_home is not None:
+        report['plugins'] = check_plugins(inventory['components'], claude_home)
+    return report
 
 
 WORDS = {'current': 'up to date', 'update': 'UPDATE AVAILABLE',
@@ -163,6 +214,13 @@ def text_report(report):
         if r.get('note'):
             line += ' (' + r['note'] + ')'
         lines.append(line)
+    plugins = report.get('plugins')
+    if plugins:
+        lines.append('Plugins compared with inventory.json: ' +
+                     (str(len(plugins['problems'])) + ' to fix' if plugins['problems'] else 'all match') +
+                     ' (' + str(plugins['checked']) + ' plugins checked)')
+        lines += ['- ' + p['plugin'] + ': PLUGIN RECORD PROBLEM (' + p['problem'] + ')'
+                  for p in plugins['problems']]
     lines.append('Nothing was installed. Updates go through the security review and your Allow.')
     return '\n'.join(lines)
 
@@ -172,7 +230,7 @@ def main(argv=None):
     parser.add_argument('--host', choices=['claude', 'codex'], default='claude')
     parser.add_argument('--json', action='store_true', help='print JSON instead of text')
     args = parser.parse_args(argv)
-    report = check(args.host)
+    report = check(args.host, claude_home=host_profiles.default_home('claude') if args.host == 'claude' else None)
     print(json.dumps(report, indent=2) if args.json else text_report(report))
     return 0
 

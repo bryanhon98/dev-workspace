@@ -21,6 +21,12 @@ Three files record what Bryan has and where it is installed.
 | `blocked` | Not installed because of a blocker |
 | `deferred` | Bryan chose not to install it for now |
 
+## Third-party Claude plugins
+
+These entries carry two extra fields: `plugin_id` (`name@marketplace`, exactly as Claude lists it) and `marketplace` (the GitHub repository to add first). They stay manual. Bryan adds the marketplace, then installs the `plugin_id`, with the same two commands as "My Claude Code mods" in the [README](../README.md). `device_observations` says whether a plugin was turned on or off on each device.
+
+`python scripts/check_skill_updates.py --host claude` compares this device's plugins with these entries. It reports a plugin that is not recorded, is recorded as `blocked`, `deferred` or retired, has a different version, or is turned on but not installed. It reads local files only and changes nothing.
+
 ## Updating
 
 - Core skills (`advisor.payloads`) stay pinned to their saved copies, because the `skill_security` MCP reviews exactly those bytes. Update one by saving the new upstream revision, updating its payload entry and running the core install again.

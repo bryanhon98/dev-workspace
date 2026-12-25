@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 94 already saved in this repository and 358 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **452 entries**, 98 already saved in this repository and 354 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -156,8 +156,8 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Agent Flow** — Live tree of what each subagent is doing. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
 - **Auto-handoff** — Writes a short brief before Claude compacts and continues in a fresh session. [reel](https://www.instagram.com/reel/Dfd2Ic8FTP5/) +2
 - **Background sessions** — claude --bg starts a job, claude agents lists jobs, and attach or logs opens one. [reel](https://www.instagram.com/reel/Degov5oJoF1/)
-- **Blast Radius** — Stops a risky delete and lists the files it would remove, including ones Git does not track. [reel](https://www.instagram.com/reel/Deu2y6rj40u/)
-- **Cache Tax** — Warns when the prompt cache goes cold and can keep it warm, so one message does not re-read the whole chat. [reel](https://www.instagram.com/reel/DeUDrCLhi3H/)
+- **Blast Radius** — Stops a risky delete and lists the files it would remove, including ones Git does not track. Saved as `blast-radius`. [reel](https://www.instagram.com/reel/Deu2y6rj40u/)
+- **Cache Tax** — Warns when the prompt cache goes cold and can keep it warm, so one message does not re-read the whole chat. Saved as `cache-tax`. [reel](https://www.instagram.com/reel/DeUDrCLhi3H/)
 - **CC Arcade** — Small games inside Claude Code. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
 - **cctop** — Task-manager view of context use, cache, rate limits and subagents. [reel](https://www.instagram.com/reel/DeSPqJPJM3j/)
 - **Claude Apps** — Anything you build in Claude can be installed as a Mac or Windows app with its own window. [reel](https://www.instagram.com/reel/DgWYr7wuzeF/) +1
@@ -165,7 +165,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Claude Code Projects** — Paste a list of tasks and Claude runs each as a cloud thread on its own branch with a pull request. [reel](https://www.instagram.com/reel/DeqCklPlIh-/)
 - **Claude Mods (the feature)** — Describe a change in plain words and Claude Code builds it: sessions that message each other, custom dashboards, a guard that holds dangerous commands, or a router that sends easy jobs to a cheap model. *Note: Install only mods you trust; a mod has full access to your machine.* [reel](https://www.instagram.com/reel/DfPZc7_tB4-/) +6
 - **Claude Motion (official)** — Type /motion with a document and Claude builds an editable animated explainer from code. *Note: No generated footage of people.* [reel](https://www.instagram.com/reel/DeRjHf_E78n/) +2
-- **Claude Skins** — Themes for Claude Code: seven built in, or your own colours. *Note: Looks only.* [reel](https://www.instagram.com/reel/DesR_j9FM3K/)
+- **Claude Skins** — Themes for Claude Code: seven built in, or your own colours. *Note: Looks only.* Saved as `skins`. [reel](https://www.instagram.com/reel/DesR_j9FM3K/)
 - **Claude upgrades, late 2026** — Ten updates in one reel: Claude Apps, MCP 2.0, code mode, /ship, whiteboards, sheets, data dashboards, meeting notes, Fable Advisor and a monthly recap. [reel](https://www.instagram.com/reel/DgMJbHzBm3a/)
 - **claude-hud** — Shows what Claude is doing live. [reel](https://www.instagram.com/reel/DbQgCnwERZr/)
 - **Code mode** — Claude writes one small script that makes many tool calls at once, instead of sending every call and result through the chat. Saves most when a tool has many actions. [reel](https://www.instagram.com/reel/Df5QaemDt53/) +4
@@ -173,7 +173,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Insomnia** — Keeps a Mac awake with the lid closed while agents run. *Note: macOS only.* [reel](https://www.instagram.com/reel/DfMdnRpNuLJ/) +1
 - **lot-map** — A live map of what Claude Code is doing, in a pane beside the chat. [link shown](https://github.com/alexeyw/lot-map) [reel](https://www.instagram.com/reel/DfquVj0y5VM/)
 - **Mod packs (Hamza, Yeonwoo Sung)** — Chat-full bar, delete guard, Spotify lyrics, sticky notes, timeline and a loop detective. [reel](https://www.instagram.com/reel/Dfc5R2dgdzu/)
-- **prismantis** — Shows charts, flowcharts and coloured tables instead of walls of text. [reel](https://www.instagram.com/reel/Dfc5R2dgdzu/)
+- **prismantis** — Shows charts, flowcharts and coloured tables instead of walls of text. Saved as `prismantis`. [reel](https://www.instagram.com/reel/Dfc5R2dgdzu/)
 - **Project Artifact** — A private status page that stays up to date for a project. [reel](https://www.instagram.com/reel/DfAUsdwMkCp/)
 - **Prompt Master** — Checks a prompt against 35 common failure points before Claude answers. Saved as `nidhinjs/prompt-master`. [reel](https://www.instagram.com/reel/DdZP9vAhUK8/)
 - **Prompt Master mod** — Reads a rough idea, asks what is missing and rewrites it as a proper prompt. [reel](https://www.instagram.com/reel/DfkG9Q0B015/) +1

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import functools
 import glob
 import hashlib
 import html
@@ -57,6 +58,7 @@ def without_bait(text):
     return ' '.join(kept)
 
 
+@functools.lru_cache(maxsize=None)  # every command cleans the same few thousand texts many times
 def without_bait_phrase(text):
     return re.sub(r'\s{2,}', ' ', BAIT_PHRASE.sub('', text)).strip()
 
@@ -1222,7 +1224,7 @@ def main():
                     raise ValueError('Archive hash mismatch: ' + f['path'])
             for path, content in generated().items():
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content, encoding='utf-8')
+                path.write_bytes(content.encode('utf-8'))  # write_text would add Windows line endings
             result = verify()
         sys.stdout.reconfigure(encoding='utf-8')  # external text may not fit a Windows code page
         print(json.dumps(result, indent=2, ensure_ascii=False))

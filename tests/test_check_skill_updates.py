@@ -140,5 +140,51 @@ class SkillUpdateCheckTests(unittest.TestCase):
         self.assertEqual(entry['version'], OLD)
 
 
+    def device(self, installed, enabled=None):
+        home = self.skills / 'claude-home'
+        (home / 'plugins').mkdir(parents=True)
+        (home / 'plugins/installed_plugins.json').write_text(self.mod.json.dumps(
+            {'plugins': {k: [{'version': v}] for k, v in installed.items()}}), encoding='utf-8')
+        (home / 'settings.json').write_text(self.mod.json.dumps({'enabledPlugins': enabled or {}}), encoding='utf-8')
+        return home
+
+    def test_plugins_that_the_backup_does_not_describe_are_reported(self):
+        home = self.device({'good@market': '1.0', 'new@market': '1.0', 'stopped@market': '1.0', 'old@market': '2.0',
+                            'gone@market': '1.0', 'good@elsewhere': '1.0', 'codex-only@market': '1.0'},
+                           {'good@market': True, 'missing@market': True, 'off@market': False})
+        plugin = lambda name, **more: {'kind': 'plugin', 'name': name, 'plugin_id': name + '@market', 'version': '1.0', **more}
+        result = self.mod.check_plugins([
+            plugin('good'), plugin('stopped', audit_status='blocked'), plugin('old'), plugin('gone', status='retired'),
+            plugin('codex-only', hosts=['codex']), {'kind': 'skill', 'name': 'new', 'version': '1.0'}], home)
+        self.assertEqual(result['checked'], 7)
+        self.assertEqual({p['plugin']: p['problem'] for p in result['problems']}, {
+            'new@market': 'installed but not in inventory.json',
+            'good@elsewhere': 'installed but not in inventory.json',
+            'codex-only@market': 'installed but not in inventory.json',
+            'stopped@market': 'installed but recorded as blocked',
+            'gone@market': 'installed but recorded as retired',
+            'old@market': 'installed version 2.0, but inventory.json says 1.0',
+            'missing@market': 'turned on in settings but not installed'})
+
+    def test_plugin_check_is_quiet_without_plugins_and_absent_on_codex(self):
+        self.assertEqual(self.mod.check_plugins([], self.skills / 'nowhere'), {'checked': 0, 'problems': []})
+        home = self.device({'new@market': '1.0'})
+        claude = self.mod.check('claude', self.skills, self.fetch({}), claude_home=home)
+        text = self.mod.text_report(claude)
+        self.assertIn('Plugins compared with inventory.json: 1 to fix (1 plugins checked)', text)
+        self.assertIn('- new@market: PLUGIN RECORD PROBLEM (installed but not in inventory.json)', text)
+        self.assertNotIn('plugins', self.mod.check('codex', self.skills, self.fetch({}), claude_home=home))
+
+    def test_core_skill_is_compared_by_its_pinned_revision(self):
+        self.install('demo')
+        inventory = {'components': [dict(self.github(), version=NEW)], 'advisor': {
+            'required_skills': ['demo'], 'payloads': [self.github()]}}
+        with mock.patch.object(self.mod.json, 'loads', return_value=inventory):
+            report = self.mod.check('claude', self.skills, self.fetch({'/compare/' + OLD + '...HEAD': {
+                'ahead_by': 1, 'commits': [{'sha': NEW}], 'files': [{'filename': 'skills/demo/SKILL.md'}]}}))
+        self.assertEqual(report['results'][0]['installed'], OLD)
+        self.assertIn('pinned', report['results'][0]['note'])
+
+
 if __name__ == '__main__':
     unittest.main()

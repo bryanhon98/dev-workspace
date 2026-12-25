@@ -1470,7 +1470,8 @@
     "cache-tax",
     "keepwarm",
     "prompt-cache"
-   ]
+   ],
+   "saved": "cache-tax"
   },
   {
    "id": "blast-radius",
@@ -1480,7 +1481,8 @@
    "reels": [],
    "old_entries": [
     "blast-radius"
-   ]
+   ],
+   "saved": "blast-radius"
   },
   {
    "id": "prompt-master-mod",
@@ -1515,7 +1517,8 @@
    "reels": [
     "Dfc5R2dgdzu"
    ],
-   "old_entries": []
+   "old_entries": [],
+   "saved": "prismantis"
   },
   {
    "id": "mod-packs-hamza-yeonwoo-sung",
@@ -1613,7 +1616,8 @@
    "reels": [],
    "old_entries": [
     "claude-skins"
-   ]
+   ],
+   "saved": "skins"
   },
   {
    "id": "reflect",
