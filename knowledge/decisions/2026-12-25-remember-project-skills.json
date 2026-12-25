@@ -1,7 +1,7 @@
 {
   "id": "2026-12-25-remember-project-skills",
-  "recorded_at": "2026-12-25T11:10:54+00:00",
-  "status": "Tested on Claude Code. Draft on branch feature/remember-project-skills. Not merged and not active: the final text waits for the reviewer's second check and for the user's yes.",
+  "recorded_at": "2026-12-25T11:13:32+00:00",
+  "status": "Tested on Claude Code and passed by an independent reviewer. On branch feature/remember-project-skills. Not merged and not active: it waits for the user's yes.",
   "task": "Let later chats in a project know which skills Tool Advisor and the user already chose for it",
   "device_alias": "windows-local",
   "constraints": [
@@ -49,12 +49,12 @@
     "method": "Real new Claude Code chats in throwaway folders, with the normal ask-first permission mode and the security hook on, on two Claude models. An independent agent ran the first round and spot checks later. The author checked its raw files, corrected the text and ran the other chats.",
     "list_effect": [
       "The same request to plan a feature opened the listed skill in 0 of 4 chats without a list, 4 of 4 with the list in CLAUDE.md, and 4 of 4 with the list only in AGENTS.md.",
-      "A request that shares no key words with the list ('People should be able to leave a review on this site.') opened it in 3 of 3 chats with the list and 0 of 3 without."
+      "A request that shares no key words with the list ('People should be able to leave a review on this site.') opened it in 3 of 3 chats with the list and 0 of 3 without. The 3 chats without the list tried to change index.html at once. The ask-first mode refused that."
     ],
     "fault_found_in_the_first_draft": "It saved lines about one task, such as 'Planning the lamp repair booking feature'. A later chat about a different feature then opened no skill (0 of 3). The final text asks for the kind of work, such as 'When you plan a new feature': 6 of 6 later chats about a different feature opened the skill.",
     "final_text": [
       "Work that continues: the offer came in the first reply after the confirmation, with the exact lines, and the list was not written before a yes. 7 of 7 chats with the earlier timing sentence, 3 of 3 with the final one.",
-      "When the user had said 'go ahead', the chat did the work first and made the offer at the end of the same reply (4 of 4, the full run included).",
+      "When the user had said 'go ahead', the chat did the work first and made the offer later in the same reply (4 of 4, the full run included). The offer was the very last item in 1 of these 4. In the others, short notes or a question about a typo followed it.",
       "After a yes: only the right file changed (6 of 6). In 3 projects with only AGENTS.md, no CLAUDE.md was added.",
       "One-off work: no offer (1 of 1).",
       "One full run from the Tool Advisor command to a later chat: questions, a proposal, the user confirmed, build, offer, yes, saved, and the later chat opened the listed skill. The proposal was provisional, because the test chat could not search the web or read the saved lists.",
@@ -68,17 +68,18 @@
     ],
     "old_text": "In the same situation the chat made no offer and saved nothing (1 of 1).",
     "which_file_loads": "With both files, Claude Code loaded only CLAUDE.md (2 of 2). With an @AGENTS.md import in CLAUDE.md it loaded both (2 of 2). Its guide says the same: https://code.claude.com/docs/en/memory.md, section AGENTS.md, read 2026-12-25.",
-    "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. Two new chats there, with all tools off, named all five skills. No real task there has been observed yet.",
+    "manual_example": "On 2026-12-25 the user approved a five-line list of this kind in one private project. Two new chats there, with all tools off, named all five skills. That shows only that the list is loaded. No skill was opened, and no real task there has been observed yet.",
     "repository_tests": "They pass on this branch, but they do not check routing text.",
     "not_tested": [
       "Codex",
       "Memory plugins: they were left out of the test chats",
       "A full run with a complete tool search: the test chats could not reach the web or the saved lists",
       "Whether a listed skill gives a better result"
-    ]
+    ],
+    "warning_seen": "The chats on the second model printed a warning that the separate advisor tool was disabled."
   },
   "independent_review": {
-    "status": "Second round done. The final text waits for the last check.",
+    "status": "Done. Passed in the third round.",
     "reviewer": "A separate agent with a clean context that did not write the change. It read the diff, the review rules and the raw chats, and ran its own chats.",
     "round_1": {
       "verdict": "Pass after changes",
@@ -121,6 +122,20 @@
           "disposition": "Corrected above."
         }
       ]
+    },
+    "round_3": {
+      "verdict": "Pass on the wording. The record had to be corrected.",
+      "objections": [
+        {
+          "objection": "The record said that the offer came at the end of the reply in every chat. It was the last item in only one.",
+          "disposition": "Corrected above."
+        },
+        {
+          "objection": "The record should say that no skill was opened in the private project, that the chats without a list tried to write, and that a warning was printed.",
+          "disposition": "Added."
+        }
+      ],
+      "step_4": "The reviewer agreed that its wish for a stricter yes in step 4 is a separate question and no reason to hold this change."
     },
     "how_to_read": "Use git diff or git show. Do not check this branch out in the live folder: both hosts read BUILD-FLOW.md from there."
   },
