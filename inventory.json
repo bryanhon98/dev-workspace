@@ -2435,7 +2435,7 @@
         "api-anything MCP server or CLI (npx -y api-anything)",
         "Node.js"
       ],
-      "setup_requirements": "Skill text only; the MCP server/CLI is not installed. Re-scan restored bytes. The skill runs an unpinned npx package (SkillSpector RP1, MEDIUM). Site logins and sharing to the public catalog need Bryan's confirmation each time.",
+      "setup_requirements": "Skill text only; the MCP server has its own entry. Re-scan restored bytes. The skill runs an unpinned npx package (SkillSpector RP1, MEDIUM). Site logins and sharing to the public catalog need Bryan's confirmation each time.",
       "note": "2026-12-09 windows-local (claude): installed after MEDIUM review (RP1 unpinned npx; 2 unresolved reference links) with host approval. Trending status on GitHub not verified."
     },
     {
@@ -3366,6 +3366,32 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed",
           "version": null
+        }
+      }
+    },
+    {
+      "name": "api-anything",
+      "kind": "mcp",
+      "source": "npm:api-anything@0.7.0",
+      "github_url": "https://github.com/goodnight000/api-anything",
+      "version": "0.7.0",
+      "scope": "user",
+      "audit_status": "needs-review",
+      "audit_detail": "present-without-recorded-review",
+      "restorable": false,
+      "restore_method": "manual-reviewed-setup",
+      "purpose": "MCP server that gets website data through the site's own requests, from a shared catalog or by learning a site in one call.",
+      "required_tools": [
+        "Node.js with npx"
+      ],
+      "setup_requirements": "Bryan's own step: register a user-scope stdio server named api-anything that runs npx -y api-anything@0.7.0 mcp (through cmd /c on Windows). Keep the version pinned.",
+      "note": "No security review of the server package is recorded; only the skill text was reviewed. Site logins and sharing to the public catalog need his confirmation each time.",
+      "device_observations": {
+        "windows-local": {
+          "timestamp": "2026-12-25T12:01:10+08:00",
+          "host": "claude",
+          "status": "registered-and-connected",
+          "version": "0.7.0"
         }
       }
     }

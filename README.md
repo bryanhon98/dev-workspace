@@ -135,7 +135,7 @@ After importing new reels, add each one to a catalogue entry (new or existing) o
 python scripts/check_skill_updates.py --host claude
 ```
 
-Lists installed skills with a newer version at their source. On Claude it also lists plugins that `inventory.json` does not describe correctly, so the backup cannot fall behind unnoticed. Use `--host codex` for Codex. It installs nothing; updates go through the normal review. Claude and Codex have separate report-only weekly schedules; verify the target device's schedule. See [docs/CODEX-FLOW.md](docs/CODEX-FLOW.md) for Codex's Markdown review and six-field native prompt.
+Lists installed skills with a newer version at their source. On Claude it also lists plugins that `inventory.json` does not describe correctly, so a missing or wrong plugin record shows up in the report. It does not check MCP servers. Use `--host codex` for Codex. It installs nothing; updates go through the normal review. Claude and Codex have separate report-only weekly schedules; verify the target device's schedule. See [docs/CODEX-FLOW.md](docs/CODEX-FLOW.md) for Codex's Markdown review and six-field native prompt.
 
 ### Other commands
 
