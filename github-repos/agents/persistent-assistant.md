@@ -39,6 +39,20 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 [Reviewed snapshot](https://github.com/codeWithNitish01/OpenUltron/tree/997ff412572217bbee62c4a698f50a8ea821abe8) · [README.md](https://github.com/codeWithNitish01/OpenUltron/blob/997ff412572217bbee62c4a698f50a8ea821abe8/README.md) · Not live-tested.
 
+## [Opensky — saadkamal](https://github.com/saadkamal/opensky)
+
+**Status (2026-12-26):** Catalog-only desktop application; not a skill. Not downloaded, run, installed or security-audited. Documentation checked at `de2104444095c236d6ec051f43c96733fe87d153`; latest release 0.9.15 (2026-12-25). MIT.
+
+**Use:** Control a computer by voice or text on macOS, Windows or Linux: open apps and websites, click, scroll and type. Asks before it sends, buys, deletes, moves or records. Uses a ChatGPT sign-in (including an existing Codex one), an API key, a compatible server or a local model (1.9 GB download). Same job as Freefall and [Hover](../tools/desktop-monitoring.md).
+
+**Windows:** Installer is described as signed and speech recognition is included. On Windows 10 the pointer blinks, and a Windows 10 voice failure reported on 0.9.9 is not confirmed fixed ([#611](https://github.com/saadkamal/opensky/issues/611)). Not live-tested.
+
+**Claude:** No Claude sign-in route. A Claude Code connection is an open, unmerged pull request ([#790](https://github.com/saadkamal/opensky/pull/790)); Claude otherwise needs a paid API or gateway key.
+
+**Cautions:** Updates itself daily and installs on quit (can be turned off), so a reviewed version does not stay fixed. Screenshots go to the chosen cloud model unless a local one is used.
+
+**Sources:** [README](https://github.com/saadkamal/opensky/blob/de2104444095c236d6ec051f43c96733fe87d153/README.md), [commands](https://github.com/saadkamal/opensky/blob/de2104444095c236d6ec051f43c96733fe87d153/docs/commands.md), [releases](https://github.com/saadkamal/opensky/releases).
+
 ## [Freefall — walidboulanouar](https://github.com/walidboulanouar/freefall)
 
 **Type:** Voice-and-screen desktop agent ("talk, it clicks"); an open-source alternative to OpenAI Skydive. Not a Claude skill, but it can run as an MCP server (`freefall mcp`) so Claude Code can start tasks through it. In the Windows version 0.3.1 that connection can only look and rehearse, not click ([#1510](https://github.com/walidboulanouar/freefall/issues/1510)); clicking there needs a model key of its own.

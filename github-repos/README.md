@@ -34,7 +34,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Local AI models](tools/local-ai-models.md) | Magnitude |
 | [Model routing](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration](tools/agent-orchestration.md) | Paperclip |
-| [Separate assistants](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron; Freefall; Stardive |
+| [Separate assistants](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron; Freefall; Stardive; Opensky |
 | [Codex Desktop appearance](tools/codex-appearance.md) | Codex Prism |
 | [Text hygiene and provenance](tools/text-provenance.md) | watermarks-remover |
 | [Design references](references/design.md) | Awesome Design MD; Astryx by Meta |
