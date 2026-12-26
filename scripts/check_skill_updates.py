@@ -23,6 +23,7 @@ It never downloads, scans or installs anything. Updates still go through the
 skill-install-review workflow (scan, then Bryan's Allow).
 """
 import argparse
+import http.client
 import json
 from pathlib import Path
 import re
@@ -129,7 +130,7 @@ def check_one(name, entry, skills_root, fetch=fetch_json, cache=None):
             return {**result, 'status': 'current',
                     'note': 'the repository changed, but not this skill'}
         return {**result, 'status': 'unknown', 'note': where['reason']}
-    except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError) as exc:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError, TypeError) as exc:
         return {**result, 'status': 'error', 'note': str(exc)[:200]}
 
 

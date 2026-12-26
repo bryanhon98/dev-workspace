@@ -98,6 +98,12 @@ class SkillUpdateCheckTests(unittest.TestCase):
         self.assertEqual(r['status'], 'error')
         self.assertIn('offline', r['note'])
 
+    def test_download_cut_off_halfway_does_not_stop_the_report(self):
+        def cut_off(url):
+            raise self.mod.http.client.IncompleteRead(b'half', 4)
+        self.install('demo')
+        self.assertEqual(self.mod.check_one('demo', self.github(), self.skills, cut_off)['status'], 'error')
+
     def test_skill_missing_from_inventory_is_unknown(self):
         self.assertEqual(self.mod.check_one('mystery', None, self.skills)['status'], 'unknown')
 
