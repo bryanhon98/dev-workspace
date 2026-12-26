@@ -294,23 +294,23 @@
       "name": "claude-mem",
       "kind": "plugin",
       "source": "https://github.com/thedotmack/claude-mem",
-      "version": "17.2.4",
+      "version": "17.3.7",
       "scope": "user",
       "audit_status": "needs-review",
-      "audit_detail": "on-windows-without-recorded-review; blocked-on-mac",
+      "audit_detail": "static-scan-incomplete-do-not-install; owner-enabled-on-windows; blocked-on-mac",
       "restorable": false,
       "restore_method": "agent-reviewed-source",
-      "note": "Blocked on the Mac at fa8ab09f06aa05f958c5225cf3756ce52a3ebb96 until a privacy review. Found installed and turned on in Claude on windows-local on 2026-12-25; no review is recorded, so it is not approved here.",
+      "note": "Blocked on the Mac at fa8ab09f06aa05f958c5225cf3756ce52a3ebb96 until a privacy review. Found installed and turned on in Claude on windows-local on 2026-12-25. On 2026-12-26 Bryan ran its setup page and turned it on in Codex too. The static scan of 17.3.7 returned DO_NOT_INSTALL and is incomplete, because six large program files were not scanned, so it is still not approved here.",
       "purpose": "Persistent memory plugin: saves what happens in Claude Code or Codex sessions and brings it back in later ones. Needs a privacy review.",
-      "setup_requirements": "Manual setup; check client support and any account login.",
+      "setup_requirements": "Manual setup page, then trust its seven hooks in Codex. Settings used on windows-local: usage sharing off (`telemetry disable`), Cloud Sync off, and CLAUDE_MEM_PROVIDER_BY_SOURCE set to {\"codex\":\"codex\",\"claude\":\"claude\"} so each app writes its own notes with its own login.",
       "github_url": "https://github.com/thedotmack/claude-mem",
       "plugin_id": "claude-mem@thedotmack",
       "marketplace": "https://github.com/thedotmack/claude-mem",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-25T11:18:18+08:00",
-          "status": "installed-and-on",
-          "version": "17.2.4"
+          "timestamp": "2026-12-27T03:58:00+08:00",
+          "status": "installed-and-on-in-claude-and-codex",
+          "version": "17.3.7"
         }
       }
     },
