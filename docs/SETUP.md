@@ -18,6 +18,21 @@ The agent does most of it. These parts always need Bryan, on every device:
 | Choose Allow or Deny for each skill | Every skill is scanned again on a new device |
 | Install other people's plugins and MCP servers | They stay manual. The links are in the list |
 
+### Order of steps
+
+Do Claude and Codex one after the other. Each one needs its own run.
+
+1. **Bryan:** install the [programs](#programs-to-have-first), sign in, clone this repository to a folder you will keep, and open it in Claude or Codex.
+2. **Bryan:** say "Setup my Claude using this repo" (or "my Codex"), then choose "my usual setup".
+3. **Agent:** run `--setup-workspace` and register the `skill_security` server.
+4. **Bryan:** approve the security hook, restart, and see it block the test command. Details are in [Core Tool Advisor skills](#core-tool-advisor-skills).
+5. **Agent:** run `--finish-workspace --acknowledge-live-hook-test`. This installs the three core skills and the global rules.
+6. **Agent:** merge the settings below, then scan each remaining skill. **Bryan:** choose Allow or Deny for each one.
+7. **Claude only:** the agent installs Bryan's own mods. Bryan installs the other plugins and the MCP servers.
+8. **Codex only:** the agent installs the four memory hooks. Bryan trusts them.
+9. **Bryan, optional:** set up [claude-mem](#claude-mem), and copy `animation-director` over.
+10. **Agent:** make the [weekly check](#update-checks), run `python scripts/setup.py --host claude --check` (or `codex`), and record the device in `installations/`.
+
 ### Programs to have first
 
 Git, Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) (it installs the security scanner) and Node.js (used by `api-anything` and claude-mem). On Windows, one command at a time:
@@ -70,6 +85,8 @@ These were the values on 2026-12-27. If a model is no longer offered, tell Bryan
 
 3. In that folder, open `.claude-plugin/marketplace.json` and change the top `"name"` to `"hamzafer-mods"`.
 4. Add the folder: `claude plugin marketplace add <full path to hamzafer-mods>`. The plugins are then `blast-radius@hamzafer-mods` and `review-watch@hamzafer-mods`.
+
+For another plugin from the second source, such as `mission-control`, add `mods/<name>` to the last command in step 2.
 
 `mod-finder` is in a 300 MB repository. Download only the part it needs. This took about two and a half minutes:
 
@@ -144,7 +161,7 @@ python scripts/setup.py --host claude --check          # check those instruction
 
 ## Update checks
 
-`python scripts/check_skill_updates.py --host claude` lists installed skills with a newer version at their source. On Claude it also lists plugins that `inventory.json` does not describe correctly. It also says when the skills and plugins on this device differ from [my usual setup](#my-usual-setup), so that list stays correct. It does not check MCP servers and installs nothing.
+`python scripts/check_skill_updates.py --host claude` lists installed skills with a newer version at their source. On Claude it also lists plugins that `inventory.json` does not describe correctly. On Claude only, it also says when the skills and plugins on this device differ from [my usual setup](#my-usual-setup), so that list stays correct. It does not check MCP servers and installs nothing.
 
 Claude and Codex have separate weekly schedules. A schedule is saved on one device only, so make it again on each new device:
 
