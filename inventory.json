@@ -2286,9 +2286,9 @@
       "status": "installed",
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-06T02:19:15.842578+08:00",
+          "timestamp": "2026-12-27T05:25:21+08:00",
           "status": "installed-files-verified",
-          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval."
+          "verification": "Updated on Claude Code and Codex via skill_security install_reviewed after a full static scan and the host prompt. LOW/SAFE with three MEDIUM flags. Installed files match the saved copy."
         }
       },
       "host_overrides": {
@@ -2296,14 +2296,14 @@
           "version": "1.0.0",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-27T05:19:00+08:00",
+          "observed_at": "2026-12-27T05:25:21+08:00",
           "sha256": {
-            "SKILL.md": "3bfd8e7fcea75a79ca20403c1170c70cbbd3ebb7023266b6c0dd1413164efd43"
+            "SKILL.md": "8a786e91d203af9039c982721f95bf657108044464c73c36d464e716e31ad6f8"
           }
         }
       },
       "sha256": {
-        "SKILL.md": "3bfd8e7fcea75a79ca20403c1170c70cbbd3ebb7023266b6c0dd1413164efd43"
+        "SKILL.md": "8a786e91d203af9039c982721f95bf657108044464c73c36d464e716e31ad6f8"
       },
       "backup_revision": "1.0.0+codex.20261216.1",
       "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review"
