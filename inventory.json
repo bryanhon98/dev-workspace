@@ -2242,17 +2242,17 @@
         "windows-local": {
           "timestamp": "2026-12-06T02:19:15.842578+08:00",
           "status": "installed-files-verified",
-          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval."
         }
       },
       "host_overrides": {
         "codex": {
-          "version": "1.0.0+codex.20261207.2",
+          "version": "1.0.0",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T22:34:38.973735+08:00",
+          "observed_at": "2026-12-27T05:19:00+08:00",
           "sha256": {
-            "SKILL.md": "a01a40fc9393b67886fd65cd57b213e17d09145f79052dc5fd706cf5eb321d28"
+            "SKILL.md": "1469d225ad3c9aa7fb5ef28135d10757d4681eeb2ffee767d5d26b1083a2bd39"
           }
         }
       },
@@ -2288,17 +2288,17 @@
         "windows-local": {
           "timestamp": "2026-12-06T02:19:15.842578+08:00",
           "status": "installed-files-verified",
-          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval. Codex install not done; Codex rules point to the checkout copy."
+          "verification": "Installed on Claude Code via skill_security install_reviewed after a full static scan and host approval."
         }
       },
       "host_overrides": {
         "codex": {
-          "version": "1.0.0+codex.20261207.2",
+          "version": "1.0.0",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T22:34:38.973735+08:00",
+          "observed_at": "2026-12-27T05:19:00+08:00",
           "sha256": {
-            "SKILL.md": "30fe5f442a356a7dd2d6c45a5b2c65d4da0a7a1bf424713ae0a4c57de52d84cf"
+            "SKILL.md": "3bfd8e7fcea75a79ca20403c1170c70cbbd3ebb7023266b6c0dd1413164efd43"
           }
         }
       },
@@ -2342,9 +2342,9 @@
           "version": "1.0.0",
           "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-25T14:43:18+08:00",
+          "observed_at": "2026-12-27T05:19:00+08:00",
           "sha256": {
-            "SKILL.md": "b1c39df964d3d2343ce55a3dc5dc4ff739d115c309d74b17852d6cebcaf92402"
+            "SKILL.md": "ed226079f31b886dd770757c2a3ca725b3b68f04d86b80d18294d874229a1f53"
           }
         }
       }
