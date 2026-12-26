@@ -88,7 +88,7 @@ These were the values on 2026-12-27. If a model is no longer offered, tell Bryan
 
 For another plugin from the second source, such as `mission-control`, add `mods/<name>` to the last command in step 2.
 
-`mod-finder` is in a 300 MB repository. Download only the part it needs. This took about two and a half minutes:
+`mod-finder` left the usual setup on 27 December 2026. If you want it again, note that it is in a 300 MB repository. Download only the part it needs. This took about two and a half minutes:
 
 ```sh
 claude plugin marketplace add karanb192/awesome-claude-code-mods --sparse .claude-plugin finder

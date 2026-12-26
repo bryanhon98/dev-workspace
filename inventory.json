@@ -3109,9 +3109,6 @@
     {
       "name": "mod-finder",
       "kind": "plugin",
-      "usual_setup": [
-        "claude"
-      ],
       "plugin_id": "mod-finder@aidojo",
       "marketplace": "https://github.com/karanb192/awesome-claude-code-mods",
       "source": "https://github.com/karanb192/awesome-claude-code-mods/tree/main/finder",
@@ -3131,8 +3128,8 @@
       ],
       "device_observations": {
         "windows-local": {
-          "timestamp": "2026-12-25T11:18:18+08:00",
-          "status": "installed-and-on",
+          "timestamp": "2026-12-27T05:33:33+08:00",
+          "status": "installed-but-off",
           "version": "0.1.2"
         }
       }
