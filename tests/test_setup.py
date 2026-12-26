@@ -136,11 +136,12 @@ class GlobalSetupTests(unittest.TestCase):
         mcps = [c for c in catalog['components'] if c['kind'] == 'mcp']
         if mcps:
             for component in mcps:
-                self.assertIn(component['name'] + ' — ' + component['purpose'], result.stdout)
+                usual = 'codex' in component.get('usual_setup', [])
+                self.assertIn(component['name'] + (' — ' + component['purpose'] if usual else ''), result.stdout)
             self.assertNotIn('No MCP entries saved', result.stdout)
         else:
             self.assertIn('No MCP entries saved', result.stdout)
-        self.assertIn('not ready to restore', result.stdout)
+        self.assertIn('scan before install', result.stdout)
         self.assertEqual(list(self.home.iterdir()), [])
 
     def test_advisor_check_is_readonly_and_reports_missing_installation(self):
@@ -260,6 +261,30 @@ class GlobalSetupTests(unittest.TestCase):
         self.assertIn('goal-bar', shown['claude'])
         self.assertNotIn('goal-bar', shown['codex'])
         self.assertIn('shared-plugin', shown['codex'])
+
+    def test_usual_setup_is_shown_first_and_retired_items_are_left_out(self):
+        (self.home / 'inventory.json').write_text(json.dumps({'components': [
+            {'name': 'daily', 'kind': 'skill', 'usual_setup': ['claude'], 'source': 'https://github.com/a/b'},
+            {'name': 'saved-only', 'kind': 'skill'}, {'name': 'old-one', 'kind': 'plugin', 'status': 'retired'}]}))
+        self.mod.ROOT = self.home
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.mod.show_catalog('claude')
+        usual, other = output.getvalue().split('OTHER SAVED ITEMS')
+        self.assertIn('daily', usual)
+        self.assertNotIn('saved-only', usual)
+        self.assertIn('saved-only', other)
+        self.assertNotIn('old-one', usual + other)
+
+    def test_real_usual_setup_can_be_restored(self):
+        inventory = json.loads((SCRIPT.parent.parent / 'inventory.json').read_text(encoding='utf-8'))
+        for item in inventory['components']:
+            for host in item.get('usual_setup', []):
+                self.assertIn(host, item.get('hosts', ['claude', 'codex']), item['name'])
+                self.assertNotEqual(item.get('status'), 'retired', item['name'])
+                # animation-director has no known source; docs/SETUP.md says to copy it privately.
+                self.assertTrue(item.get('source') or item['name'] == 'animation-director', item['name'])
+                self.assertTrue(item.get('setup_requirements'), item['name'])
 
     def test_real_inventory_marks_every_repo_mod_claude_only(self):
         inventory = json.loads((SCRIPT.parent.parent / 'inventory.json').read_text(encoding='utf-8'))

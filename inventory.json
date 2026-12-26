@@ -265,6 +265,10 @@
     {
       "name": "skillspector",
       "kind": "tool",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/NVIDIA/skillspector",
       "version": "verify on target device",
       "scope": "user",
@@ -293,6 +297,10 @@
     {
       "name": "claude-mem",
       "kind": "plugin",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/thedotmack/claude-mem",
       "version": "17.3.7",
       "scope": "user",
@@ -302,7 +310,7 @@
       "restore_method": "agent-reviewed-source",
       "note": "Blocked on the Mac at fa8ab09f06aa05f958c5225cf3756ce52a3ebb96 until a privacy review. Found installed and turned on in Claude on windows-local on 2026-12-25. On 2026-12-26 Bryan ran its setup page and turned it on in Codex too. The static scan of 17.3.7 returned DO_NOT_INSTALL and is incomplete, because six large program files were not scanned, so it is still not approved here.",
       "purpose": "Persistent memory plugin: saves what happens in Claude Code or Codex sessions and brings it back in later ones. Needs a privacy review.",
-      "setup_requirements": "Manual setup page, then trust its seven hooks in Codex. Settings used on windows-local: usage sharing off (`telemetry disable`), Cloud Sync off, and CLAUDE_MEM_PROVIDER_BY_SOURCE set to {\"codex\":\"codex\",\"claude\":\"claude\"} so each app writes its own notes with its own login.",
+      "setup_requirements": "Optional, and Bryan sets it up himself. Steps and settings: docs/SETUP.md \"claude-mem\".",
       "github_url": "https://github.com/thedotmack/claude-mem",
       "plugin_id": "claude-mem@thedotmack",
       "marketplace": "https://github.com/thedotmack/claude-mem",
@@ -434,6 +442,9 @@
       "name": "council",
       "display_name": "Council of High Intelligence",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/0xNyk/council-of-high-intelligence/tree/14d398f44771be1fc49488ab1b8a348ed76ca172",
       "github_url": "https://github.com/0xNyk/council-of-high-intelligence/tree/14d398f44771be1fc49488ab1b8a348ed76ca172",
       "version": "14d398f44771be1fc49488ab1b8a348ed76ca172",
@@ -580,6 +591,10 @@
     {
       "name": "grilling",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
       "github_url": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
       "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
@@ -647,6 +662,10 @@
     {
       "name": "find-skills",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
       "github_url": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
       "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
@@ -702,6 +721,10 @@
     {
       "name": "reverse-engineer-anything",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "npm:rea-agents@6.7.0/skills/reverse-engineer-anything",
       "github_url": "https://github.com/morluto/rea",
       "version": "6.7.0",
@@ -734,6 +757,10 @@
     {
       "name": "rea-agents",
       "kind": "tool",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "npm:rea-agents@6.7.0",
       "github_url": "https://github.com/morluto/rea",
       "version": "6.7.0",
@@ -891,6 +918,9 @@
     {
       "name": "gsap-core",
       "kind": "skill",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -982,6 +1012,9 @@
     {
       "name": "gsap-scrolltrigger",
       "kind": "skill",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -1004,6 +1037,9 @@
     {
       "name": "gsap-timeline",
       "kind": "skill",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -1213,6 +1249,9 @@
     {
       "name": "astra-foreman",
       "kind": "skill",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://www.dontsleeponai.com/astra-foreman",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/external/dontsleeponai/astra-foreman",
       "version": "0.4.0",
@@ -1235,6 +1274,10 @@
     {
       "name": "watch",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f/skills/watch",
       "github_url": "https://github.com/bradautomates/claude-video",
       "version": "03ceb42f7fa2c4439aca01752118044baabffb8f",
@@ -1324,6 +1367,10 @@
     {
       "name": "tool-advisor",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/tool-advisor",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/tool-advisor",
       "version": "1.0.0",
@@ -1808,6 +1855,9 @@
     {
       "name": "myoffice",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/whatsmyagentdoing",
       "version": "cc4b553f75263bd2ecf6ce346f8a32361a93c8f6",
       "scope": "user",
@@ -1823,6 +1873,9 @@
     {
       "name": "remove-ai-marks",
       "kind": "skill",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://github.com/guillaumemeyer/watermarks-remover",
       "github_url": "https://github.com/guillaumemeyer/watermarks-remover/tree/5a62be6338d2812372b1da440e55c82922f97d53/skills/remove-ai-marks",
       "version": "5a62be6338d2812372b1da440e55c82922f97d53",
@@ -1863,6 +1916,9 @@
     {
       "name": "watermarks-remover",
       "kind": "tool",
+      "usual_setup": [
+        "codex"
+      ],
       "source": "https://github.com/guillaumemeyer/watermarks-remover",
       "github_url": "https://github.com/guillaumemeyer/watermarks-remover",
       "version": "5a62be6338d2812372b1da440e55c82922f97d53",
@@ -1910,6 +1966,10 @@
     {
       "name": "skill_security",
       "kind": "mcp",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace",
       "github_url": "https://github.com/bryanhon98/dev-workspace/blob/main/docs/NATIVE-APPROVAL.md",
       "version": "git-blob-81a724e28e73",
@@ -2010,6 +2070,9 @@
     {
       "name": "threejs-materials",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-materials",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2035,6 +2098,10 @@
     {
       "name": "threejs-interaction",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-interaction",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2060,6 +2127,10 @@
     {
       "name": "threejs-lighting",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-lighting",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2085,6 +2156,10 @@
     {
       "name": "threejs-performance",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2110,6 +2185,9 @@
     {
       "name": "skill-approval-card",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/skill-approval-card",
       "version": "0.5.1",
@@ -2123,7 +2201,7 @@
         "Claude Code with mods (plugin hooks modules)",
         "skill_security MCP"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install skill-approval-card@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update skill-approval-card@dev-workspace. Required for the approval layout on Claude (docs/NATIVE-APPROVAL.md \"Approval layout\").",
+      "setup_requirements": "Claude sets this up itself during Claude setup or on request. The commands are under \"My Claude Code mods\" in README.md. Restart Claude once. Required for the approval layout on Claude (docs/NATIVE-APPROVAL.md \"Approval layout\").",
       "note": "Display only since 0.3.0: Claude own Allow once prompt is the single decision for Allow and Deny; the security hook still blocks direct installs. Since 0.4.0 each skill shows a What it does (Claude's summary) line, sent through explain_review summaries; without one, the card falls back to the skill's own SKILL.md description from the review server.",
       "status": "installed",
       "device_observations": {
@@ -2141,6 +2219,10 @@
     {
       "name": "workspace-setup",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-setup",
       "version": "1.0.0",
@@ -2183,6 +2265,10 @@
     {
       "name": "skill-install-review",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review",
       "version": "1.0.0",
@@ -2225,6 +2311,10 @@
     {
       "name": "workspace-sync",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/workspace-sync",
       "version": "1.0.0",
@@ -2262,6 +2352,9 @@
     {
       "name": "session-bar",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/session-bar",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/session-bar",
       "version": "0.2.0",
@@ -2297,7 +2390,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install usage-detail@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update usage-detail@dev-workspace.",
+      "setup_requirements": "Do not use. session-bar replaced it.",
       "status": "retired",
       "note": "Removed from the repo on 2026-12-06: session-bar already shows context and 5h/7d usage. Recoverable from git history.",
       "hosts": [
@@ -2308,6 +2401,9 @@
     {
       "name": "explain-commands",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/explain-commands",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/explain-commands",
       "version": "0.1.0",
@@ -2320,7 +2416,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install explain-commands@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update explain-commands@dev-workspace.",
+      "setup_requirements": "Claude sets this up itself during Claude setup or on request. The commands are under \"My Claude Code mods\" in README.md. Restart Claude once.",
       "status": "saved",
       "note": "Draws on the terminal permission prompt (the engine \"Ask\" component); the desktop app shows nothing extra.",
       "hosts": [
@@ -2331,6 +2427,9 @@
     {
       "name": "help-me-decide",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/help-me-decide",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/help-me-decide",
       "version": "0.1.0",
@@ -2343,7 +2442,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install help-me-decide@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update help-me-decide@dev-workspace.",
+      "setup_requirements": "Claude sets this up itself during Claude setup or on request. The commands are under \"My Claude Code mods\" in README.md. Restart Claude once.",
       "status": "saved",
       "hosts": [
         "claude"
@@ -2353,6 +2452,9 @@
     {
       "name": "stop-looping",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/stop-looping",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/plugins/stop-looping",
       "version": "0.1.0",
@@ -2365,7 +2467,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install stop-looping@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update stop-looping@dev-workspace.",
+      "setup_requirements": "Claude sets this up itself during Claude setup or on request. The commands are under \"My Claude Code mods\" in README.md. Restart Claude once.",
       "status": "saved",
       "hosts": [
         "claude"
@@ -2387,7 +2489,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Manual first install, in a terminal: claude plugin marketplace add bryanhon98/dev-workspace, then claude plugin install remember-this@dev-workspace (user scope), then restart Claude. Updates: Claude may run claude plugin marketplace update dev-workspace and claude plugin update remember-this@dev-workspace.",
+      "setup_requirements": "Claude sets this up itself during Claude setup or on request. The commands are under \"My Claude Code mods\" in README.md. Restart Claude once.",
       "status": "saved",
       "note": "Writes to ~/.claude/CLAUDE.md and a notes folder you pick, only after you press Save. Uses Haiku to read your messages.",
       "hosts": [
@@ -2398,6 +2500,9 @@
     {
       "name": "graphify",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
       "github_url": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
       "version": "0d369afe6710eb9dd22366fcca1ee28024083235",
@@ -2417,6 +2522,9 @@
     {
       "name": "ponytail",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
       "github_url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
       "version": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
@@ -2433,6 +2541,9 @@
     {
       "name": "api-anything",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
       "github_url": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
       "version": "4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a",
@@ -2453,6 +2564,10 @@
     {
       "name": "flight-finder",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "version": "4.0.1",
@@ -2479,6 +2594,9 @@
     {
       "name": "lemo-opuscar",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/plugin/skills/lemo-opuscar",
       "github_url": "https://github.com/lemomo-ai/lemo-opuscar",
       "version": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
@@ -2501,6 +2619,9 @@
     {
       "name": "ig-audit",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2522,6 +2643,9 @@
     {
       "name": "ig-caption",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2545,6 +2669,9 @@
     {
       "name": "ig-carousel",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2566,6 +2693,9 @@
     {
       "name": "ig-comment",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2587,6 +2717,9 @@
     {
       "name": "ig-dm",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2608,6 +2741,9 @@
     {
       "name": "ig-human",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2633,6 +2769,9 @@
     {
       "name": "ig-plan",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2654,6 +2793,9 @@
     {
       "name": "ig-profile",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2676,6 +2818,9 @@
     {
       "name": "ig-reel",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2701,6 +2846,9 @@
     {
       "name": "ig-reply",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2722,6 +2870,9 @@
     {
       "name": "ig-repurpose",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2743,6 +2894,9 @@
     {
       "name": "ig-story",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2764,6 +2918,9 @@
     {
       "name": "ig-viral",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2787,6 +2944,10 @@
     {
       "name": "human-writer",
       "kind": "skill",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/human-writer",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/human-writer",
       "version": "1.0.0",
@@ -2870,6 +3031,9 @@
     {
       "name": "obscura",
       "kind": "tool",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/h4ckf0r0day/obscura",
       "github_url": "https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.9",
       "version": "0.2.9",
@@ -2887,8 +3051,45 @@
       }
     },
     {
+      "name": "ffmpeg",
+      "kind": "tool",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
+      "source": "https://github.com/FFmpeg/FFmpeg",
+      "github_url": "https://github.com/FFmpeg/FFmpeg",
+      "version": "9.0.2",
+      "scope": "user",
+      "audit_status": "needs-review",
+      "restorable": false,
+      "restore_method": "official-package-manager",
+      "purpose": "Reads and converts video and audio. The watch skill uses it to take stills from a video.",
+      "setup_requirements": "Ask Bryan first, then use the official package manager (winget on Windows). Skip it if it is already on PATH."
+    },
+    {
+      "name": "yt-dlp",
+      "kind": "tool",
+      "usual_setup": [
+        "claude",
+        "codex"
+      ],
+      "source": "https://github.com/yt-dlp/yt-dlp",
+      "github_url": "https://github.com/yt-dlp/yt-dlp",
+      "version": "2026.12.06",
+      "scope": "user",
+      "audit_status": "needs-review",
+      "restorable": false,
+      "restore_method": "official-package-manager",
+      "purpose": "Downloads videos and captions from public links. The watch skill uses it.",
+      "setup_requirements": "Ask Bryan first, then use the official package manager (winget on Windows). Skip it if it is already on PATH."
+    },
+    {
       "name": "obscura",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/h4ckf0r0day/obscura/tree/508d54ebe01904df040f5952761a2c1b672dff4a/skills/obscura",
       "github_url": "https://github.com/h4ckf0r0day/obscura/tree/508d54ebe01904df040f5952761a2c1b672dff4a/skills/obscura",
       "version": "508d54ebe01904df040f5952761a2c1b672dff4a",
@@ -2908,8 +3109,11 @@
     {
       "name": "mod-finder",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "mod-finder@aidojo",
-      "marketplace": null,
+      "marketplace": "https://github.com/karanb192/awesome-claude-code-mods",
       "source": "https://github.com/karanb192/awesome-claude-code-mods/tree/main/finder",
       "github_url": "https://github.com/karanb192/awesome-claude-code-mods/tree/main/finder",
       "version": "0.1.2",
@@ -2920,8 +3124,8 @@
       "restore_method": "manual-marketplace-setup",
       "purpose": "Finds Claude Code mods: ask in plain words and get matches from 3,000+ community mods, with what each can read, write, run or send.",
       "required_tools": [],
-      "setup_requirements": "Bryan's own step, then restart Claude. See Third-party Claude plugins in docs/INVENTORY.md.",
-      "note": "No security review is recorded. Set up from a local marketplace folder, so no commit or public marketplace is recorded; the source link comes from its manifest.",
+      "setup_requirements": "Bryan's own step, then restart Claude. Use the small download in docs/SETUP.md \"Two plugin sources with the same name\".",
+      "note": "No security review is recorded. On windows-local it runs from a local folder. The public marketplace was confirmed on 2026-12-27.",
       "hosts": [
         "claude"
       ],
@@ -2936,6 +3140,9 @@
     {
       "name": "cache-tax",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "cache-tax@claude-code-mods",
       "marketplace": "https://github.com/karanb192/claude-code-mods",
       "source": "https://github.com/karanb192/cache-tax/tree/dfe380cc1c552ceb1e2fe95f6682404664b3ac18",
@@ -3116,6 +3323,9 @@
     {
       "name": "cc-plugin-you-should-know",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "cc-plugin-you-should-know@builtin",
       "source": "https://code.claude.com/docs/en/interactive-mode#you-should-know-suggestions",
       "github_url": "https://github.com/anthropics/claude-code",
@@ -3145,6 +3355,9 @@
     {
       "name": "blast-radius",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "blast-radius@hamzafer-mods",
       "marketplace": "https://github.com/hamzafer/claude-code-mods",
       "source": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/blast-radius",
@@ -3159,7 +3372,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Bryan's own step, then restart Claude. See Third-party Claude plugins in docs/INVENTORY.md.",
+      "setup_requirements": "Bryan's own step, then restart Claude. The source has the same name as another one: follow docs/SETUP.md \"Two plugin sources with the same name\".",
       "note": "No security review is recorded.",
       "hosts": [
         "claude"
@@ -3189,7 +3402,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Bryan's own step, then restart Claude. See Third-party Claude plugins in docs/INVENTORY.md.",
+      "setup_requirements": "Bryan's own step, then restart Claude. The source has the same name as another one: follow docs/SETUP.md \"Two plugin sources with the same name\".",
       "note": "No security review is recorded.",
       "hosts": [
         "claude"
@@ -3205,6 +3418,9 @@
     {
       "name": "review-watch",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "review-watch@hamzafer-mods",
       "marketplace": "https://github.com/hamzafer/claude-code-mods",
       "source": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/review-watch",
@@ -3219,7 +3435,7 @@
       "required_tools": [
         "Claude Code with mods (plugin hooks modules)"
       ],
-      "setup_requirements": "Bryan's own step, then restart Claude. See Third-party Claude plugins in docs/INVENTORY.md.",
+      "setup_requirements": "Bryan's own step, then restart Claude. The source has the same name as another one: follow docs/SETUP.md \"Two plugin sources with the same name\".",
       "note": "No security review is recorded.",
       "hosts": [
         "claude"
@@ -3265,6 +3481,9 @@
     {
       "name": "savvy-progress",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "savvy-progress@claude-kit",
       "marketplace": "https://github.com/JohnnyVizz/claude-kit",
       "source": "https://github.com/JohnnyVizz/claude-kit/tree/c871c153ead54ad9547cc717d0f3e5a676c73986/plugins/savvy-progress",
@@ -3295,6 +3514,9 @@
     {
       "name": "filetree",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "filetree@claude-code-filetree",
       "marketplace": "https://github.com/data-goblin/claude-code-filetree",
       "source": "https://github.com/data-goblin/claude-code-filetree/tree/ed9ef590ccbeda26515eafa2309ab036dc971a7b",
@@ -3325,6 +3547,9 @@
     {
       "name": "skins",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "skins@hellosverre-mods",
       "marketplace": "https://github.com/hellosverre/claude-skins",
       "source": "https://github.com/hellosverre/claude-skins/tree/a4cdb19de27e08f985e4842d43cd19ccda60ffea",
@@ -3355,6 +3580,9 @@
     {
       "name": "codex",
       "kind": "plugin",
+      "usual_setup": [
+        "claude"
+      ],
       "plugin_id": "codex@openai-codex",
       "marketplace": "https://github.com/openai/codex-plugin-cc",
       "source": "https://github.com/openai/codex-plugin-cc/tree/db52e28f4d9ded852ab3942cea316258ae4ef346/plugins/codex",
@@ -3383,6 +3611,9 @@
     {
       "name": "animation-director",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": null,
       "version": null,
       "scope": "user",
@@ -3413,6 +3644,9 @@
     {
       "name": "api-anything",
       "kind": "mcp",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "npm:api-anything@0.7.0",
       "github_url": "https://github.com/goodnight000/api-anything",
       "version": "0.7.0",

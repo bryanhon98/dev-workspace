@@ -176,6 +176,17 @@ class SkillUpdateCheckTests(unittest.TestCase):
         self.assertIn('- new@market: PLUGIN RECORD PROBLEM (installed but not in inventory.json)', text)
         self.assertNotIn('plugins', self.mod.check('codex', self.skills, self.fetch({}), claude_home=home))
 
+    def test_usual_setup_lists_what_differs_on_this_device(self):
+        parts = [{'kind': 'skill', 'name': 'kept', 'usual_setup': ['claude']},
+                 {'kind': 'skill', 'name': 'missing', 'usual_setup': ['claude']},
+                 {'kind': 'skill', 'name': 'codex-only', 'usual_setup': ['codex']},
+                 {'kind': 'plugin', 'name': 'mod', 'plugin_id': 'mod@m', 'usual_setup': ['claude']}]
+        found = self.mod.compare_usual('claude', parts, ['kept', 'extra'], {'mod@m': False, 'new@m': True})
+        self.assertEqual({p['name']: p['problem'] for p in found}, {
+            'extra': 'on this device, not marked usual', 'missing': 'marked usual, not on this device',
+            'new@m': 'turned on here, not marked usual', 'mod@m': 'marked usual, not turned on here'})
+        self.assertEqual(self.mod.compare_usual('codex', parts, ['codex-only']), [])
+
     def test_core_skill_is_compared_by_its_pinned_revision(self):
         self.install('demo')
         inventory = {'components': [dict(self.github(), version=NEW)], 'advisor': {

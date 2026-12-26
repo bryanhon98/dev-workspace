@@ -168,6 +168,21 @@ def check_plugins(components, claude_home):
     return {'checked': len(installed), 'problems': problems}
 
 
+def compare_usual(host, components, skills, enabled=None):
+    """Differences between this device and the `usual_setup` marks. enabled=None skips plugins."""
+    usual = [c for c in components if host in c.get('usual_setup', [])]
+    marked = {c['name'] for c in usual if c['kind'] == 'skill'}
+    here = set(skills)
+    problems = [(n, 'on this device, not marked usual') for n in sorted(here - marked)]
+    problems += [(n, 'marked usual, not on this device') for n in sorted(marked - here)]
+    if enabled is not None:
+        marked = {c['plugin_id'] for c in usual if c['kind'] == 'plugin' and c.get('plugin_id')}
+        here = {k for k, on in enabled.items() if on}
+        problems += [(n, 'turned on here, not marked usual') for n in sorted(here - marked)]
+        problems += [(n, 'marked usual, not turned on here') for n in sorted(marked - here)]
+    return [{'name': n, 'problem': p} for n, p in problems]
+
+
 def check(host, skills_root=None, fetch=fetch_json, claude_home=None):
     skills_root = Path(skills_root or host_profiles.default_skills_root(host))
     inventory = json.loads((ROOT / 'inventory.json').read_text(encoding='utf-8'))
@@ -199,6 +214,8 @@ def check(host, skills_root=None, fetch=fetch_json, claude_home=None):
               'results': results}
     if host == 'claude' and claude_home is not None:
         report['plugins'] = check_plugins(inventory['components'], claude_home)
+        enabled = _device_json(Path(claude_home) / 'settings.json').get('enabledPlugins') or {}
+        report['usual_setup'] = compare_usual(host, inventory['components'], installed_skills(skills_root), enabled)
     return report
 
 
@@ -223,6 +240,10 @@ def text_report(report):
                      ' (' + str(plugins['checked']) + ' plugins checked)')
         lines += ['- ' + p['plugin'] + ': PLUGIN RECORD PROBLEM (' + p['problem'] + ')'
                   for p in plugins['problems']]
+    if 'usual_setup' in report:
+        lines.append('Your usual setup in inventory.json: ' + ('matches this device' if not report['usual_setup']
+                     else str(len(report['usual_setup'])) + ' to fix (edit usual_setup)'))
+        lines += ['- ' + p['name'] + ': ' + p['problem'] for p in report['usual_setup']]
     lines.append('Nothing was installed. Updates go through the security review and your Allow.')
     return '\n'.join(lines)
 

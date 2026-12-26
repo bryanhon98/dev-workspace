@@ -4,7 +4,7 @@ Three files record what Bryan has and where it is installed.
 
 | File | What it holds |
 |---|---|
-| `inventory.json` → `components` | One entry per skill, plugin, tool or MCP: source, version, purpose, review outcome, setup requirements and any saved copy (`bundle`, `payload_path`, `backup_path`, `upstream_backup_path`). `host_overrides.<host>` records a host that uses a different version or payload. |
+| `inventory.json` → `components` | One entry per skill, plugin, tool or MCP: source, version, purpose, review outcome, setup requirements and any saved copy (`bundle`, `payload_path`, `backup_path`, `upstream_backup_path`). `host_overrides.<host>` records a host that uses a different version or payload. `usual_setup` lists the hosts where Bryan uses the entry now; setup shows those first. Update it when he adds or stops using something. |
 | `inventory.json` → `advisor` | Core advisor install data, formerly `advisor-bundle.json` and `advisor-baseline.json`. `required_skills` (tool-advisor, grilling, find-skills) are installed on every new device. `payloads` lists the exact reviewed saved copies that `scripts/install_advisor.py` and the `skill_security` MCP scan and install; it also keeps older optional entries so existing device receipts can be migrated. |
 | `installations/<device>.jsonl` | A per-device diary: one line per install, update or removal, with version, source and how it was verified. Nothing reads it automatically; it is history. |
 

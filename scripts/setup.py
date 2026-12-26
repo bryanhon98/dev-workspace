@@ -158,26 +158,45 @@ def saved_rules(host='codex'):
         'Keep the checkout available; if moved, reinstall the rules and advisor from its new location.\n')
 
 
+KINDS = [('Tools (SkillSpector comes first; it is required before any skill)', 'tool'), ('Skills', 'skill'),
+         ('Manual setup: plugins (his own @dev-workspace mods are the exception)', 'plugin'),
+         ('Manual setup: MCP servers', 'mcp')]
+
+
+def how_to_get(item):
+    if item['kind'] in ('plugin', 'mcp', 'tool'):
+        return 'follow Setup/login'
+    if item.get('restorable'):
+        return 'saved copy; scan before install'
+    return 'download the recorded source again; scan before install' if item.get('source') else 'no saved copy or source'
+
+
 def show_catalog(host='codex'):
     wording = host_profiles.wording(host)
     catalog = json.loads((ROOT / 'inventory.json').read_text(encoding='utf-8'))
     # An entry with a `hosts` list (Claude Code mods) is shown on those hosts only.
     components = [item for item in catalog['components'] if host in item.get('hosts', [host])]
-    for title, kind in [('Prerequisite tools — required before skill installation', 'tool'),
-                        ('Skills', 'skill'), ('Manual setup: plugins', 'plugin'),
-                        ('Manual setup: MCPs', 'mcp')]:
+    components = [item for item in components if item.get('status') != 'retired']
+    # `usual_setup` names the hosts where Bryan uses an entry now; the rest stays a short list.
+    usual = [item for item in components if host in item.get('usual_setup', [])]
+    print('YOUR USUAL SETUP on ' + wording['host_name'] + ' (settings and steps: docs/SETUP.md)')
+    for title, kind in KINDS:
         print('\n' + title)
-        items = [item for item in components if item['kind'] == kind]
+        items = [item for item in usual if item['kind'] == kind]
         if not items:
             print('  No MCP entries saved.' if kind == 'mcp' else '  No entries saved.')
         for item in items:
-            status = 'saved copy; inspect before install' if item.get('restorable') else 'not ready to restore'
-            print('  ' + item['name'] + ' — ' + item.get('purpose', '') + ' [' + status + ']')
+            print('  ' + item['name'] + ' — ' + item.get('purpose', '') + ' [' + how_to_get(item) + ']')
             print('    Source: ' + str(item.get('source') or 'unconfirmed'))
             print('    Review: ' + item.get('audit_status', 'unknown'))
             print('    Setup/login: ' + item.get('setup_requirements', 'Check requirements before installation.'))
+    print('\nOTHER SAVED ITEMS, not in your usual setup (details in inventory.json)')
+    for title, kind in KINDS:
+        names = [item['name'] for item in components if item['kind'] == kind and item not in usual]
+        if names:
+            print('  ' + title + ': ' + ', '.join(names))
     print('\n' + wording['catalog_prompt'])
-    print('Plugins and MCPs are a manual setup checklist. No software or instructions were installed.')
+    print('Plugins and MCPs are a setup checklist. No software or instructions were installed.')
     print('After choosing, ' + wording['host_name'] + ' can restore global rules with --install-rules and inspect/install selected skills.')
     print('Workspace setup: --setup-workspace verifies SkillSpector and registers the security hook. After UI approval and a real blocked-command test, --finish-workspace --acknowledge-live-hook-test scans/installs three core Advisor skills and global rules. Optional skills are chosen per task. --plan-advisor inspects preparation gaps.')
 

@@ -353,7 +353,7 @@ SKIP_FIELDS = {'sha', 'sha256', 'version', 'revision', 'release_version', 'backu
                'audit_detail', 'audit_status', 'restore_method', 'restorable', 'scope', 'status',
                'setup_requirements', 'required_tools', 'payload_path', 'bundle', 'backup_source',
                'device_observations', 'device_audits', 'exception_ref', 'exceptions', 'hosts',
-               'host_overrides', 'previous_source', 'source_id', 'primary_source_id', 'url',
+               'host_overrides', 'usual_setup', 'previous_source', 'source_id', 'primary_source_id', 'url',
                'primary_url', 'all_urls', 'mention_count', 'outcome', 'id', 'slug', 'kind',
                'report_line', 'ordinal', 'recorded_at', 'date', 'catalog_decision', 'decision'}
 SUFFIXES = ('ational', 'ations', 'ation', 'ions', 'ion', 'ings', 'ing', 'ers', 'er', 'ies',

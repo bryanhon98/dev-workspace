@@ -20,7 +20,7 @@ Bryan's portable Claude Code and Codex setup: his rules, skills and mods, a secu
 
 ## Set up a device
 
-You need Git, Python 3.9+ and Claude Code or Codex.
+You need Git, Python 3.11 or newer, uv, Node.js and Claude Code or Codex. The Windows commands are in [Programs to have first](docs/SETUP.md#programs-to-have-first).
 
 ```sh
 git clone https://github.com/bryanhon98/dev-workspace.git
@@ -34,7 +34,7 @@ or
 
 > Setup my Codex using this repo
 
-The `workspace-setup` skill lists the saved skills, plugins and MCP servers, asks which ones you want, restores the rules, sets up the local `skill_security` MCP server, and installs your chosen skills through the security check. Other people's plugins and MCP servers stay manual: you get the links and steps. Verified installs are logged with the `workspace-sync` skill.
+The `workspace-setup` skill lists your usual skills, plugins and MCP servers first, then the other saved ones, and asks which ones you want. Say **"my usual setup"** to get what your current PC uses, including the settings in [My usual setup](docs/SETUP.md#my-usual-setup). It then restores the rules, sets up the local `skill_security` MCP server, and installs your chosen skills through the security check. Other people's plugins and MCP servers stay manual: you get the links and steps. Verified installs are logged with the `workspace-sync` skill.
 
 Keep the folder: Tool Advisor reads its library from here. Update it with `git pull --ff-only`. Manual steps, partial restores and Codex extras are in [docs/SETUP.md](docs/SETUP.md).
 
