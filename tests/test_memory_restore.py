@@ -45,11 +45,12 @@ class RestoreTests(unittest.TestCase):
         self.assertIn("Stop", self.config_call("--check", ok=False))
         original = self.config.read_bytes()
         self.config_call("--install")
-        installed = self.config.read_bytes()
+        installed = self.hooks.read_bytes()
         self.config_call("--install")
         self.config_call("--check")
-        self.assertEqual(self.config.read_bytes(), installed)
-        self.assertEqual(self.hooks.read_text(), '{"hooks":{}}')
+        self.assertEqual(self.config.read_bytes(), original)
+        self.assertEqual(self.hooks.read_bytes(), installed)
+        self.assertEqual(set(json.loads(installed)["hooks"]), {"PreCompact", "PostToolUse", "SessionStart", "Stop"})
         root = self.home.parent / "test project"
         root.mkdir()
         digest = self.cli("project_note.py", root).strip()
@@ -65,13 +66,14 @@ class RestoreTests(unittest.TestCase):
         self.assertFalse(hook("PreCompact", trigger="manual"))
         self.assertIn("TT52", hook("SessionStart", source="compact"))
         self.config_call("--remove")
+        self.assertEqual(json.loads(self.hooks.read_bytes()), {"hooks": {}})
         self.assertEqual(self.config.read_bytes(), original)
         self.assertIn("TT52", self.cli("project_note.py", root))
 
     def test_config_drift(self):
         self.config_call("--install")
         text = self.config.read_text().replace("200000", "100000").replace("false", "true")
-        self.config.write_text(text.replace("timeout = 5", "timeout = 9"))
+        self.config.write_text(text)
         self.hooks.write_text('{"hooks":{"Stop":[{"command":"continuity.py"}]}}')
         output = self.config_call("--check", ok=False)
         for label in ("Threshold", "use_memories", "generate_memories", "Stop", "hooks.json"):

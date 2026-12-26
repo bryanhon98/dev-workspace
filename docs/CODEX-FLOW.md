@@ -41,7 +41,7 @@ The [Option C trial](reports/2026-12-19-codex-option-c.md) describes a staged ev
 
 ### Register and verify the four memory hooks
 
-From the checkout, follow [device installation and removal](PROJECT-HISTORY.md#install-or-remove-on-another-device). Check for existing registrations before installing. Do not duplicate an existing handler or overwrite a local modification. If moving the checkout, remove the old managed block using its original checkout and interpreter before reinstalling. Preserve unrelated hooks and security settings.
+From the checkout, follow [device installation and removal](PROJECT-HISTORY.md#install-or-remove-on-another-device). Check for existing registrations before installing. Do not duplicate an existing handler or overwrite a local modification. If moving the checkout, remove the old registrations using its original checkout and interpreter before reinstalling. Preserve unrelated hooks and security settings.
 
 ```sh
 python scripts/configure_continuity.py --install
@@ -50,7 +50,7 @@ python scripts/configure_continuity.py --check
 python -m unittest discover -s tests -p test_memory_restore.py
 ```
 
-The first command backs up an existing user configuration when changes are needed. Use `CODEX_HOME` consistently when customized. For setup.py pass the matching directory with `--home`. Check the rules separately from the saved TOML and hook commands. The settings check flags any difference from 200,000 even when a smaller model requires the default. Document that exception. The tests use a temporary home and simulated events. They cannot grant trust or prove live execution.
+The first command adds the four handlers to `hooks.json` and migrates the matching legacy block from `config.toml`. It backs up changed files locally. Run it again after an interrupted migration. After moving definitions, review the four commands again because their source changed. Use `CODEX_HOME` consistently when customized. For setup.py pass the matching directory with `--home`. Check the rules separately from the saved TOML and hook commands. The settings check flags any difference from 200,000 even when a smaller model requires the default. Document that exception. The tests use a temporary home and simulated events. They cannot grant trust or prove live execution.
 
 1. Have Bryan personally review the four commands pointing to `continuity.py` in a fresh Codex session. Check PreCompact, SessionStart, PostToolUse and Stop individually. Leave the separate security hook alone. Never transfer trust or approve on his behalf.
 2. Once authorized for live testing, use a disposable project. Request a small edit and a decision with a reason, a named hold and a consequence, without a save reminder. Check the actual project note and archive for those details. Verify that a read-only explanation leaves the checkpoint unchanged and causes no extra response.

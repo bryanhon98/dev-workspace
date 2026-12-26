@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import tomllib
+from unittest import mock
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -107,17 +107,69 @@ class ContinuityTests(unittest.TestCase):
         self.assertNotIn(b"private-missing", out)
 
     def test_registration_preserves_other_events_and_trust(self):
-        original = '# comment\n[hooks.state.sample]\nenabled = true\n[[hooks.Stop]]\nhooks = []\n'
         path = self.root / "config.toml"
-        path.write_bytes(original.encode())
+        original = b'# comment\n[hooks.state.sample]\nenabled = true\n'
+        path.write_bytes(original)
+        other = self.root / "hooks.json"
+        existing = {"hooks": {"Stop": [{"hooks": [{"command": "memory"}]}],
+                              "PreToolUse": [{"hooks": [{"command": "guard"}]}]}}
+        other.write_text(json.dumps(existing))
         self.assertTrue(config.update(path, False))
-        installed = path.read_text()
+        installed = other.read_bytes()
         self.assertFalse(config.update(path, False))
-        self.assertEqual(len(tomllib.loads(installed)["hooks"]["Stop"]), 2)
-        self.assertEqual(config.merge(installed + "\n[features]\nfoo = true\n", True),
-                         original + "\n[features]\nfoo = true\n")
-        with self.assertRaises(ValueError):
-            config.merge(installed.replace("timeout = 5", "timeout = 9"), True)
+        self.assertEqual(other.read_bytes(), installed)
+        self.assertEqual(json.loads(installed)["hooks"]["Stop"][0], existing["hooks"]["Stop"][0])
         self.assertTrue(config.update(path, True))
-        self.assertEqual(path.read_text(), original)
-        self.assertEqual(len(list(self.root.glob("config.toml.before-continuity-*"))), 2)
+        self.assertFalse(config.update(path, True))
+        self.assertEqual(json.loads(other.read_bytes()), existing)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(len(list(self.root.glob("hooks.json.before-continuity-*"))), 2)
+
+    def test_legacy_migration_and_repeat(self):
+        path = self.root / "config.toml"
+        before = b'\xef\xbb\xbf[hooks.state.sample]\r\nenabled = true\r\n'
+        after = b'[features]\nhooks = true\n'
+        block = config.render().replace("\n", "\r\n").encode()
+        path.write_bytes(before + block + after)
+        self.assertTrue(config.update(path, False))
+        self.assertEqual(path.read_bytes(), before + after)
+        other = self.root / "hooks.json"
+        installed = other.read_bytes()
+        self.assertEqual(set(json.loads(installed)["hooks"]), set(config.EVENTS))
+        path.write_bytes(before + block + after)
+        self.assertTrue(config.update(path, False))
+        self.assertEqual(other.read_bytes(), installed)
+        self.assertFalse(config.update(path, False))
+
+    def test_refuse_ambiguous_migration(self):
+        path = self.root / "config.toml"
+        other = self.root / "hooks.json"
+        for text, data in [
+            (config.render().replace("timeout = 5", "timeout = 9"), "{}"),
+            ("[[hooks.Stop]]\nhooks = []\n", "{}"),
+            (config.render(), '{"hooks":{},"hooks":{}}'),
+            (config.render(), '{"hooks":{"Stop":[{"command":"continuity.py"}]}}'),
+        ]:
+            path.write_bytes(text.encode())
+            other.write_bytes(data.encode())
+            with self.assertRaises(ValueError):
+                config.update(path, False)
+            self.assertEqual(path.read_bytes(), text.encode())
+            self.assertEqual(other.read_bytes(), data.encode())
+
+    def test_rollback_on_toml_write_failure(self):
+        path = self.root / "config.toml"
+        path.write_bytes(config.render().encode())
+        other = self.root / "hooks.json"
+        other.write_bytes(b'{"hooks":{}}')
+        real = config.replace
+
+        def fail_second(target, old, new):
+            if target == path:
+                raise PermissionError()
+            real(target, old, new)
+
+        with mock.patch.object(config, "replace", fail_second), self.assertRaises(PermissionError):
+            config.update(path, False)
+        self.assertEqual(other.read_bytes(), b'{"hooks":{}}')
+        self.assertEqual(path.read_bytes(), config.render().encode())
