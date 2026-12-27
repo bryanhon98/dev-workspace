@@ -44,7 +44,7 @@ When a discovery or comparison is needed, follow `knowledge/ADVISOR.md` and use 
 
 ## Creating or improving his skills
 
-Use the host's skill creator (Claude Code `/skill-creator`, Codex `$skill-creator`) when available; if not, say so and follow this workflow directly. Anthropic's official skill-creator is deferred: do not install it unless he asks again.
+Use the host's skill creator only when he asks to create or improve a skill: `anthropic-skills:skill-creator` on Claude (part of Anthropic's own set), the built-in `$skill-creator` on Codex. If it is missing, say so and follow this workflow directly. Do not add another copy; the separate Skill creator plugin stays off on Claude (his choice, 2026-12-27).
 
 1. Establish the job, trigger and non-trigger cases, inputs, outputs and success criteria from context; ask only for missing essentials.
 2. Draft a concise SKILL.md with name/description and only useful references/scripts/assets. Inspect scripts before running them.

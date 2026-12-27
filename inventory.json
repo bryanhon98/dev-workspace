@@ -432,7 +432,7 @@
       "restore_method": "agent-reviewed-source",
       "purpose": "Create, test and improve custom skills",
       "setup_requirements": "Review/pin source and scan first; Claude-specific evaluation tools may need adaptation/authentication.",
-      "note": "User deferred installation; use Codex's built-in skill-creator for now. Not installed.",
+      "note": "Not installed as a separate copy. On Claude it is part of Anthropic's own skill set (anthropic-skills:skill-creator); the separate claude.ai plugin was switched off on windows-local on 2026-12-27. On Codex, use the built-in $skill-creator. Used only when Bryan asks to create or improve a skill.",
       "github_url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
       "required_tools": [
         "skillspector"
@@ -2298,12 +2298,12 @@
           "status": "installed-files-verified",
           "observed_at": "2026-12-27T05:25:21+08:00",
           "sha256": {
-            "SKILL.md": "8a786e91d203af9039c982721f95bf657108044464c73c36d464e716e31ad6f8"
+            "SKILL.md": "e5a0b411aa6ba2795b850232545159439505c5be13c9998198f2152d50b2427d"
           }
         }
       },
       "sha256": {
-        "SKILL.md": "8a786e91d203af9039c982721f95bf657108044464c73c36d464e716e31ad6f8"
+        "SKILL.md": "e5a0b411aa6ba2795b850232545159439505c5be13c9998198f2152d50b2427d"
       },
       "backup_revision": "1.0.0+codex.20261216.1",
       "backup_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/skill-install-review"
@@ -3014,7 +3014,7 @@
       "scope": "user",
       "restorable": false,
       "purpose": "Local model router for OpenUltron.",
-      "setup_requirements": "Manual setup. Loopback port 20128. Keep storage encryption key private and stable. In the ultron-free combo put fast pinned models first (FreeLLMAPI gpt-oss-20b, qwen3.8-27b, gpt-oss-120b) and auto last; auto alone took up to 110 s. Exclude secrets and databases from backups.",
+      "setup_requirements": "Manual setup. Loopback port 20128. Keep storage encryption key private and stable. The ultron-free combo tried FreeLLMAPI models first; FreeLLMAPI was removed from windows-local on 2026-12-27. Before the next use, put other fast pinned models first and auto last; auto alone took up to 110 s. Exclude secrets and databases from backups.",
       "github_url": "https://github.com/cheaper-inference/OmniRoute",
       "required_tools": [
         "Node.js",
