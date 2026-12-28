@@ -24,7 +24,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Context, image and web MCP](mcp/context-and-images.md) | Context Mode; PhotoCraft; Scrapling; Obscura; Reverse API Engineer |
 | [Design-inspiration MCP](mcp/design-inspiration.md) | Awwwards MCP; 21st MCP |
 | [Device-control MCP](mcp/device-control.md) | Mirroir MCP (iPhone, needs a Mac) |
-| [Documents and video](tools/documents-and-video.md) | AnyDoc; Watch; rea-video |
+| [Documents and video](tools/documents-and-video.md) | AnyDoc; Watch; rea-video; Craft Anything; VectorCraft; PdfCraft |
 | [Image, video and 3D generation](tools/local-media-generation.md) | WanGP; Open Generative AI; Agnes Video Generator; TRELLIS; cc-nano-banana |
 | [3D modeling](tools/3d-modeling.md) | Sculta |
 | [Desktop monitoring and control](tools/desktop-monitoring.md) | PhoneBox; Argus; agent-desktop; Hover |

@@ -38,3 +38,17 @@ Actual Codex packaging exists. Choose the engine explicitly: auto can select Gem
 
 **Evidence:** [README and architecture](https://github.com/JuneYaooo/rea-video/blob/751596967f58b8949124d291e59bdc40fc04486e/README.md) · [Agent Skill](https://github.com/JuneYaooo/rea-video/blob/751596967f58b8949124d291e59bdc40fc04486e/skills/rea-video/SKILL.md) · [installation/VLM guide](https://github.com/JuneYaooo/rea-video/blob/751596967f58b8949124d291e59bdc40fc04486e/skills/rea-video/references/setup.md). Source read, not run or benchmarked.
 
+
+## [Craft Anything — storytold](https://github.com/storytold/craft-anything)
+
+[0.7.0, 2026-12-08](https://github.com/storytold/craft-anything/releases/tag/v0.7.0). Early alpha desktop tool for inspecting software and building a separate implementation with a coding agent. Overlaps with browser inspection and coding tools. The following editors have independent Windows x64 installers and do not require Craft Anything.
+
+## [VectorCraft — storytold](https://github.com/storytold/vectorcraft)
+
+[0.27.0, 2026-12-21](https://github.com/storytold/vectorcraft/releases/tag/v0.27.0). Vector drawing and illustration editor. Overlaps with Illustrator. Test editable layers and effects on copies before switching.
+
+## [PdfCraft — storytold](https://github.com/storytold/pdfcraft)
+
+[0.23.2, 2026-12-02](https://github.com/storytold/pdfcraft/releases/tag/v0.23.2). PDF viewing, forms, annotations and page management. Overlaps with Acrobat. Office conversion and layout fidelity are limited.
+
+Both editors describe their development status as alpha. Compatibility and security remain unverified by this catalog review on 2026-12-28.
