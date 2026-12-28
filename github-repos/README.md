@@ -31,7 +31,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Mobile automation](tools/mobile-automation.md) | Automata; Appium |
 | [iOS apps without a Mac](tools/ios-development.md) | xtool |
 | [AI coding token use](tools/token-efficiency.md) | RTK; CodeGraph |
-| [Local AI models](tools/local-ai-models.md) | Magnitude |
+| [Local AI models](tools/local-ai-models.md) | Magnitude; Unsloth |
 | [Model routing](tools/model-routing.md) | Claude Code Router |
 | [Agent orchestration](tools/agent-orchestration.md) | Paperclip |
 | [Separate assistants](agents/persistent-assistant.md) | Hermes Agent; OpenJarvis; OpenUltron; Freefall; Stardive; Opensky |
