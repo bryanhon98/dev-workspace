@@ -53,3 +53,17 @@ Last checked revision: `93ae89e86fb849eeb5fc265b0b8e37eca56aaf72`. [README](http
 **Cost and privacy:** The app is free; voice (Gemini or Fish Audio), Google Decision 2, research (Firecrawl) and API models are billed by their providers. Window titles, control labels and on-screen text may go to the chosen model even with screenshots off. Leave YOLO mode and the phone companion off in any pilot.
 
 **Sources:** [README](https://github.com/promptadvisers/hover/blob/cfbc3a775b2f6aa10e6754c69a2ff5c31719b101/README.md), [security policy](https://github.com/promptadvisers/hover/blob/cfbc3a775b2f6aa10e6754c69a2ff5c31719b101/SECURITY.md), [verification log](https://github.com/promptadvisers/hover/blob/cfbc3a775b2f6aa10e6754c69a2ff5c31719b101/docs/VERIFICATION.md), [releases](https://github.com/promptadvisers/hover/releases).
+
+## [Smooth — fursonek/smooth](https://github.com/fursonek/smooth)
+
+**Status (2026-12-29):** Windows application, not a skill. Installed on windows-2 at Bryan's request. Release 0.6.0 (2026-12-26), documentation checked at `f8599a83c721`. GPL-3.0, written in Rust. Repository created 2026-12-24, about 10,400 stars. No security audit.
+
+**Use:** Replaces the Windows 11 taskbar, Start menu, Alt+Tab and quick settings with a floating bar. Adds clipboard history, a home panel with timer, to-do list and calendar, and AI plan limits.
+
+**Privacy:** Its README says no telemetry and no account. It checks GitHub for updates a few times a day by default (Settings → About). Weather, calendars and GitHub activity use the network only after they are turned on.
+
+**Limits:** Very new; the author calls it early. Unsigned. The author has only run it on Windows 11 x64 build 26300. Open reports include missing tray icons, file drag-and-drop problems and Snipping Tool window capture (#1445, #1447). PowerToys also uses global shortcuts, so conflicts are possible.
+
+**Setup:** Download `smooth.exe` from the release and compare it with `SHA256SUMS.txt`. `--try` runs it beside the normal taskbar, `--install` installs it for the current user, `--restore` brings the Windows taskbar back and `--uninstall` removes it. Connecting Claude Code for AI limits changes the Claude Code status line setting; it is optional.
+
+[README](https://github.com/fursonek/smooth/blob/f8599a83c7216d11eca02cb884f4af203839281f/README.md) · [Changelog](https://github.com/fursonek/smooth/blob/f8599a83c7216d11eca02cb884f4af203839281f/CHANGELOG.md) · [Open issues](https://github.com/fursonek/smooth/issues)
