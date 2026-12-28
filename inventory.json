@@ -291,6 +291,13 @@
           "status": "version-source-and-static-runtime-verified",
           "version": "2.12.0",
           "revision": "cf5cac7ba5c756a6e0ebf52dc9763f49422f889f"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "version-source-and-static-runtime-verified",
+          "version": "2.12.0",
+          "revision": "ea5aeef6b05c593959ad2125c09a528ffa5c55c9",
+          "note": "Claude. Codex has a private copy at cf5cac7ba5c756a6e0ebf52dc9763f49422f889f; both share one launcher."
         }
       }
     },
@@ -319,6 +326,12 @@
           "timestamp": "2026-12-27T03:58:00+08:00",
           "status": "installed-and-on-in-claude-and-codex",
           "version": "17.3.7"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on-in-claude-and-codex",
+          "version": "17.3.7",
+          "settings": "Usage sharing, cloud sync, automatic plugin updates, the quota fallback provider and My Work automatic refresh are off. Each app writes its own notes with its own model; both can read all notes."
         }
       }
     },
@@ -751,6 +764,14 @@
           "source": "npm:rea-agents@7.1.0/skills/reverse-engineer-anything",
           "status": "installed",
           "observed_at": "2026-12-16T06:28:12+08:00"
+        }
+      },
+      "device_observations": {
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-files-verified",
+          "version": "6.7.0",
+          "note": "Claude and Codex, with rea-agents 6.7.0."
         }
       }
     },
@@ -2209,6 +2230,11 @@
           "timestamp": "2026-12-07T01:50:00+08:00",
           "status": "installed-live-verified",
           "verification": "Updated to 0.4.0; live skill-install-review update showed the What it does (Claude's summary) line on the card under Claude's Allow/Deny prompt (Bryan confirmed)."
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.5.1"
         }
       },
       "hosts": [
@@ -2373,7 +2399,14 @@
       "hosts": [
         "claude"
       ],
-      "plugin_id": "session-bar@dev-workspace"
+      "plugin_id": "session-bar@dev-workspace",
+      "device_observations": {
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.2.0"
+        }
+      }
     },
     {
       "name": "usage-detail",
@@ -2422,7 +2455,14 @@
       "hosts": [
         "claude"
       ],
-      "plugin_id": "explain-commands@dev-workspace"
+      "plugin_id": "explain-commands@dev-workspace",
+      "device_observations": {
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.1.0"
+        }
+      }
     },
     {
       "name": "help-me-decide",
@@ -2447,7 +2487,14 @@
       "hosts": [
         "claude"
       ],
-      "plugin_id": "help-me-decide@dev-workspace"
+      "plugin_id": "help-me-decide@dev-workspace",
+      "device_observations": {
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.1.0"
+        }
+      }
     },
     {
       "name": "stop-looping",
@@ -2472,7 +2519,14 @@
       "hosts": [
         "claude"
       ],
-      "plugin_id": "stop-looping@dev-workspace"
+      "plugin_id": "stop-looping@dev-workspace",
+      "device_observations": {
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.1.0"
+        }
+      }
     },
     {
       "name": "remember-this",
@@ -3142,9 +3196,9 @@
       ],
       "plugin_id": "cache-tax@claude-code-mods",
       "marketplace": "https://github.com/karanb192/claude-code-mods",
-      "source": "https://github.com/karanb192/cache-tax/tree/dfe380cc1c552ceb1e2fe95f6682404664b3ac18",
-      "github_url": "https://github.com/karanb192/cache-tax/tree/dfe380cc1c552ceb1e2fe95f6682404664b3ac18",
-      "version": "2.4.0",
+      "source": "https://github.com/karanb192/cache-tax/tree/8ccc1d7c02c3d4c0edf8831742e503bd0166effa",
+      "github_url": "https://github.com/karanb192/cache-tax/tree/8ccc1d7c02c3d4c0edf8831742e503bd0166effa",
+      "version": "2.8.0",
       "scope": "user",
       "audit_status": "needs-review",
       "audit_detail": "present-without-recorded-review",
@@ -3164,6 +3218,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "2.4.0"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "2.8.0"
         }
       }
     },
@@ -3346,6 +3405,11 @@
           "timestamp": "2026-12-25T12:47:46+08:00",
           "status": "built-in-and-on",
           "version": "built-in"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "built-in-and-on",
+          "version": "built-in"
         }
       }
     },
@@ -3357,9 +3421,9 @@
       ],
       "plugin_id": "blast-radius@hamzafer-mods",
       "marketplace": "https://github.com/hamzafer/claude-code-mods",
-      "source": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/blast-radius",
-      "github_url": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/blast-radius",
-      "version": "0.2.5",
+      "source": "https://github.com/hamzafer/claude-code-mods/tree/9906ebb284d348b63164fd893e578ed94c29c059/mods/blast-radius",
+      "github_url": "https://github.com/hamzafer/claude-code-mods/tree/9906ebb284d348b63164fd893e578ed94c29c059/mods/blast-radius",
+      "version": "0.3.0",
       "scope": "user",
       "audit_status": "needs-review",
       "audit_detail": "present-without-recorded-review",
@@ -3379,6 +3443,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "0.2.5"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.3.0"
         }
       }
     },
@@ -3420,9 +3489,9 @@
       ],
       "plugin_id": "review-watch@hamzafer-mods",
       "marketplace": "https://github.com/hamzafer/claude-code-mods",
-      "source": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/review-watch",
-      "github_url": "https://github.com/hamzafer/claude-code-mods/tree/7e60143318d27153654aa8745d5f8b603528192b/mods/review-watch",
-      "version": "0.1.2",
+      "source": "https://github.com/hamzafer/claude-code-mods/tree/9906ebb284d348b63164fd893e578ed94c29c059/mods/review-watch",
+      "github_url": "https://github.com/hamzafer/claude-code-mods/tree/9906ebb284d348b63164fd893e578ed94c29c059/mods/review-watch",
+      "version": "0.1.4",
       "scope": "user",
       "audit_status": "needs-review",
       "audit_detail": "present-without-recorded-review",
@@ -3442,6 +3511,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "0.1.2"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.1.4"
         }
       }
     },
@@ -3505,6 +3579,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "1.2.1"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "1.2.1"
         }
       }
     },
@@ -3516,9 +3595,9 @@
       ],
       "plugin_id": "filetree@claude-code-filetree",
       "marketplace": "https://github.com/data-goblin/claude-code-filetree",
-      "source": "https://github.com/data-goblin/claude-code-filetree/tree/ed9ef590ccbeda26515eafa2309ab036dc971a7b",
-      "github_url": "https://github.com/data-goblin/claude-code-filetree/tree/ed9ef590ccbeda26515eafa2309ab036dc971a7b",
-      "version": "0.9.2",
+      "source": "https://github.com/data-goblin/claude-code-filetree/tree/3e6add014b7a1e4e9c716e503607272bfeea487c",
+      "github_url": "https://github.com/data-goblin/claude-code-filetree/tree/3e6add014b7a1e4e9c716e503607272bfeea487c",
+      "version": "0.15.3",
       "scope": "user",
       "audit_status": "needs-review",
       "audit_detail": "present-without-recorded-review",
@@ -3538,6 +3617,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "0.9.2"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.15.3"
         }
       }
     },
@@ -3549,9 +3633,9 @@
       ],
       "plugin_id": "skins@hellosverre-mods",
       "marketplace": "https://github.com/hellosverre/claude-skins",
-      "source": "https://github.com/hellosverre/claude-skins/tree/a4cdb19de27e08f985e4842d43cd19ccda60ffea",
-      "github_url": "https://github.com/hellosverre/claude-skins/tree/a4cdb19de27e08f985e4842d43cd19ccda60ffea",
-      "version": "0.5.16",
+      "source": "https://github.com/hellosverre/claude-skins/tree/564029b5557f68230e3448be925f4efd2eeb6263",
+      "github_url": "https://github.com/hellosverre/claude-skins/tree/564029b5557f68230e3448be925f4efd2eeb6263",
+      "version": "0.6.0",
       "scope": "user",
       "audit_status": "needs-review",
       "audit_detail": "present-without-recorded-review",
@@ -3571,6 +3655,11 @@
           "timestamp": "2026-12-25T11:18:18+08:00",
           "status": "installed-and-on",
           "version": "0.5.16"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
+          "status": "installed-and-on",
+          "version": "0.6.0"
         }
       }
     },
@@ -3600,6 +3689,11 @@
       "device_observations": {
         "windows-local": {
           "timestamp": "2026-12-25T11:18:18+08:00",
+          "status": "installed-and-on",
+          "version": "1.0.6"
+        },
+        "windows-2": {
+          "timestamp": "2026-12-28T20:24:02+08:00",
           "status": "installed-and-on",
           "version": "1.0.6"
         }
