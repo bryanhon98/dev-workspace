@@ -29,8 +29,8 @@
       {
         "name": "grilling",
         "path": "skills/external/matt-pocock/grilling",
-        "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
-        "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+        "version": "558baad362af1352fb24c7998d758ba15ed8d581",
+        "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
         "extra_files": [],
         "exception": null,
         "upstream_repository": "https://github.com/mattpocock/skills",
@@ -39,8 +39,8 @@
       {
         "name": "find-skills",
         "path": "skills/external/vercel-labs/find-skills",
-        "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
-        "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
+        "version": "f58cf8a2efce7e17020659d6d2b876f7eafcb878",
+        "source": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
         "extra_files": [],
         "exception": null,
         "upstream_repository": "https://github.com/vercel-labs/skills",
@@ -608,12 +608,12 @@
         "claude",
         "codex"
       ],
-      "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
-      "github_url": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
-      "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+      "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
+      "github_url": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
+      "version": "558baad362af1352fb24c7998d758ba15ed8d581",
       "scope": "user",
-      "audit_status": "reviewed-with-exceptions",
-      "audit_detail": "installed-with-reviewed-concerns",
+      "audit_status": "needs-review",
+      "audit_detail": "Updated saved source, pending core review.",
       "restorable": true,
       "restore_method": "core-advisor-payload",
       "bundle": "skills/external/matt-pocock/grilling",
@@ -624,7 +624,7 @@
       "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "14aa5e1d1e8c7b39d2e6a035a330b704c509304130a9f512c15b64a1b016c8fd",
+        "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
         "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
       },
       "device_observations": {
@@ -635,9 +635,9 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks.",
-      "backup_revision": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
-      "backup_source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+      "note": "2026-12-29. Saved for the shared core review. Device versions are verified separately.",
+      "backup_revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "backup_source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
       "host_overrides": {
         "codex": {
           "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
@@ -651,7 +651,8 @@
           "status": "installed-files-verified",
           "observed_at": "2026-12-07T20:05:00+08:00"
         }
-      }
+      },
+      "previous_source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling"
     },
     {
       "name": "improve-codebase-architecture",
@@ -679,12 +680,12 @@
         "claude",
         "codex"
       ],
-      "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
-      "github_url": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
-      "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
+      "source": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
+      "github_url": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
+      "version": "f58cf8a2efce7e17020659d6d2b876f7eafcb878",
       "scope": "user",
-      "audit_status": "reviewed-with-exceptions",
-      "audit_detail": "installed-with-reviewed-concerns",
+      "audit_status": "needs-review",
+      "audit_detail": "Updated saved source, pending core review.",
       "restorable": true,
       "restore_method": "core-advisor-payload",
       "bundle": "skills/external/vercel-labs/find-skills",
@@ -697,9 +698,9 @@
       "setup_requirements": "Fresh static SkillSpector review before restoration. Automatic path requires complete LOW/SAFE coverage with no higher findings or gaps; other assessable findings require genuine native human approval. Integrity failures remain blocked.",
       "sha256": {
         "LICENSE": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
-        "SKILL.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+        "SKILL.md": "f519e586c7ddcb05ef62f226f09467e2a4beeb948f120ba55b97f6c8bc2c1325"
       },
-      "previous_source": "https://github.com/vercel-labs/skills/tree/13e4063a1cf913f5606d57d42ab83a86f5001e04/skills/find-skills",
+      "previous_source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
       "device_observations": {
         "windows-local": {
           "timestamp": "2026-12-01T12:54:23.399751+08:00",
@@ -708,7 +709,7 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-01: reviewed core installation completed; source files match installed bytes and check-advisor reports ready=true. Native prompt display and automatic new-session invocation are not established by these file checks."
+      "note": "2026-12-29. Saved for the shared core review. Device versions are verified separately."
     },
     {
       "name": "archviz",
