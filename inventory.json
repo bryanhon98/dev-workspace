@@ -939,9 +939,6 @@
     {
       "name": "gsap-core",
       "kind": "skill",
-      "usual_setup": [
-        "codex"
-      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -1033,9 +1030,6 @@
     {
       "name": "gsap-scrolltrigger",
       "kind": "skill",
-      "usual_setup": [
-        "codex"
-      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -1058,9 +1052,6 @@
     {
       "name": "gsap-timeline",
       "kind": "skill",
-      "usual_setup": [
-        "codex"
-      ],
       "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
       "github_url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
       "version": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -1876,9 +1867,6 @@
     {
       "name": "myoffice",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/bryanhon98/whatsmyagentdoing",
       "version": "cc4b553f75263bd2ecf6ce346f8a32361a93c8f6",
       "scope": "user",
@@ -1894,9 +1882,6 @@
     {
       "name": "remove-ai-marks",
       "kind": "skill",
-      "usual_setup": [
-        "codex"
-      ],
       "source": "https://github.com/guillaumemeyer/watermarks-remover",
       "github_url": "https://github.com/guillaumemeyer/watermarks-remover/tree/5a62be6338d2812372b1da440e55c82922f97d53/skills/remove-ai-marks",
       "version": "5a62be6338d2812372b1da440e55c82922f97d53",
@@ -2091,9 +2076,6 @@
     {
       "name": "threejs-materials",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-materials",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2119,10 +2101,6 @@
     {
       "name": "threejs-interaction",
       "kind": "skill",
-      "usual_setup": [
-        "claude",
-        "codex"
-      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-interaction",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2148,10 +2126,6 @@
     {
       "name": "threejs-lighting",
       "kind": "skill",
-      "usual_setup": [
-        "claude",
-        "codex"
-      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-lighting",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2177,10 +2151,6 @@
     {
       "name": "threejs-performance",
       "kind": "skill",
-      "usual_setup": [
-        "claude",
-        "codex"
-      ],
       "source": "https://github.com/CloudAI-X/threejs-skills",
       "github_url": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance",
       "version": "0e181866f095b5f06d005133876e926515390d95",
@@ -2554,9 +2524,6 @@
     {
       "name": "graphify",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
       "github_url": "https://github.com/Graphify-Labs/graphify/tree/0d369afe6710eb9dd22366fcca1ee28024083235/skills/graphify",
       "version": "0d369afe6710eb9dd22366fcca1ee28024083235",
@@ -2576,9 +2543,6 @@
     {
       "name": "ponytail",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
       "github_url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
       "version": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
@@ -2595,9 +2559,6 @@
     {
       "name": "api-anything",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
       "github_url": "https://github.com/goodnight000/api-anything/tree/4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a/skills/api-anything",
       "version": "4b5c5ffd2bb6ec066dfa97cf5047fa8051f1f60a",
@@ -2618,10 +2579,6 @@
     {
       "name": "flight-finder",
       "kind": "skill",
-      "usual_setup": [
-        "claude",
-        "codex"
-      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "version": "4.0.1",
@@ -2648,9 +2605,6 @@
     {
       "name": "lemo-opuscar",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/plugin/skills/lemo-opuscar",
       "github_url": "https://github.com/lemomo-ai/lemo-opuscar",
       "version": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
@@ -2673,9 +2627,6 @@
     {
       "name": "ig-audit",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2697,9 +2648,6 @@
     {
       "name": "ig-caption",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-caption",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2723,9 +2671,6 @@
     {
       "name": "ig-carousel",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2747,9 +2692,6 @@
     {
       "name": "ig-comment",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2771,9 +2713,6 @@
     {
       "name": "ig-dm",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2795,9 +2734,6 @@
     {
       "name": "ig-human",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2823,9 +2759,6 @@
     {
       "name": "ig-plan",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2847,9 +2780,6 @@
     {
       "name": "ig-profile",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2872,9 +2802,6 @@
     {
       "name": "ig-reel",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2900,9 +2827,6 @@
     {
       "name": "ig-reply",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reply",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2924,9 +2848,6 @@
     {
       "name": "ig-repurpose",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2948,9 +2869,6 @@
     {
       "name": "ig-story",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -2972,9 +2890,6 @@
     {
       "name": "ig-viral",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
       "github_url": "https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral",
       "version": "d03c56bb598be770c60b201f94237e5d1a4268a6",
@@ -3702,9 +3617,6 @@
     {
       "name": "animation-director",
       "kind": "skill",
-      "usual_setup": [
-        "claude"
-      ],
       "source": null,
       "version": null,
       "scope": "user",
