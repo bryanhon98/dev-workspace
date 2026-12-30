@@ -18,6 +18,7 @@ This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thi
 | "Play music", a song, artist, album or style | Plays it in the YouTube Music app, never Spotify; "play music" resumes paused music first |
 | One unclear word ("Online"), or a window word alone ("Close", "Enter") | Asks "What would you like, sir?" and touches nothing |
 | "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
+| "Read my email" | Reads the start of the newest unread emails and leaves them unread; sends a draft only after a yes |
 | "Stop" | Only stops media |
 | "Cancel" | Does nothing |
 | Anything said or typed in the window | Uses that same brain and all the rules above; Settings, Brain shows only "Qwen on this PC (private)" |
@@ -80,6 +81,8 @@ HF_HUB_OFFLINE=1
 ULTRON_WEB_SEARCH=ask
 ```
 
+Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
+
 In `~/.openjarvis/config.toml`:
 
 - `[tools] enabled = ["code_interpreter", "file_read", "shell_exec"]`, without `web_search`, so the plain chat page cannot search by itself.
@@ -116,7 +119,8 @@ Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `te
 - Two or more misheard words still reach Qwen, which can guess wrong.
 - Finding a song uses YouTube Music's own web search, which is not an official service. If it changes, Ultron opens the search page instead.
 - Without a search, answers come from Qwen's memory and can be out of date.
-- Gmail, Calendar and Telegram are not connected. The phone apps are not installed.
+- Calendar and Telegram are not connected. The phone apps are not installed.
+- Sending an email has not been tested.
 - If the window fails on a missing `lightningcss` package, run the `npm ci` line again. npm skips failed optional downloads without an error.
 
 ## Updating
