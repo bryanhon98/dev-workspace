@@ -1,6 +1,6 @@
 # Reel catalogue
 
-One entry per tool or lesson, merged from every reel import: **452 entries**, 98 already saved in this repository and 354 still only seen in reels.
+One entry per tool or lesson, merged from every reel import: **453 entries**, 99 already saved in this repository and 354 still only seen in reels.
 
 Descriptions restate what the reels claim. **Nothing here has been checked, installed or approved.**
 The reel link is the one most focused on that entry; "+N" counts the other saved reels that mention it.
@@ -20,7 +20,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - [Rebuilding and reverse-engineering software](#rebuilding-and-reverse-engineering-software) (12)
 - [Security and privacy](#security-and-privacy) (14)
 - [Web access, browsers and connectors](#web-access-browsers-and-connectors) (19)
-- [Free replacements for paid apps](#free-replacements-for-paid-apps) (20)
+- [Free replacements for paid apps](#free-replacements-for-paid-apps) (21)
 - [Local AI models and hardware](#local-ai-models-and-hardware) (11)
 - [Marketing, SEO and social media](#marketing-seo-and-social-media) (16)
 - [Business, research and decisions](#business-research-and-decisions) (16)
@@ -402,7 +402,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **Cicada** — Translates a live call so each person hears their own language, then writes the notes. [reel](https://www.instagram.com/reel/DgFw8w-xrJD/) +1
 - **Concat** — Free offline video editor with captions and background removal. [reel](https://www.instagram.com/reel/DezcvtZD_uo/)
 - **Evolution API** — Free WhatsApp API for your own app. *Note: Uses WhatsApp Web, so the number can be banned; use a spare number.* [reel](https://www.instagram.com/reel/De4YmP0Db6O/)
-- **free-for-dev and public-apis** — Lists of free hosting tiers and 1,400+ public APIs. [reel](https://www.instagram.com/reel/Dgcc5bDInnl/) +2
+- **free-for-dev** — List of free hosting and service tiers for developers. [reel](https://www.instagram.com/reel/DcbxXZnFYRh/)
 - **Indra OCR** — Turns scanned PDFs and tables into text offline in seconds. *Note: Weak on handwriting; free for personal use only.* [reel](https://www.instagram.com/reel/De6qVe1uDzY/)
 - **Meetily** — Meeting notes made fully on your own machine. [reel](https://www.instagram.com/reel/DeT7eDXvFvB/)
 - **Onyx** — Self-hosted AI chat. *Note: Named only in a list.* [reel](https://www.instagram.com/p/DedkCc6olmo/)
@@ -410,6 +410,7 @@ Edit [catalogue.json](catalogue.json), then run `python scripts/knowledge.py bui
 - **OpenProject** — Project management in place of Asana. [reel](https://www.instagram.com/reel/Dfa2lDQpVBF/) +2
 - **OpenSEO** — Keyword, rank and backlink tracking in place of Semrush. *Note: Data is pay-as-you-go.* [reel](https://www.instagram.com/reel/DeIB9ztu6k2/) +6
 - **PPT Master** — Turns Word or PDF into an animated PowerPoint. [reel](https://www.instagram.com/reel/DgCyDvchtP-/) +1
+- **public-apis** — List of 2,500+ public APIs in 51 categories, marked by whether each needs a key. Saved as `public-apis/public-apis`. [reel](https://www.instagram.com/reel/Dgcc5bDInnl/) +2
 - **Recordly** — Turns raw screen recordings into polished demos with automatic zooms, in place of Screen Studio. [reel](https://www.instagram.com/reel/Dc_cSU9TbCD/)
 - **twin** — One mouse and keyboard across Windows, Mac and Linux, with a shared clipboard. [reel](https://www.instagram.com/reel/DggHtP9TVQF/)
 - **wacrm** — Shared WhatsApp team inbox with AI replies, contacts and a sales pipeline. [reel](https://www.instagram.com/reel/Dg1_8QUB8Ob/)

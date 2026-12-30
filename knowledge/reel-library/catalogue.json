@@ -4462,18 +4462,28 @@
    ]
   },
   {
-   "id": "free-for-dev-and-public-apis",
-   "name": "free-for-dev and public-apis",
+   "id": "free-for-dev",
+   "name": "free-for-dev",
    "group": "Free replacements for paid apps",
-   "does": "Lists of free hosting tiers and 1,400+ public APIs.",
+   "does": "List of free hosting and service tiers for developers.",
+   "reels": [],
+   "old_entries": [
+    "free-for-dev",
+    "awesome-mcp-servers"
+   ]
+  },
+  {
+   "id": "public-apis",
+   "name": "public-apis",
+   "group": "Free replacements for paid apps",
+   "does": "List of 2,500+ public APIs in 51 categories, marked by whether each needs a key.",
+   "saved": "public-apis/public-apis",
    "reels": [
     "Dgcc5bDInnl",
     "DfWP7fmNbMs"
    ],
    "old_entries": [
-    "free-for-dev",
-    "public-apis",
-    "awesome-mcp-servers"
+    "public-apis"
    ]
   },
   {

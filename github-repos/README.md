@@ -38,6 +38,7 @@ To find a project, run `python scripts/knowledge.py search "react design system"
 | [Codex Desktop appearance](tools/codex-appearance.md) | Codex Prism |
 | [Text hygiene and provenance](tools/text-provenance.md) | watermarks-remover |
 | [Design references](references/design.md) | Awesome Design MD; Astryx by Meta |
+| [API lists](references/apis.md) | Public APIs |
 
 ## Research notes and decisions
 
