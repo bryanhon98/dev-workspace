@@ -612,8 +612,8 @@
       "github_url": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
       "version": "558baad362af1352fb24c7998d758ba15ed8d581",
       "scope": "user",
-      "audit_status": "needs-review",
-      "audit_detail": "Updated saved source, pending core review.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "SkillSpector LOW overall with medium findings. Native reviewed core installation completed.",
       "restorable": true,
       "restore_method": "core-advisor-payload",
       "bundle": "skills/external/matt-pocock/grilling",
@@ -635,21 +635,21 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-29. Saved for the shared core review. Device versions are verified separately.",
+      "note": "Shared core revision verified on windows-2 Codex. Verify each host separately before use.",
       "backup_revision": "558baad362af1352fb24c7998d758ba15ed8d581",
       "backup_source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
       "host_overrides": {
         "codex": {
-          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
-          "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+          "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
+          "version": "558baad362af1352fb24c7998d758ba15ed8d581",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T16:15:47.542637+08:00"
+          "observed_at": "2026-12-29T15:55:24+08:00"
         },
         "claude": {
-          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
           "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
+          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-07T20:05:00+08:00"
+          "observed_at": "2026-12-29T15:55:24+08:00"
         }
       },
       "previous_source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling"
@@ -684,8 +684,8 @@
       "github_url": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
       "version": "f58cf8a2efce7e17020659d6d2b876f7eafcb878",
       "scope": "user",
-      "audit_status": "needs-review",
-      "audit_detail": "Updated saved source, pending core review.",
+      "audit_status": "reviewed-with-exceptions",
+      "audit_detail": "SkillSpector LOW overall with medium findings. Native reviewed core installation completed. The review summary also flagged a missing reference.",
       "restorable": true,
       "restore_method": "core-advisor-payload",
       "bundle": "skills/external/vercel-labs/find-skills",
@@ -709,7 +709,21 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "2026-12-29. Saved for the shared core review. Device versions are verified separately."
+      "note": "Shared core revision verified on windows-2 Codex. Verify each host separately before use.",
+      "host_overrides": {
+        "codex": {
+          "source": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
+          "version": "f58cf8a2efce7e17020659d6d2b876f7eafcb878",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-29T15:55:24+08:00"
+        },
+        "claude": {
+          "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
+          "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-29T15:55:24+08:00"
+        }
+      }
     },
     {
       "name": "archviz",
@@ -739,13 +753,13 @@
         "claude",
         "codex"
       ],
-      "source": "npm:rea-agents@6.7.0/skills/reverse-engineer-anything",
+      "source": "npm:rea-agents@7.2.0/skills/reverse-engineer-anything",
       "github_url": "https://github.com/morluto/rea",
-      "version": "6.7.0",
+      "version": "7.2.0",
       "scope": "user",
       "purpose": "Reverse engineer shipped applications and browser behavior with REA",
       "audit_status": "reviewed-with-exceptions",
-      "audit_detail": "reviewed-with-user-approved-exceptions",
+      "audit_detail": "SkillSpector HIGH, 70% coverage, 15 high and 12 medium findings. Native reviewed installation completed. Coverage remains incomplete.",
       "restorable": true,
       "restore_method": "agent-reviewed-source",
       "required_tools": [
@@ -754,17 +768,23 @@
         "skillspector"
       ],
       "setup_requirements": "Run SkillSpector before restoration; retain exception only for exact hashes and findings. Install reviewed rea-agents 6.7.0 CLI and configure Codex MCP; reconnect client. Optional engines separate.",
-      "note": "Reviewed payload saved under skills/external/morluto/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration. windows-local (2026-12-06): installed newer upstream revision 1b983b4 (skill metadata v63) via SkillSpector HIGH review and host approval; skill text only, REA CLI/MCP not installed there. The saved payload in this repo is still 6.7.0.",
+      "note": "Reviewed payload saved under skills/external/morluto/reverse-engineer-anything. Cloud installation verified; re-scan exact bytes on restoration. windows-local (2026-12-06): installed newer upstream revision 1b983b4 (skill metadata v63) via SkillSpector HIGH review and host approval; skill text only, REA CLI/MCP not installed there. Saved skill files now match 7.2.0. The separate CLI was not changed.",
       "exceptions": [
         "rea-6.7.0-20261024-user-approved"
       ],
       "payload_path": "skills/external/morluto/reverse-engineer-anything",
       "host_overrides": {
         "codex": {
-          "version": "7.1.0",
-          "source": "npm:rea-agents@7.1.0/skills/reverse-engineer-anything",
-          "status": "installed",
-          "observed_at": "2026-12-16T06:28:12+08:00"
+          "source": "npm:rea-agents@7.2.0/skills/reverse-engineer-anything",
+          "version": "7.2.0",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-29T15:55:24+08:00"
+        },
+        "claude": {
+          "source": "npm:rea-agents@6.7.0/skills/reverse-engineer-anything",
+          "version": "6.7.0",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-29T15:55:24+08:00"
         }
       },
       "device_observations": {
