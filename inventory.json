@@ -635,7 +635,7 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "Shared core revision verified on windows-2 Codex. Verify each host separately before use.",
+      "note": "Shared core revision verified on windows-2 Codex and Claude Code. Verify each host separately before use.",
       "backup_revision": "558baad362af1352fb24c7998d758ba15ed8d581",
       "backup_source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
       "host_overrides": {
@@ -646,10 +646,10 @@
           "observed_at": "2026-12-29T15:55:24+08:00"
         },
         "claude": {
-          "source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling",
-          "version": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+          "version": "558baad362af1352fb24c7998d758ba15ed8d581",
+          "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-29T15:55:24+08:00"
+          "observed_at": "2026-12-31T01:40:52+08:00"
         }
       },
       "previous_source": "https://github.com/mattpocock/skills/tree/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/productivity/grilling"
@@ -709,7 +709,7 @@
           "live_workflow_execution_verified": false
         }
       },
-      "note": "Shared core revision verified on windows-2 Codex. Verify each host separately before use.",
+      "note": "Shared core revision verified on windows-2 Codex and Claude Code. Verify each host separately before use.",
       "host_overrides": {
         "codex": {
           "source": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
@@ -718,10 +718,10 @@
           "observed_at": "2026-12-29T15:55:24+08:00"
         },
         "claude": {
-          "source": "https://github.com/vercel-labs/skills/tree/7a5e920bead4b1039a6d6df5d7e1163b7b09423a/skills/find-skills",
-          "version": "7a5e920bead4b1039a6d6df5d7e1163b7b09423a",
+          "version": "f58cf8a2efce7e17020659d6d2b876f7eafcb878",
+          "source": "https://github.com/vercel-labs/skills/tree/f58cf8a2efce7e17020659d6d2b876f7eafcb878/skills/find-skills",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-29T15:55:24+08:00"
+          "observed_at": "2026-12-31T01:40:52+08:00"
         }
       }
     },
@@ -781,10 +781,10 @@
           "observed_at": "2026-12-29T15:55:24+08:00"
         },
         "claude": {
-          "source": "npm:rea-agents@6.7.0/skills/reverse-engineer-anything",
-          "version": "6.7.0",
+          "version": "7.2.0",
+          "source": "npm:rea-agents@7.2.0/skills/reverse-engineer-anything",
           "status": "installed-files-verified",
-          "observed_at": "2026-12-29T15:55:24+08:00"
+          "observed_at": "2026-12-31T01:40:52+08:00"
         }
       },
       "device_observations": {
