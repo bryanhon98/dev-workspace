@@ -27,7 +27,7 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 **Type:** Windows voice-assistant application built on a copy of OpenJarvis (above). Not a GitHub fork; it keeps the `openjarvis` import name so upstream changes can merge. Not a Claude skill.
 
-**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/DhEWUn2BH34/), checked 2026-12-19 at `997ff412572217bbee62c4a698f50a8ea821abe8`. Repository created 2026-11-28; about 1,580 stars and 260 forks. Catalog only; not installed, scanned or enabled.
+**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/DhEWUn2BH34/), checked 2026-12-19 at `997ff412572217bbee62c4a698f50a8ea821abe8`. Repository created 2026-11-28; about 1,580 stars and 260 forks. Installed since on windows-local (`a382d497`) and windows-2 (`881ddba9`, 2026-12-30, running only on the PC with a Strata model and the Kokoro voice); setup details are in `inventory.json`. Latest release when checked on 2026-12-30: v1.1.0 (2026-12-13).
 
 **Use:** Hands-free PC control by voice: "Ultron" wake word, open/close apps, volume, brightness, lock, reminders, Google Calendar, Gmail read and draft, "what's on my screen", web search, morning brief, and Telegram voice notes. A newer "Pilot" mode moves the mouse and types for you.
 
@@ -37,7 +37,7 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 **Cautions:** Its SECURITY-ASSESSMENT.md is the author's own review, not an independent audit. It says analytics, leaderboard and update pings inherited from OpenJarvis were turned off. Chat and tool results go to the cloud model unless you run Ollama only. Voice ID stops the TV or guests, not a determined attacker. A Gmail app password gives full mailbox access, and Pilot mode controls the whole desktop. Free model tiers are rate-limited.
 
-[Reviewed snapshot](https://github.com/codeWithNitish01/OpenUltron/tree/997ff412572217bbee62c4a698f50a8ea821abe8) · [README.md](https://github.com/codeWithNitish01/OpenUltron/blob/997ff412572217bbee62c4a698f50a8ea821abe8/README.md) · Not live-tested.
+[Reviewed snapshot](https://github.com/codeWithNitish01/OpenUltron/tree/997ff412572217bbee62c4a698f50a8ea821abe8) · [README.md](https://github.com/codeWithNitish01/OpenUltron/blob/997ff412572217bbee62c4a698f50a8ea821abe8/README.md)
 
 ## [Opensky — saadkamal](https://github.com/saadkamal/opensky)
 
