@@ -20,7 +20,7 @@ This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thi
 | "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
 | "Stop" | Only stops media |
 | "Cancel" | Does nothing |
-| Anything, with either choice under Settings, Brain | Uses the same brain on this PC, with all the rules above |
+| Anything said or typed in the window | Uses that same brain and all the rules above; Settings, Brain shows only "Qwen on this PC (private)" |
 
 It must also stay reachable from this PC only, need no online AI account, and not start at sign-in.
 
@@ -86,7 +86,7 @@ In `~/.openjarvis/config.toml`:
 - `[analytics] enabled = false`.
 - `[speech]`: `backend = "faster-whisper"`, `model = "base.en"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`.
 
-Then add the shortcuts with `"Start Ultron.cmd" --shortcut`.
+Then add the shortcuts with `./"Start Ultron.cmd" --shortcut`.
 
 ## Daily use
 
