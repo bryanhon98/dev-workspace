@@ -8,6 +8,7 @@ Bryan's portable Claude Code and Codex setup: his rules, skills and mods, a secu
 |---|---|
 | [`skills/`](skills/README.md) | Bryan's own skills in `custom/`, downloaded ones in `external/` |
 | [`plugins/`](plugins) | Bryan's own Claude Code mods; `.claude-plugin/` is their marketplace listing |
+| [`apps/`](apps/openultron/README.md) | The setup to use for an app Bryan changed himself: steps, settings and the changes. Now: OpenUltron |
 | [`global/`](global) | His rules for every project: [RULES.md](global/RULES.md) for both hosts, [CODEX.md](global/CODEX.md) for Codex |
 | [`knowledge/`](knowledge/README.md) | How Tool Advisor works, the reel library and past decisions |
 | [`github-repos/`](github-repos/README.md) | GitHub projects saved, reviewed or turned down, sorted by job |

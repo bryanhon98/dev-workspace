@@ -27,7 +27,7 @@ Not part of default Codex setup. Its opt-in Codex runtime lacks some native Herm
 
 **Type:** Windows voice-assistant application built on a copy of OpenJarvis (above). Not a GitHub fork; it keeps the `openjarvis` import name so upstream changes can merge. Not a Claude skill.
 
-**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/DhEWUn2BH34/), checked 2026-12-19 at `997ff412572217bbee62c4a698f50a8ea821abe8`. Repository created 2026-11-28; about 1,580 stars and 260 forks. Installed since on windows-local (`a382d497`) and windows-2 (`881ddba9`, 2026-12-30, running only on the PC with a Strata model and the Kokoro voice); setup details are in `inventory.json`. Latest release when checked on 2026-12-30: v1.1.0 (2026-12-13).
+**Status:** Saved from a user-supplied [Reel](https://www.instagram.com/reel/DhEWUn2BH34/), checked 2026-12-19 at `997ff412572217bbee62c4a698f50a8ea821abe8`. Repository created 2026-11-28; about 1,580 stars and 260 forks. In use on windows-2 since 2026-12-30 (`881ddba9`), running on the PC itself. **To install it, follow [the setup to use](../../apps/openultron/README.md)**; an older cloud-model setup is still on windows-local. Latest release when checked on 2026-12-31: v1.1.0 (2026-12-13), and main was still at `881ddba9`.
 
 **Use:** Hands-free PC control by voice: "Ultron" wake word, open/close apps, volume, brightness, lock, reminders, Google Calendar, Gmail read and draft, "what's on my screen", web search, morning brief, and Telegram voice notes. A newer "Pilot" mode moves the mouse and types for you.
 

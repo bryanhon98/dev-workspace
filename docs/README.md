@@ -3,6 +3,7 @@
 | Guide | Read it to |
 |---|---|
 | [SETUP.md](SETUP.md) | Set up, restore or check a device by hand |
+| [OpenUltron setup](../apps/openultron/README.md) | Install the voice assistant the way Bryan wants it |
 | [INSTALLATION-REVIEW.md](INSTALLATION-REVIEW.md) | See how a skill is scanned, reviewed and approved |
 | [NATIVE-APPROVAL.md](NATIVE-APPROVAL.md) | Set up the Allow/Deny prompts in Claude Code and Codex |
 | [SECURITY-HOOKS.md](SECURITY-HOOKS.md) | Understand and test the hook that blocks direct installs |

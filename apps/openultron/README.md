@@ -1,0 +1,124 @@
+# OpenUltron: the setup to use
+
+This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thinks, listens and speaks on the PC itself. It replaces the December 22-23 setup on `windows-local` (cloud models through OmniRoute), which had repeated voice, listening and restart problems. Do not copy that one.
+
+- **Program:** [OpenUltron](https://github.com/codeWithNitish01/OpenUltron/tree/881ddba9c5fd29bb017a0e80c9a455c2aa47b849) main at `881ddba9` (Apache-2.0). On 2026-12-31 this was the newest version; the latest release was v1.1.0.
+- **Changes:** [openultron.patch](openultron.patch), our own changes to that exact version.
+- **In use on:** `windows-2` since 2026-12-30.
+
+## What it must do
+
+| Bryan says | Ultron does |
+|---|---|
+| Anything | Answers with Qwen 4 in Strata on this PC, in the British voice George (Kokoro `bm_george`) |
+| "Search the web for…", "look up…", "google…" | Searches |
+| A question that needs current facts | Asks "Shall I search the web?" and searches only after a yes; at most three searches per answer |
+| "News" | Reads five Malaysian headlines, then three world ones, without asking first |
+| Morning brief "with the news" | Uses Malaysian headlines; the automatic brief has no news |
+| "Play music", a song, artist, album or style | Plays it in the YouTube Music app, never Spotify; "play music" resumes paused music first |
+| One unclear word ("Online"), or a window word alone ("Close", "Enter") | Asks "What would you like, sir?" and touches nothing |
+| "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
+| "Stop" | Only stops media |
+| "Cancel" | Does nothing |
+| Anything, with either choice under Settings, Brain | Uses the same brain on this PC, with all the rules above |
+
+It must also stay reachable from this PC only, need no online AI account, and not start at sign-in.
+
+## What it needs
+
+Windows 11, an NVIDIA card with 12 GB (Qwen uses about 10 GB while loaded), a microphone, uv, Node.js 22 or newer, Git, [Strata](https://github.com/Niko1221/Strata) with `qwen4-35b-a3b-ad-uncensored-iq2_xxs` already working, and YouTube Music installed as an app from Chrome.
+
+Ask Bryan before each program install, as the global rules say. Versions that worked: Rust 1.89.0 (MSVC, through rustup 1.29.3), Windows SDK 10.0.26100 with only its C++ parts, Python 3.12.16. The Rust build also needs the Visual Studio C++ build tools.
+
+## Install
+
+Run these in Git Bash.
+
+```sh
+git clone https://github.com/codeWithNitish01/OpenUltron.git ~/OpenUltron
+cd ~/OpenUltron
+git switch -c local/offline-george 881ddba9c5fd29bb017a0e80c9a455c2aa47b849
+git apply --index ~/Documents/dev-workspace/apps/openultron/openultron.patch
+git commit -m "Bryan's OpenUltron setup"
+
+uv sync --locked --python 3.12 --extra desktop --extra voice --extra ultron-desktop --extra browser --group desktop-native
+uv pip install --python .venv/Scripts/python.exe "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+
+export HF_HUB_DISABLE_XET=1
+.venv/Scripts/hf.exe download hexgrad/Kokoro-82M config.json kokoro-v1_0.pth voices/bm_george.pt voices/hm_omega.pt
+.venv/Scripts/hf.exe download Systran/faster-whisper-tiny.en
+.venv/Scripts/hf.exe download Systran/faster-whisper-base.en
+
+cd frontend && npx -y npm@11.19.0 ci --ignore-scripts && cd ..
+.venv/Scripts/python.exe -m ultron.cli init --engine llamacpp --host http://127.0.0.1:8080 --no-download --no-analytics --no-scan --force
+```
+
+The spaCy file matters: without it, George cannot speak. In the old setup, the missing file also crashed the server.
+
+### Strata
+
+Copy the working run configuration of the Qwen model to `~/.openjarvis/strata-ultron.json`. In the copy, set the address to `127.0.0.1`, the port to `8080`, no key, and a context of 32768. Then:
+
+```sh
+"$LOCALAPPDATA/Programs/Strata/control/bin/strata.cmd" profile create ultron --from-config "$USERPROFILE/.openjarvis/strata-ultron.json"
+```
+
+### Settings
+
+`~/.openjarvis/cloud-keys.env`. There is no real key in it; Ultron only wants the line to exist:
+
+```ini
+ULTRON_PROVIDER=custom
+ULTRON_API_BASE=http://127.0.0.1:8080/v1
+ULTRON_API_KEY=local
+ULTRON_BRAIN_MODEL=qwen4-35b-a3b-ad-uncensored-iq2_xxs
+ULTRON_PILOT_MODEL=qwen4-35b-a3b-ad-uncensored-iq2_xxs
+ULTRON_VOICE=bm_george
+ULTRON_FX=0
+ULTRON_STT_LANGUAGE=en
+HF_HUB_OFFLINE=1
+ULTRON_WEB_SEARCH=ask
+```
+
+In `~/.openjarvis/config.toml`:
+
+- `[tools] enabled = ["code_interpreter", "file_read", "shell_exec"]`, without `web_search`, so the plain chat page cannot search by itself.
+- `[analytics] enabled = false`.
+- `[speech]`: `backend = "faster-whisper"`, `model = "base.en"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`.
+
+Then add the shortcuts with `"Start Ultron.cmd" --shortcut`.
+
+## Daily use
+
+- Open **Ultron** from the desktop. It loads Qwen by itself; the Strata app can stay closed.
+- `Stop Qwen.cmd` in the OpenUltron folder frees the graphics memory, for example before a game.
+- A Strata app update closes the Qwen that Ultron uses. Unload any model in the Strata app, then open Ultron again.
+
+## Check it
+
+Do this in the Ultron window itself, by voice or typed. Asking the server directly does not test the window's own settings.
+
+1. `"Hi"` gets a greeting, not a "model not found" error.
+2. `"Online."` gets "What would you like, sir?" and nothing on the screen changes.
+3. `"What's the price of Bitcoin right now?"` gets the offer to search, and "yes" searches.
+4. `"News"` starts with "In Malaysia:".
+5. `"Play Yellow by Coldplay"` starts in YouTube Music.
+6. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
+
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py` and `tests/server/test_brain_error_reporting.py`.
+
+## Known limits
+
+- Hardly tested with a real voice: almost all requests were sent as text, and the wake word was tested with generated speech.
+- The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Qwen loaded, 15 of the 16 GB of memory on `windows-2` is in use.
+- Weather needs a city. Say "remember I live in …" once.
+- Ultron can read the morning brief twice in one answer. Not fixed.
+- Two or more misheard words still reach Qwen, which can guess wrong.
+- Finding a song uses YouTube Music's own web search, which is not an official service. If it changes, Ultron opens the search page instead.
+- Without a search, answers come from Qwen's memory and can be out of date.
+- Gmail, Calendar and Telegram are not connected. The phone apps are not installed.
+- If the window fails on a missing `lightningcss` package, run the `npm ci` line again. npm skips failed optional downloads without an error.
+
+## Updating
+
+The patch fits `881ddba9` only. For a newer OpenUltron, check what changed first, apply the patch with `git apply --3way`, run the tests, then save the new patch and version here.

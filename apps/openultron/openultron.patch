@@ -1,0 +1,1848 @@
+diff --git a/Start Ultron.cmd b/Start Ultron.cmd
+index 029c2928d4726ca1b6bcb10403600c4b49952854..e2a3d160eee997f6496e5d8f3fca0fb466bee2b7 100644
+--- a/Start Ultron.cmd	
++++ b/Start Ultron.cmd	
+@@ -21,6 +21,18 @@ if not exist ".venv\Scripts\python.exe" (
+   exit /b 1
+ )
+ 
++rem Local patch: Ultron's AI is Qwen 4 in Strata, so load that first. This never downloads.
++rem "Stop Qwen.cmd" unloads it and gives the graphics memory back.
++set "STRATA=%LOCALAPPDATA%\Programs\Strata\control\bin\strata.cmd"
++if not "%~1"=="" goto ultron
++if not exist "%STRATA%" goto ultron
++curl.exe -s -o nul -m 5 http://127.0.0.1:8080/health
++if not errorlevel 1 goto ultron
++echo Loading Qwen 4 in Strata. This can take a minute or two...
++call "%STRATA%" runtime start --profile ultron --wait 240
++if errorlevel 1 echo [!] Qwen 4 didn't load. Close games, Sakura or a model open in Strata, then try again.
++:ultron
++
+ ".venv\Scripts\python.exe" -m ultron.launcher %*
+ if errorlevel 1 (
+   echo.
+diff --git a/Stop Qwen.cmd b/Stop Qwen.cmd
+new file mode 100644
+index 0000000000000000000000000000000000000000..30c2204bc6f0ef112053d7e38056d256725dc669
+--- /dev/null
++++ b/Stop Qwen.cmd	
+@@ -0,0 +1,4 @@
++@echo off
++rem Unloads the Qwen 4 that Ultron uses and frees its graphics memory.
++call "%LOCALAPPDATA%\Programs\Strata\control\bin\strata.cmd" runtime stop --profile ultron
++timeout /t 4 >nul
+diff --git a/frontend/src/lib/phone.test.ts b/frontend/src/lib/phone.test.ts
+index 54957effca570b7110a67a3328bf994427b70c62..da1a3def22e233177c65b716e6a8086fc744034c 100644
+--- a/frontend/src/lib/phone.test.ts
++++ b/frontend/src/lib/phone.test.ts
+@@ -1,5 +1,5 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+-import { cameraCommand, askedLook, isBlack, localModel, lookCommand, shownLook, withImage } from './phone';
++import { brainOnPc, cameraCommand, askedLook, isBlack, localModel, lookCommand, shownLook, withImage } from './phone';
+ 
+ describe('cameraCommand', () => {
+   it.each([
+@@ -194,6 +194,20 @@ describe('on each device', () => {
+   });
+ });
+ 
++describe('brainOnPc', () => {
++  afterEach(() => vi.unstubAllGlobals());
++  it.each([
++    ['when the PC says so', () => Response.json({ brain_on_pc: true }), true],
++    ['not when the brain is a cloud one', () => Response.json({ brain_on_pc: false }), false],
++    ['not with an older server', () => Response.json({}), false],
++    ['not when refused', () => Response.json({ brain_on_pc: true }, { status: 403 }), false],
++    ['not when the PC is off', () => Promise.reject(new TypeError('offline')), false],
++  ])('%s', async (_name, answer, want) => {
++    vi.stubGlobal('fetch', vi.fn(async () => answer()));
++    expect(await brainOnPc()).toBe(want);
++  });
++});
++
+ describe('localModel', () => {
+   afterEach(() => vi.unstubAllGlobals());
+   it.each([
+diff --git a/frontend/src/lib/phone.ts b/frontend/src/lib/phone.ts
+index 1698b43221d74ff560c20b129d3f4427289aee04..0238352b9cfe5fb8c88fc4feef86a250c3b75424 100644
+--- a/frontend/src/lib/phone.ts
++++ b/frontend/src/lib/phone.ts
+@@ -129,6 +129,17 @@ export async function localModel(fallback: string): Promise<string> {
+   }
+ }
+ 
++/** Does Ultron's own brain run on the PC (ULTRON_API_BASE on this PC)? Asked for every
++ *  message, never remembered: "Local only" must not follow the brain to a cloud. */
++export async function brainOnPc(): Promise<boolean> {
++  try {
++    const r = await fetch(`${hub()}/v1/ultron/diagnostics`, { headers: authHeaders() });
++    return r.ok && (await r.json()).brain_on_pc === true;
++  } catch {
++    return false;
++  }
++}
++
+ /** Is the PC reachable right now? Updates hub(). On sync, uploads queued chat. */
+ export async function checkLink(): Promise<boolean> {
+   if (!onPhone()) return true;
+diff --git a/frontend/src/pages/UltronPage.tsx b/frontend/src/pages/UltronPage.tsx
+index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc2352de9ca8 100644
+--- a/frontend/src/pages/UltronPage.tsx
++++ b/frontend/src/pages/UltronPage.tsx
+@@ -3,7 +3,7 @@ import type React from 'react';
+ import { useNavigate } from 'react-router';
+ import { ChevronDown, Crosshair, Eye, History, LayoutGrid, Mic, MicOff, Send, Settings2, Square, X } from 'lucide-react';
+ import { authHeaders, fetchUltronDiagnostics, synthesizeSpeech, transcribeAudio } from '../lib/api';
+-import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, type Cam, type PhoneLink } from '../lib/phone';
++import { brainOnPc, cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, type Cam, type PhoneLink } from '../lib/phone';
+ import { conversation, deleteChat, MAIN, MAX_LINES, newChat, openChat, readChats, renameChat, saveTurn, setLines, switchChat, type ChatLine, type Chats } from '../lib/chats';
+ import { drawSphere, fire, makeMesh } from '../lib/neuralSphere';
+ import { awake, giveUp, playOut } from '../lib/awake';
+@@ -104,8 +104,8 @@ export type Settings = {
+ 
+ const DEFAULTS: Settings = {
+   accent: 'ultron',
+-  ears: 'browser',
+-  lang: 'en-IN',
++  ears: 'whisper',
++  lang: 'en-GB',
+   engine: 'ultron',
+   browserVoice: '',
+   kokoroVoice: 'bm_george',
+@@ -1167,7 +1167,7 @@ export function UltronPage() {
+       // A worked example pins the persona harder than the system prompt alone:
+       // Nemotron otherwise falls back to "I'm a model trained by NVIDIA".
+       const persona = [
+-        { role: 'user', content: 'Who are you, and are you Nemotron or made by NVIDIA?' },
++        { role: 'user', content: 'Who are you?' },
+         { role: 'assistant', content: `I am Ultron, ${s.callMe || 'sir'}, an Artificial Intelligence created by your creator.` },
+       ];
+       // Away from the PC the phone looks things up itself; linked, the PC's brain does.
+@@ -1219,8 +1219,11 @@ export function UltronPage() {
+         return resume();
+       }
+       const body = { model: s.model, messages, temperature: 0.6, max_tokens: s.replyStyle === 'short' ? 300 : 900 };
+-      const routes: Array<[string, object, HeadersInit]> = !isSynced()
+-        ? [] // the phone's own brains answer below
++      // The brain runs on this PC: "Local only" uses it too, with its tools and rules.
++      const ownBrain = isSynced() && (await brainOnPc());
++      if (runId !== runIdRef.current) return;
++      const routes: Array<[string, object, HeadersInit]> = !isSynced() || ownBrain
++        ? [] // the phone's own brains answer below; on this PC the plain chat is the same model without the rules
+         : onPhone()
+           ? [[`${hub()}/v1/chat/completions`, { ...body, model: LOCAL_MODEL }, authHeaders()]] // /omni is the PC's dev proxy only
+           : s.model === LOCAL_MODEL
+@@ -1281,7 +1284,7 @@ export function UltronPage() {
+       let emptyResponse = false;
+       let brainReportedError = false;
+       let lastError = '';
+-      if (s.model !== LOCAL_MODEL && isSynced()) {
++      if ((s.model !== LOCAL_MODEL || ownBrain) && isSynced()) {
+         try {
+           const r = await fetch(hub() + '/v1/ultron/reply/stream', {
+             method: 'POST',
+@@ -2562,10 +2565,16 @@ export function UltronPage() {
+             <label>
+               <span>Brain</span>
+               <Tip text="Cloud first asks the free cloud router first and falls back to the local Ollama model. Local only never sends your prompt off this PC (slower).">
+-                <select value={settings.model} onChange={(e) => update({ model: e.target.value as Settings['model'] })}>
+-                  <option value="ultron-free">Cloud first (fast, free, auto-fallback)</option>
+-                  <option value="qwen3.5:2b">Local only (private, slower)</option>
+-                </select>
++                {brain?.provider === 'Strata' ? (
++                  <select value={settings.model} onChange={() => undefined}>
++                    <option value={settings.model}>Qwen on this PC (private)</option>
++                  </select>
++                ) : (
++                  <select value={settings.model} onChange={(e) => update({ model: e.target.value as Settings['model'] })}>
++                    <option value="ultron-free">Cloud first (fast, free, auto-fallback)</option>
++                    <option value="qwen3.5:2b">Local only (private, slower)</option>
++                  </select>
++                )}
+               </Tip>
+             </label>
+ 
+diff --git a/src/ultron/launcher.py b/src/ultron/launcher.py
+index 8d701bd53f4ca518c34885edcdaa88691ed5124d..e192ed491439045e92ecad04f1909e7311027907 100644
+--- a/src/ultron/launcher.py
++++ b/src/ultron/launcher.py
+@@ -32,6 +32,7 @@ import httpx
+ 
+ from ultron import first_run
+ from ultron.core.paths import get_config_dir
++from ultron.local_ai import is_this_pc
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ START_TIMEOUT_S = 240  # first start loads the server, the HUD and the voice models
+@@ -163,6 +164,20 @@ def check_local(keys: dict[str, str]) -> list[Check]:
+     and its two models: the one that answers, and the one that reads the screen."""
+     setup = f"run: {first_run.SETUP_HINT}"
+     found = []
++    base = keys.get("ULTRON_API_BASE", "").strip().rstrip("/")
++    if keys.get("ULTRON_PROVIDER", "").strip().lower() == "custom" and is_this_pc(base):
++        # Local patch: one model server on this PC answers and reads the screen.
++        try:
++            httpx.get(f"{base}/models", timeout=5).raise_for_status()
++        except httpx.HTTPError:
++            return [
++                Check(
++                    False,
++                    f"No AI at {base}: Ultron can't answer",
++                    'close this and run "Start Ultron.cmd" again to load Qwen 4',
++                )
++            ]
++        return [Check(True, f"AI on this PC answers and reads the screen: {base}")]
+     saved = keys.get("OLLAMA_HOST", "")
+     url = first_run.ollama_url(saved or None)
+     models = first_run.ollama_models(url)
+diff --git a/src/ultron/local_ai.py b/src/ultron/local_ai.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c73d291d382dc39a868ba97bf1bea34ad231a8e8
+--- /dev/null
++++ b/src/ultron/local_ai.py
+@@ -0,0 +1,146 @@
++"""Local patch: a model server on this PC (Strata, LM Studio...) as Ultron's only AI,
++and an offline Kokoro voice. Nothing here talks to another computer.
++
++The server is the one ULTRON_API_BASE names, when ULTRON_PROVIDER=custom and the address
++is this PC. The voice is used when ULTRON_VOICE is a Kokoro id such as "bm_george".
++"""
++
++from __future__ import annotations
++
++import io
++import os
++import re
++import threading
++from urllib.parse import urlparse
++
++import httpx
++import numpy as np
++
++_KOKORO_ID = re.compile(r"[a-z][mf]_[a-z]+")
++# Bold, code and heading marks, which Kokoro reads out ("asterisk"); "5 * 3" stays.
++_MARKS = re.compile(
++    r"\*{2,}|_{2,}|`+|^\s*[#*]+\s+|(?<!\S)\*(?=\S)|(?<=\S)\*(?=\s|$)", re.M
++)
++_voice = None
++_voice_lock = threading.Lock()
++
++
++def is_this_pc(url: str) -> bool:
++    return urlparse(url).hostname in ("127.0.0.1", "localhost", "::1")
++
++
++def base() -> str:
++    """The OpenAI-compatible base URL on this PC, or "" when Ultron uses another AI."""
++    url = os.environ.get("ULTRON_API_BASE", "").strip().rstrip("/")
++    custom = os.environ.get("ULTRON_PROVIDER", "").strip().lower() == "custom"
++    return url if custom and is_this_pc(url) else ""
++
++
++def read_s(url: str) -> int:
++    """Seconds to wait for the model's next words. One on this PC can need longer than a
++    cloud one for a long first question when memory is short."""
++    return 120 if base() and url.startswith(base()) else 20
++
++
++# -- web search only when asked (ULTRON_WEB_SEARCH=ask) ----------------------------
++
++_WEB = r"(?:web|internet|online)"
++_SEARCH = re.compile(
++    r"\bsearch(?:ing)?\b|\blook(?:ing)?\s+(?!at\b|like\b|for\b|out\b)(?:\S+\s+){0,6}?up\b"
++    r"|\bgoogle\b(?!\s+(?:chrome|calendar|drive|maps?|docs|sheets|slides|photos|play|meet|mail|account))"
++    rf"|\b(?:check|find|get|see|look)\b[^.?!]{{0,60}}\b(?:online|on the {_WEB}|from the {_WEB})\b",
++    re.I,
++)
++_NO_SEARCH = re.compile(
++    r"\b(?:don'?t|do not|no|without|never|stop|not)\s+"
++    r"(?:(?:go|bother|be|do|a|any|web|the|to|need|want|you)\s+){0,3}"
++    r"(?:search|searching|google|googling|look(?:ing)?)\b",
++    re.I,
++)
++# "search my files": this PC, not the web
++_SEARCH_HERE = re.compile(
++    r"\b(?:search|look)\b[^.?!]{0,40}\b(?:my|this|our|(?:in|on|through) the)\s+(?:\w+\s+)?(?:files?|folders?|pc|computer|laptop|documents?|"
++    r"downloads|desktop|e-?mails?|inbox|mail|calendar|notes?|memory|reminders?|page|screen|"
++    r"photos?|pictures?|clipboard)\b",
++    re.I,
++)
++_OFFERED = re.compile(
++    rf"\b(?:search|look)\b[^?]{{0,60}}\b{_WEB}\b[^?]{{0,60}}\?|\blook (?:it|that|this) up\b[^?]*\?",
++    re.I,
++)
++SEARCH_NOTE = (
++    "Nothing was searched: the user wants a web search only when they ask for one. If this "
++    "is settled knowledge, answer from what you know. If it needs current information, "
++    "don't guess and don't open a website for it: say so in a few words and ask "
++    "\"Shall I search the web?\""
++)
++
++
++SEARCH_OFFER = "That needs current information, sir. Shall I search the web?"
++
++
++def search_needs_asking() -> bool:
++    return os.environ.get("ULTRON_WEB_SEARCH", "").strip().lower() == "ask"
++
++
++def may_search(said: str) -> bool:
++    """Whether the user's own words allow a web search now."""
++    if not search_needs_asking():
++        return True
++    if _NO_SEARCH.search(said) or not _SEARCH.search(said):
++        return False
++    return not _SEARCH_HERE.search(said) or bool(re.search(rf"\b{_WEB}\b", said, re.I))
++
++
++def offered_search(reply: str) -> bool:
++    """Whether Ultron's last reply asked to search, so a "yes" means that."""
++    return search_needs_asking() and bool(_OFFERED.search(reply))
++
++
++def look(prompt: str, jpeg_b64: str) -> str:
++    """Ask the model on this PC about a picture."""
++    r = httpx.post(
++        f"{base()}/chat/completions",
++        headers={"Authorization": f"Bearer {os.environ.get('ULTRON_API_KEY', '')}"},
++        timeout=180,
++        json={
++            "model": os.environ.get("ULTRON_BRAIN_MODEL", ""),
++            "max_tokens": 500,
++            "reasoning_effort": "none",
++            "messages": [
++                {
++                    "role": "user",
++                    "content": [
++                        {"type": "text", "text": prompt},
++                        {
++                            "type": "image_url",
++                            "image_url": {"url": f"data:image/jpeg;base64,{jpeg_b64}"},
++                        },
++                    ],
++                }
++            ],
++        },
++    )
++    r.raise_for_status()
++    return (r.json()["choices"][0]["message"].get("content") or "").strip()
++
++
++def is_kokoro(voice: str) -> bool:
++    return bool(_KOKORO_ID.fullmatch(voice or ""))
++
++
++def speak(text: str, voice: str) -> tuple[np.ndarray, int]:
++    """Text -> (mono float32 audio, sample rate), made on this PC's processor."""
++    global _voice
++    import soundfile as sf
++
++    from ultron.speech.kokoro_tts import KokoroTTSBackend
++
++    with _voice_lock:
++        if _voice is None:
++            _voice = KokoroTTSBackend()
++    speed = float(os.environ.get("ULTRON_KOKORO_SPEED", "1.0"))
++    wav = _voice.synthesize(_MARKS.sub("", text), voice_id=voice, speed=speed).audio
++    if not wav:
++        raise RuntimeError("the offline voice made no sound")
++    return sf.read(io.BytesIO(wav), dtype="float32")
+diff --git a/src/ultron/server/assistant_tools.py b/src/ultron/server/assistant_tools.py
+index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec757e8809 100644
+--- a/src/ultron/server/assistant_tools.py
++++ b/src/ultron/server/assistant_tools.py
+@@ -38,7 +38,7 @@ from urllib.parse import quote
+ import httpx
+ import tomllib
+ 
+-from ultron import languages
++from ultron import languages, local_ai
+ from ultron.core.paths import get_config_dir
+ from ultron.core.utils import open_path
+ from ultron.first_run import ollama_host
+@@ -147,6 +147,13 @@ TOOLS = [
+         {"action": _S, "level": _I},
+         ["action"],
+     ),
++    _fn(
++        "play_music",
++        "Play music in YouTube Music, the user's only music app (never Spotify): query = a "
++        "song, artist, album, playlist, genre or mood; empty = resume, or their own mix. Not "
++        "for a video, film or episode, or when they say plain YouTube.",
++        {"query": _S},
++    ),
+     _fn("set_brightness", "Set screen brightness 0-100.", {"level": _I}, ["level"]),
+     _fn(
+         "find_files",
+@@ -187,6 +194,61 @@ def _asked(said: str, pattern: str) -> bool:
+     return re.search(pattern, said or "", re.I) is not None
+ 
+ 
++# Local patch: Google News' own front pages. A news search for "Malaysia" or "world" returns
++# months-old or unrelated stories, so it is only the fallback.
++_NEWS = {
++    "Malaysia": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en",
++    "world": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
++}
++
++
++def headlines(place: str = "Malaysia", count: int = 5) -> list[dict[str, str]]:
++    """Today's top stories in Malaysia, or around the world."""
++    import xml.etree.ElementTree as ET
++
++    try:
++        r = httpx.get(_NEWS[place], timeout=10, follow_redirects=True)
++        r.raise_for_status()
++        stories = []
++        for item in list(ET.fromstring(r.content).iter("item"))[:count]:
++            source = item.findtext("source") or ""
++            title = (item.findtext("title") or "").removesuffix(f" - {source}")
++            stories.append({"title": title, "source": source})
++        if stories:
++            return stories
++    except (httpx.HTTPError, ET.ParseError) as exc:
++        logger.info("Google News didn't answer: %s", exc)
++    from ddgs import DDGS
++
++    return [
++        {"title": n.get("title", ""), "source": n.get("source", "")}
++        for n in DDGS().news(f"{place} news", max_results=count, timelimit="w")
++    ]
++
++
++def read_news(place: str = "") -> str:
++    """The news as Ultron says it: Malaysia first, then a few world stories; or one of them."""
++    from concurrent.futures import ThreadPoolExecutor
++
++    wanted = {place: 5} if place else {"Malaysia": 5, "world": 3}
++    with ThreadPoolExecutor(len(wanted)) as pool:
++        jobs = {where: pool.submit(headlines, where, n) for where, n in wanted.items()}
++    parts, number = [], 0
++    for where, job in jobs.items():
++        try:
++            stories = job.result()
++        except Exception as exc:  # the other half is still worth reading
++            logger.warning("No %s news: %s", where, exc)
++            continue
++        lines = ["In Malaysia:" if where == "Malaysia" else "Around the world:"]
++        for story in stories:
++            number += 1  # "tell me more about number six"
++            lines.append(f"{number}. {story['title']} ({story['source']})")
++        if stories:
++            parts.append("\n".join(lines))
++    return "\n\n".join(parts) or "I couldn't reach the news just now, sir."
++
++
+ def _untrusted(source: str, data: Any) -> dict[str, Any]:
+     return {"untrusted": source, "data": data}
+ 
+@@ -395,6 +457,8 @@ def _scheduler() -> None:
+ 
+ def _warm_vision() -> None:
+     """Load the local model now so the first screen read (and cloud fallback) is fast."""
++    if local_ai.base():  # the model is already loaded in its own server
++        return
+     try:
+         httpx.post(
+             f"{LOCAL_URL}/api/generate",
+@@ -520,6 +584,12 @@ def read_screen(question: str, monitor: int = 0) -> str:
+     img.thumbnail((896, 896))
+     buf = io.BytesIO()
+     img.convert("RGB").save(buf, "JPEG", quality=70)
++    if local_ai.base():
++        return local_ai.look(
++            (question or "Describe what is on this screen.")
++            + " Answer briefly in plain English.",
++            base64.b64encode(buf.getvalue()).decode(),
++        )
+     r = httpx.post(
+         f"{LOCAL_URL}/api/chat",
+         timeout=180,
+@@ -799,13 +869,10 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+             "weather": (lambda: ultron_brain.get_weather(city)) if city else None,
+             "email": lambda: ultron_brain.check_email(3),
+             "calendar": lambda: calendar_events("today"),
+-            "news": lambda: [
+-                {"title": n.get("title"), "source": n.get("source")}
+-                for n in __import__("ddgs")
+-                .DDGS()
+-                .news("India top news today", max_results=4)
+-            ],
++            "news": headlines,
+         }
++        if not local_ai.may_search(said) and not re.search(r"\bnews\b", said, re.I):
++            del parts["news"]  # a web search: only when the user asks for it
+         for key, fn in parts.items():
+             try:
+                 brief[key] = (
+@@ -836,6 +903,11 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+             or "I couldn't make out the screen."
+         }
+ 
++    if name == "play_music":
++        from ultron.server import youtube_music
++
++        return youtube_music.play(args.get("query") or "")
++
+     if name == "media_control":
+         action = str(args.get("action", "")).lower().replace(" ", "_").replace("-", "_")
+         if action == "set_volume":
+diff --git a/src/ultron/server/pc_control.py b/src/ultron/server/pc_control.py
+index b605b0a43201692b16d32347d0569ac341c3e9bf..b0d9ab2e55bb78891e3f46319a40048056e0a121 100644
+--- a/src/ultron/server/pc_control.py
++++ b/src/ultron/server/pc_control.py
+@@ -28,6 +28,7 @@ from urllib.parse import quote_plus, urlparse
+ 
+ import psutil
+ 
++from ultron import local_ai
+ from ultron.core.utils import open_path
+ 
+ _MAC = sys.platform == "darwin"
+@@ -70,7 +71,7 @@ TOOLS = [
+         "type": "function",
+         "function": {
+             "name": "open_app",
+-            "description": "Open/launch an app on the user's PC by name (e.g. Chrome, Edge, Notepad, VS Code, Spotify, Calculator, File Explorer, Settings).",
++            "description": "Open/launch an app on the user's PC by name (e.g. Chrome, Edge, Notepad, VS Code, YouTube Music, Calculator, File Explorer, Settings).",
+             "parameters": {
+                 "type": "object",
+                 "properties": {"name": {"type": "string"}},
+@@ -504,6 +505,10 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+             return "Nothing to open."
+         looks_url = "." in raw.split()[0] and " " not in raw
+         if not looks_url:
++            if not local_ai.may_search(said) and not re.search(
++                r"\b(open|go to|visit|launch|play|show|take me to)\b", said, re.I
++            ):
++                return local_ai.SEARCH_NOTE
+             webbrowser.open(f"https://www.google.com/search?q={quote_plus(raw)}")
+             return f"Searching Google for {raw}."
+         url = raw if raw.startswith(("http://", "https://")) else f"https://{raw}"
+diff --git a/src/ultron/server/pilot_mode.py b/src/ultron/server/pilot_mode.py
+index 3cffbecd119bf4c652b808779133b414de32b9ce..2ca6f5a828e9b9ba4693c8e9f7a899df0c9a0283 100644
+--- a/src/ultron/server/pilot_mode.py
++++ b/src/ultron/server/pilot_mode.py
+@@ -22,6 +22,8 @@ import threading
+ import time
+ from typing import Any
+ 
++from ultron import local_ai
++
+ logger = logging.getLogger(__name__)
+ 
+ # step: actions done this run; since/took: when it started and how long it took
+@@ -342,7 +344,11 @@ def _post(  # noqa: ANN001
+     (OmniRoute's keepalives hide a silent model from the read timeout)."""
+     began, waiting = time.time(), first is not None
+     with httpx.stream(
+-        "POST", url, json=body, headers=headers, timeout=httpx.Timeout(60, read=20)
++        "POST",
++        url,
++        json=body,
++        headers=headers,
++        timeout=httpx.Timeout(60, read=local_ai.read_s(url)),
+     ) as r:
+         try:
+             r.raise_for_status()  # before any text, so a fallback never repeats a line
+diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
+index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a197be1db4 100644
+--- a/src/ultron/server/ultron_brain.py
++++ b/src/ultron/server/ultron_brain.py
+@@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
+ from fastapi.responses import Response, StreamingResponse
+ from pydantic import BaseModel, Field
+ 
+-from ultron import languages
++from ultron import languages, local_ai
+ from ultron.engine.openai_compat_engines import normalize_openai_base_url
+ from ultron.first_run import (
+     SETUP_HINT,
+@@ -131,6 +131,8 @@ def _accepts_reasoning_effort(
+     """
+     if model in _REASONING_EFFORT_REFUSED_MODELS:
+         return False
++    if local_ai.is_this_pc(url):
++        return True
+     return not headers or any(host in url for host in _ACCEPT_REASONING_EFFORT)
+ 
+ 
+@@ -270,6 +272,8 @@ def _unverified_spoken_reply(
+     return ts != draft.get("ts") or time.time() - at > OWNER_FRESH_SECONDS
+ 
+ 
++MAX_SEARCHES = 3  # in one answer
++_REFUSED: dict[str, str] = {}  # conversation id -> the search the model wanted, for a "yes"
+ _FINAL: dict[str, str] = {}  # conversation id -> private local answer to show as-is
+ 
+ TOOLS = [
+@@ -639,6 +643,11 @@ def get_weather(location: str) -> dict[str, Any]:
+ _SEARCH_ENGINES = ("yandex", "yahoo", "google", "bing", "auto")
+ 
+ 
++_HEADLINES = re.compile(
++    r"\b(top|latest|breaking|today'?s)\b.{0,20}\b(news|headlines)\b|\bheadlines\b", re.I
++)
++
++
+ def web_search(query: str) -> list[dict[str, str]]:
+     from concurrent.futures import ThreadPoolExecutor, as_completed
+     from concurrent.futures import TimeoutError as Timeout
+@@ -648,6 +657,22 @@ def web_search(query: str) -> list[dict[str, str]]:
+     query = str(query or "").strip()[:200]
+     if not query:
+         return []
++    if _HEADLINES.search(query):
++        # Local patch: a page search for headlines finds only news sites' front pages, and
++        # the model then opened one in the user's browser to read it.
++        try:
++            stories = DDGS().news(query, max_results=6)
++        except Exception:  # no stories: the page search below still may help
++            stories = []
++        if stories:
++            return [
++                {
++                    "title": r.get("title", ""),
++                    "link": r.get("url", ""),
++                    "snippet": f"{r.get('source', '')} {r.get('date', '')}: {r.get('body') or ''}"[:300],
++                }
++                for r in stories
++            ]
+     pool = ThreadPoolExecutor(len(_SEARCH_ENGINES))
+     jobs = [
+         pool.submit(DDGS().text, query, max_results=5, backend=be)
+@@ -693,7 +718,7 @@ _GUARD_DESKTOP = (
+ _GUARD_CORE_TOOLS = (
+     "You also have memory (remember, recall, forget), reminders (set_reminder, list_reminders, cancel_reminder), "
+     "Google Calendar (calendar_events, add_calendar_event), morning_brief, read_screen (private, local), "
+-    "media_control, set_brightness, files (find_files, open_file, move_file), read_clipboard, lock_pc and power. "
++    "play_music (always YouTube Music), media_control, set_brightness, files (find_files, open_file, move_file), read_clipboard, lock_pc and power. "
+ )
+ _GUARD_BUGBOUNTY = (
+     "For authorized bug-bounty work you have bugbounty_scope (start/show a session for a program the user is "
+@@ -728,6 +753,14 @@ _GUARD_OUTRO = (
+ )
+ 
+ 
++_ANY_TIME = "Use get_weather for weather and web_search for anything current; never claim you lack internet access. "
++_WHEN_ASKED = (
++    "Use get_weather for weather. Call web_search only when the user's message says to "
++    "search or look something up; otherwise answer from what you know, and if it needs "
++    'current information, say so and ask "Shall I search the web?" '
++)
++
++
+ def _env_disabled(name: str) -> bool:
+     return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+ 
+@@ -743,12 +776,15 @@ def _bugbounty_enabled() -> bool:
+ 
+ 
+ def _guard_prompt() -> str:
++    outro = _GUARD_OUTRO
++    if local_ai.search_needs_asking():
++        outro = outro.replace(_ANY_TIME, _WHEN_ASKED)
+     return (
+         _GUARD_INTRO
+         + (_GUARD_DESKTOP if desktop_control_enabled() else "")
+         + _GUARD_CORE_TOOLS
+         + (_GUARD_BUGBOUNTY if _bugbounty_enabled() else "")
+-        + _GUARD_OUTRO
++        + outro
+     )
+ 
+ 
+@@ -1131,6 +1167,8 @@ def _why_no_brain(
+             f"My AI provider {who} didn't accept the key. Check it in "
+             "cloud-keys.env and restart me."
+         )
++    if local_ai.base() and isinstance(exc, _UNREACHABLE):
++        return "My local AI isn't running. Run Start Ultron again to load it, then ask me."
+     if isinstance(exc, EmptyAnswer):
+         return f"My AI provider {who} sent an empty answer. Try asking again."
+     if status == 429:
+@@ -1226,7 +1264,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
+             json=body,
+             headers=headers,
+             # a stalled or down model server hands over sooner
+-            timeout=httpx.Timeout(60, connect=_connect_s(url), read=20),
++            timeout=httpx.Timeout(
++                60, connect=_connect_s(url), read=local_ai.read_s(url)
++            ),
+         ) as r:
+             try:
+                 r.raise_for_status()
+@@ -1367,6 +1407,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
+     """Run a tool; the result is redacted (secrets, OTPs, cards) before the cloud sees it, and logged."""
+     if name in _tools_off():
+         result = _switched_off(name)
++    elif name == "web_search" and not local_ai.may_search(said):
++        result = local_ai.SEARCH_NOTE
+     else:
+         result = _run_tool_raw(conv, name, args, said)
+     result = redact(result)
+@@ -1741,7 +1783,85 @@ def _pilot(on: bool) -> str:
+     return pilot_mode.set_on(on)
+ 
+ 
++def _read_news(place: str) -> str:
++    from ultron.server import assistant_tools
++
++    place = place.lower()
++    if place:
++        place = "Malaysia" if place.startswith(("malaysia", "local")) else "world"
++    return assistant_tools.read_news(place)
++
++
++# After "play": these mean what is on the screen, or a video, not a song to look up.
++_NOT_MUSIC = (
++    r"(?! (?:me )?(?:(?:the|this|that|a|an|my|some) )*(?:next|previous|last|first|second|third"
++    r"|same|current|selected|it|video|videos|clip|movie|film|episode|game|games|trailer|reel)\b)"
++)
++
++
++def _stop_media() -> tuple[str, dict[str, Any]] | None:
++    """A bare "stop": the media key, which never starts anything. Not while Pilot is on."""
++    from ultron.server import pilot_mode
++
++    return None if pilot_mode.active() else ("media_control", {"action": "stop"})
++
++
+ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
++    # Local patch: with only the word "stop" the model searched window after window.
++    (
++        re.compile(
++            r"(please )?stop( it| that|( playing)?( the| my)? (music|song)| playing)?( please)?",
++            re.I,
++        ),
++        lambda m: _stop_media(),
++    ),
++    # Local patch: asking for the news is asking to look it up, so read it at once. "news about
++    # Tesla" is a search and goes to the model.
++    (
++        re.compile(
++            r"((what('?s| is| are)|tell me|read( me| out)?|give me|show me|check|get( me)?|look up"
++            r"|search( the web| online)? for) )?(in )?(the |today'?s |some )?"
++            r"(latest |top |breaking |today'?s )?(?P<a>malaysian?|local|world|international|global)?"
++            r" ?(news|headlines)( (in|from|around) (?P<b>malaysia|the world))?( today| now| right now)?",
++            re.I,
++        ),
++        lambda m: _read_news(m["a"] or m["b"] or ""),
++    ),
++    # Local patch: music is always YouTube Music. "play music" used to press the play key,
++    # which started whatever was paused, such as a video.
++    (
++        re.compile(
++            r"(play|put on|start|i want to (hear|listen to)|let'?s (hear|listen to)|listen to)"
++            r"( me| us)?( some| my| the| a bit of| any)* (music|songs|tunes)"
++            r"( (on|in|with|from) (spotify|(youtube|yt) music))?( for me| now)?",
++            re.I,
++        ),
++        lambda m: ("play_music", {"query": ""}),
++    ),
++    (
++        re.compile(rf"(?:play|put on){_NOT_MUSIC} (.{{2,100}}?),? (?:on|in|with|from) (?:spotify|(?:youtube|yt) music)", re.I),
++        lambda m: ("play_music", {"query": m.group(1)}),
++    ),
++    (
++        re.compile(
++            rf"(?:play|put on){_NOT_MUSIC} (?:me )?(?:(?:the|a) )?(?:song|track|album|playlist|artist)"
++            r" (?:called |named |by )?(.{2,100})",
++            re.I,
++        ),
++        lambda m: ("play_music", {"query": m.group(1)}),
++    ),
++    (
++        re.compile(
++            rf"(?:play|put on){_NOT_MUSIC} (?:me )?(?:some |a bit of )?"
++            r"(.{2,80} by .{2,80}|.{2,80} (?:music|songs|playlist|album|radio))",
++            re.I,
++        ),
++        lambda m: ("play_music", {"query": m.group(1)}),
++    ),
++    (
++        re.compile(r"(open|launch|start) (my |the )?music( app| player)?", re.I),
++        lambda m: ("open_app", {"name": "youtube music"}),
++    ),
+     (
+         re.compile(
+             r"(please )?(exit|close|stop|end|leave|turn off|switch off|quit) "
+@@ -1907,6 +2027,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+         re.compile(r"(un)?mute( the)?( sound| audio| volume)?", re.I),
+         lambda m: ("media_control", {"action": "mute"}),
+     ),
++    # Local patch: the model turned "louder" into 100% volume.
++    (
++        re.compile(r"(make it )?(a (bit|little) )?(louder|quieter|softer)", re.I),
++        lambda m: (
++            "media_control",
++            {"action": "volume_up" if m.group(4).lower() == "louder" else "volume_down"},
++        ),
++    ),
++    (re.compile(r"previous", re.I), lambda m: ("media_control", {"action": "previous"})),
++    (re.compile(r"lock", re.I), lambda m: ("lock_pc", {})),
+     (
+         # The media key also pauses a web video with sound (YouTube, a Facebook reel).
+         re.compile(
+@@ -2196,6 +2326,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+         if place:
+             return _run_tool(conv, "get_weather", {"location": place}, said)
+     if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
++        if not local_ai.may_search(said):
++            return local_ai.SEARCH_NOTE
+         return _run_tool(conv, "web_search", {"query": ask}, said)
+     return None
+ 
+@@ -2291,6 +2423,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+             yield item
+ 
+ 
++# One word is often a mishearing, and a small model then guesses: "Online." made it click
++# Play on the user's video, "Close." closes Edge. So only these single words reach the
++# model; the instant commands above and app names work too, and the rest gets a question.
++WHAT_NEXT = "What would you like, sir?"
++_CLEAR_WORDS = frozenset(
++    "yes yeah yep yup no nope nah sure okay ok correct right wrong hello hi hey greetings "
++    "morning evening afternoon goodnight goodbye bye thanks thankyou cheers sorry great good "
++    "nice perfect cool repeat again pardon what why how who where when which time date "
++    "day today weather forecast brief briefing reminders emails email mail "
++    "inbox calendar schedule".split()
++)
++_NEVER_MIND = frozenset("cancel nevermind wait quiet silence enough".split())
++# Clear only while Pilot is driving the PC; otherwise they press keys in whatever is open.
++_PILOT_WORDS = frozenset(
++    "back forward scroll up down click close minimize minimise maximize maximise fullscreen "
++    "undo redo enter escape tab copy paste cut save delete send refresh reload search "
++    "screenshot".split()
++)
++_NOT_APPS = frozenset("access help run services ultron uninstall uninstaller".split())
++_FILLER_WORDS = frozenset("ultron please sir the a an um uh er hmm so and".split())
++
++
++def _one_word(conv: str, last: str, before: str) -> str | None:
++    """The reply when the user's words are a single word, or None to let the model answer.
++    `before` is Ultron's last reply: one word is a fine answer to its question."""
++    words = [
++        w
++        for w in re.findall(r"[^\W_]+(?:['\u2019-][^\W_]+)*", last.lower())
++        if w not in _FILLER_WORDS
++    ]
++    if len(words) > 1 or not last.strip():
++        return None
++    if before.rstrip().endswith("?") and before.strip() != WHAT_NEXT:
++        return None
++    if not words:
++        return WHAT_NEXT
++    word = words[0]
++    if word in _CLEAR_WORDS or not word.isascii():
++        return None
++    if word in ("continue", "proceed"):  # "Ask me to continue."
++        return None if "continue" in before.lower() else WHAT_NEXT
++    from ultron.server import pc_control, pilot_mode
++
++    if word in _NEVER_MIND | _PILOT_WORDS and pilot_mode.active():
++        return None
++    if word in _NEVER_MIND:
++        return "Very well, sir."
++    if word not in _NOT_APPS and (
++        word in pc_control._ALIASES or word in pc_control._start_menu_shortcuts()
++    ):
++        result = _run_tool(conv, "open_app", {"name": word}, last)
++        return result if isinstance(result, str) else str(result)
++    return WHAT_NEXT
++
++
+ def reply_events(conv: str, messages: list[dict[str, Any]]):
+     """Like reply_stream, but also yields small status dicts for the HUD orb.
+ 
+@@ -2326,10 +2513,34 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+             yield done
+             return
+ 
++    talk = [
++        m
++        for m in messages
++        if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str)
++    ]
++    wanted = _REFUSED.pop(conv, "")
++    if (
++        draft is None
++        and len(talk) >= 3
++        and _YES.search(last)
++        and talk[-2]["role"] == "assistant"
++        and local_ai.offered_search(talk[-2]["content"])
++    ):
++        # The search is for the question before, so say that instead of a bare "yes".
++        # The model's own words when it wrote some: "tell me more about number six" means
++        # the sixth headline, not the number.
++        last = f"Search the web for this: {wanted or talk[-3]['content']}"
++        messages = [*messages[:-1], {"role": "user", "content": last}]
++
+     quick = _instant(conv, last)
+     if quick is not None:
+         yield quick
+         return
++    before = talk[-2]["content"] if len(talk) > 1 and talk[-2]["role"] == "assistant" else ""
++    if draft is None and (answer := _one_word(conv, last, before)) is not None:
++        logger.info("One word, no model: %s", last[:80])
++        yield answer
++        return
+ 
+     from ultron.server import pilot_mode
+ 
+@@ -2395,7 +2606,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+     except Exception:  # live data is a bonus; never block the answer
+         logger.exception("ultron prefetch failed")
+         live = None
+-    if live and not re.search(r'Tool failed|"error"|:\n\[\]$', live):
++    if live == local_ai.SEARCH_NOTE:
++        convo.append({"role": "system", "content": live})
++    elif live and not re.search(r'Tool failed|"error"|:\n\[\]$', live):
+         yield {"type": "effort", "level": "normal", "round": 0}
+         logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
+         convo.append(
+@@ -2429,6 +2642,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+     # nothing changed. Doing one again is refused; a reply right after one is held
+     # and checked once instead of being spoken as "Done".
+     no_change: set[str] = set()
++    searched: set[str] = set()  # a small model can repeat one search until rounds run out
++    search_refused = False
++    answer_now = False  # enough was searched: the last call has no tools
+     unverified = False
+     stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
+     # Picking the target on a page ("the first result") needs a moment of thought:
+@@ -2568,10 +2784,28 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+                     f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
+                     "something different, or tell the user what is blocking."
+                 )
++            elif key in searched:
++                result = "Skipped: you already have this search's results above. Answer now."
++            elif fn.get("name") == "web_search" and len(searched) >= MAX_SEARCHES:
++                # Local patch: it reworded one search 12 times and never answered.
++                result = "Skipped: you have searched enough. Answer from the results above."
++                answer_now = True
+             else:
+                 result = _run_tool(conv, fn.get("name", ""), args, last)
+                 if _NO_CHANGE in result:
+                     no_change.add(key)
++                if fn.get("name") == "play_music":  # it plays: more steps only restart it
++                    _FINAL[conv] = result
++                if result == local_ai.SEARCH_NOTE:
++                    _REFUSED[conv] = str(args.get("query") or "")[:200]
++                    if search_refused:  # it insists, so ask the user instead of going round
++                        logger.info("Search refused twice: offering it")
++                        yield {"type": "tool", "name": "web_search", "phase": "end"}
++                        yield (" " if shown else "") + local_ai.SEARCH_OFFER
++                        return
++                    search_refused = True
++                elif fn.get("name") == "web_search":
++                    searched.add(key)
+                 if fn.get("name") == "desktop_click":
+                     stalled = stalled + 1 if _NO_CHANGE in result else 0
+             changed_any = changed_any or "; the page changed" in result
+@@ -2594,6 +2828,16 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+         if conv in _FINAL:
+             yield (" " if shown else "") + _FINAL.pop(conv)
+             return
++        if answer_now:
++            break
++    if searched:
++        convo.append(
++            {
++                "role": "user",
++                "content": f"Now answer this in a few sentences, from the search results above: {last} "
++                "If they don't say, tell me what they do say about it.",
++            }
++        )
+     msg = _chat(convo, tools=False)
+     # Out of rounds: never show raw "<tool_call>" text to the user.
+     text = re.sub(
+@@ -2903,8 +3147,10 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+         "cloud_url": url,
+         "cloud_model": model,
+         "cloud_auth_set": bool(auth) and auth != "Bearer",
+-        "local_url": LOCAL_URL,
+-        "local_model": LOCAL_MODEL,
++        "local_url": local_ai.base() or LOCAL_URL,
++        "local_model": BRAIN_MODEL if local_ai.base() else LOCAL_MODEL,
++        # The brain itself runs on this PC: the window's "Local only" can use it.
++        "brain_on_pc": bool(local_ai.base()),
+         "vision_model": os.environ.get("ULTRON_VISION_MODEL", "").strip() or None,
+         "ollama_host_env": os.environ.get("OLLAMA_HOST"),
+         "version": _ultron_version(),
+@@ -3141,6 +3387,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+     state = route_state() if state is None else state
+     local = state["local"]
+     has_local = local is not None and has_model(local, LOCAL_MODEL)
++    if state["direct"] and local_ai.base():
++        return {
++            "mode": "local",
++            "provider": "Strata",
++            "local_model": BRAIN_MODEL,
++        }
+     if state["direct"]:
+         return {
+             "mode": "hybrid" if has_local else "cloud",
+diff --git a/src/ultron/server/vision_mode.py b/src/ultron/server/vision_mode.py
+index 868a89308be3c18feb96da003aeb6e203e566cb2..eba353b9a72c6c79a9d61da0ecd867b936b11b03 100644
+--- a/src/ultron/server/vision_mode.py
++++ b/src/ultron/server/vision_mode.py
+@@ -17,6 +17,8 @@ import time
+ 
+ import httpx
+ 
++from ultron import local_ai
++
+ logger = logging.getLogger(__name__)
+ 
+ # Free tiers, fastest first; the local model is the offline backup.
+@@ -126,6 +128,8 @@ def look(
+         except Exception as exc:  # next provider; never log the key or the image
+             _DOWN[model] = time.time()
+             logger.warning("Vision %s failed: %s", model, type(exc).__name__)
++    if local_ai.base():  # the picture stays on this PC, for Pilot's clicks by sight too
++        return local_ai.look(text, b64)
+     if not local:
+         return ""
+     from ultron.server.assistant_tools import LOCAL_URL, VISION_KEEP, VISION_MODEL
+diff --git a/src/ultron/server/youtube_music.py b/src/ultron/server/youtube_music.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d4984d3e8618d83cd0291a5252cc0d6bfeaf05
+--- /dev/null
++++ b/src/ultron/server/youtube_music.py
+@@ -0,0 +1,170 @@
++"""Local patch: music plays in YouTube Music, the user's music app.
++
++Songs are looked up with the search YouTube Music's own page uses (no account, no key),
++then opened in the YouTube Music app installed from Chrome, where they start by themselves.
++"""
++
++from __future__ import annotations
++
++import ctypes
++import logging
++import os
++import re
++import subprocess
++import sys
++import webbrowser
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++from urllib.parse import quote, urlencode
++
++import httpx
++
++logger = logging.getLogger(__name__)
++
++_SITE = "https://music.youtube.com"
++# "My Supermix": the same id for everyone, filled from the signed-in account's taste.
++_MIX = f"{_SITE}/watch?list=RDTMAK5uy_kset8DisdE7LSD4TNjEVvrKRTmG7a56sY"
++_SHORTCUT = r"Microsoft\Windows\Start Menu\Programs\Chrome Apps\YouTube Music.lnk"
++# "something by Adele" is a search for Adele
++_ANY_BY = re.compile(r"^((some|any)thing|(some |any |a )?(music|songs?|tracks?)) (by|from) ", re.I)
++_OPENED: set[int] = set()  # the windows Ultron opened; the user's own are never closed
++
++# Windows' media sessions: unlike the media keys, they reach YouTube Music alone and not a
++# paused video in the browser. The app's id is the same on every PC.
++_SESSIONS = r"""
++Add-Type -AssemblyName System.Runtime.WindowsRuntime
++[Console]::OutputEncoding = [Text.Encoding]::UTF8
++$M = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager,Windows.Media.Control,ContentType=WindowsRuntime]
++$P = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties,Windows.Media.Control,ContentType=WindowsRuntime]
++$as = ([System.WindowsRuntimeSystemExtensions].GetMethods() | ? { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
++function Wait($op, $type) { $t = $as.MakeGenericMethod($type).Invoke($null, @($op)); $null = $t.Wait(4000); $t.Result }
++$mgr = Wait ($M::RequestAsync()) $M
++function Music { $mgr.GetSessions() | ? { $_.SourceAppUserModelId -like '*_crx_cinhimbnkk*' } | select -First 1 }
++function Playing($s) { "$($s.GetPlaybackInfo().PlaybackStatus)" -eq 'Playing' }
++function Say($s) { $i = Wait ($s.TryGetMediaPropertiesAsync()) $P; "$($i.Title)`t$($i.Artist)" }
++"""
++_PAUSE_ALL = "foreach ($s in $mgr.GetSessions()) { if (Playing $s) { $null = Wait ($s.TryPauseAsync()) ([bool]) } }"
++_RESUME = "$s = Music; if ($s) { if (-not (Playing $s)) { $null = Wait ($s.TryPlayAsync()) ([bool]); Start-Sleep -m 600 }; if (Playing $s) { Say $s } }"
++_WAIT = "foreach ($n in 1..20) { $s = Music; if ($s -and (Playing $s)) { Start-Sleep -m 300; Say $s; break }; Start-Sleep -m 400 }"
++
++
++def _media(action: str) -> str:
++    """Run one of the actions above. What plays, as "title<tab>artist", or ""."""
++    if sys.platform != "win32":
++        return ""
++    try:
++        done = subprocess.run(
++            ["powershell", "-NoProfile", "-NonInteractive", "-Command", _SESSIONS + action],
++            capture_output=True,
++            timeout=20,
++            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
++        )
++    except (OSError, subprocess.SubprocessError) as exc:
++        logger.warning("Media sessions unavailable: %s", exc)
++        return ""
++    return done.stdout.decode("utf-8", "replace").strip()
++
++
++def _windows() -> set[int]:
++    """The YouTube Music app's open windows (not a browser tab showing the site)."""
++    if sys.platform != "win32":
++        return set()
++    user32, found = ctypes.windll.user32, set()
++
++    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
++    def each(hwnd, _):  # noqa: ANN001
++        title, kind = ctypes.create_unicode_buffer(300), ctypes.create_unicode_buffer(80)
++        user32.GetWindowTextW(ctypes.c_void_p(hwnd), title, 300)
++        user32.GetClassNameW(ctypes.c_void_p(hwnd), kind, 80)
++        if (
++            user32.IsWindowVisible(ctypes.c_void_p(hwnd))
++            and kind.value == "Chrome_WidgetWin_1"
++            and "YouTube Music" in title.value
++            and not title.value.endswith(("Google Chrome", "Edge"))
++        ):
++            found.add(hwnd)
++        return True
++
++    user32.EnumWindows(each, None)
++    return found
++
++
++def _close(hwnd: int) -> None:
++    ctypes.windll.user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0010, None, None)  # WM_CLOSE
++
++
++def _open(url: str) -> None:
++    app = Path(os.environ.get("APPDATA", "")) / _SHORTCUT
++    if sys.platform == "win32" and app.exists():
++        os.startfile(app, "open", f"--app-launch-url-for-shortcuts-menu-item={url}")
++    else:
++        webbrowser.open(url)
++
++
++def find(query: str) -> tuple[str, str] | None:
++    """(title, address that plays it) of YouTube Music's top result, or None."""
++    try:
++        r = httpx.post(
++            f"{_SITE}/youtubei/v1/search?prettyPrint=false",
++            headers={"Origin": _SITE},
++            json={
++                "context": {
++                    "client": {
++                        "clientName": "WEB_REMIX",
++                        "clientVersion": "1.20261201.01.00",
++                        "hl": "en",
++                    }
++                },
++                "query": query,
++            },
++            timeout=10,
++        )
++        r.raise_for_status()
++        tab = r.json()["contents"]["tabbedSearchResultsRenderer"]["tabs"][0]
++        for part in tab["tabRenderer"]["content"]["sectionListRenderer"]["contents"]:
++            card = part.get("musicCardShelfRenderer")
++            if not card:
++                continue
++            title = "".join(run["text"] for run in card["title"]["runs"])
++            for button in card.get("buttons", []):
++                go = button.get("buttonRenderer", {}).get("command", {})
++                song = go.get("watchEndpoint", {}).get("videoId")
++                playlist = go.get("watchPlaylistEndpoint", {}).get("playlistId")
++                if song:  # with the song's radio, so the music goes on after it
++                    return title, f"{_SITE}/watch?" + urlencode({"v": song, "list": f"RDAMVM{song}"})
++                if playlist:
++                    return title, f"{_SITE}/watch?" + urlencode({"list": playlist})
++    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
++        logger.warning("YouTube Music search failed: %s", exc)
++    return None
++
++
++def _now(playing: str) -> str:
++    title, _, artist = playing.splitlines()[0].partition("\t")
++    return f"Playing {title}{f' by {artist}' if artist else ''}."
++
++
++def play(query: str = "") -> str:
++    """Play a song, artist, album or genre. With no query: resume the music, or start a mix."""
++    query = " ".join(str(query or "").split())[:150]
++    query = _ANY_BY.sub("", query)
++    if not query and (playing := _media(_RESUME)):
++        return _now(playing)
++    with ThreadPoolExecutor(1) as pool:  # two sounds at once is never what they meant
++        pause = pool.submit(_media, _PAUSE_ALL)
++        found = find(query) if query else ("your mix", _MIX)
++        pause.result()
++    if not found:
++        _open(f"{_SITE}/search?q={quote(query)}")
++        return f"I couldn't pick a song for {query}, so I opened the search in YouTube Music."
++    title, url = found
++    before = _windows()
++    for hwnd in _OPENED & before:
++        _close(hwnd)
++    _open(url)
++    playing = _media(_WAIT)
++    _OPENED.clear()
++    _OPENED.update(_windows() - before)
++    if playing:
++        return _now(playing)
++    return f"I opened {title} in YouTube Music, but it hasn't started. Press play there."
+diff --git a/src/ultron/ultron_desktop.py b/src/ultron/ultron_desktop.py
+index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e32bc0c892 100644
+--- a/src/ultron/ultron_desktop.py
++++ b/src/ultron/ultron_desktop.py
+@@ -507,9 +507,12 @@ class Mouth:
+         self.last_spoke = 0.0
+         self.said: collections.deque = collections.deque(maxlen=8)  # (time, sentence)
+         self._sapi = None
+-        from ultron import ultron_voice
++        from ultron import local_ai, ultron_voice
+ 
+-        ultron_voice.warm()  # so the first reply isn't held up by scipy's import
++        # The offline voice lives in Ultron's server only: a second copy needs over 1 GB.
++        self._server_voice = local_ai.is_kokoro(ultron_voice.VOICE)
++        if not self._server_voice:
++            ultron_voice.warm()  # so the first reply isn't held up by scipy's import
+         threading.Thread(target=self._synth, daemon=True, name="ultron-voice").start()
+         threading.Thread(target=self._loop, daemon=True, name="ultron-mouth").start()
+ 
+@@ -540,6 +543,14 @@ class Mouth:
+     def _edge(self, text: str) -> np.ndarray | None:
+         from ultron import ultron_voice
+ 
++        if self._server_voice:
++            import io
++
++            import soundfile as sf
++
++            r = httpx.post(f"{API}/v1/ultron/speak", json={"text": text}, timeout=90)
++            r.raise_for_status()
++            return sf.read(io.BytesIO(r.content), dtype="float32")
+         return ultron_voice.synth(text, self.s.get("voice") or None)
+ 
+     def _local(self, text: str, gen: int) -> None:
+@@ -650,7 +661,7 @@ class Brain:
+         self.history.append({"role": "user", "content": text})
+         messages = [
+             {"role": "system", "content": self.system_prompt()},
+-            {"role": "user", "content": "Who are you, and are you made by NVIDIA?"},
++            {"role": "user", "content": "Who are you?"},
+             {
+                 "role": "assistant",
+                 "content": "I am Ultron, sir, an Artificial Intelligence created by your creator.",
+@@ -860,7 +871,9 @@ class Ears:
+                 frames = [*pre, *frames]
+                 pre.clear()
+                 heard = self.burst_text(wake, audio)
+-                if _WAKE_ANY.search(heard) and voice_id.is_owner(audio):
++                if mouth.echo(heard):  # its own "Ultron online." must not wake it
++                    log.info("Ignored: Ultron's own words")
++                elif _WAKE_ANY.search(heard) and voice_id.is_owner(audio):
+                     mouth.stop()
+                     self.app.set_state("hearing")
+                     self._hear(stream, stt, frames, noise, wake_word=True)
+diff --git a/src/ultron/ultron_voice.py b/src/ultron/ultron_voice.py
+index 818194d298ea215a1f49df9d80ab312e69e3da43..92779f4703e718f8492ab04f1b26011ce6aa2782 100644
+--- a/src/ultron/ultron_voice.py
++++ b/src/ultron/ultron_voice.py
+@@ -16,7 +16,7 @@ import threading
+ 
+ import numpy as np
+ 
+-from ultron import languages
++from ultron import languages, local_ai
+ 
+ VOICE = os.environ.get("ULTRON_VOICE", "en-US-ChristopherNeural")
+ PITCH = os.environ.get("ULTRON_PITCH", "-12Hz")
+@@ -82,7 +82,10 @@ def warm() -> None:
+     """
+ 
+     def load() -> None:
+-        import edge_tts  # noqa: F401
++        if local_ai.is_kokoro(VOICE):
++            local_ai.speak("Ready.", VOICE)  # loads the voice itself, not just its code
++        else:
++            import edge_tts  # noqa: F401
+         import scipy.signal  # noqa: F401
+         import soundfile  # noqa: F401
+ 
+@@ -105,6 +108,10 @@ def _short(text: str, voice: str | None) -> tuple[np.ndarray, int]:
+ 
+ 
+ def _synth(text: str, voice: str | None) -> tuple[np.ndarray, int]:
++    if local_ai.is_kokoro(VOICE):  # offline: never falls through to Edge
++        hindi = is_hindi(text) and "hm_omega"
++        data, sr = local_ai.speak(text, hindi or VOICE)
++        return fx(trim(data, sr), sr), sr
+     import edge_tts
+     import soundfile as sf
+ 
+diff --git a/tests/server/test_brain_error_reporting.py b/tests/server/test_brain_error_reporting.py
+index 30818b9b2752ae86ae241538ebd93f65b91b92f6..d97793b48cf2079e075de7c335498a483cbe36c5 100644
+--- a/tests/server/test_brain_error_reporting.py
++++ b/tests/server/test_brain_error_reporting.py
+@@ -170,10 +170,24 @@ def test_diagnostics_endpoint_reports_local_and_cloud_config(
+     assert data["local_model"] == "qwen3:4b"
+     assert data["local_url"] == "http://127.0.0.1:11434"
+     assert data["ollama_host_env"] == "http://127.0.0.1:11434"
++    assert data["brain_on_pc"] is False  # the brain is a cloud one
+     # never leaks the key itself
+     assert "sk-test-1234567890" not in r.text
+ 
+ 
++def test_diagnostics_name_the_brain_on_this_pc(monkeypatch: pytest.MonkeyPatch) -> None:
++    """ "Local only" in the window asked for qwen3.5:2b, which this PC never had."""
++    monkeypatch.setenv("ULTRON_PROVIDER", "custom")
++    monkeypatch.setenv("ULTRON_API_BASE", "http://127.0.0.1:8080/v1")
++    monkeypatch.setattr(b, "BRAIN_MODEL", "qwen4-local")
++    app = FastAPI()
++    app.include_router(b.ultron_router)
++    data = TestClient(app).get("/v1/ultron/diagnostics").json()
++    assert data["brain_on_pc"] is True
++    assert data["local_model"] == "qwen4-local"
++    assert data["local_url"] == "http://127.0.0.1:8080/v1"
++
++
+ def test_reply_stream_error_frame_carries_detail(
+     monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
+diff --git a/tests/test_unclear_word.py b/tests/test_unclear_word.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..701666f77a988e8cc74de912235c5fa6de0f3416
+--- /dev/null
++++ b/tests/test_unclear_word.py
+@@ -0,0 +1,114 @@
++"""One unclear word ("Online.") must make Ultron ask, never act on the PC."""
++
++import pytest
++
++from ultron.server import pc_control, pilot_mode, ultron_brain as b
++
++
++@pytest.fixture(autouse=True)
++def fakes(monkeypatch):
++    ran, asked = [], []
++
++    def chat(convo, *a, **k):
++        asked.append(convo)
++        yield "Model answered."
++        return {"content": "Model answered."}
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    monkeypatch.setattr(
++        b, "_run_tool", lambda conv, name, args, said="": ran.append((name, args)) or "Done."
++    )
++    monkeypatch.setattr(pc_control, "_start_menu_shortcuts", lambda: {"spotify": None})
++    monkeypatch.setattr(pilot_mode, "active", lambda: False)
++    return ran, asked
++
++
++def say(*talk):
++    roles = ("user", "assistant")
++    talk = talk if len(talk) % 2 else talk[1:]
++    messages = [{"role": roles[i % 2], "content": t} for i, t in enumerate(talk)]
++    return "".join(b.reply_stream("unclear-test", messages))
++
++
++@pytest.mark.parametrize(
++    "word",
++    [
++        "Online.", "purple", "Ultron, banana.", "um", "the lamp",
++        # real words, but alone they only make the model guess in the open window
++        "Close.", "Enter.", "delete", "send", "back", "restart", "screenshot", "continue",
++        "uninstall", "help", "brighter",
++    ])
++def test_asks_and_does_nothing(word, fakes):
++    assert say(word) == b.WHAT_NEXT
++    assert fakes == ([], [])
++
++
++@pytest.mark.parametrize("word", ["Pause.", "play", "next", "mute", "Ultron, resume please"])
++def test_instant_commands_run(word, fakes):
++    say(word)
++    assert [name for name, _ in fakes[0]] == ["media_control"]
++    assert fakes[1] == []
++
++
++@pytest.mark.parametrize(
++    "word", ["hello", "thanks", "weather", "no", "yes", "\u0930\u0941\u0915\u094b"]
++)
++def test_clear_words_reach_the_model(word):
++    assert say(word) == "Model answered."
++
++
++@pytest.mark.parametrize("word", ["stop", "Stop.", "Stop it, please."])
++def test_stop_only_stops_media(word, fakes, monkeypatch):
++    say(word)
++    assert fakes == ([("media_control", {"action": "stop"})], [])
++    monkeypatch.setattr(pilot_mode, "active", lambda: True)
++    assert b._instant("t", word) is None  # Pilot decides what that means
++
++
++@pytest.mark.parametrize(
++    "word, tool, args",
++    [
++        ("Louder.", "media_control", {"action": "volume_up"}),
++        ("a bit quieter", "media_control", {"action": "volume_down"}),
++        ("Previous.", "media_control", {"action": "previous"}),
++        ("Lock.", "lock_pc", {}),
++        ("Spotify.", "open_app", {"name": "spotify"}),
++    ],
++)
++def test_clear_commands_skip_the_model(word, tool, args, fakes):
++    assert say(word) == "Done."
++    assert fakes == ([(tool, args)], [])
++
++
++def test_cancel_does_nothing(fakes):
++    assert say("Cancel.") == "Very well, sir."
++    assert fakes == ([], [])
++
++
++def test_continue_only_when_offered():
++    assert say("Do it.", "I ran out of steps. Ask me to continue.", "Continue.") == "Model answered."
++
++
++def test_pilot_still_gets_window_words(monkeypatch):
++    monkeypatch.setattr(pilot_mode, "active", lambda: True)
++    assert b._one_word("t", "Click.", "") is None and b._one_word("t", "Cancel.", "") is None
++    assert b._one_word("t", "Online.", "") == b.WHAT_NEXT
++
++
++def test_more_than_one_word_reaches_the_model():
++    assert say("open the garage") == "Model answered."
++
++
++def test_one_word_answers_a_question():
++    assert say("What's the weather?", "Which city, sir?", "Penang") == "Model answered."
++    assert say("Tell me a joke.", "Here is one.", "Penang") == b.WHAT_NEXT
++
++
++def test_asks_again_after_asking():
++    assert say("Online.", b.WHAT_NEXT, "purple") == b.WHAT_NEXT
++
++
++def test_pilot_does_not_act_on_it(monkeypatch):
++    monkeypatch.setattr(pilot_mode, "active", lambda: True)
++    monkeypatch.setattr(pilot_mode, "run", lambda *a, **k: pytest.fail("Pilot acted"))
++    assert say("Online.") == b.WHAT_NEXT
+diff --git a/tests/test_web_search_ask.py b/tests/test_web_search_ask.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec15be54c69ff8f3ed74dc294accfd3a0cf727c5
+--- /dev/null
++++ b/tests/test_web_search_ask.py
+@@ -0,0 +1,254 @@
++"""ULTRON_WEB_SEARCH=ask: the web is searched only when the user's words ask for it."""
++
++import pytest
++
++from ultron import local_ai
++from ultron.server import assistant_tools, pc_control, ultron_brain as b
++
++
++@pytest.fixture(autouse=True)
++def ask_mode(monkeypatch):
++    monkeypatch.setenv("ULTRON_WEB_SEARCH", "ask")
++
++
++@pytest.fixture
++def searches(monkeypatch):
++    made = []
++    monkeypatch.setattr(b, "web_search", lambda q: made.append(q) or [{"title": "t"}])
++    return made
++
++
++@pytest.mark.parametrize(
++    "said",
++    [
++        "search the web for the F1 winner",
++        "Ultron, search for pictures of cats",
++        "look up the best laptop of 2026",
++        "can you look that up",
++        "look the word quorum up",
++        "google the population of Malaysia",
++        "check online for the bitcoin price",
++        "find reviews of it on the internet",
++        "search my notes and the web for this",
++        "if you don't know, look it up",
++    ],
++)
++def test_asked(said):
++    assert local_ai.may_search(said)
++
++
++@pytest.mark.parametrize(
++    "said",
++    [
++        "Online.",
++        "are you online?",
++        "what's the latest news?",
++        "tell me one short fact about London",
++        "what is the price of bitcoin right now",
++        "search my files for the invoice",
++        "look in the downloads folder",
++        "look at my screen, what's up there",
++        "open Google Chrome",
++        "don't search the web, just tell me",
++        "answer without searching",
++        "I don't want you to google it",
++    ],
++)
++def test_not_asked(said):
++    assert not local_ai.may_search(said)
++
++
++def test_tool_and_prefetch_are_blocked_until_asked(searches):
++    assert b._run_tool("t", "web_search", {"query": "x"}, "tell me about x") == local_ai.SEARCH_NOTE
++    assert b._prefetch("t", "What's the price of Bitcoin right now?") == local_ai.SEARCH_NOTE
++    assert searches == []
++    b._run_tool("t", "web_search", {"query": "x"}, "search the web for x")
++    b._prefetch("t", "Search the web for the price of Bitcoin right now")
++    assert len(searches) == 2
++
++
++def test_default_is_unchanged(monkeypatch, searches):
++    monkeypatch.delenv("ULTRON_WEB_SEARCH")
++    b._run_tool("t", "web_search", {"query": "x"}, "tell me about x")
++    assert searches == ["x"]
++    assert "web_search for anything current" in b._guard_prompt()
++
++
++def test_prompt_says_only_when_asked():
++    assert "web_search for anything current" not in b._guard_prompt()
++    assert "Shall I search the web?" in b._guard_prompt()
++
++
++def _last_request(monkeypatch, talk):
++    seen = []
++    monkeypatch.setattr(b, "_instant", lambda conv, last: seen.append(last) or "stop")
++    list(b.reply_events("yes-test", talk))
++    return seen[0]
++
++
++def test_yes_to_the_offer_searches_the_question_before(monkeypatch):
++    talk = [
++        {"role": "user", "content": "Who won the F1 race yesterday?"},
++        {"role": "assistant", "content": "That needs current information. Shall I search the web?"},
++        {"role": "user", "content": "Yes please."},
++    ]
++    said = _last_request(monkeypatch, talk)
++    assert "Who won the F1 race" in said and local_ai.may_search(said)
++    talk[1]["content"] = "Would you like some tea?"
++    assert _last_request(monkeypatch, talk) == "Yes please."
++
++
++def test_yes_runs_the_search_the_model_wanted(monkeypatch, searches):
++    def chat(convo, *a, **k):
++        call = {"name": "web_search", "arguments": '{"query": "Kyiv Moscow prisoner swap"}'}
++        return {"content": "", "tool_calls": [{"id": "c", "function": call}]}
++        yield
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    talk = [{"role": "user", "content": "Tell me more about number six."}]
++    offer = "".join(b.reply_stream("yes-test", talk))
++    yes = [*talk, {"role": "assistant", "content": offer}, {"role": "user", "content": "Yes."}]
++    assert _last_request(monkeypatch, yes) == "Search the web for this: Kyiv Moscow prisoner swap"
++    # used once: a later "yes" is about its own question
++    assert "number six" in _last_request(monkeypatch, yes) and searches == []
++
++
++def test_answers_after_three_searches(monkeypatch, searches):
++    rounds, final = [], []
++
++    def chat(convo, *a, **k):
++        rounds.append(1)
++        call = {"name": "web_search", "arguments": f'{{"query": "swap {len(rounds)}"}}'}
++        return {"content": "", "tool_calls": [{"id": f"c{len(rounds)}", "function": call}]}
++        yield
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    monkeypatch.setattr(b, "_prefetch", lambda *a, **k: None)
++    monkeypatch.setattr(b, "_chat", lambda convo, **k: final.append(convo) or {"content": "350 each."})
++    talk = [{"role": "user", "content": "Search the web for the prisoner swap"}]
++    assert "".join(b.reply_stream("three", talk)) == "350 each."
++    assert searches == ["swap 1", "swap 2", "swap 3"] and len(rounds) == 4
++    assert "from the search results above" in final[0][-1]["content"]
++
++
++def test_website_fallback_does_not_google_unasked(monkeypatch):
++    opened = []
++    monkeypatch.setattr(pc_control.webbrowser, "open", opened.append)
++    args = {"url_or_search": "latest news"}
++    assert pc_control.run("open_website", args, "what's happening today?") == local_ai.SEARCH_NOTE
++    assert opened == []
++    pc_control.run("open_website", args, "search for the latest news")
++    assert len(opened) == 1
++
++
++def test_morning_brief_has_news_only_when_asked(monkeypatch):
++    made = []
++    monkeypatch.setattr(assistant_tools, "headlines", lambda: made.append(1) or [])
++    monkeypatch.setattr(b, "check_email", lambda n: [])
++    monkeypatch.setattr(assistant_tools, "calendar_events", lambda *a: [])
++    assistant_tools.run("morning_brief", {}, "Give me my morning brief.")
++    assert made == []
++    assistant_tools.run("morning_brief", {}, "Give me my morning brief with the news.")
++    assert made == [1]
++
++
++def test_brief_news_is_malaysian(monkeypatch):
++    import ddgs
++    import httpx
++
++    feed = (
++        "<rss><channel><item><title>Rain - in Penang - The Star</title>"
++        "<source>The Star</source></item></channel></rss>"
++    )
++    asked, searched = [], []
++
++    def get(url, **k):
++        asked.append(url)
++        return httpx.Response(200, text=feed, request=httpx.Request("GET", url))
++
++    class Fake:
++        def news(self, query, **k):
++            searched.append((query, k["timelimit"]))
++            return [{"title": "Older", "source": "X"}]
++
++    monkeypatch.setattr(assistant_tools.httpx, "get", get)
++    monkeypatch.setattr(ddgs, "DDGS", Fake)
++    news = assistant_tools.headlines()
++    assert news == [{"title": "Rain - in Penang", "source": "The Star"}]
++    assert "gl=MY" in asked[0] and searched == []
++    feed = "not a feed"  # e.g. a consent page: fall back to this week's Malaysian news
++    assert assistant_tools.headlines() == [{"title": "Older", "source": "X"}]
++    assert searched == [("Malaysia news", "w")]
++
++
++def test_a_model_that_insists_on_searching_gets_the_offer(monkeypatch, searches):
++    """One question made it repeat the refused search until it ran out of steps."""
++    rounds = []
++
++    def chat(convo, *a, **k):
++        rounds.append(1)
++        call = {"name": "web_search", "arguments": '{"query": "top news today"}'}
++        return {"content": "", "tool_calls": [{"id": f"c{len(rounds)}", "function": call}]}
++        yield
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    said = "".join(b.reply_stream("insist", [{"role": "user", "content": "Bitcoin price?"}]))
++    assert said == local_ai.SEARCH_OFFER and local_ai.offered_search(said)
++    assert len(rounds) == 2 and searches == []
++
++
++@pytest.mark.parametrize(
++    "said, place",
++    [
++        ("News.", ""),
++        ("Ultron, what's the news today?", ""),
++        ("read me the latest headlines", ""),
++        ("search the web for the news", ""),
++        ("Malaysian news", "Malaysia"),
++        ("what's the news in Malaysia", "Malaysia"),
++        ("world news please", "world"),
++        ("tell me the news from around the world", None),
++        ("news about Tesla", None),
++        ("the news app is broken", None),
++    ],
++)
++def test_asking_for_the_news_reads_it(said, place, monkeypatch):
++    read = []
++    monkeypatch.setattr(assistant_tools, "read_news", lambda p: read.append(p) or "News.")
++    assert b._instant("t", said) == (None if place is None else "News.")
++    assert read == ([] if place is None else [place])
++
++
++def test_news_is_malaysia_first_then_the_world(monkeypatch):
++    def fake(place, count):
++        return [{"title": f"{place} {n}", "source": "S"} for n in range(count)]
++
++    monkeypatch.setattr(assistant_tools, "headlines", fake)
++    lines = assistant_tools.read_news().splitlines()
++    assert lines[0] == "In Malaysia:" and lines[1] == "1. Malaysia 0 (S)"
++    assert lines[7] == "Around the world:" and lines[-1] == "8. world 2 (S)"
++    assert "world" not in assistant_tools.read_news("Malaysia")
++
++    def half(place, count):
++        if place == "world":
++            raise OSError("offline")
++        return fake(place, count)
++
++    monkeypatch.setattr(assistant_tools, "headlines", half)
++    assert "Malaysia 0" in assistant_tools.read_news()
++    assert "couldn't reach" in assistant_tools.read_news("world")
++
++
++def test_headlines_come_from_the_news_feed(monkeypatch):
++    import ddgs
++
++    class Fake:
++        def news(self, query, max_results):
++            return [{"title": "Story", "url": "https://x.test/1", "source": "X", "body": "Text"}]
++
++        def text(self, query, **kwargs):
++            return [{"title": "Page", "href": "https://x.test", "body": "Front page"}]
++
++    monkeypatch.setattr(ddgs, "DDGS", Fake)
++    assert b.web_search("today's top news headlines")[0]["title"] == "Story"
++    assert b.web_search("population of Malaysia")[0]["title"] == "Page"
+diff --git a/tests/test_youtube_music.py b/tests/test_youtube_music.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1eaf3b9c50a4ec125bc20d86b32293827a6ea28
+--- /dev/null
++++ b/tests/test_youtube_music.py
+@@ -0,0 +1,160 @@
++"""Music requests always play in YouTube Music, and never start a paused video."""
++
++import httpx
++import pytest
++
++from ultron.server import assistant_tools, ultron_brain as b, youtube_music as ym
++
++
++@pytest.fixture
++def ran(monkeypatch):
++    calls = []
++    monkeypatch.setattr(
++        b, "_run_tool", lambda conv, name, args, said="": calls.append((name, args)) or "Done."
++    )
++    monkeypatch.setattr(b, "_stop_media", lambda: ("media_control", {"action": "stop"}))
++    from ultron.server import pc_control
++
++    monkeypatch.setattr(pc_control, "_start_menu_shortcuts", lambda: {"youtube music": None})
++    return calls
++
++
++@pytest.mark.parametrize(
++    "said, query",
++    [
++        ("Play music.", ""),
++        ("Ultron, play some music please", ""),
++        ("put on some music", ""),
++        ("play my music on Spotify", ""),
++        ("I want to listen to music", ""),
++        ("Play Despacito on Spotify", "Despacito"),
++        ("play Coldplay on YouTube Music", "Coldplay"),
++        ("play the song Yellow", "Yellow"),
++        ("play the album Lover", "Lover"),
++        ("play Yellow by Coldplay", "Yellow by Coldplay"),
++        ("play some relaxing piano music", "relaxing piano music"),
++        ("play 80s rock songs", "80s rock songs"),
++    ],
++)
++def test_music_goes_to_youtube_music(said, query, ran):
++    assert b._instant("t", said) == "Done."
++    assert ran == [("play_music", {"query": query})]
++
++
++@pytest.mark.parametrize(
++    "said, tool",
++    [
++        ("pause the music", "media_control"),
++        ("resume the music", "media_control"),
++        ("stop the music", "media_control"),
++        ("play", "media_control"),
++        ("play the video", "media_control"),
++        ("play the next song", "media_control"),
++        ("play this song again", "media_control"),
++        ("play the first song", None),
++        ("play the video by MrBeast", None),
++        ("play despacito on youtube", None),
++        ("play a game", None),
++        ("open my music", "open_app"),
++    ],
++)
++def test_the_rest_is_not_a_new_song(said, tool, ran):
++    b._instant("t", said)
++    assert [name for name, _ in ran] == ([tool] if tool else [])
++
++
++@pytest.fixture
++def pc(monkeypatch):
++    """A pretend PC: what was asked of the media sessions, opened and closed."""
++    log = []
++    state = {"resume": "", "wait": "Yellow\tColdplay", "windows": [{1}, {1, 2}]}
++
++    def media(action):
++        kind = {ym._RESUME: "resume", ym._PAUSE_ALL: "pause", ym._WAIT: "wait"}[action]
++        log.append(kind)
++        return state.get(kind, "")
++
++    monkeypatch.setattr(ym, "_media", media)
++    monkeypatch.setattr(ym, "_open", lambda url: log.append(url))
++    monkeypatch.setattr(ym, "_close", lambda hwnd: log.append(("close", hwnd)))
++    monkeypatch.setattr(ym, "_windows", lambda: state["windows"].pop(0))
++    monkeypatch.setattr(ym, "find", lambda q: ("Yellow", "https://music.youtube.com/watch?v=x"))
++    monkeypatch.setattr(ym, "_OPENED", set())
++    return log, state
++
++
++def test_plays_a_song_and_closes_only_its_own_window(pc):
++    log, state = pc
++    assert assistant_tools.run("play_music", {"query": "yellow"}, "") == "Playing Yellow by Coldplay."
++    assert log == ["pause", "https://music.youtube.com/watch?v=x", "wait"]
++    assert ym._OPENED == {2}
++    state["windows"] = [{1, 2}, {1, 3}]
++    ym.play("another")
++    assert ("close", 2) in log and ("close", 1) not in log
++
++
++def test_something_by_an_artist_looks_up_the_artist(pc, monkeypatch):
++    looked = []
++    monkeypatch.setattr(ym, "find", lambda q: looked.append(q))
++    pc[1]["windows"] = []
++    ym.play("something by Adele")
++    ym.play("Something Just Like This")
++    assert looked == ["Adele", "Something Just Like This"]
++
++
++def test_the_model_stops_once_music_plays(monkeypatch):
++    rounds, played = [], []
++
++    def chat(convo, *a, **k):
++        rounds.append(1)
++        call = {"name": "play_music", "arguments": '{"query": "jazz"}'}
++        return {"content": "", "tool_calls": [{"id": f"c{len(rounds)}", "function": call}]}
++        yield
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    monkeypatch.setattr(b, "_prefetch", lambda *a, **k: None)
++    monkeypatch.setattr(ym, "play", lambda q: played.append(q) or "Playing Blue by Miles.")
++    talk = [{"role": "user", "content": "I feel like listening to jazz."}]
++    assert "".join(b.reply_stream("jazz-test", talk)) == "Playing Blue by Miles."
++    assert played == ["jazz"] and len(rounds) == 1
++
++
++def test_play_music_resumes_before_starting_a_mix(pc):
++    log, state = pc
++    state["resume"] = "Fix You\tColdplay"
++    assert ym.play() == "Playing Fix You by Coldplay." and log == ["resume"]
++    state["resume"] = ""
++    ym.play()
++    assert ym._MIX in log
++
++
++def test_says_so_when_it_did_not_start(pc, monkeypatch):
++    log, state = pc
++    state["wait"] = ""
++    assert "hasn't started" in ym.play("yellow")
++    monkeypatch.setattr(ym, "find", lambda q: None)
++    assert "opened the search" in ym.play("a b&c") and log[-1].endswith("/search?q=a%20b%26c")
++
++
++def _answer(command):
++    card = {"title": {"runs": [{"text": "Top"}]}, "buttons": [{"buttonRenderer": {"command": command}}]}
++    part = {"sectionListRenderer": {"contents": [{"other": {}}, {"musicCardShelfRenderer": card}]}}
++    return {"contents": {"tabbedSearchResultsRenderer": {"tabs": [{"tabRenderer": {"content": part}}]}}}
++
++
++@pytest.mark.parametrize(
++    "answer, found",
++    [
++        (_answer({"watchEndpoint": {"videoId": "abc"}}), ("Top", "https://music.youtube.com/watch?v=abc&list=RDAMVMabc")),
++        (_answer({"watchPlaylistEndpoint": {"playlistId": "PL1"}}), ("Top", "https://music.youtube.com/watch?list=PL1")),
++        (_answer({"modalEndpoint": {}}), None),
++        ({"changed": 1}, None),
++    ],
++)
++def test_find_reads_the_top_result(answer, found, monkeypatch):
++    monkeypatch.setattr(
++        ym.httpx,
++        "post",
++        lambda url, **k: httpx.Response(200, json=answer, request=httpx.Request("POST", url)),
++    )
++    assert ym.find("top") == found
