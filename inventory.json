@@ -1332,7 +1332,22 @@
       "device_audits": {
         "windows-local": "https://github.com/bryanhon98/dev-workspace/blob/c78175a866ed1cb2f162a51df07a01d57229233d/audits/watch-windows-local-20261101/review.json"
       },
-      "payload_path": "skills/external/bradautomates/watch"
+      "payload_path": "skills/external/bradautomates/watch",
+      "local_changes": "2026-12-30: the saved files are upstream 0.3.2 plus the skill changes from the unmerged pull request https://github.com/bradautomates/claude-video/pull/270, with gemini-3.5-flash-lite as the only fallback model. An overloaded Gemini model (HTTP 5xx) is retried twice, then the fallback is asked and the report names it. Settings: WATCH_GEMINI_RETRIES, WATCH_GEMINI_FALLBACK_MODELS. Check whether upstream has merged a fix before the next update, because a plain upstream copy would remove this one.",
+      "host_overrides": {
+        "claude": {
+          "version": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+          "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/external/bradautomates/watch",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-30T23:41:42+08:00"
+        },
+        "codex": {
+          "version": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+          "source": "https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f/skills/watch",
+          "status": "installed-files-verified",
+          "observed_at": "2026-12-30T23:41:42+08:00"
+        }
+      }
     },
     {
       "name": "reel-knowledge-extractor",
