@@ -20,6 +20,8 @@ This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thi
 | "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
 | "Read my email" | Reads the start of the newest unread emails and leaves them unread; sends a draft only after a yes |
 | "Do I have any plans?" | Reads his calendar, read only |
+| "Find me the cheapest flight from Kuching to Kuala Lumpur in January" | Opens that month of prices in his browser and says the cheapest days; books nothing |
+| Yes to a step it asked about | Does the step and goes on with the request. The window also shows **Yes, do it** and **Cancel** buttons |
 | "Open the env file" | Opens its settings file, `cloud-keys.env`; never searches for that file, and never looks at the screen while it is showing |
 | "Continue", after it could not finish | Takes up the same request again |
 | "Stop" | Only stops media |
@@ -51,6 +53,7 @@ uv pip install --python .venv/Scripts/python.exe "https://github.com/explosion/s
 export HF_HUB_DISABLE_XET=1
 .venv/Scripts/hf.exe download hexgrad/Kokoro-82M config.json kokoro-v1_0.pth voices/bm_george.pt voices/hm_omega.pt
 .venv/Scripts/hf.exe download Systran/faster-whisper-base.en
+.venv/Scripts/hf.exe download Systran/faster-whisper-small.en --revision d1d751a5f8271d482d14ca55d9e2deeebbae577f --local-dir ~/.openjarvis/models/faster-whisper-small.en
 
 cd frontend && npx -y npm@11.19.0 ci --ignore-scripts && cd ..
 .venv/Scripts/python.exe -m ultron.cli init --engine llamacpp --host http://127.0.0.1:8080 --no-download --no-analytics --no-scan --force
@@ -81,6 +84,7 @@ ULTRON_FX=0
 ULTRON_STT_LANGUAGE=en
 HF_HUB_OFFLINE=1
 ULTRON_WEB_SEARCH=ask
+ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file
 ```
 
 Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
@@ -91,9 +95,27 @@ In `~/.openjarvis/config.toml`:
 
 - `[tools] enabled = ["code_interpreter", "file_read", "shell_exec"]`, without `web_search`, so the plain chat page cannot search by itself.
 - `[analytics] enabled = false`.
-- `[speech]`: `backend = "faster-whisper"`, `model = "base.en"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`.
+- `[speech]`: `backend = "faster-whisper"`, `model` = the full path of `~/.openjarvis/models/faster-whisper-small.en` with forward slashes, `device = "cpu"`, `compute_type = "int8"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`.
 
 Then add the shortcuts with `./"Start Ultron.cmd" --shortcut`.
+
+### Speech model
+
+Bryan chose to test five models on 2026-12-31. The window now uses Whisper `small.en`. Its `model.bin` has SHA-256 `62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a`. The background listener keeps `base.en`, because two larger models do not fit in the memory.
+
+70 generated sentences were used, 28 of them fast and noisy. Nobody in them has a Malaysian accent, so this is not proof for Bryan's own voice.
+
+| Model | Exactly right | Seconds a sentence | Note |
+|---|---|---|---|
+| Whisper `small.en` with the names list | 55 of 70 | 0.5 | In use. In its final form 65 of 67, with every tested name on the list |
+| Whisper `small.en` | 47 of 70 | 0.7 | |
+| Parakeet TDT 0.6B v2 (int8) | 41 of 70 | 0.13 | Fastest, but takes no names list |
+| Whisper large-v3-turbo | 26 of 40 | 1.6 or more | 2.2 GB of memory; the other models had 20 to 29 of the same 40 |
+| Malaysian Whisper large-v3-turbo v3 | 25 of 40 | 1.7 or more | Sometimes turned English into Malay |
+| Whisper `base.en`, used before | 20 of 40 | 0.75 | |
+
+- `ULTRON_STT_HOTWORDS` is the names list. Add names that Ultron keeps getting wrong. A name that is not on it is often wrong: 0 of 10 in the test.
+- Larger models need the full 30-second window, or they repeat themselves. That is why only the `.en` models listen to the clip alone.
 
 ### Microphone
 
@@ -120,14 +142,20 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 6. "Ultron, what time is it?" by voice, with Hands-free on and then off, gets an answer.
 7. "Do I have any plans?" answers from the calendar.
 8. "Open the env file" opens the settings file. With it open, "What is on my screen?" is refused.
-9. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
+9. "Find me the cheapest flight from Kuching to Kuala Lumpur in January" opens the month in Chrome and names the cheapest day.
+10. When Ultron asks before a step, the window shows **Yes, do it** and **Cancel**.
+11. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
 - Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
+- The new speech model has not been tested with his real voice yet.
+- A spoken "yes" alone is not accepted: it is too short for Voice ID to know who said it, and a yes can press Enter or send mail. Say "yes, please, Ultron", type it, or click **Yes, do it**.
+- Flights: a month opens in Skyscanner, one day in Google Flights. The page must open in Chrome, or Ultron opens it but cannot read the prices. If the site asks whether you are a person, answer it yourself. A place outside its short airport list opens in Google Flights without a spoken price.
+- Pilot mode works in the window that is in front. Asked to search the web while the Claude app was in front, it typed the address there. It still asks before it presses Enter in a text box.
 - If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
 - That log also holds the first words of what each tool returned, including emails and calendar entries. It stays on the PC, but do not share it.
 - The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Qwen loaded, 15 of the 16 GB of memory on `windows-2` is in use.

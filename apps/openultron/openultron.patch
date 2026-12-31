@@ -216,6 +216,35 @@ index 0000000000000000000000000000000000000000..344f23ac2921800c16357a3a3b6adbce
 +/** How speech-to-text tends to write "Ultron". Ponytail: a list; "Tron" counts only at the start,
 + *  where it is what is left when the microphone loses the soft "Ul". */
 +export const WAKE = /(?:\b(?:ultron|ultrons|ultran|altron|alltron|all tron|ul tron|ultra on)\b|^\W*tron\b)/i;
+diff --git a/frontend/src/lib/orbStates.test.ts b/frontend/src/lib/orbStates.test.ts
+index 5c2d675f71d791b29edf77e0fb68a1cf2d81fdc0..ba4802520e7d767663d5927860644670a8e299ce 100644
+--- a/frontend/src/lib/orbStates.test.ts
++++ b/frontend/src/lib/orbStates.test.ts
+@@ -65,6 +65,12 @@ describe('splitStatusFrames', () => {
+     expect(out.rest).toBe('');
+   });
+ 
++  it('tells the window that a yes or no is wanted', () => {
++    const out = splitStatusFrames('Press Enter? \x1e{"type":"ask","seconds":120}\n');
++    expect(out.text).toBe('Press Enter? ');
++    expect(out.events).toEqual([{ type: 'ask', seconds: 120 }]);
++  });
++
+   it('keeps a frame split across chunks for the next read', () => {
+     const a = splitStatusFrames('Hi \x1e{"type":"to');
+     expect(a.text).toBe('Hi ');
+diff --git a/frontend/src/lib/orbStates.ts b/frontend/src/lib/orbStates.ts
+index 142edef5470535f33a9f29b53d6b3465b1afcbb1..e29d58c840830560092503905606086531a75daa 100644
+--- a/frontend/src/lib/orbStates.ts
++++ b/frontend/src/lib/orbStates.ts
+@@ -93,6 +93,7 @@ export type BrainErrorDetail = {
+ export type OrbEvent =
+   | { type: 'effort'; level: Effort; round?: number }
+   | { type: 'tool'; name: string; phase: 'start' | 'end' }
++  | { type: 'ask'; seconds: number } // a yes or no is wanted within that time
+   | { type: 'error'; detail?: BrainErrorDetail };
+ 
+ export const FRAME_MARK = '\x1e';
 diff --git a/frontend/src/lib/phone.test.ts b/frontend/src/lib/phone.test.ts
 index 54957effca570b7110a67a3328bf994427b70c62..da1a3def22e233177c65b716e6a8086fc744034c 100644
 --- a/frontend/src/lib/phone.test.ts
@@ -271,7 +300,7 @@ index 1698b43221d74ff560c20b129d3f4427289aee04..0238352b9cfe5fb8c88fc4feef86a250
  export async function checkLink(): Promise<boolean> {
    if (!onPhone()) return true;
 diff --git a/frontend/src/pages/UltronPage.tsx b/frontend/src/pages/UltronPage.tsx
-index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567f5686068 100644
+index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1916eb63d 100644
 --- a/frontend/src/pages/UltronPage.tsx
 +++ b/frontend/src/pages/UltronPage.tsx
 @@ -3,13 +3,14 @@ import type React from 'react';
@@ -301,7 +330,20 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
    engine: 'ultron',
    browserVoice: '',
    kokoroVoice: 'bm_george',
-@@ -649,7 +650,7 @@ export function UltronPage() {
+@@ -387,6 +388,12 @@ export function UltronPage() {
+   }, [log, phase, pilot]);
+   const [chats, setChats] = useState<Chats>(readChats); // the phone's saved chats
+   const [errorReport, setErrorReport] = useState<ErrorReportInput | null>(null);
++  const [asking, setAsking] = useState(0); // seconds Ultron waits for a yes or no; 0: no question
++  useEffect(() => {
++    if (!asking) return;
++    const t = setTimeout(() => setAsking(0), asking * 1000);
++    return () => clearTimeout(t);
++  }, [asking]);
+   // Phone app: 'synced' = the PC answers (its brain, voice, history); else 'standalone'.
+   const [link, setLinkState] = useState<'pc' | 'synced' | 'standalone'>(onPhone() ? 'standalone' : 'pc');
+   const [phoneLink, setPhoneLink] = useState<PhoneLink>(loadLink);
+@@ -649,7 +656,7 @@ export function UltronPage() {
    const earsOnRef = useRef(false); // the local ears are waiting for a sentence
    const draftRef = useRef<Draft | null>(null); // the sentence so far, written down during the pause
    const draftsRef = useRef(oneAtATime()); // a dropped draft still runs to its end on the server
@@ -310,7 +352,15 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
  
    const abortRef = useRef<AbortController | null>(null);
    const sourceRef = useRef<AudioBufferSourceNode | null>(null);
-@@ -1167,7 +1168,7 @@ export function UltronPage() {
+@@ -1079,6 +1086,7 @@ export function UltronPage() {
+       // A new question retires the last error: whatever it was about is over, and a
+       // panel that outlives its failure reads as a current one (the X still works).
+       setErrorReport(null);
++      setAsking(0);
+       go('thinking');
+       say({ role: 'user', text });
+       if (LEARN_VOICE.test(text)) setTour(VOICE);
+@@ -1167,7 +1175,7 @@ export function UltronPage() {
        // A worked example pins the persona harder than the system prompt alone:
        // Nemotron otherwise falls back to "I'm a model trained by NVIDIA".
        const persona = [
@@ -319,7 +369,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          { role: 'assistant', content: `I am Ultron, ${s.callMe || 'sir'}, an Artificial Intelligence created by your creator.` },
        ];
        // Away from the PC the phone looks things up itself; linked, the PC's brain does.
-@@ -1219,8 +1220,11 @@ export function UltronPage() {
+@@ -1219,8 +1227,11 @@ export function UltronPage() {
          return resume();
        }
        const body = { model: s.model, messages, temperature: 0.6, max_tokens: s.replyStyle === 'short' ? 300 : 900 };
@@ -333,7 +383,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          : onPhone()
            ? [[`${hub()}/v1/chat/completions`, { ...body, model: LOCAL_MODEL }, authHeaders()]] // /omni is the PC's dev proxy only
            : s.model === LOCAL_MODEL
-@@ -1281,7 +1285,7 @@ export function UltronPage() {
+@@ -1281,7 +1292,7 @@ export function UltronPage() {
        let emptyResponse = false;
        let brainReportedError = false;
        let lastError = '';
@@ -342,7 +392,15 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          try {
            const r = await fetch(hub() + '/v1/ultron/reply/stream', {
              method: 'POST',
-@@ -1508,8 +1512,6 @@ export function UltronPage() {
+@@ -1304,6 +1315,7 @@ export function UltronPage() {
+             if (runId !== runIdRef.current) return;
+             const o = orbRef.current;
+             if (ev.type === 'effort') o.effort = ev.level;
++            else if (ev.type === 'ask') setAsking(ev.seconds);
+             else if (ev.type === 'tool') {
+               o.tools = Math.max(0, o.tools + (ev.phase === 'start' ? 1 : -1));
+               // Ultron is about to drive the PC: shrink the camera to a floating window.
+@@ -1508,8 +1520,6 @@ export function UltronPage() {
        // Whisper hallucinates short filler on near-silence; ignore it.
        if (said.length < 2 || /^(thank you\.?|you\.?|bye\.?|\.+)$/i.test(said)) return ignore('sounded like noise');
        if (settingsRef.current.wakeWord) {
@@ -351,7 +409,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          // Only the first question needs the wake word; follow-ups within
          // FOLLOW_UP_MS of Ultron finishing a reply are heard directly.
          const awake = Date.now() < awakeRef.current;
-@@ -1560,9 +1562,7 @@ export function UltronPage() {
+@@ -1560,9 +1570,7 @@ export function UltronPage() {
    const startMic = useCallback(async () => {
      try {
        const old = wakeSound();
@@ -362,7 +420,15 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
        const ctx = await awake(old);
        if (ctx !== old) outAnalyserRef.current = null; // it belonged to the old one
        ctxRef.current = ctx;
-@@ -1837,8 +1837,10 @@ export function UltronPage() {
+@@ -1658,6 +1666,7 @@ export function UltronPage() {
+       show(openChat().lines);
+       replyRef.current = '';
+       setErrorReport(null);
++      setAsking(0);
+       // The PC may have more of the main chat by now. Too late once you asked something.
+       const run = runIdRef.current;
+       if (openChat().id === MAIN && isSynced()) void pullChat().then((lines) => run === runIdRef.current && show(lines));
+@@ -1837,8 +1846,10 @@ export function UltronPage() {
  
        if (p === 'listening' && earsOnRef.current) {
          const v = vadRef.current;
@@ -375,7 +441,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          if (micLevel > thr) {
            v.belowSince = 0;
            draftRef.current = null; // still talking: that wasn't the end
-@@ -1846,6 +1848,7 @@ export function UltronPage() {
+@@ -1846,6 +1857,7 @@ export function UltronPage() {
            if (!v.speech && t - v.aboveSince > ONSET_MS) {
              const ring = pcmRef.current;
              v.speech = true;
@@ -383,7 +449,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
              v.speechStart = t;
              v.speechFrom = ring ? Math.max(0, ring.pos - ring.rate * PRE_ROLL_S) : 0;
            }
-@@ -1860,7 +1863,10 @@ export function UltronPage() {
+@@ -1860,7 +1872,10 @@ export function UltronPage() {
            const quiet = v.belowSince ? t - v.belowSince : 0;
            if (quiet > DRAFT_MS && !draftRef.current && !draftsRef.current.busy()) draftRef.current = transcribe();
            const done = quiet > (draftRef.current?.finished ? finishedPauseMs(pauseMs) : pauseMs);
@@ -395,7 +461,20 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567
          }
        }
  
-@@ -2562,10 +2568,16 @@ export function UltronPage() {
+@@ -2185,6 +2200,12 @@ export function UltronPage() {
+             <span className="jv-dot" />
+             {statusText}
+           </div>
++          {asking > 0 && (
++            <div className="jv-mode-pills" role="group" aria-label="Answer Ultron">
++              <button className="jv-vis-pill jv-on" onClick={() => ask('Yes')}>Yes, do it</button>
++              <button className="jv-vis-pill" onClick={() => ask('Cancel')}>Cancel</button>
++            </div>
++          )}
+           <div className="jv-mode-pills">
+             {!onPhone() && (
+               <Tip text="Hands-free mode: start listening automatically without pressing Space.">
+@@ -2562,10 +2583,16 @@ export function UltronPage() {
              <label>
                <span>Brain</span>
                <Tip text="Cloud first asks the free cloud router first and falls back to the local Ollama model. Local only never sends your prompt off this PC (slower).">
@@ -820,10 +899,25 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..bde13e146b12520fb908632361e1ea09
              return "No matching files in the user's folders."
          return _untrusted(
 diff --git a/src/ultron/server/desktop_control.py b/src/ultron/server/desktop_control.py
-index 2ce847604dad6758c44281d3962b8ac38f1d0028..c46ab703517017366e5ffad6144cb17dae3c4979 100644
+index 2ce847604dad6758c44281d3962b8ac38f1d0028..7c8f0d2a9261844fab85cf74c7fae191f5619b6d 100644
 --- a/src/ultron/server/desktop_control.py
 +++ b/src/ultron/server/desktop_control.py
-@@ -578,6 +578,31 @@ def _automated(pid: int) -> bool:
+@@ -212,7 +212,13 @@ _OUTBOUND = re.compile(
+     r"place order|checkout|check out|transfer)\b",
+     re.I,
+ )
+-_SEARCH_BOX = re.compile(r"search|address|find|filter|url|go to", re.I)
++_SEARCH_BOX = re.compile(
++    r"search|address|find|filter|url|go to"
++    # Flight, train and hotel search forms. Anchored: a mail's "To" must still ask.
++    r"|^\W*(leaving|flying|travell?ing|departing) (from|to)\b|^\W*where (from|to)\b"
++    r"|^\W*(origin|destination|departure|arrival)( (airport|city|station))?\W*$",
++    re.I,
++)
+ 
+ 
+ # Spellings press() treats as the same key, so the approval check sees them too.
+@@ -578,6 +584,31 @@ def _automated(pid: int) -> bool:
          return False
  
  
@@ -855,7 +949,7 @@ index 2ce847604dad6758c44281d3962b8ac38f1d0028..c46ab703517017366e5ffad6144cb17d
  def _windows(exes: set[str]) -> list[int]:
      """The user's visible, not minimised windows of these programs (not Ultron's own)."""
      out: list[int] = []
-@@ -1216,6 +1241,8 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+@@ -1216,6 +1247,8 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
          win = _window(app)
          if win is None:
              return f"I can't see a window for {app}. Is it open?"
@@ -864,6 +958,185 @@ index 2ce847604dad6758c44281d3962b8ac38f1d0028..c46ab703517017366e5ffad6144cb17d
  
          if name == "desktop_elements":
              shown = _SHOWN[win.NativeWindowHandle] = _elements(win)
+diff --git a/src/ultron/server/flights.py b/src/ultron/server/flights.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7c9834e17
+--- /dev/null
++++ b/src/ultron/server/flights.py
+@@ -0,0 +1,173 @@
++"""Local patch: "find me the cheapest flight from Kuching to Kuala Lumpur in January".
++
++Steering a flight site by mouse never got past its first page. So Ultron opens the results
++in the user's own browser (Skyscanner's month of prices, or Google Flights for one day) and
++reads the prices off that page. It never books anything.
++"""
++
++from __future__ import annotations
++
++import logging
++import re
++import time
++import webbrowser
++from datetime import date, timedelta
++from urllib.parse import quote_plus
++
++logger = logging.getLogger(__name__)
++
++_MONTHS = (
++    "january february march april may june july august september october november december"
++).split()
++_MONTH = (
++    r"(?P<month>jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|(?<=\bin )may|(?<=\bon )may"
++    r"|may(?= \d)|(?<=\d )may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?"
++    r"|nov(?:ember)?|dec(?:ember)?)"
++)
++_NTH = r"(?:st|nd|rd|th)?"
++_DAY_MONTH = re.compile(rf"\b(?P<day>\d{{1,2}}){_NTH}(?: of)? {_MONTH}\b", re.I)
++_MONTH_DAY = re.compile(rf"\b{_MONTH} (?:the )?(?P<day>\d{{1,2}}){_NTH}\b", re.I)
++_MONTH_ONLY = re.compile(rf"\b{_MONTH}\b", re.I)
++
++# The whole request. Not a question about a flight, not another vehicle, and no booking.
++ASKED = re.compile(
++    r"(?=.*\b(?:flights?|fly|airfares?|(?:air|plane) ?tickets?)\b)"
++    r"(?=.*\b(?:find|search|show|look|check|get|cheap\w*|price\w*|fares?|cost\w*|how much)\b)"
++    r"(?!.*\b(?:book|don'?t|do not|never|cancel|status|how long|train|bus)\b)"
++    r".*?\bfrom (?P<a>[a-z][a-z .'-]*?) to (?P<b>[a-z][a-z .'-]*?)"
++    r"(?=\s*[,.?!;]|\s*$| (?:on|in|for|at|during|this|next|one|return|round|with|around|by|"
++    r"tomorrow|today|and|please|sir|cheap\w*|\d|jan|feb|mar|apr|june?|july?|aug|sep|oct|nov|dec))"
++    r".*",
++    re.I | re.S,
++)
++
++# The airports of the towns the user is likely to say. Any other place goes to Google
++# Flights by its name.
++_AIRPORTS = {
++    "kuching": "kch", "kuala lumpur": "kul", "kl": "kul", "k l": "kul", "klia": "kul",
++    "kota kinabalu": "bki", "kk": "bki", "miri": "myy", "sibu": "sbw", "bintulu": "btu",
++    "mulu": "mzv", "sandakan": "sdk", "tawau": "twu", "labuan": "lbu", "penang": "pen",
++    "george town": "pen", "langkawi": "lgk", "johor bahru": "jhb", "johor": "jhb",
++    "jb": "jhb", "ipoh": "iph", "kota bharu": "kbr", "kuala terengganu": "tgg",
++    "kuantan": "kua", "alor setar": "aor", "subang": "szb", "singapore": "sin",
++    "brunei": "bwn", "pontianak": "pnk", "bali": "dps", "hong kong": "hkg", "phuket": "hkt",
++}  # fmt: skip
++
++# "5 RM 207, Tuesday, 5 January 2027, Low price": one day in Skyscanner's calendar
++_DAY_PRICE = re.compile(
++    r"\bRM\s*([\d,]+), \w+day, (\d{1,2}) (\w+) (\d{4})\b",
++)
++_FROM_PRICE = re.compile(r"\bCheapest from ([\d,]+) Malaysian ringgit", re.I)
++READ_S = 24  # a slow page shows its prices within this time
++
++
++def when(said: str, today: date) -> tuple[date, bool]:
++    """(a day, True) for one date, or (the month's first day, False) for a whole month."""
++    text = re.sub(r"\s+", " ", said)
++    if re.search(r"\btomorrow\b", text, re.I):
++        return today + timedelta(days=1), True
++    if re.search(r"\b(?:today|tonight)\b", text, re.I):
++        return today, True
++    year = re.search(r"\b20\d\d\b", text)
++    for pattern in (_DAY_MONTH, _MONTH_DAY, _MONTH_ONLY):
++        if not (m := pattern.search(text)):
++            continue
++        month = next(i for i, n in enumerate(_MONTHS, 1) if n.startswith(m["month"][:3].lower()))
++        day = int(m["day"]) if "day" in pattern.groupindex else 0
++        y = int(year[0]) if year else today.year
++        # A month or day that is over means next year's.
++        if not year and (month, day or 31) < (today.month, today.day):
++            y += 1
++        try:
++            return date(y, month, day or 1), bool(day)
++        except ValueError:  # "31 February"
++            return date(y, month, 1), False
++    first = today.replace(day=1)
++    following = (first + timedelta(days=32)).replace(day=1)
++    if re.search(r"\bnext month\b", text, re.I):
++        return following, False
++    if re.search(r"\bthis month\b", text, re.I) or today.day <= 24:
++        return first, False
++    return following, False  # nothing said, and this month is nearly over
++
++
++def _read(pattern: re.Pattern[str], enough) -> list[re.Match[str]]:  # noqa: ANN001
++    """What the page in front of the user's browser shows of `pattern`, once it's there."""
++    from ultron.server import desktop_control, ultron_brain
++
++    if not ultron_brain.desktop_control_enabled():
++        return []
++    end = time.monotonic() + READ_S
++    while time.monotonic() < end:
++        time.sleep(2.5)
++        try:
++            seen = desktop_control.run("desktop_elements", {"app": "Chrome"}, "read the page")
++        except Exception as exc:  # the window is still opening
++            logger.info("Flight page not readable yet: %s", exc)
++            continue
++        page = seen.get("page") if isinstance(seen, dict) else None
++        lines = page.get("elements", []) if isinstance(page, dict) else []
++        # Prices come with no-break and zero-width spaces.
++        text = re.sub(r"[\s\u200b]+", " ", "\n".join(map(str, lines)))
++        if enough(found := list(pattern.finditer(text))):
++            return found
++    return []
++
++
++def _nth(day: int) -> str:
++    end = "th" if 10 < day < 14 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
++    return f"{day}{end}"
++
++
++def _spoken(names: list[str]) -> str:
++    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
++
++
++def find(a: str, b: str, said: str, today: date | None = None) -> str:
++    """Open the flights and say the cheapest price the page shows."""
++    today = today or date.today()
++    a, b = (re.sub(r"\s+", " ", x).strip(" .'-") for x in (a, b))
++    day, exact = when(said, today)
++    codes = [_AIRPORTS.get(x.lower().replace(".", "")) for x in (a, b)]
++    both_ways = bool(re.search(r"\b(?:return|round[- ]?trip|two[- ]way|both ways)\b", said, re.I))
++    a, b = (x.upper() if len(x) < 3 else x.title() for x in (a, b))
++    month = f"{day:%B}" if day.year == today.year else f"{day:%B %Y}"
++    trip = f"from {a} to {b}"
++
++    if all(codes) and not exact and not both_ways:
++        webbrowser.open(
++            f"https://www.skyscanner.com.my/transport/flights/{codes[0]}/{codes[1]}/"
++            f"?adultsv2=1&cabinclass=economy&rtn=0&oym={day:%y%m}"
++        )
++        prices: dict[int, int] = {}
++        wanted = (f"{day:%B}", str(day.year))
++        for m in _read(_DAY_PRICE, lambda f: sum(x.groups()[2:] == wanted for x in f) >= 3):
++            if m.groups()[2:] == wanted:
++                prices[int(m[2])] = int(m[1].replace(",", ""))
++        if not prices:
++            return (
++                f"I've opened Skyscanner's prices for one-way flights {trip} in {month}, "
++                "but I can't read them yet. If it asks whether you're a person, answer it there."
++            )
++        low = min(prices.values())
++        best = [d for d in sorted(prices) if prices[d] == low]
++        days = _spoken([f"{day.replace(day=d):%A} the {_nth(d)}" for d in best[:3]])
++        more = " and other days" if len(best) > 3 else ""
++        text = f"The cheapest one-way flight {trip} in {month} is RM {low}, on {days}{more}."
++        if rest := sorted((p, d) for d, p in prices.items() if p > low)[:2]:
++            others = [f"RM {p} on {day.replace(day=d):%A} the {_nth(d)}" for p, d in rest]
++            text += f" Next is {_spoken(others)}."
++        return text + " Skyscanner's prices can change; the calendar is open in your browser."
++
++    on = f"on {day:%Y-%m-%d}" if exact else f"in {day:%B %Y}"
++    way = "round trip" if both_ways else "one way"
++    webbrowser.open(
++        "https://www.google.com/travel/flights?hl=en&curr=MYR&q="
++        + quote_plus(f"{way} flights {trip} {on}")
++    )
++    if exact and not both_ways and (found := _read(_FROM_PRICE, bool)):
++        return (
++            f"The cheapest one-way flight {trip} on {day:%A}, {day.day} {month}, is "
++            f"RM {found[0][1]}. The flights are open in your browser."
++        )
++    return f"I've opened Google Flights {trip}, {way}, for {f'{day.day} ' if exact else ''}{month}."
 diff --git a/src/ultron/server/pc_control.py b/src/ultron/server/pc_control.py
 index b605b0a43201692b16d32347d0569ac341c3e9bf..b0d9ab2e55bb78891e3f46319a40048056e0a121 100644
 --- a/src/ultron/server/pc_control.py
@@ -897,7 +1170,7 @@ index b605b0a43201692b16d32347d0569ac341c3e9bf..b0d9ab2e55bb78891e3f46319a400480
              return f"Searching Google for {raw}."
          url = raw if raw.startswith(("http://", "https://")) else f"https://{raw}"
 diff --git a/src/ultron/server/pilot_mode.py b/src/ultron/server/pilot_mode.py
-index 3cffbecd119bf4c652b808779133b414de32b9ce..2ca6f5a828e9b9ba4693c8e9f7a899df0c9a0283 100644
+index 3cffbecd119bf4c652b808779133b414de32b9ce..928115c56301071b578d92df69b81747b82bf3e0 100644
 --- a/src/ultron/server/pilot_mode.py
 +++ b/src/ultron/server/pilot_mode.py
 @@ -22,6 +22,8 @@ import threading
@@ -922,8 +1195,81 @@ index 3cffbecd119bf4c652b808779133b414de32b9ce..2ca6f5a828e9b9ba4693c8e9f7a899df
      ) as r:
          try:
              r.raise_for_status()  # before any text, so a fallback never repeats a line
+@@ -579,8 +585,15 @@ def _label(cmd: str, a: dict[str, Any]) -> str:
+     return "" if cmd == "type" else a.get("text", "")
+ 
+ 
+-def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915  -> Iterator[str]
+-    """Do the request, yielding what Ultron says. Ends on done, Esc twice or a nudge."""
++def run(  # noqa: PLR0912, PLR0915  -> Iterator[str]
++    conv: str,
++    said: str,
++    run_tool=None,  # noqa: ANN001
++    done: list[str] | None = None,
++):
++    """Do the request, yielding what Ultron says. Ends on done, Esc twice or a nudge.
++
++    `done`: the steps already taken, when it goes on after the user's yes."""
+     from ultron.server import desktop_control, ultron_brain
+ 
+     run_tool = run_tool or ultron_brain._run_tool
+@@ -591,7 +604,7 @@ def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915
+     STATE.update(step=0, since=time.time(), took=0.0)
+     desktop_control.HALT = lambda: bool(stop.why)  # Esc also ends a long typing
+     desktop_control.GLIDE = True  # the pointer flies to each target, so you see it move
+-    done_lines: list[str] = []
++    done_lines: list[str] = list(done or [])
+     click_attempts: dict[str, int] = {}
+     previous_screen = ""
+     opened = ""  # an app Pilot just opened: read that window, not whatever is in front
+@@ -608,6 +621,12 @@ def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915
+         )
+         return text
+ 
++    def ask() -> str:
++        """The question for a step that needs a yes; the yes takes the rest up again."""
++        draft = ultron_brain._DRAFTS[conv]
++        draft["task"] = {"said": said, "pilot": True, "done": done_lines}
++        return finish(ultron_brain._announce(draft), "waiting for your yes")
++
+     try:
+         # The overlay is decoration: numpy, PIL or the window station can fail on a
+         # machine whose desktop still works, and the run must go on without it. It
+@@ -633,7 +652,7 @@ def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915
+                 pilot_cursor.start()
+             except Exception:
+                 logger.warning("Pilot cursor failed to start", exc_info=True)
+-        first = _OPEN_FIRST.match(said.strip())
++        first = None if done else _OPEN_FIRST.match(said.strip())
+         if first and _in_a_list(first[1]):  # a position on screen: read it first
+             first = None
+         if first:  # no model for the open itself
+@@ -644,10 +663,7 @@ def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915
+             ok = not re.match(r"I couldn't|That isn't|Nothing to", result)
+             done_lines.append(f'open "{first[1]}" -> {result[:160]}')
+             if result.startswith("Prepared but NOT done"):
+-                yield finish(
+-                    ultron_brain._announce(ultron_brain._DRAFTS[conv]),
+-                    "waiting for your yes",
+-                )
++                yield ask()
+                 return
+             if ok and not first[2]:
+                 yield finish(result, "done")
+@@ -740,10 +756,7 @@ def run(conv: str, said: str, run_tool=None):  # noqa: ANN001, PLR0912, PLR0915
+                 acted = True
+                 if result.startswith("Prepared but NOT done"):
+                     linger = 8.0
+-                    yield finish(
+-                        ultron_brain._announce(ultron_brain._DRAFTS[conv]),
+-                        "waiting for your yes",
+-                    )
++                    yield ask()
+                     return
+                 if cmd in _CHANGES:
+                     opened = _opened_name(a["text"])
 diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
-index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33ab8b8ff7c 100644
+index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a9ccff948 100644
 --- a/src/ultron/server/ultron_brain.py
 +++ b/src/ultron/server/ultron_brain.py
 @@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
@@ -935,7 +1281,15 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  from ultron.engine.openai_compat_engines import normalize_openai_base_url
  from ultron.first_run import (
      SETUP_HINT,
-@@ -131,6 +131,8 @@ def _accepts_reasoning_effort(
+@@ -41,6 +41,7 @@ from ultron.first_run import (
+     ollama_host,
+     ollama_models,
+ )
++from ultron.server import flights
+ from ultron.server.cloud_router import _int_env
+ from ultron.server.ultron_safety import log_action, recent_actions, redact
+ 
+@@ -131,6 +132,8 @@ def _accepts_reasoning_effort(
      """
      if model in _REASONING_EFFORT_REFUSED_MODELS:
          return False
@@ -944,7 +1298,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      return not headers or any(host in url for host in _ACCEPT_REASONING_EFFORT)
  
  
-@@ -188,9 +190,11 @@ _YES = re.compile(
+@@ -188,9 +191,11 @@ _YES = re.compile(
  )
  _NO = re.compile(rf"^\s*({languages.phrases('no')})\b", re.I)
  _YES_AND = re.compile(rf"^\s*({languages.phrases('yes_and')})\b[\s,.!]*(.*)$", re.I)
@@ -958,7 +1312,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  )
  
  
-@@ -270,6 +274,16 @@ def _unverified_spoken_reply(
+@@ -270,6 +275,16 @@ def _unverified_spoken_reply(
      return ts != draft.get("ts") or time.time() - at > OWNER_FRESH_SECONDS
  
  
@@ -975,7 +1329,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  _FINAL: dict[str, str] = {}  # conversation id -> private local answer to show as-is
  
  TOOLS = [
-@@ -372,7 +386,8 @@ def _creds() -> tuple[str, str]:
+@@ -372,7 +387,8 @@ def _creds() -> tuple[str, str]:
      pw = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
      if not addr or not pw:
          raise RuntimeError(
@@ -985,7 +1339,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
          )
      return addr, pw
  
-@@ -639,6 +654,11 @@ def get_weather(location: str) -> dict[str, Any]:
+@@ -639,6 +655,11 @@ def get_weather(location: str) -> dict[str, Any]:
  _SEARCH_ENGINES = ("yandex", "yahoo", "google", "bing", "auto")
  
  
@@ -997,7 +1351,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  def web_search(query: str) -> list[dict[str, str]]:
      from concurrent.futures import ThreadPoolExecutor, as_completed
      from concurrent.futures import TimeoutError as Timeout
-@@ -648,6 +668,22 @@ def web_search(query: str) -> list[dict[str, str]]:
+@@ -648,6 +669,22 @@ def web_search(query: str) -> list[dict[str, str]]:
      query = str(query or "").strip()[:200]
      if not query:
          return []
@@ -1020,7 +1374,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      pool = ThreadPoolExecutor(len(_SEARCH_ENGINES))
      jobs = [
          pool.submit(DDGS().text, query, max_results=5, backend=be)
-@@ -693,7 +729,7 @@ _GUARD_DESKTOP = (
+@@ -693,7 +730,7 @@ _GUARD_DESKTOP = (
  _GUARD_CORE_TOOLS = (
      "You also have memory (remember, recall, forget), reminders (set_reminder, list_reminders, cancel_reminder), "
      "Google Calendar (calendar_events, add_calendar_event), morning_brief, read_screen (private, local), "
@@ -1029,7 +1383,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  )
  _GUARD_BUGBOUNTY = (
      "For authorized bug-bounty work you have bugbounty_scope (start/show a session for a program the user is "
-@@ -728,6 +764,14 @@ _GUARD_OUTRO = (
+@@ -728,6 +765,14 @@ _GUARD_OUTRO = (
  )
  
  
@@ -1044,7 +1398,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  def _env_disabled(name: str) -> bool:
      return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
  
-@@ -743,12 +787,15 @@ def _bugbounty_enabled() -> bool:
+@@ -743,12 +788,15 @@ def _bugbounty_enabled() -> bool:
  
  
  def _guard_prompt() -> str:
@@ -1061,7 +1415,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      )
  
  
-@@ -1131,6 +1178,8 @@ def _why_no_brain(
+@@ -1131,6 +1179,8 @@ def _why_no_brain(
              f"My AI provider {who} didn't accept the key. Check it in "
              "cloud-keys.env and restart me."
          )
@@ -1070,7 +1424,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      if isinstance(exc, EmptyAnswer):
          return f"My AI provider {who} sent an empty answer. Try asking again."
      if status == 429:
-@@ -1226,7 +1275,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
+@@ -1226,7 +1276,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
              json=body,
              headers=headers,
              # a stalled or down model server hands over sooner
@@ -1081,7 +1435,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
          ) as r:
              try:
                  r.raise_for_status()
-@@ -1367,6 +1418,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
+@@ -1367,6 +1419,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
      """Run a tool; the result is redacted (secrets, OTPs, cards) before the cloud sees it, and logged."""
      if name in _tools_off():
          result = _switched_off(name)
@@ -1090,7 +1444,27 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      else:
          result = _run_tool_raw(conv, name, args, said)
      result = redact(result)
-@@ -1725,6 +1778,20 @@ def _vision(on: bool) -> str:
+@@ -1567,6 +1621,19 @@ def _announce(d: dict[str, Any]) -> str:
+     )
+ 
+ 
++def _agrees(draft: dict[str, Any], last: str) -> bool:
++    """Is this answer a yes to that pending action?"""
++    return bool(
++        _YES.match(last)
++        or (draft.get("kind") == "pc" and _restates(last, draft.get("say", "")))
++    )
++
++
++# Steps on the way to something: a yes to one goes on with the request. What stands
++# alone (sleep, closing an app, moving a file, sending mail) is finished with its yes.
++_STEP_ACTIONS = frozenset({"keys", "click", "drag", "browser_click", "browser_goto"})
++
++
+ def _approved(conv: str, draft: dict[str, Any], last: str) -> str | None:
+     """Handle a pending draft/action. Returns the reply, or None to continue normally."""
+     tool = draft.get("tool", "draft_email" if draft.get("kind") != "pc" else "")
+@@ -1725,6 +1792,20 @@ def _vision(on: bool) -> str:
      return "Vision mode off."
  
  
@@ -1111,7 +1485,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  def _forget_voice() -> str:
      from ultron import voice_id
  
-@@ -1741,7 +1808,85 @@ def _pilot(on: bool) -> str:
+@@ -1741,7 +1822,87 @@ def _pilot(on: bool) -> str:
      return pilot_mode.set_on(on)
  
  
@@ -1139,6 +1513,8 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
 +
 +
  _INSTANT: list[tuple[re.Pattern[str], Any]] = [
++    # Local patch: opens the prices and reads them, in Pilot mode too.
++    (flights.ASKED, lambda m: flights.find(m["a"], m["b"], m[0])),
 +    # Local patch: with only the word "stop" the model searched window after window.
 +    (
 +        re.compile(
@@ -1197,7 +1573,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      (
          re.compile(
              r"(please )?(exit|close|stop|end|leave|turn off|switch off|quit) "
-@@ -1774,6 +1919,15 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1774,6 +1935,15 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          ),
          lambda m: _vision(True),
      ),
@@ -1213,7 +1589,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      (
          re.compile(r"(please )?(forget|delete|reset) my voice( please)?[.!]?", re.I),
          lambda m: _forget_voice(),
-@@ -1907,6 +2061,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1907,6 +2077,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          re.compile(r"(un)?mute( the)?( sound| audio| volume)?", re.I),
          lambda m: ("media_control", {"action": "mute"}),
      ),
@@ -1230,14 +1606,14 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      (
          # The media key also pauses a web video with sound (YouTube, a Facebook reel).
          re.compile(
-@@ -2055,6 +2219,14 @@ _HEARD_FIXES = [
+@@ -2055,6 +2235,14 @@ _HEARD_FIXES = [
          re.compile(r"\b(?:sentinal|centinel|centennial|sentinel's)\b(?=\s+mode)", re.I),
          "sentinel",
      ),
 +    # "ENV file" came out as "EMB file", and Ultron searched the whole PC for "emb".
 +    (
 +        re.compile(
-+            r"(?:\bdot\s+|\.)?\b(?:env|emb|envy|e\.?\s?n\.?\s?v\.?|e\.?\s?m\.?\s?b\.?)\s+file\b",
++            r"(?:\bdot\s+|\.)?\b(?:env|emb|enb|envy|e\.?\s?n\.?\s?v\.?|e\.?\s?[mn]\.?\s?b\.?)\s+file\b",
 +            re.I,
 +        ),
 +        "env file",
@@ -1245,7 +1621,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      # A spoken file name: the recognizer writes "config dot ts" or "config period ts",
      # and no tool can act on either (#237).
      (
-@@ -2196,6 +2368,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+@@ -2196,6 +2384,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
          if place:
              return _run_tool(conv, "get_weather", {"location": place}, said)
      if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
@@ -1254,7 +1630,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
          return _run_tool(conv, "web_search", {"query": ask}, said)
      return None
  
-@@ -2291,6 +2465,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+@@ -2291,6 +2481,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
              yield item
  
  
@@ -1316,10 +1692,39 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  def reply_events(conv: str, messages: list[dict[str, Any]]):
      """Like reply_stream, but also yields small status dicts for the HUD orb.
  
-@@ -2326,10 +2555,49 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
-             yield done
-             return
- 
+@@ -2318,25 +2563,94 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+         logger.info("Ignored the desktop mic: the HUD page is listening: %s", last[:80])
+         return
+     draft = _DRAFTS.pop(conv, None)
++    went_on = ""  # set when a yes lets the request it belongs to go on
+     if draft and time.time() - draft.get("ts", time.time()) > PENDING_SECONDS:
+         draft = None
+     if draft is not None:
+         done = _approved(conv, draft, last)
+         if done is not None:
+-            yield done
+-            return
++            task = draft.get("task")
++            if not task or not _agrees(draft, last):
++                yield done
++                return
++            # The yes was for one step of a longer request, which used to end here.
++            logger.info("Going on with the request after a yes")
++            from ultron.server import pilot_mode
++
++            step = f"{draft['action']} {json.dumps(draft['args'])[:160]} (the user said yes) -> {done[:160]}"
++            if task["pilot"]:
++                pilot_mode.set_on(True)  # it may have gone idle while waiting
++                yield from pilot_mode.run(conv, task["said"], done=[*task["done"], step])
++                return
++            last = task["said"]
++            messages = [*messages[:-1], {"role": "user", "content": last}]
++            went_on = (
++                f"You were in the middle of this request and just did the step the user said yes to: {step}. "
++                "Don't do that step again. Look at the screen and do what is left of the request. "
++                "If nothing is left, tell the user the result."
++            )
++
 +    talk = [
 +        m
 +        for m in messages
@@ -1344,7 +1749,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
 +        and len(talk) >= 3
 +        and _CONTINUE.fullmatch(last.strip())
 +        and talk[-2]["role"] == "assistant"
-+        and _UNFINISHED in talk[-2]["content"]
++        and re.search(_UNFINISHED + "|tell me to continue", talk[-2]["content"])
 +    ):
 +        # Below, the model is told that earlier requests are finished. So hand it the
 +        # unfinished one again, not the word "continue".
@@ -1353,8 +1758,9 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
 +                last = m["content"]
 +                messages = [*messages[:-1], {"role": "user", "content": last}]
 +                break
-+
-     quick = _instant(conv, last)
+ 
+-    quick = _instant(conv, last)
++    quick = None if went_on else _instant(conv, last)
      if quick is not None:
          yield quick
          return
@@ -1366,7 +1772,26 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  
      from ultron.server import pilot_mode
  
-@@ -2395,7 +2663,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
++    if (
++        draft is None
++        and pilot_mode.active()
++        and (_YES.match(last) or _NO.fullmatch(last.strip(" .!,")))
++        and not before.rstrip().endswith("?")
++    ):
++        # Pilot sees one request at a time: "yes" made it describe the page in front.
++        yield "Nothing is waiting for a yes or no, sir. Tell me what to do next."
++        return
++
+     # A question while Pilot is on ("what am I holding?") is the brain's: Pilot would
+     # refuse it with "I'm already driving" and never answer it (issue #250).
+     if (
+-        pilot_mode.active()
++        not went_on
++        and pilot_mode.active()
+         and desktop_control_enabled()
+         and pilot_mode.is_a_request(last) is not False
+     ):
+@@ -2395,7 +2709,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      except Exception:  # live data is a bonus; never block the answer
          logger.exception("ultron prefetch failed")
          live = None
@@ -1377,7 +1802,16 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
          yield {"type": "effort", "level": "normal", "round": 0}
          logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
          convo.append(
-@@ -2429,6 +2699,10 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2423,12 +2739,19 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+             + "); never say it's done without a tool doing it.",
+         }
+     )
++    if went_on:
++        convo.append({"role": "system", "content": went_on})
+     nudged = shown = checked = False
++    told: list[str] = []  # said in an earlier round; a small model says it again
+     rounds = 0
+     # Repeat guard + checked "done" (from Open Skydive): PC actions whose result said
      # nothing changed. Doing one again is refused; a reply right after one is held
      # and checked once instead of being spoken as "Done".
      no_change: set[str] = set()
@@ -1388,7 +1822,33 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      unverified = False
      stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
      # Picking the target on a page ("the first result") needs a moment of thought:
-@@ -2568,10 +2842,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2471,6 +2794,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+                 head
+                 and not (unverified and not checked)
+                 and not head.startswith("<")
++                and not any(t.startswith(head.rstrip()) for t in told)
+                 and len(head.strip()) >= 3
+                 and not (
+                     word
+@@ -2482,6 +2806,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+                 yield (" " if shown else "") + buf.lstrip()
+                 shown = True
+         content = _thought_out(msg.get("content") or "")
++        if live and not muted:
++            told.append(content.strip())
+         calls = (
+             msg.get("tool_calls") or _text_tool_calls(content) or _bare_call(content)
+         )
+@@ -2501,7 +2827,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+                 continue
+             # 'desktop_click {"id": 15} Done.': never speak a call written as text.
+             text = re.sub(r"\b[a-z]+_[a-z_]+\s*\{[^{}]*\}\s*", "", text).strip()
+-            if not live and text and not text.startswith("<"):
++            if not live and text and not text.startswith("<") and text not in told:
+                 yield (" " if shown else "") + text
+                 shown = True
+             # The model sometimes only *announces* an action ("Opening GitHub now",
+@@ -2568,10 +2894,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                      f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
                      "something different, or tell the user what is blocking."
                  )
@@ -1422,7 +1882,16 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
                  if fn.get("name") == "desktop_click":
                      stalled = stalled + 1 if _NO_CHANGE in result else 0
              changed_any = changed_any or "; the page changed" in result
-@@ -2594,14 +2891,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2587,6 +2936,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+                 {"role": "tool", "tool_call_id": call.get("id", ""), "content": result}
+             )
+         if conv in _DRAFTS:
++            if _DRAFTS[conv].get("action") in _STEP_ACTIONS:
++                _DRAFTS[conv]["task"] = {"said": last, "pilot": False, "done": []}
+             # Read the draft back from code, not the model: what the user
+             # approves is exactly what would be sent (no paraphrased recipient).
+             yield (" " if shown else "") + _announce(_DRAFTS[conv])
+@@ -2594,14 +2945,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          if conv in _FINAL:
              yield (" " if shown else "") + _FINAL.pop(conv)
              return
@@ -1461,7 +1930,26 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  
  
  def reply(conv: str, messages: list[dict[str, Any]]) -> tuple[str, bool]:
-@@ -2903,14 +3221,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+@@ -2731,6 +3103,8 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+         said = ""  # each sentence is remembered as soon as it's complete
+         if _unverified_spoken_reply(req.conversation_id, req.spoken, req.messages):
+             yield _UNVERIFIED
++            if req.events:
++                yield event_frame({"type": "ask", "seconds": PENDING_SECONDS})
+             return
+         try:
+             messages = req.messages
+@@ -2764,6 +3138,9 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+                     yield item
+                 elif req.events:
+                     yield event_frame(item)
++            # Waiting for a yes or no: the window shows a button for each.
++            if req.events and _confirm_pending(req.conversation_id):
++                yield event_frame({"type": "ask", "seconds": PENDING_SECONDS})
+         except Exception as exc:
+             logger.warning("Ultron stream failed: %s", exc)
+             detail = _explain_brain_error(exc)
+@@ -2903,14 +3280,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
          "cloud_url": url,
          "cloud_model": model,
          "cloud_auth_set": bool(auth) and auth != "Bearer",
@@ -1488,7 +1976,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
  def _ultron_version() -> str:
      try:
          from ultron import __version__
-@@ -3141,6 +3469,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+@@ -3141,6 +3528,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
      state = route_state() if state is None else state
      local = state["local"]
      has_local = local is not None and has_model(local, LOCAL_MODEL)
@@ -1501,7 +1989,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33a
      if state["direct"]:
          return {
              "mode": "hybrid" if has_local else "cloud",
-@@ -3229,7 +3563,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
+@@ -3229,7 +3622,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
      from ultron.server import sentinel_mode
  
      presence = sentinel_mode.last_presence()
@@ -1711,18 +2199,63 @@ index 0000000000000000000000000000000000000000..16d4984d3e8618d83cd0291a5252cc0d
 +        return _now(playing)
 +    return f"I opened {title} in YouTube Music, but it hasn't started. Press play there."
 diff --git a/src/ultron/speech/faster_whisper.py b/src/ultron/speech/faster_whisper.py
-index 03ef853bd77f71cfb9f39a19754bc33b44544702..a6c621feb5f54e502e0bf1d36ea095e0b2924c35 100644
+index 03ef853bd77f71cfb9f39a19754bc33b44544702..de7a7688e07a4c06555ed6f6bf2b247f0248a62f 100644
 --- a/src/ultron/speech/faster_whisper.py
 +++ b/src/ultron/speech/faster_whisper.py
-@@ -11,6 +11,7 @@ from typing import List, Optional
+@@ -9,8 +9,11 @@ import sys
+ import tempfile
+ from typing import List, Optional
  
++import numpy as np
++
  from ultron.core.registry import SpeechRegistry
  from ultron.speech._stubs import Segment, SpeechBackend, TranscriptionResult
 +from ultron.voice_id import NAME_EXAMPLE
  
  try:
      from faster_whisper import WhisperModel
-@@ -165,6 +166,8 @@ class FasterWhisperBackend(SpeechBackend):
+@@ -34,6 +37,23 @@ _CUDA_ERROR_MARKERS = ("cublas", "cudnn", "cuda")
+ _GPU_DEVICES = ("auto", "cuda", "gpu")
+ 
+ 
++def _fit_window(model: WhisperModel) -> None:
++    """Let the model listen to the clip, not to the silence that fills it up to 30 s.
++
++    Whisper pads every clip to 30 s, so three words cost as much as half a minute.
++    Padding is exact zeros, which real sound (even silence) never is, so the clip's
++    end is known. At least 8 s stay: a shorter window makes it miss words.
++    """
++    whole = model.encode
++
++    def encode(features: np.ndarray):
++        heard = np.flatnonzero(features.reshape(-1, features.shape[-1]).any(axis=0))
++        frames = int(heard[-1]) + 1 if heard.size else 0  # 100 a second
++        return whole(features[..., : max(800, frames + 200)])
++
++    model.encode = encode
++
++
+ def _is_cuda_error(exc: BaseException) -> bool:
+     """Whether *exc* is about the CUDA runtime rather than the audio."""
+     message = str(exc).lower()
+@@ -101,11 +121,15 @@ class FasterWhisperBackend(SpeechBackend):
+         return self._device in _GPU_DEVICES
+ 
+     def _load_model(self, device: str, compute_type: str) -> WhisperModel:
+-        return WhisperModel(
++        model = WhisperModel(
+             self._model_size,
+             device=device,
+             compute_type=compute_type,
+         )
++        # Only the English models: the large ones repeat themselves in a short window.
++        if str(self._model_size).endswith(".en"):
++            _fit_window(model)
++        return model
+ 
+     def _ensure_model(self) -> WhisperModel:
+         """Lazy-load the Whisper model on first use.
+@@ -165,8 +189,11 @@ class FasterWhisperBackend(SpeechBackend):
                  kwargs = {}
                  if language:
                      kwargs["language"] = language
@@ -1730,7 +2263,10 @@ index 03ef853bd77f71cfb9f39a19754bc33b44544702..a6c621feb5f54e502e0bf1d36ea095e0
 +                    kwargs["initial_prompt"] = NAME_EXAMPLE
                  if hotwords := os.environ.get("ULTRON_STT_HOTWORDS", "").strip():
                      kwargs["hotwords"] = hotwords  # names Whisper mishears
++                    kwargs["vad_filter"] = True  # or it hears those names in noise
  
+                 try:
+                     segments_iter, info = model.transcribe(tmp.name, **kwargs)
 diff --git a/src/ultron/ultron_desktop.py b/src/ultron/ultron_desktop.py
 index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e64a753d3 100644
 --- a/src/ultron/ultron_desktop.py
@@ -2026,6 +2562,192 @@ index 8c9b0d2ff604ec7d6b5502da553211e4cd6d0d0b..e9d442d2c519a07c6d59c088a6ebac33
  @pytest.fixture
  def screen(monkeypatch):
      """Fake screen grab and vision model; records what was captured and sent."""
+diff --git a/tests/speech/test_faster_whisper.py b/tests/speech/test_faster_whisper.py
+index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e930e42f7 100644
+--- a/tests/speech/test_faster_whisper.py
++++ b/tests/speech/test_faster_whisper.py
+@@ -2,6 +2,7 @@
+ 
+ from unittest.mock import MagicMock, patch
+ 
++import numpy as np
+ import pytest
+ 
+ from ultron.core.registry import SpeechRegistry
+@@ -212,6 +213,8 @@ def test_hotwords_reach_the_model_only_when_set(monkeypatch):
+             mock_model.transcribe.call_args.kwargs["hotwords"]
+             == "OpenUltron, OmniRoute"
+         )
++        # With names to look for, noise must be dropped first, or it comes out as a name.
++        assert mock_model.transcribe.call_args.kwargs["vad_filter"] is True
+ 
+ 
+ def test_faster_whisper_falls_back_to_cpu_when_gpu_load_fails():
+@@ -309,3 +312,33 @@ def test_faster_whisper_does_not_retry_on_cpu_when_already_on_cpu():
+             backend.transcribe(b"fake audio bytes")
+ 
+     assert mock_model.transcribe.call_count == 1
++
++
++def _encoded(model_size, frames):
++    """How many of the 3000 frames the encoder gets for a clip that long."""
++    model = MagicMock()
++    whole = model.encode
++    with patch("ultron.speech.faster_whisper.WhisperModel", return_value=model):
++        from ultron.speech.faster_whisper import FasterWhisperBackend
++
++        loaded = FasterWhisperBackend(model_size=model_size, device="cpu")._load_model(
++            "cpu", "int8"
++        )
++    features = np.zeros((80, 3000), dtype=np.float32)
++    features[:, :frames] = -0.5
++    loaded.encode(features)
++    return whole.call_args.args[0].shape[-1]
++
++
++def test_the_encoder_gets_the_clip_not_the_padding():
++    """A short clip costs 8 s of work, a longer one keeps every word."""
++    path = "C:/models/faster-whisper-small.en"
++    assert _encoded(path, 300) == 800
++    assert _encoded(path, 1100) == 1300  # an 11 s sentence, whole, with 2 s to spare
++    assert _encoded(path, 2950) == 3000
++    assert _encoded(path, 0) == 800
++
++
++def test_large_models_keep_the_full_window():
++    """They repeat themselves when the window is short."""
++    assert _encoded("large-v3-turbo", 300) == 3000
+diff --git a/tests/test_flights.py b/tests/test_flights.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51f038a6b7
+--- /dev/null
++++ b/tests/test_flights.py
+@@ -0,0 +1,125 @@
++"""Flights open as a page of prices, and Ultron says the cheapest day.
++
++Asked for the cheapest flight, Ultron stopped at a flight site's first page, and once typed
++the site's address into the chat window that happened to be in front."""
++
++from __future__ import annotations
++
++from datetime import date
++
++import pytest
++
++from ultron.server import desktop_control, flights as f, pilot_mode, ultron_brain as b
++
++NYE = date(2026, 12, 31)
++SAID = "find me the cheapest flight from Kuching to Kuala Lumpur on January. one way, with and without price"
++MONTH = [
++    "#4 ListItem English (UK)MalaysiaRM MYR",
++    "#21 Button 1 RM\xa0\u200b216, Friday, 1 January 2027, Low price",
++    "#24 Button 4 RM\xa0\u200b209, Monday, 4 January 2027, Low price",
++    "#25 Button 5 RM\xa0\u200b207, Tuesday, 5 January 2027, Low price",
++    "#26 Button 6 RM\xa0\u200b1,209, Wednesday, 6 January 2027",
++    "#27 Button 1 RM\xa0\u200b99, Monday, 1 February 2027",
++]
++
++
++@pytest.fixture
++def page(monkeypatch):
++    opened, shown = [], {"elements": MONTH}
++    monkeypatch.setattr(f.webbrowser, "open", opened.append)
++    monkeypatch.setattr(f.time, "sleep", lambda _s: None)
++    monkeypatch.setattr(f, "READ_S", 0.05)
++    monkeypatch.setattr(b, "desktop_control_enabled", lambda: True)
++    monkeypatch.setattr(desktop_control, "run", lambda *_a: {"page": shown})
++    return opened, shown
++
++
++@pytest.mark.parametrize(
++    ("said", "a", "to"),
++    [
++        (SAID, "Kuching", "Kuala Lumpur"),
++        ("cheapest flights from KL to Penang", "KL", "Penang"),
++        ("how much is a flight from Kota Kinabalu to Johor Bahru next month?", "Kota Kinabalu", "Johor Bahru"),
++        ("I'm bored. Show me January flights from Kuching to Singapore, please", "Kuching", "Singapore"),
++    ],
++)
++def test_flight_requests_are_understood(said, a, to):
++    m = f.ASKED.fullmatch(said)
++    assert (m["a"], m["b"]) == (a, to)
++
++
++@pytest.mark.parametrize(
++    "said",
++    [
++        "how long is the flight from Kuching to KL",
++        "book me the cheapest flight from Kuching to KL",
++        "find a train ticket from KL to Ipoh",
++        "check the status of the flight from Kuching to KL",
++        "find the file from Kuching to KL",
++        "find me a cheap flight",
++    ],
++)
++def test_other_requests_are_left_to_the_model(said):
++    assert f.ASKED.fullmatch(said) is None
++
++
++@pytest.mark.parametrize(
++    ("said", "day"),
++    [
++        ("in January", (date(2027, 1, 1), False)),
++        ("in December", (date(2026, 12, 1), False)),
++        ("on 15 January", (date(2027, 1, 15), True)),
++        ("on January 15th", (date(2027, 1, 15), True)),
++        ("in January 2028", (date(2028, 1, 1), False)),
++        ("in May", (date(2027, 5, 1), False)),
++        ("tomorrow", (date(2027, 1, 1), True)),
++        ("next month", (date(2027, 1, 1), False)),
++        ("", (date(2027, 1, 1), False)),
++        ("31 February", (date(2027, 2, 1), False)),
++    ],
++)
++def test_the_date_is_the_next_one_to_come(said, day):
++    assert f.when(said, NYE) == day
++
++
++def test_the_cheapest_day_is_read_off_the_page(page):
++    opened, _ = page
++    said = f.find("Kuching", "Kuala Lumpur", SAID, NYE)
++    assert opened == [
++        "https://www.skyscanner.com.my/transport/flights/kch/kul/?adultsv2=1&cabinclass=economy&rtn=0&oym=2701"
++    ]
++    assert said.startswith(
++        "The cheapest one-way flight from Kuching to Kuala Lumpur in January 2027 is RM 207, "
++        "on Tuesday the 5th. Next is RM 209 on Monday the 4th and RM 216 on Friday the 1st."
++    )
++    assert "99" not in said  # that is February
++
++
++def test_no_price_is_made_up(page):
++    _, shown = page
++    shown["elements"] = ["#1 Button Press & hold to prove you're a person"]
++    said = f.find("Kuching", "KL", "flights in January", NYE)
++    assert "can't read them yet" in said and "RM" not in said
++
++
++def test_one_day_and_unknown_places_go_to_google_flights(page):
++    opened, shown = page
++    shown["elements"] = ["#31 TabItem Cheapest from 218 Malaysian ringgits Learn more about rankin"]
++    assert "Friday, 15 January 2027, is RM 218" in f.find("Kuching", "KL", "on 15 January", NYE)
++    assert "one+way+flights+from+Kuching+to+KL+on+2027-01-15" in opened[0]
++    said = f.find("Kuching", "Osaka", "in March", NYE)
++    assert said == "I've opened Google Flights from Kuching to Osaka, one way, for March 2027."
++    assert "round+trip" in (f.find("Kuching", "KL", "return, in March", NYE) and opened[-1])
++
++
++def test_it_works_in_pilot_mode_without_the_mouse(page, monkeypatch):
++    opened, _ = page
++    monkeypatch.setattr(b, "log_action", lambda *_a: None)
++    monkeypatch.setattr(pilot_mode, "run", lambda *_a, **_k: pytest.fail("drove the mouse"))
++    b._DRAFTS.clear()
++    pilot_mode.set_on(True)
++    try:
++        said = "".join(b.reply_stream("fly", [{"role": "user", "content": SAID}]))
++    finally:
++        pilot_mode.set_on(False)
++    assert len(opened) == 1 and "flight" in said
 diff --git a/tests/test_microphone.py b/tests/test_microphone.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f24ac1834f
@@ -2175,10 +2897,10 @@ index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f2
 +    assert b._restates(said, _SLEEP) is yes
 diff --git a/tests/test_out_of_steps.py b/tests/test_out_of_steps.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..84c23bf95e4283716c547e4dacaeb18a901ade20
+index 0000000000000000000000000000000000000000..3e362c3a79c0f56bbb71fba441511eca4212688e
 --- /dev/null
 +++ b/tests/test_out_of_steps.py
-@@ -0,0 +1,166 @@
+@@ -0,0 +1,171 @@
 +"""Ultron must not go round in circles, and "continue" must take up the same request.
 +
 +Bryan said "open up the ENV file"; it was heard as "EMB file". Ultron searched every
@@ -2186,8 +2908,10 @@ index 0000000000000000000000000000000000000000..84c23bf95e4283716c547e4dacaeb18a
 +
 +from __future__ import annotations
 +
++import contextlib
 +import json
 +import os
++import sys
 +
 +import pytest
 +
@@ -2277,6 +3001,9 @@ index 0000000000000000000000000000000000000000..84c23bf95e4283716c547e4dacaeb18a
 +
 +    monkeypatch.setattr(ImageGrab, "grab", grab)
 +    monkeypatch.setattr(d, "settings_file_showing", lambda: True)
++    # A stand-in: loading the real one fails after the launcher's tests set up COM.
++    stand_in = SimpleNamespace(UIAutomationInitializerInThread=contextlib.nullcontext)
++    monkeypatch.setitem(sys.modules, "uiautomation", stand_in)
 +    assert a.read_screen("what is this?") == d.SETTINGS_SHOWN
 +    win = SimpleNamespace(Name=r"C:\Users\me\.openjarvis\cloud-keys.env - Notepad++", NativeWindowHandle=1)
 +    monkeypatch.setattr(d, "_window", lambda _app: win)
@@ -2725,6 +3452,197 @@ index 0000000000000000000000000000000000000000..ec15be54c69ff8f3ed74dc294accfd3a
 +    monkeypatch.setattr(ddgs, "DDGS", Fake)
 +    assert b.web_search("today's top news headlines")[0]["title"] == "Story"
 +    assert b.web_search("population of Malaysia")[0]["title"] == "Page"
+diff --git a/tests/test_yes_goes_on.py b/tests/test_yes_goes_on.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..55a4e6ca05192c291aad7327874335752b100514
+--- /dev/null
++++ b/tests/test_yes_goes_on.py
+@@ -0,0 +1,185 @@
++"""A yes to one step goes on with the request it belongs to.
++
++Bryan asked for the cheapest flight. Ultron asked before pressing Enter, pressed it after
++his yes, and forgot the request; his next "yes" made it describe the page."""
++
++from __future__ import annotations
++
++import json
++import time
++
++import pytest
++
++from ultron.server import desktop_control as d
++from ultron.server import pilot_mode as p
++from ultron.server import ultron_brain as b
++
++HOTEL = "find me the cheapest hotel in Kuala Lumpur"  # not a flight: those have their own shortcut
++
++
++def _draft(action="keys", args=None, say="I'm about to press enter. Say yes to press it, or cancel."):
++    return {"ts": time.time(), "kind": "pc", "tool": "desktop_keys", "mod": d.__name__, "say": say, "action": action, "args": args or {"keys": "enter", "app": "Chrome"}}
++
++
++@pytest.fixture
++def pc(monkeypatch):
++    """The PC: what was really pressed, and Pilot's model answering line by line."""
++    did, seen = [], []
++    monkeypatch.setattr(d, "execute", lambda action, args: did.append((action, args["keys"])) or f"Pressed {args['keys']}.")
++    monkeypatch.setattr(b, "log_action", lambda *_a: None)
++    monkeypatch.setattr(b, "desktop_control_enabled", lambda: True)
++    monkeypatch.setattr(b, "hud_listening", lambda: False)
++    monkeypatch.setattr(p, "_Stop", lambda: type("S", (), {"why": "", "mark": lambda s: None, "moved": lambda s: False, "close": lambda s: None, "quiet_until": 0})())
++    monkeypatch.setattr(p, "_until_stopped", lambda chunks, _stop: chunks)
++    b._DRAFTS.clear()
++    p.set_on(True)
++    yield did, seen
++    b._DRAFTS.clear()
++    p.set_on(False)
++
++
++def _pilot(monkeypatch, seen, replies, needs_yes=("enter",)):
++    left = iter(replies)
++    monkeypatch.setattr(p, "_stream", lambda msgs: seen.append(msgs[1]["content"]) or iter([next(left)]))
++
++    def run_tool(conv, name, args, _said):
++        if name == "desktop_elements":
++            return json.dumps({"window": "Flights", "elements": ["#1 Edit Leaving from"], "text": f"screen {len(seen)}"})
++        if name == "desktop_keys" and args["keys"] in needs_yes:
++            b._DRAFTS[conv] = _draft(args=dict(args))
++            return "Prepared but NOT done yet; the user must confirm."
++        return "Done."
++
++    monkeypatch.setattr(b, "_run_tool", run_tool)
++
++
++def _say(*talk):
++    roles = ("user", "assistant")
++    return "".join(b.reply_stream("yes", [{"role": roles[i % 2], "content": t} for i, t in enumerate(talk)])).strip()
++
++
++def test_pilot_goes_on_after_the_yes(pc, monkeypatch):
++    did, seen = pc
++    _pilot(monkeypatch, seen, ['type "Kuching"\npress enter\n', 'done "The cheapest is RM 99."\n'])
++    asked = _say(HOTEL)
++    assert "Say yes" in asked and did == []
++    assert _say(HOTEL, asked, "Yes") == "The cheapest is RM 99."
++    assert did == [("keys", "enter")]
++    assert HOTEL in seen[1] and 'type "Kuching"' in seen[1] and "the user said yes" in seen[1]
++
++
++def test_every_risky_step_needs_its_own_yes(pc, monkeypatch):
++    did, seen = pc
++    _pilot(monkeypatch, seen, ["press enter\n", "press enter\n", 'done "Finished."\n'])
++    asked = _say(HOTEL)
++    again = _say(HOTEL, asked, "yes")
++    assert "Say yes" in again and len(did) == 1
++    assert _say(HOTEL, asked, "yes", again, "yes") == "Finished." and len(did) == 2
++
++
++def test_cancel_ends_it(pc, monkeypatch):
++    did, seen = pc
++    _pilot(monkeypatch, seen, ["press enter\n"])
++    asked = _say(HOTEL)
++    assert _say(HOTEL, asked, "Cancel.") == "Okay, cancelled."
++    assert did == [] and len(seen) == 1
++
++
++@pytest.mark.parametrize("word", ["yes", "Yes.", "no"])
++def test_a_stray_yes_does_not_drive_the_pc(word, pc, monkeypatch):
++    _did, seen = pc
++    _pilot(monkeypatch, seen, [])
++    assert "Nothing is waiting" in _say(HOTEL, "The page is open.", word)
++    assert seen == []
++
++
++@pytest.mark.parametrize("action, goes_on", [("keys", True), ("sleep", False), ("close_app", False)])
++def test_the_chat_goes_on_only_with_steps(action, goes_on, pc, monkeypatch):
++    did, _seen = pc
++    p.set_on(False)
++    asked = []
++
++    def chat(convo, *_a, **_k):
++        asked.append(json.dumps(convo))
++        if len(asked) == 1:
++            return {"content": "", "tool_calls": [{"id": "c", "function": {"name": "desktop_keys", "arguments": '{"keys": "enter"}'}}]}
++        yield "It costs RM 99."
++        return {"content": "It costs RM 99."}
++
++    def run_tool(conv, *_a):
++        b._DRAFTS[conv] = _draft(action)
++        return "Prepared but NOT done yet; the user must confirm."
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    monkeypatch.setattr(b, "_prefetch", lambda *_a: None)
++    monkeypatch.setattr(b, "_run_tool", run_tool)
++    question = _say("press search and read me the price")
++    said = _say("press search and read me the price", question, "yes")
++    assert len(did) == 1
++    assert said == ("It costs RM 99." if goes_on else "Pressed enter.")
++    assert len(asked) == (2 if goes_on else 1)
++    if goes_on:
++        assert "Don't do that step again" in asked[1]
++
++
++def test_the_same_sentence_is_said_once(monkeypatch):
++    rounds = []
++    said = "Quick check, sir: do you mean Kuching?"
++
++    def chat(_convo, *_a, **_k):
++        rounds.append(1)
++        yield from (said[:9], said[9:])
++        call = {"id": "c", "function": {"name": "recall", "arguments": "{}"}}
++        return {"content": said, "tool_calls": [call] if len(rounds) == 1 else None}
++
++    monkeypatch.setattr(b, "_chat_stream", chat)
++    monkeypatch.setattr(b, "_prefetch", lambda *_a: None)
++    monkeypatch.setattr(b, "_run_tool", lambda *_a: "nothing")
++    b._DRAFTS.clear()
++    p.set_on(False)
++    assert _say("is it far from coaching") == said and len(rounds) == 2
++
++
++@pytest.mark.parametrize("name", ["Leaving from", "Where from?", "Where to? ", "Destination", "Departure airport", "Flying to"])
++def test_a_travel_search_box_is_a_search_box(name):
++    assert d._SEARCH_BOX.search(name)
++
++
++@pytest.mark.parametrize("name", ["To", "To recipients", "Message", "From", "Comment on destination weddings", "Card number"])
++def test_other_boxes_still_ask(name):
++    assert not d._SEARCH_BOX.search(name)
++
++
++def _frames(client_text):
++    marks = [part.split("\n", 1)[0] for part in client_text.split(b.EVENT_MARK)[1:]]
++    return [f for f in map(json.loads, marks) if f["type"] == "ask"]
++
++
++@pytest.mark.parametrize("spoken", [False, True])
++def test_the_window_learns_that_a_yes_is_wanted(monkeypatch, spoken):
++    """It shows Yes and Cancel then, also when a spoken yes could not be recognised."""
++    from fastapi import FastAPI
++    from fastapi.testclient import TestClient
++
++    app = FastAPI()
++    app.include_router(b.ultron_router)
++    client = TestClient(app, base_url="http://127.0.0.1:8000")
++
++    def answer(conv, _messages):
++        if conv == "asks":
++            b._DRAFTS[conv] = _draft()
++        yield "Well."
++
++    b._DRAFTS.clear()
++    monkeypatch.setattr(b, "reply_events", answer)
++    monkeypatch.setattr(b, "_unverified_spoken_reply", lambda _c, said_aloud, _m: said_aloud)
++
++    def post(conv, events=True):
++        body = {"conversation_id": conv, "messages": [{"role": "user", "content": "yes"}], "events": events, "spoken": spoken}
++        return client.post("/v1/ultron/reply/stream", json=body).text
++
++    assert _frames(post("asks")) == [{"type": "ask", "seconds": b.PENDING_SECONDS}]
++    assert b.EVENT_MARK not in post("asks", events=False)
++    if not spoken:
++        assert _frames(post("plain")) == []
++    b._DRAFTS.clear()
 diff --git a/tests/test_youtube_music.py b/tests/test_youtube_music.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..f1eaf3b9c50a4ec125bc20d86b32293827a6ea28
