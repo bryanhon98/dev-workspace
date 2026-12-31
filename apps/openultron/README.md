@@ -19,6 +19,9 @@ This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thi
 | One unclear word ("Online"), or a window word alone ("Close", "Enter") | Asks "What would you like, sir?" and touches nothing |
 | "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
 | "Read my email" | Reads the start of the newest unread emails and leaves them unread; sends a draft only after a yes |
+| "Do I have any plans?" | Reads his calendar, read only |
+| "Open the env file" | Opens its settings file, `cloud-keys.env`; never searches for that file, and never looks at the screen while it is showing |
+| "Continue", after it could not finish | Takes up the same request again |
 | "Stop" | Only stops media |
 | "Cancel" | Does nothing |
 | Anything said or typed in the window | Uses that same brain and all the rules above; Settings, Brain shows only "Qwen on this PC (private)" |
@@ -82,6 +85,8 @@ ULTRON_WEB_SEARCH=ask
 
 Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
 
+The calendar is optional too; `windows-2` has it. Add `GOOGLE_CALENDAR_ICS=` with the calendar's private link to the same file. An iCloud link works as well, and may start with `webcal://`. Anyone with that link can read the calendar, so treat it like a password. To add a setting, say "open the env file", paste it, save, then say "restart yourself".
+
 In `~/.openjarvis/config.toml`:
 
 - `[tools] enabled = ["code_interpreter", "file_read", "shell_exec"]`, without `web_search`, so the plain chat page cannot search by itself.
@@ -113,23 +118,26 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 4. `"News"` starts with "In Malaysia:".
 5. `"Play Yellow by Coldplay"` starts in YouTube Music.
 6. "Ultron, what time is it?" by voice, with Hands-free on and then off, gets an answer.
-7. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
+7. "Do I have any plans?" answers from the calendar.
+8. "Open the env file" opens the settings file. With it open, "What is on my screen?" is refused.
+9. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
 - Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
 - If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
-- That log also holds the first words of what each tool returned, including emails. It stays on the PC, but do not share it.
+- That log also holds the first words of what each tool returned, including emails and calendar entries. It stays on the PC, but do not share it.
 - The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Qwen loaded, 15 of the 16 GB of memory on `windows-2` is in use.
 - Weather needs a city. Say "remember I live in …" once.
 - Ultron can read the morning brief twice in one answer. Not fixed.
+- A hard request can still end unfinished. Ultron then says what stopped it, and "continue" tries again.
 - Two or more misheard words still reach Qwen, which can guess wrong.
 - Finding a song uses YouTube Music's own web search, which is not an official service. If it changes, Ultron opens the search page instead.
 - Without a search, answers come from Qwen's memory and can be out of date.
-- Calendar and Telegram are not connected. The phone apps are not installed.
+- Ultron can only read the calendar, not add to it. Telegram is not connected. The phone apps are not installed.
 - Sending an email has not been tested.
 - If the window fails on a missing `lightningcss` package, run the `npm ci` line again. npm skips failed optional downloads without an error.
 

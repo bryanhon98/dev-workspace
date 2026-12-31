@@ -615,7 +615,7 @@ index 4232dc1beddef8d0809a730dfc382333db60e6d7..a712903382ed8277f1c175582c0272ce
          "text": result.text,
          "language": result.language,
 diff --git a/src/ultron/server/assistant_tools.py b/src/ultron/server/assistant_tools.py
-index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec757e8809 100644
+index 8ddaeddc1631e181e05e263cab6c690de832edaf..bde13e146b12520fb908632361e1ea09e05bd031 100644
 --- a/src/ultron/server/assistant_tools.py
 +++ b/src/ultron/server/assistant_tools.py
 @@ -38,7 +38,7 @@ from urllib.parse import quote
@@ -712,7 +712,54 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec
      try:
          httpx.post(
              f"{LOCAL_URL}/api/generate",
-@@ -520,6 +584,12 @@ def read_screen(question: str, monitor: int = 0) -> str:
+@@ -419,6 +483,9 @@ def start() -> None:
+     ).start()
+ 
+ 
++# The model can't open the settings file: it holds passwords, so the file tools skip it.
++SAY_OPEN_ENV = "Your tools can't open that file: tell the user to say 'open the env file'."
++
+ # -- calendar ---------------------------------------------------------------------
+ _CAL_CACHE: dict[str, Any] = {"at": 0.0, "cal": None}
+ 
+@@ -427,13 +494,21 @@ def _calendar() -> Any:
+     import icalendar
+ 
+     url = os.environ.get("GOOGLE_CALENDAR_ICS", "").strip()
++    url = re.sub(r"^webcal://", "https://", url, flags=re.I)  # what iCloud gives you
+     if not url.startswith("https://"):
+         raise RuntimeError(
+-            "Calendar isn't connected yet: add GOOGLE_CALENDAR_ICS (the secret iCal address) to cloud-keys.env"
++            "Calendar isn't connected yet: add GOOGLE_CALENDAR_ICS (the secret iCal address) to cloud-keys.env. "
++            + SAY_OPEN_ENV
+         )
+     if time.time() - _CAL_CACHE["at"] > 300:
+-        r = httpx.get(url, timeout=20, follow_redirects=True)
+-        r.raise_for_status()
++        try:
++            r = httpx.get(url, timeout=20, follow_redirects=True)
++            r.raise_for_status()
++        except httpx.HTTPError as exc:  # its text holds the private link
++            code = getattr(getattr(exc, "response", None), "status_code", "")
++            raise RuntimeError(
++                f"The calendar link didn't answer ({code or type(exc).__name__})"
++            ) from None
+         _CAL_CACHE.update(at=time.time(), cal=icalendar.Calendar.from_ical(r.content))
+     return _CAL_CACHE["cal"]
+ 
+@@ -509,6 +584,11 @@ def _monitors() -> list[tuple[int, int, int, int]]:
+ def read_screen(question: str, monitor: int = 0) -> str:
+     from PIL import ImageGrab
+ 
++    if os.name == "nt":
++        from ultron.server import desktop_control
++
++        if desktop_control.settings_file_showing():
++            return desktop_control.SETTINGS_SHOWN
+     if monitor:
+         boxes = _monitors()
+         if not 1 <= monitor <= len(boxes):
+@@ -520,6 +600,12 @@ def read_screen(question: str, monitor: int = 0) -> str:
      img.thumbnail((896, 896))
      buf = io.BytesIO()
      img.convert("RGB").save(buf, "JPEG", quality=70)
@@ -725,7 +772,7 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec
      r = httpx.post(
          f"{LOCAL_URL}/api/chat",
          timeout=180,
-@@ -799,13 +869,10 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+@@ -799,13 +885,10 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
              "weather": (lambda: ultron_brain.get_weather(city)) if city else None,
              "email": lambda: ultron_brain.check_email(3),
              "calendar": lambda: calendar_events("today"),
@@ -742,7 +789,7 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec
          for key, fn in parts.items():
              try:
                  brief[key] = (
-@@ -836,6 +903,11 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+@@ -836,6 +919,11 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
              or "I couldn't make out the screen."
          }
  
@@ -754,6 +801,69 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec
      if name == "media_control":
          action = str(args.get("action", "")).lower().replace(" ", "_").replace("-", "_")
          if action == "set_volume":
+@@ -879,6 +967,17 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+             str(args.get("folder", "")),
+         )
+         _LAST_FILES[:] = found
++        kind = str(args.get("kind") or "").strip(". ")
++        wanted = str(args.get("name") or "").strip() + (f".{kind}" if kind else "")
++        if not found and (
++            _SECRET_FILE.search(wanted) or re.search(r"\benv\b", wanted, re.I)
++        ):
++            # Said to the user, not the model: told "no matching files", or why, it went
++            # looking for the file in Explorer and on the screen instead.
++            return {
++                "final": "I don't search for files that may hold passwords, sir. "
++                "If you mean my settings file, say: open the env file."
++            }
+         if not found:
+             return "No matching files in the user's folders."
+         return _untrusted(
+diff --git a/src/ultron/server/desktop_control.py b/src/ultron/server/desktop_control.py
+index 2ce847604dad6758c44281d3962b8ac38f1d0028..c46ab703517017366e5ffad6144cb17dae3c4979 100644
+--- a/src/ultron/server/desktop_control.py
++++ b/src/ultron/server/desktop_control.py
+@@ -578,6 +578,31 @@ def _automated(pid: int) -> bool:
+         return False
+ 
+ 
++# Ultron's settings file holds passwords, and it opens when the user asks for it.
++_SETTINGS_FILE = "cloud-keys.env"
++SETTINGS_SHOWN = (
++    "My settings file is on the screen and it holds passwords, so I won't look. "
++    "Close or minimise it, then ask me again."
++)
++
++
++def settings_file_showing() -> bool:
++    """Whether a window that isn't minimised has the settings file in its title."""
++    found: list[int] = []
++
++    @ctypes.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
++    def each(hwnd: int, _lp: int) -> bool:
++        if _user32.IsWindowVisible(hwnd) and not _user32.IsIconic(hwnd):
++            title = ctypes.create_unicode_buffer(512)
++            _user32.GetWindowTextW(hwnd, title, 512)
++            if _SETTINGS_FILE in title.value.lower():
++                found.append(hwnd)
++        return True
++
++    _user32.EnumWindows(each, 0)
++    return bool(found)
++
++
+ def _windows(exes: set[str]) -> list[int]:
+     """The user's visible, not minimised windows of these programs (not Ultron's own)."""
+     out: list[int] = []
+@@ -1216,6 +1241,8 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
+         win = _window(app)
+         if win is None:
+             return f"I can't see a window for {app}. Is it open?"
++        if _SETTINGS_FILE in (win.Name or "").lower():
++            return SETTINGS_SHOWN
+ 
+         if name == "desktop_elements":
+             shown = _SHOWN[win.NativeWindowHandle] = _elements(win)
 diff --git a/src/ultron/server/pc_control.py b/src/ultron/server/pc_control.py
 index b605b0a43201692b16d32347d0569ac341c3e9bf..b0d9ab2e55bb78891e3f46319a40048056e0a121 100644
 --- a/src/ultron/server/pc_control.py
@@ -813,7 +923,7 @@ index 3cffbecd119bf4c652b808779133b414de32b9ce..2ca6f5a828e9b9ba4693c8e9f7a899df
          try:
              r.raise_for_status()  # before any text, so a fallback never repeats a line
 diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
-index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2a173d503 100644
+index 1732a108520aaebd907378d591799b3d30cfe6db..9b296bb6b5f791bf8e09392635d4b33ab8b8ff7c 100644
 --- a/src/ultron/server/ultron_brain.py
 +++ b/src/ultron/server/ultron_brain.py
 @@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
@@ -848,16 +958,34 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  )
  
  
-@@ -270,6 +274,8 @@ def _unverified_spoken_reply(
+@@ -270,6 +274,16 @@ def _unverified_spoken_reply(
      return ts != draft.get("ts") or time.time() - at > OWNER_FRESH_SECONDS
  
  
 +MAX_SEARCHES = 3  # in one answer
++MAX_FILE_SEARCHES = 4  # in one answer: it looked for "emb" folder by folder, twice
++# Ends an answer that ran out of steps; "continue" then takes up the same request.
++_UNFINISHED = "Say continue if you want me to keep trying."
++_CONTINUE = re.compile(
++    r"\W*(?:(?:yes|ok|okay|please|ultron|just)\W+)*(?:continue|proceed|go on|carry on|keep (?:going|trying))"
++    r"(?:\W+(?:please|ultron|sir))*\W*",
++    re.I,
++)
 +_REFUSED: dict[str, str] = {}  # conversation id -> the search the model wanted, for a "yes"
  _FINAL: dict[str, str] = {}  # conversation id -> private local answer to show as-is
  
  TOOLS = [
-@@ -639,6 +645,11 @@ def get_weather(location: str) -> dict[str, Any]:
+@@ -372,7 +386,8 @@ def _creds() -> tuple[str, str]:
+     pw = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
+     if not addr or not pw:
+         raise RuntimeError(
+-            "Gmail is not set up: add GMAIL_ADDRESS and GMAIL_APP_PASSWORD to cloud-keys.env"
++            "Gmail is not set up: add GMAIL_ADDRESS and GMAIL_APP_PASSWORD to cloud-keys.env."
++            " Tell the user to say 'open the env file'."
+         )
+     return addr, pw
+ 
+@@ -639,6 +654,11 @@ def get_weather(location: str) -> dict[str, Any]:
  _SEARCH_ENGINES = ("yandex", "yahoo", "google", "bing", "auto")
  
  
@@ -869,7 +997,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  def web_search(query: str) -> list[dict[str, str]]:
      from concurrent.futures import ThreadPoolExecutor, as_completed
      from concurrent.futures import TimeoutError as Timeout
-@@ -648,6 +659,22 @@ def web_search(query: str) -> list[dict[str, str]]:
+@@ -648,6 +668,22 @@ def web_search(query: str) -> list[dict[str, str]]:
      query = str(query or "").strip()[:200]
      if not query:
          return []
@@ -892,7 +1020,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      pool = ThreadPoolExecutor(len(_SEARCH_ENGINES))
      jobs = [
          pool.submit(DDGS().text, query, max_results=5, backend=be)
-@@ -693,7 +720,7 @@ _GUARD_DESKTOP = (
+@@ -693,7 +729,7 @@ _GUARD_DESKTOP = (
  _GUARD_CORE_TOOLS = (
      "You also have memory (remember, recall, forget), reminders (set_reminder, list_reminders, cancel_reminder), "
      "Google Calendar (calendar_events, add_calendar_event), morning_brief, read_screen (private, local), "
@@ -901,7 +1029,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  )
  _GUARD_BUGBOUNTY = (
      "For authorized bug-bounty work you have bugbounty_scope (start/show a session for a program the user is "
-@@ -728,6 +755,14 @@ _GUARD_OUTRO = (
+@@ -728,6 +764,14 @@ _GUARD_OUTRO = (
  )
  
  
@@ -916,7 +1044,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  def _env_disabled(name: str) -> bool:
      return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
  
-@@ -743,12 +778,15 @@ def _bugbounty_enabled() -> bool:
+@@ -743,12 +787,15 @@ def _bugbounty_enabled() -> bool:
  
  
  def _guard_prompt() -> str:
@@ -933,7 +1061,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      )
  
  
-@@ -1131,6 +1169,8 @@ def _why_no_brain(
+@@ -1131,6 +1178,8 @@ def _why_no_brain(
              f"My AI provider {who} didn't accept the key. Check it in "
              "cloud-keys.env and restart me."
          )
@@ -942,7 +1070,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      if isinstance(exc, EmptyAnswer):
          return f"My AI provider {who} sent an empty answer. Try asking again."
      if status == 429:
-@@ -1226,7 +1266,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
+@@ -1226,7 +1275,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
              json=body,
              headers=headers,
              # a stalled or down model server hands over sooner
@@ -953,7 +1081,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
          ) as r:
              try:
                  r.raise_for_status()
-@@ -1367,6 +1409,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
+@@ -1367,6 +1418,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
      """Run a tool; the result is redacted (secrets, OTPs, cards) before the cloud sees it, and logged."""
      if name in _tools_off():
          result = _switched_off(name)
@@ -962,7 +1090,28 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      else:
          result = _run_tool_raw(conv, name, args, said)
      result = redact(result)
-@@ -1741,7 +1785,85 @@ def _pilot(on: bool) -> str:
+@@ -1725,6 +1778,20 @@ def _vision(on: bool) -> str:
+     return "Vision mode off."
+ 
+ 
++def _open_settings_file() -> str:
++    """Open cloud-keys.env for the user. No tool does this: the file holds passwords, so
++    only the user's own words open it, and nothing in it reaches the model."""
++    from ultron.core.paths import get_config_dir
++    from ultron.core.utils import open_path
++
++    try:
++        open_path(str(get_config_dir() / "cloud-keys.env"))
++    except Exception as exc:
++        logger.warning("Opening the settings file failed: %s", type(exc).__name__)
++        return "I couldn't open it. It's cloud-keys.env, in the .openjarvis folder of your user folder."
++    return "Your settings file is open. Paste it in and save, then say: restart yourself."
++
++
+ def _forget_voice() -> str:
+     from ultron import voice_id
+ 
+@@ -1741,7 +1808,85 @@ def _pilot(on: bool) -> str:
      return pilot_mode.set_on(on)
  
  
@@ -1048,7 +1197,23 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      (
          re.compile(
              r"(please )?(exit|close|stop|end|leave|turn off|switch off|quit) "
-@@ -1907,6 +2029,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1774,6 +1919,15 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+         ),
+         lambda m: _vision(True),
+     ),
++    (
++        # Anywhere in a sentence: "I have it ready, just open up the env file and I'll paste it".
++        re.compile(
++            r"(?!.*\b(?:don'?t|do not|never|how|why|did|project|repo)\b)"
++            r".*\bopen\b[^.!?]{0,25}?(?:\benv file|\bcloud[- ]?keys)\b.*",
++            re.I | re.S,
++        ),
++        lambda m: _open_settings_file(),
++    ),
+     (
+         re.compile(r"(please )?(forget|delete|reset) my voice( please)?[.!]?", re.I),
+         lambda m: _forget_voice(),
+@@ -1907,6 +2061,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          re.compile(r"(un)?mute( the)?( sound| audio| volume)?", re.I),
          lambda m: ("media_control", {"action": "mute"}),
      ),
@@ -1065,7 +1230,22 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      (
          # The media key also pauses a web video with sound (YouTube, a Facebook reel).
          re.compile(
-@@ -2196,6 +2328,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+@@ -2055,6 +2219,14 @@ _HEARD_FIXES = [
+         re.compile(r"\b(?:sentinal|centinel|centennial|sentinel's)\b(?=\s+mode)", re.I),
+         "sentinel",
+     ),
++    # "ENV file" came out as "EMB file", and Ultron searched the whole PC for "emb".
++    (
++        re.compile(
++            r"(?:\bdot\s+|\.)?\b(?:env|emb|envy|e\.?\s?n\.?\s?v\.?|e\.?\s?m\.?\s?b\.?)\s+file\b",
++            re.I,
++        ),
++        "env file",
++    ),
+     # A spoken file name: the recognizer writes "config dot ts" or "config period ts",
+     # and no tool can act on either (#237).
+     (
+@@ -2196,6 +2368,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
          if place:
              return _run_tool(conv, "get_weather", {"location": place}, said)
      if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
@@ -1074,7 +1254,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
          return _run_tool(conv, "web_search", {"query": ask}, said)
      return None
  
-@@ -2291,6 +2425,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+@@ -2291,6 +2465,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
              yield item
  
  
@@ -1136,7 +1316,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  def reply_events(conv: str, messages: list[dict[str, Any]]):
      """Like reply_stream, but also yields small status dicts for the HUD orb.
  
-@@ -2326,10 +2515,34 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2326,10 +2555,49 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
              yield done
              return
  
@@ -1159,6 +1339,21 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
 +        last = f"Search the web for this: {wanted or talk[-3]['content']}"
 +        messages = [*messages[:-1], {"role": "user", "content": last}]
 +
++    if (
++        draft is None
++        and len(talk) >= 3
++        and _CONTINUE.fullmatch(last.strip())
++        and talk[-2]["role"] == "assistant"
++        and _UNFINISHED in talk[-2]["content"]
++    ):
++        # Below, the model is told that earlier requests are finished. So hand it the
++        # unfinished one again, not the word "continue".
++        for m in reversed(talk[:-2]):
++            if m["role"] == "user" and not _CONTINUE.fullmatch(m["content"].strip()):
++                last = m["content"]
++                messages = [*messages[:-1], {"role": "user", "content": last}]
++                break
++
      quick = _instant(conv, last)
      if quick is not None:
          yield quick
@@ -1171,7 +1366,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  
      from ultron.server import pilot_mode
  
-@@ -2395,7 +2608,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2395,7 +2663,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      except Exception:  # live data is a bonus; never block the answer
          logger.exception("ultron prefetch failed")
          live = None
@@ -1182,28 +1377,34 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
          yield {"type": "effort", "level": "normal", "round": 0}
          logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
          convo.append(
-@@ -2429,6 +2644,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2429,6 +2699,10 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      # nothing changed. Doing one again is refused; a reply right after one is held
      # and checked once instead of being spoken as "Done".
      no_change: set[str] = set()
 +    searched: set[str] = set()  # a small model can repeat one search until rounds run out
++    looked: set[str] = set()  # the same for files
 +    search_refused = False
 +    answer_now = False  # enough was searched: the last call has no tools
      unverified = False
      stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
      # Picking the target on a page ("the first result") needs a moment of thought:
-@@ -2568,10 +2786,28 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2568,10 +2842,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                      f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
                      "something different, or tell the user what is blocking."
                  )
-+            elif key in searched:
++            elif key in searched or key in looked:
 +                result = "Skipped: you already have this search's results above. Answer now."
 +            elif fn.get("name") == "web_search" and len(searched) >= MAX_SEARCHES:
 +                # Local patch: it reworded one search 12 times and never answered.
 +                result = "Skipped: you have searched enough. Answer from the results above."
 +                answer_now = True
++            elif fn.get("name") == "find_files" and len(looked) >= MAX_FILE_SEARCHES:
++                result = "Skipped: you have looked enough. Say what you found, or ask what it's called."
++                answer_now = True
              else:
                  result = _run_tool(conv, fn.get("name", ""), args, last)
++                if fn.get("name") == "find_files":
++                    looked.add(key)
                  if _NO_CHANGE in result:
                      no_change.add(key)
 +                if fn.get("name") == "play_music":  # it plays: more steps only restart it
@@ -1221,7 +1422,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
                  if fn.get("name") == "desktop_click":
                      stalled = stalled + 1 if _NO_CHANGE in result else 0
              changed_any = changed_any or "; the page changed" in result
-@@ -2594,6 +2830,16 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2594,14 +2891,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          if conv in _FINAL:
              yield (" " if shown else "") + _FINAL.pop(conv)
              return
@@ -1235,10 +1436,32 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
 +                "If they don't say, tell me what they do say about it.",
 +            }
 +        )
++    else:
++        # Without a question to answer, the model wrote another tool call or nothing.
++        convo.append(
++            {
++                "role": "user",
++                "content": "Stop now: no more tools. In one or two short sentences, tell me "
++                "what you did, what stopped you, and what you need from me. Don't say it's "
++                f"done unless a tool did it. I asked: {last}",
++            }
++        )
      msg = _chat(convo, tools=False)
      # Out of rounds: never show raw "<tool_call>" text to the user.
      text = re.sub(
-@@ -2903,14 +3149,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+         r"<tool_call>.*?(</tool_call>|$)", "", msg.get("content") or "", flags=re.S
+     ).strip()
+-    yield (" " if shown else "") + (
+-        text or "I ran out of steps before finishing that. Ask me to continue."
+-    )
++    text = text or "I couldn't finish that."
++    if not searched and not answer_now:  # out of rounds, so there may be more to do
++        text += f" {_UNFINISHED}"
++    yield (" " if shown else "") + text
+ 
+ 
+ def reply(conv: str, messages: list[dict[str, Any]]) -> tuple[str, bool]:
+@@ -2903,14 +3221,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
          "cloud_url": url,
          "cloud_model": model,
          "cloud_auth_set": bool(auth) and auth != "Bearer",
@@ -1265,7 +1488,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
  def _ultron_version() -> str:
      try:
          from ultron import __version__
-@@ -3141,6 +3397,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+@@ -3141,6 +3469,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
      state = route_state() if state is None else state
      local = state["local"]
      has_local = local is not None and has_model(local, LOCAL_MODEL)
@@ -1278,7 +1501,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2
      if state["direct"]:
          return {
              "mode": "hybrid" if has_local else "cloud",
-@@ -3229,7 +3491,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
+@@ -3229,7 +3563,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
      from ultron.server import sentinel_mode
  
      presence = sentinel_mode.last_presence()
@@ -1775,6 +1998,34 @@ index 30818b9b2752ae86ae241538ebd93f65b91b92f6..d97793b48cf2079e075de7c335498a48
  def test_reply_stream_error_frame_carries_detail(
      monkeypatch: pytest.MonkeyPatch,
  ) -> None:
+diff --git a/tests/server/test_read_screen_monitor.py b/tests/server/test_read_screen_monitor.py
+index 8c9b0d2ff604ec7d6b5502da553211e4cd6d0d0b..e9d442d2c519a07c6d59c088a6ebac33e8c65c4f 100644
+--- a/tests/server/test_read_screen_monitor.py
++++ b/tests/server/test_read_screen_monitor.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import os
+ import ctypes
+ from ctypes import wintypes
+ from types import SimpleNamespace
+@@ -20,6 +21,15 @@ LEFT = (-1920, 0, 0, 1080)
+ RIGHT = (2560, 0, 4480, 1080)
+ 
+ 
++@pytest.fixture(autouse=True)
++def _settings_file_closed(monkeypatch):
++    """Whether it is open on the PC that runs the tests must not matter."""
++    if os.name == "nt":
++        from ultron.server import desktop_control
++
++        monkeypatch.setattr(desktop_control, "settings_file_showing", lambda: False)
++
++
+ @pytest.fixture
+ def screen(monkeypatch):
+     """Fake screen grab and vision model; records what was captured and sent."""
 diff --git a/tests/test_microphone.py b/tests/test_microphone.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f24ac1834f
@@ -1922,6 +2173,178 @@ index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f2
 +)
 +def test_a_spoken_yes_counts_only_for_the_same_action(said: str, yes: bool) -> None:
 +    assert b._restates(said, _SLEEP) is yes
+diff --git a/tests/test_out_of_steps.py b/tests/test_out_of_steps.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..84c23bf95e4283716c547e4dacaeb18a901ade20
+--- /dev/null
++++ b/tests/test_out_of_steps.py
+@@ -0,0 +1,166 @@
++"""Ultron must not go round in circles, and "continue" must take up the same request.
++
++Bryan said "open up the ENV file"; it was heard as "EMB file". Ultron searched every
++folder for "emb" twice, ran out of steps, and did the same after "Continue."."""
++
++from __future__ import annotations
++
++import json
++import os
++
++import pytest
++
++from ultron.server import assistant_tools as a
++from ultron.server import ultron_brain as b
++
++ASKED = "I have it ready, just open up the EMB file and I'll paste it in."
++
++
++@pytest.fixture
++def opened(monkeypatch):
++    files: list[str] = []
++    monkeypatch.setattr("ultron.core.utils.open_path", files.append)
++    monkeypatch.setattr(b, "_prefetch", lambda *_a: None)
++    b._DRAFTS.clear()
++    return files
++
++
++def _model(monkeypatch, calls, final="It isn't there."):
++    """A model that only ever calls tools; `calls` gives the arguments per round."""
++    rounds, asked, ran = [], [], []
++
++    def stream(convo, *_a, **_k):
++        rounds.append(convo[-1]["content"])
++        asked.append(json.dumps(convo))
++        name, args = calls(len(rounds))
++        fn = {"name": name, "arguments": json.dumps(args)}
++        return {"content": "", "tool_calls": [{"id": f"c{len(rounds)}", "function": fn}]}
++        yield
++
++    monkeypatch.setattr(b, "_chat_stream", stream)
++    monkeypatch.setattr(b, "_chat", lambda convo, tools: asked.append(json.dumps(convo)) or {"content": final})
++    monkeypatch.setattr(b, "_run_tool", lambda _c, n, args, _s: ran.append((n, args)) or "No matching files.")
++    return rounds, asked, ran
++
++
++def _say(*talk: str) -> str:
++    roles = ("user", "assistant")
++    messages = [{"role": roles[i % 2], "content": t} for i, t in enumerate(talk)]
++    return "".join(b.reply_stream("steps", messages))
++
++
++@pytest.mark.parametrize(
++    "said",
++    [ASKED, "Open the env file.", "open my .env file please", "Ultron, open cloud-keys.env", "open the E.N.V. file", "Open the dot env file"],
++)
++def test_the_settings_file_opens_without_the_model(said, opened):
++    assert "settings file is open" in _say(said)
++    assert len(opened) == 1 and opened[0].endswith("cloud-keys.env")
++
++
++@pytest.mark.parametrize(
++    "said",
++    ["don't open the env file", "how do I open the env file?", "open the env file in my shop project", "open the environment report", "open the invoice file"],
++)
++def test_other_requests_do_not_open_it(said, opened):
++    assert b._instant("steps", b._fix_heard(said)) is None
++    assert opened == []
++
++
++@pytest.mark.parametrize("args", [{"name": "cloud-keys.env"}, {"name": ".env"}, {"name": "env"}, {"kind": "env"}])
++def test_the_file_search_says_why_it_skips_passwords(args, monkeypatch):
++    monkeypatch.setattr(a, "find_files", lambda *_a: [])
++    assert "open the env file" in a.run("find_files", args, "")["final"]
++    assert a.run("find_files", {"name": "budget"}, "") == "No matching files in the user's folders."
++
++
++def test_a_search_for_passwords_ends_there(monkeypatch, opened):
++    """Told why by a tool result, the model went looking in Explorer and on the screen."""
++    real = b._run_tool
++    rounds, _asked, _ran = _model(monkeypatch, lambda _n: ("find_files", {"name": "cloud-keys.env"}))
++    monkeypatch.setattr(b, "_run_tool", real)
++    monkeypatch.setattr(b, "log_action", lambda *_a: None)
++    assert "open the env file" in _say("find my cloud-keys.env file") and len(rounds) == 1
++
++
++@pytest.mark.skipif(os.name != "nt", reason="Windows screen")
++def test_the_open_settings_file_is_never_looked_at(monkeypatch):
++    from types import SimpleNamespace
++
++    from PIL import ImageGrab
++
++    from ultron.server import desktop_control as d
++
++    def grab(*_a, **_k):
++        raise AssertionError("took a picture")
++
++    monkeypatch.setattr(ImageGrab, "grab", grab)
++    monkeypatch.setattr(d, "settings_file_showing", lambda: True)
++    assert a.read_screen("what is this?") == d.SETTINGS_SHOWN
++    win = SimpleNamespace(Name=r"C:\Users\me\.openjarvis\cloud-keys.env - Notepad++", NativeWindowHandle=1)
++    monkeypatch.setattr(d, "_window", lambda _app: win)
++    for tool in ("desktop_elements", "desktop_point", "desktop_click", "desktop_type"):
++        assert d.run(tool, {"app": "notepad++", "target": "x", "text": "x"}, "") == d.SETTINGS_SHOWN
++
++
++def test_it_stops_looking_for_a_file(monkeypatch, opened):
++    folders = ["", "Desktop", "Documents", "Downloads", "Pictures", "Videos", "Music"]
++    rounds, _asked, ran = _model(monkeypatch, lambda n: ("find_files", {"name": "x", "folder": folders[n % 7]}))
++    said = _say("open my x thing")
++    assert said == "It isn't there."  # an answer, not "out of steps"
++    assert len(ran) == b.MAX_FILE_SEARCHES and len(rounds) == b.MAX_FILE_SEARCHES + 1
++
++
++def test_the_same_file_search_runs_once(monkeypatch, opened):
++    _rounds, _asked, ran = _model(monkeypatch, lambda _n: ("find_files", {"name": "x"}))
++    _say("open my x thing")
++    assert len(ran) == 1
++
++
++def test_out_of_steps_says_what_stopped_it(monkeypatch, opened):
++    _rounds, asked, _ran = _model(monkeypatch, lambda n: ("desktop_elements", {"app": str(n)}), "I can't see the button.")
++    assert _say("press the red button") == f"I can't see the button. {b._UNFINISHED}"
++    assert "what stopped you" in asked[-1] and "press the red button" in asked[-1]
++    _model(monkeypatch, lambda n: ("desktop_elements", {"app": str(n)}), "<tool_call>{}</tool_call>")
++    assert _say("press the red button") == f"I couldn't finish that. {b._UNFINISHED}"
++
++
++@pytest.mark.parametrize("word", ["Continue.", "continue please", "Yes, continue", "Keep going."])
++def test_continue_takes_up_the_same_request(word, monkeypatch, opened):
++    rounds, _asked, _ran = _model(monkeypatch, lambda n: ("desktop_elements", {"app": str(n)}))
++    stuck = f"I can't see it. {b._UNFINISHED}"
++    _say("press the red button", stuck, "Continue.", stuck, word)
++    assert "press the red button" in rounds[0]
++
++
++def test_continue_means_nothing_when_nothing_is_open(opened):
++    assert _say("hello", "Good evening, sir.", "Continue.") == b.WHAT_NEXT
++
++
++def test_an_icloud_calendar_link(monkeypatch):
++    got = []
++
++    class Reply:
++        content = b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:x\r\nEND:VCALENDAR\r\n"
++
++        def raise_for_status(self):
++            pass
++
++    monkeypatch.setenv("GOOGLE_CALENDAR_ICS", "webcal://example.com/private")
++    monkeypatch.setitem(a._CAL_CACHE, "at", 0.0)
++    monkeypatch.setattr(a.httpx, "get", lambda url, **_k: got.append(url) or Reply())
++    assert a.calendar_events("today") == [] and got == ["https://example.com/private"]
++
++
++def test_a_broken_calendar_link_is_never_shown(monkeypatch):
++    def get(url, **_k):
++        request = a.httpx.Request("GET", url)
++        raise a.httpx.HTTPStatusError(f"404 for {url}", request=request, response=a.httpx.Response(404, request=request))
++
++    monkeypatch.setenv("GOOGLE_CALENDAR_ICS", "https://example.com/private")
++    monkeypatch.setitem(a._CAL_CACHE, "at", 0.0)
++    monkeypatch.setattr(a.httpx, "get", get)
++    with pytest.raises(RuntimeError) as err:
++        a.calendar_events("today")
++    assert "404" in str(err.value) and "private" not in str(err.value)
++    assert err.value.__suppress_context__
 diff --git a/tests/test_unclear_word.py b/tests/test_unclear_word.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..701666f77a988e8cc74de912235c5fa6de0f3416
