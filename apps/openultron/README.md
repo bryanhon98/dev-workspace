@@ -119,7 +119,7 @@ Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `te
 
 ## Known limits
 
-- Tested only a little with Bryan's real voice. On 2026-12-31 the window heard three spoken requests in a row, but wrote "PC" as "busy" once. The background listener (Hands-free off) has not been tested with his voice since the fix.
+- Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
 - If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
 - That log also holds the first words of what each tool returned, including emails. It stays on the PC, but do not share it.
