@@ -31,6 +31,191 @@ index 0000000000000000000000000000000000000000..30c2204bc6f0ef112053d7e38056d256
 +rem Unloads the Qwen 4 that Ultron uses and frees its graphics memory.
 +call "%LOCALAPPDATA%\Programs\Strata\control\bin\strata.cmd" runtime stop --profile ultron
 +timeout /t 4 >nul
+diff --git a/frontend/src/components/UltronTour.tsx b/frontend/src/components/UltronTour.tsx
+index c7d27ff09703a192caa361aaa604846135dfb3dc..b9898a5b3de04fb2a751db06a35f5dd1a5a2c627 100644
+--- a/frontend/src/components/UltronTour.tsx
++++ b/frontend/src/components/UltronTour.tsx
+@@ -1,6 +1,7 @@
+ import { useEffect, useRef, useState } from 'react';
+ import { Check, Mic, Square } from 'lucide-react';
+ import { authHeaders } from '../lib/api';
++import { openMic } from '../lib/mic';
+ 
+ /** First-run tour of the Ultron window; step VOICE records the owner's voiceprint. */
+ export const VOICE = 4;
+@@ -188,7 +189,7 @@ function VoiceSetup({ voice, setVoice, loadErr }: { voice: Voice; setVoice: (v:
+     if (rec !== null) return stop();
+     setStatus('');
+     try {
+-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
++      const stream = await openMic();
+       const r = new MediaRecorder(stream);
+       const parts: Blob[] = [];
+       r.ondataavailable = (e) => e.data.size && parts.push(e.data);
+diff --git a/frontend/src/lib/mic.test.ts b/frontend/src/lib/mic.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1d01e87a4d7d791768d00a1c75c5f5eadde76b97
+--- /dev/null
++++ b/frontend/src/lib/mic.test.ts
+@@ -0,0 +1,99 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { floorAfter, learnFloor, openMic, speechBar, WAKE } from './mic';
++
++const track = (deviceId: string) => ({ stop: vi.fn(), getSettings: () => ({ deviceId }) });
++const streamOf = (t: ReturnType<typeof track>) => ({ getAudioTracks: () => [t], getTracks: () => [t] });
++
++function pc(mic: string, busy = false) {
++  const first = track('default');
++  const own = track('edifier');
++  const getUserMedia = vi.fn(async ({ audio }: { audio: MediaTrackConstraints }) => {
++    if (!audio.deviceId) return streamOf(first);
++    if (busy) throw new Error('in use');
++    return streamOf(own);
++  });
++  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ mic })));
++  vi.stubGlobal('navigator', {
++    userAgent: 'Windows',
++    mediaDevices: {
++      getUserMedia,
++      enumerateDevices: async () => [
++        { kind: 'audioinput', deviceId: 'default', label: 'Default - Microphone (EDIFIER MG250)' },
++        { kind: 'audioinput', deviceId: 'mc', label: 'Microphone (MC001)' },
++        { kind: 'audioinput', deviceId: 'edifier', label: 'Microphone (EDIFIER MG250) (2d99:a101)' },
++      ],
++    },
++  });
++  return { first, getUserMedia };
++}
++const opened = (s: MediaStream) => s.getAudioTracks()[0].getSettings().deviceId;
++
++describe('openMic', () => {
++  afterEach(() => vi.unstubAllGlobals());
++  it('opens the chosen microphone and lets go of the default one', async () => {
++    const { first } = pc('Microphone (EDIFIER MG250)');
++    expect(opened(await openMic())).toBe('edifier');
++    expect(first.stop).toHaveBeenCalled();
++  });
++  it('never lets the browser move the Windows microphone volume', async () => {
++    const { getUserMedia } = pc('Microphone (EDIFIER MG250)');
++    await openMic();
++    for (const [c] of getUserMedia.mock.calls) expect(c.audio.autoGainControl).toBe(false);
++  });
++  it.each([['nothing is chosen', '', false], ['it is unplugged', 'Microphone (Gone)', false], ['it is busy', 'Microphone (EDIFIER MG250)', true]])(
++    'keeps the default one when %s',
++    async (_why, mic, busy) => {
++      const { first } = pc(mic, busy);
++      expect(opened(await openMic())).toBe('default');
++      expect(first.stop).not.toHaveBeenCalled();
++    },
++  );
++});
++
++describe('speechBar', () => {
++  it('hears a quiet voice in a quiet room', () => expect(speechBar(0.018, 0.0001)).toBeCloseTo(0.0012, 4));
++  it('keeps the setting in a normal room', () => expect(speechBar(0.018, 0.004)).toBe(0.018));
++  it('stays above a loud room', () => expect(speechBar(0.018, 0.02)).toBeCloseTo(0.06));
++});
++
++describe('the noise floor', () => {
++  // The window's own loop: a voice counts after 120 ms above the bar.
++  const noticed = (level: number, fps: number): boolean => {
++    let floor = 0.00003; // a silent room
++    let above = 0;
++    for (let ms = 0; ms < 400; ms += 1000 / fps) {
++      const bar = speechBar(0.018, floor);
++      floor = learnFloor(floor, level, bar, 1000 / fps);
++      above = level > bar ? above + 1000 / fps : 0;
++      if (above > 120) return true;
++    }
++    return false;
++  };
++  it.each([30, 60, 100])('does not climb above a quiet voice at %i frames a second', (fps) => {
++    expect(noticed(300 / 32768, fps)).toBe(true);
++    expect(noticed(20 / 32768, fps)).toBe(false);
++  });
++  it('is learned at the same speed whatever the frame rate', () => {
++    const after1s = (fps: number) => {
++      let f = 0.01;
++      for (let i = 0; i < fps; i++) f = learnFloor(f, 0, 1, 1000 / fps);
++      return f;
++    };
++    expect(after1s(10)).toBeCloseTo(after1s(100), 6);
++  });
++  it('stops a fan that was just switched on from counting as speech', () => {
++    const fan = 200 / 32768;
++    expect(fan).toBeGreaterThan(speechBar(0.018, 0.00003));
++    expect(fan).toBeLessThan(speechBar(0.018, floorAfter(0.00003, fan)));
++  });
++});
++
++describe('WAKE', () => {
++  // What UltronPage does with a sentence that has the name in it.
++  const question = (said: string) => said.replace(new RegExp(`^.*?${WAKE.source}[,.!?]?\\s*`, 'i'), '');
++  it.each(['Ultron, what time is it?', 'Tron, what time is it?', 'Hey Ultron, what time is it?'])('hears its name in %s', (said) => {
++    expect(WAKE.test(said)).toBe(true);
++    expect(question(said)).toBe('what time is it?');
++  });
++  it.each(['Oh, what time is it?', 'Have you seen Tron?', 'Turn it off.'])('does not hear it in %s', (said) => expect(WAKE.test(said)).toBe(false));
++});
+diff --git a/frontend/src/lib/mic.ts b/frontend/src/lib/mic.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..344f23ac2921800c16357a3a3b6adbce9e59639f
+--- /dev/null
++++ b/frontend/src/lib/mic.ts
+@@ -0,0 +1,53 @@
++import { authHeaders } from './api';
++import { hub, onPhone } from './phone';
++
++/** The microphone chosen for Ultron in the tray menu (desktop.json), or '' for the default one. */
++async function chosenMic(): Promise<string> {
++  if (onPhone()) return ''; // a phone has its own
++  try {
++    const r = await fetch(`${hub()}/v1/ultron/diagnostics`, { headers: authHeaders() });
++    const name: unknown = r.ok && (await r.json()).mic;
++    return typeof name === 'string' ? name : '';
++  } catch {
++    return '';
++  }
++}
++
++/** Open the same microphone as the desktop listener. Windows' default can be another one: plugging in
++ *  headphones made a silent microphone the default. On a PC the browser must not control the gain:
++ *  it does that by moving the Windows volume, which the desktop listener needs too. */
++export async function openMic(): Promise<MediaStream> {
++  const audio: MediaTrackConstraints = { echoCancellation: true, noiseSuppression: true, autoGainControl: onPhone() };
++  const wanted = (await chosenMic()).toLowerCase();
++  const stream = await navigator.mediaDevices.getUserMedia({ audio });
++  if (!wanted) return stream;
++  // Names are only known once a microphone is allowed, so look after opening the default one.
++  const device = (await navigator.mediaDevices.enumerateDevices()).find(
++    (d) => d.kind === 'audioinput' && !['default', 'communications'].includes(d.deviceId) && d.label.toLowerCase().includes(wanted),
++  );
++  if (!device || stream.getAudioTracks()[0]?.getSettings().deviceId === device.deviceId) return stream;
++  try {
++    const own = await navigator.mediaDevices.getUserMedia({ audio: { ...audio, deviceId: { exact: device.deviceId } } });
++    stream.getTracks().forEach((t) => t.stop());
++    return own;
++  } catch {
++    return stream; // busy or just unplugged: the default one is better than none
++  }
++}
++
++/** Loudness (RMS) that counts as speech. `bar` is the sensitivity setting; a quiet room allows
++ *  quieter speech, down to a fifteenth of it, for a microphone that is far away or turned down. */
++export const speechBar = (bar: number, floor: number): number => Math.max(Math.min(bar, Math.max(bar / 15, floor * 8)), floor * 3);
++
++/** The room's noise, learned only from sound under the bar and by the clock, not per drawn frame.
++ *  Learning from the start of a voice raised the bar above a quiet one before it counted. */
++export const learnFloor = (floor: number, level: number, bar: number, ms: number): number =>
++  level > bar ? floor : floor + (level - floor) * (1 - Math.exp(-ms / 800));
++
++/** After a sentence: a voice has gaps, a fan has none. *low* is the quietest moment in it, so a
++ *  steady new noise lifts the floor and stops counting as speech. */
++export const floorAfter = (floor: number, low: number): number => Math.max(floor, floor + (low - floor) * 0.3);
++
++/** How speech-to-text tends to write "Ultron". Ponytail: a list; "Tron" counts only at the start,
++ *  where it is what is left when the microphone loses the soft "Ul". */
++export const WAKE = /(?:\b(?:ultron|ultrons|ultran|altron|alltron|all tron|ul tron|ultra on)\b|^\W*tron\b)/i;
 diff --git a/frontend/src/lib/phone.test.ts b/frontend/src/lib/phone.test.ts
 index 54957effca570b7110a67a3328bf994427b70c62..da1a3def22e233177c65b716e6a8086fc744034c 100644
 --- a/frontend/src/lib/phone.test.ts
@@ -86,10 +271,10 @@ index 1698b43221d74ff560c20b129d3f4427289aee04..0238352b9cfe5fb8c88fc4feef86a250
  export async function checkLink(): Promise<boolean> {
    if (!onPhone()) return true;
 diff --git a/frontend/src/pages/UltronPage.tsx b/frontend/src/pages/UltronPage.tsx
-index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc2352de9ca8 100644
+index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..7e1afe990f9f25fdf5d42cf23a2d4567f5686068 100644
 --- a/frontend/src/pages/UltronPage.tsx
 +++ b/frontend/src/pages/UltronPage.tsx
-@@ -3,7 +3,7 @@ import type React from 'react';
+@@ -3,13 +3,14 @@ import type React from 'react';
  import { useNavigate } from 'react-router';
  import { ChevronDown, Crosshair, Eye, History, LayoutGrid, Mic, MicOff, Send, Settings2, Square, X } from 'lucide-react';
  import { authHeaders, fetchUltronDiagnostics, synthesizeSpeech, transcribeAudio } from '../lib/api';
@@ -98,7 +283,14 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc23
  import { conversation, deleteChat, MAIN, MAX_LINES, newChat, openChat, readChats, renameChat, saveTurn, setLines, switchChat, type ChatLine, type Chats } from '../lib/chats';
  import { drawSphere, fire, makeMesh } from '../lib/neuralSphere';
  import { awake, giveUp, playOut } from '../lib/awake';
-@@ -104,8 +104,8 @@ export type Settings = {
+ import { isHindi, replyIn, replyLanguage } from '../lib/language';
+ import { isBargeIn, isPastEcho, shouldBargeIn, STOP_WORDS } from '../lib/echo';
+ import { afterReply, backoff, BANNER, isDown, type Refusal } from '../lib/refusal';
++import { floorAfter, learnFloor, openMic, speechBar, WAKE } from '../lib/mic';
+ import { checkNoAudio, checkOwnerPcm, ignoredNote, isIgnoredNote, type Verdict } from '../lib/voiceCheck';
+ import { SupportBill } from '../components/SupportBill';
+ import { tipDue, tipShown } from '../lib/supportStats';
+@@ -104,8 +105,8 @@ export type Settings = {
  
  const DEFAULTS: Settings = {
    accent: 'ultron',
@@ -109,7 +301,16 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc23
    engine: 'ultron',
    browserVoice: '',
    kokoroVoice: 'bm_george',
-@@ -1167,7 +1167,7 @@ export function UltronPage() {
+@@ -649,7 +650,7 @@ export function UltronPage() {
+   const earsOnRef = useRef(false); // the local ears are waiting for a sentence
+   const draftRef = useRef<Draft | null>(null); // the sentence so far, written down during the pause
+   const draftsRef = useRef(oneAtATime()); // a dropped draft still runs to its end on the server
+-  const vadRef = useRef({ floor: 0.01, aboveSince: 0, belowSince: 0, speech: false, speechStart: 0, speechFrom: 0 });
++  const vadRef = useRef({ floor: 0.01, low: 0, at: 0, aboveSince: 0, belowSince: 0, speech: false, speechStart: 0, speechFrom: 0 });
+ 
+   const abortRef = useRef<AbortController | null>(null);
+   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+@@ -1167,7 +1168,7 @@ export function UltronPage() {
        // A worked example pins the persona harder than the system prompt alone:
        // Nemotron otherwise falls back to "I'm a model trained by NVIDIA".
        const persona = [
@@ -118,7 +319,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc23
          { role: 'assistant', content: `I am Ultron, ${s.callMe || 'sir'}, an Artificial Intelligence created by your creator.` },
        ];
        // Away from the PC the phone looks things up itself; linked, the PC's brain does.
-@@ -1219,8 +1219,11 @@ export function UltronPage() {
+@@ -1219,8 +1220,11 @@ export function UltronPage() {
          return resume();
        }
        const body = { model: s.model, messages, temperature: 0.6, max_tokens: s.replyStyle === 'short' ? 300 : 900 };
@@ -132,7 +333,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc23
          : onPhone()
            ? [[`${hub()}/v1/chat/completions`, { ...body, model: LOCAL_MODEL }, authHeaders()]] // /omni is the PC's dev proxy only
            : s.model === LOCAL_MODEL
-@@ -1281,7 +1284,7 @@ export function UltronPage() {
+@@ -1281,7 +1285,7 @@ export function UltronPage() {
        let emptyResponse = false;
        let brainReportedError = false;
        let lastError = '';
@@ -141,7 +342,60 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..1170f15275c7b3194c67077d284edc23
          try {
            const r = await fetch(hub() + '/v1/ultron/reply/stream', {
              method: 'POST',
-@@ -2562,10 +2565,16 @@ export function UltronPage() {
+@@ -1508,8 +1512,6 @@ export function UltronPage() {
+       // Whisper hallucinates short filler on near-silence; ignore it.
+       if (said.length < 2 || /^(thank you\.?|you\.?|bye\.?|\.+)$/i.test(said)) return ignore('sounded like noise');
+       if (settingsRef.current.wakeWord) {
+-        // ponytail: fuzzy list of how speech-to-text tends to mishear "Ultron".
+-        const WAKE = /\b(ultron|ultrons|ultran|altron|alltron|all tron|ul tron|ultra on)\b/i;
+         // Only the first question needs the wake word; follow-ups within
+         // FOLLOW_UP_MS of Ultron finishing a reply are heard directly.
+         const awake = Date.now() < awakeRef.current;
+@@ -1560,9 +1562,7 @@ export function UltronPage() {
+   const startMic = useCallback(async () => {
+     try {
+       const old = wakeSound();
+-      const stream = await navigator.mediaDevices.getUserMedia({
+-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+-      });
++      const stream = await openMic();
+       const ctx = await awake(old);
+       if (ctx !== old) outAnalyserRef.current = null; // it belonged to the old one
+       ctxRef.current = ctx;
+@@ -1837,8 +1837,10 @@ export function UltronPage() {
+ 
+       if (p === 'listening' && earsOnRef.current) {
+         const v = vadRef.current;
+-        const thr = Math.max(THRESHOLDS[settingsRef.current.sensitivity - 1] ?? 0.018, v.floor * 3);
+-        if (!v.speech) v.floor = v.floor * 0.98 + Math.min(micLevel, 0.05) * 0.02;
++        const thr = speechBar(THRESHOLDS[settingsRef.current.sensitivity - 1] ?? 0.018, v.floor);
++        if (v.speech) v.low = Math.min(v.low, micLevel);
++        else v.floor = learnFloor(v.floor, micLevel, thr, Math.min(t - v.at, 250));
++        v.at = t;
+         if (micLevel > thr) {
+           v.belowSince = 0;
+           draftRef.current = null; // still talking: that wasn't the end
+@@ -1846,6 +1848,7 @@ export function UltronPage() {
+           if (!v.speech && t - v.aboveSince > ONSET_MS) {
+             const ring = pcmRef.current;
+             v.speech = true;
++            v.low = micLevel;
+             v.speechStart = t;
+             v.speechFrom = ring ? Math.max(0, ring.pos - ring.rate * PRE_ROLL_S) : 0;
+           }
+@@ -1860,7 +1863,10 @@ export function UltronPage() {
+           const quiet = v.belowSince ? t - v.belowSince : 0;
+           if (quiet > DRAFT_MS && !draftRef.current && !draftsRef.current.busy()) draftRef.current = transcribe();
+           const done = quiet > (draftRef.current?.finished ? finishedPauseMs(pauseMs) : pauseMs);
+-          if (done || t - v.speechStart > MAX_UTTERANCE_MS) void finishUtterance();
++          if (done || t - v.speechStart > MAX_UTTERANCE_MS) {
++            v.floor = floorAfter(v.floor, v.low);
++            void finishUtterance();
++          }
+         }
+       }
+ 
+@@ -2562,10 +2568,16 @@ export function UltronPage() {
              <label>
                <span>Brain</span>
                <Tip text="Cloud first asks the free cloud router first and falls back to the local Ollama model. Local only never sends your prompt off this PC (slower).">
@@ -347,6 +601,19 @@ index 0000000000000000000000000000000000000000..c73d291d382dc39a868ba97bf1bea34a
 +    if not wav:
 +        raise RuntimeError("the offline voice made no sound")
 +    return sf.read(io.BytesIO(wav), dtype="float32")
+diff --git a/src/ultron/server/api_routes.py b/src/ultron/server/api_routes.py
+index 4232dc1beddef8d0809a730dfc382333db60e6d7..a712903382ed8277f1c175582c0272cecca04692 100644
+--- a/src/ultron/server/api_routes.py
++++ b/src/ultron/server/api_routes.py
+@@ -1076,6 +1076,8 @@ async def transcribe_speech(request: Request):
+             detail=f"Speech transcription failed: {exc}",
+         ) from exc
+ 
++    if not result.text.strip():  # the window shows nothing then: the log says why
++        logger.warning("No words in a %.1f s clip", result.duration_seconds or 0)
+     return {
+         "text": result.text,
+         "language": result.language,
 diff --git a/src/ultron/server/assistant_tools.py b/src/ultron/server/assistant_tools.py
 index 8ddaeddc1631e181e05e263cab6c690de832edaf..56af8ad7da5692f8329118512d26efec757e8809 100644
 --- a/src/ultron/server/assistant_tools.py
@@ -546,7 +813,7 @@ index 3cffbecd119bf4c652b808779133b414de32b9ce..2ca6f5a828e9b9ba4693c8e9f7a899df
          try:
              r.raise_for_status()  # before any text, so a fallback never repeats a line
 diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
-index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a197be1db4 100644
+index 1732a108520aaebd907378d591799b3d30cfe6db..a574323dacddb4735df8fc5d80b050d2a173d503 100644
 --- a/src/ultron/server/ultron_brain.py
 +++ b/src/ultron/server/ultron_brain.py
 @@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
@@ -567,7 +834,21 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      return not headers or any(host in url for host in _ACCEPT_REASONING_EFFORT)
  
  
-@@ -270,6 +272,8 @@ def _unverified_spoken_reply(
+@@ -188,9 +190,11 @@ _YES = re.compile(
+ )
+ _NO = re.compile(rf"^\s*({languages.phrases('no')})\b", re.I)
+ _YES_AND = re.compile(rf"^\s*({languages.phrases('yes_and')})\b[\s,.!]*(.*)$", re.I)
+-_YES_FILLER = set("the it that this please now app ultron sir and".split())
++_YES_FILLER = set("the it that this please now app ultron sir and you can".split())
+ _UNSURE = set(
+-    "no not don dont cancel stop wait but instead keep nahi mat nao nein nicht non".split()
++    # "t" is what is left of "can't": "yes, you can't" is no yes.
++    "no not don dont cant cannot t cancel stop wait but instead keep nahi mat nao nein"
++    " nicht non".split()
+ )
+ 
+ 
+@@ -270,6 +274,8 @@ def _unverified_spoken_reply(
      return ts != draft.get("ts") or time.time() - at > OWNER_FRESH_SECONDS
  
  
@@ -576,7 +857,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  _FINAL: dict[str, str] = {}  # conversation id -> private local answer to show as-is
  
  TOOLS = [
-@@ -639,6 +643,11 @@ def get_weather(location: str) -> dict[str, Any]:
+@@ -639,6 +645,11 @@ def get_weather(location: str) -> dict[str, Any]:
  _SEARCH_ENGINES = ("yandex", "yahoo", "google", "bing", "auto")
  
  
@@ -588,7 +869,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  def web_search(query: str) -> list[dict[str, str]]:
      from concurrent.futures import ThreadPoolExecutor, as_completed
      from concurrent.futures import TimeoutError as Timeout
-@@ -648,6 +657,22 @@ def web_search(query: str) -> list[dict[str, str]]:
+@@ -648,6 +659,22 @@ def web_search(query: str) -> list[dict[str, str]]:
      query = str(query or "").strip()[:200]
      if not query:
          return []
@@ -611,7 +892,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      pool = ThreadPoolExecutor(len(_SEARCH_ENGINES))
      jobs = [
          pool.submit(DDGS().text, query, max_results=5, backend=be)
-@@ -693,7 +718,7 @@ _GUARD_DESKTOP = (
+@@ -693,7 +720,7 @@ _GUARD_DESKTOP = (
  _GUARD_CORE_TOOLS = (
      "You also have memory (remember, recall, forget), reminders (set_reminder, list_reminders, cancel_reminder), "
      "Google Calendar (calendar_events, add_calendar_event), morning_brief, read_screen (private, local), "
@@ -620,7 +901,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  )
  _GUARD_BUGBOUNTY = (
      "For authorized bug-bounty work you have bugbounty_scope (start/show a session for a program the user is "
-@@ -728,6 +753,14 @@ _GUARD_OUTRO = (
+@@ -728,6 +755,14 @@ _GUARD_OUTRO = (
  )
  
  
@@ -635,7 +916,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  def _env_disabled(name: str) -> bool:
      return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
  
-@@ -743,12 +776,15 @@ def _bugbounty_enabled() -> bool:
+@@ -743,12 +778,15 @@ def _bugbounty_enabled() -> bool:
  
  
  def _guard_prompt() -> str:
@@ -652,7 +933,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      )
  
  
-@@ -1131,6 +1167,8 @@ def _why_no_brain(
+@@ -1131,6 +1169,8 @@ def _why_no_brain(
              f"My AI provider {who} didn't accept the key. Check it in "
              "cloud-keys.env and restart me."
          )
@@ -661,7 +942,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      if isinstance(exc, EmptyAnswer):
          return f"My AI provider {who} sent an empty answer. Try asking again."
      if status == 429:
-@@ -1226,7 +1264,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
+@@ -1226,7 +1266,9 @@ def _chat_stream(  # -> Generator[str, None, dict]
              json=body,
              headers=headers,
              # a stalled or down model server hands over sooner
@@ -672,7 +953,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
          ) as r:
              try:
                  r.raise_for_status()
-@@ -1367,6 +1407,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
+@@ -1367,6 +1409,8 @@ def _run_tool(conv: str, name: str, args: dict[str, Any], said: str = "") -> str
      """Run a tool; the result is redacted (secrets, OTPs, cards) before the cloud sees it, and logged."""
      if name in _tools_off():
          result = _switched_off(name)
@@ -681,7 +962,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      else:
          result = _run_tool_raw(conv, name, args, said)
      result = redact(result)
-@@ -1741,7 +1783,85 @@ def _pilot(on: bool) -> str:
+@@ -1741,7 +1785,85 @@ def _pilot(on: bool) -> str:
      return pilot_mode.set_on(on)
  
  
@@ -767,7 +1048,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      (
          re.compile(
              r"(please )?(exit|close|stop|end|leave|turn off|switch off|quit) "
-@@ -1907,6 +2027,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1907,6 +2029,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          re.compile(r"(un)?mute( the)?( sound| audio| volume)?", re.I),
          lambda m: ("media_control", {"action": "mute"}),
      ),
@@ -784,7 +1065,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      (
          # The media key also pauses a web video with sound (YouTube, a Facebook reel).
          re.compile(
-@@ -2196,6 +2326,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+@@ -2196,6 +2328,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
          if place:
              return _run_tool(conv, "get_weather", {"location": place}, said)
      if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
@@ -793,7 +1074,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
          return _run_tool(conv, "web_search", {"query": ask}, said)
      return None
  
-@@ -2291,6 +2423,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+@@ -2291,6 +2425,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
              yield item
  
  
@@ -855,7 +1136,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  def reply_events(conv: str, messages: list[dict[str, Any]]):
      """Like reply_stream, but also yields small status dicts for the HUD orb.
  
-@@ -2326,10 +2513,34 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2326,10 +2515,34 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
              yield done
              return
  
@@ -890,7 +1171,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
  
      from ultron.server import pilot_mode
  
-@@ -2395,7 +2606,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2395,7 +2608,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      except Exception:  # live data is a bonus; never block the answer
          logger.exception("ultron prefetch failed")
          live = None
@@ -901,7 +1182,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
          yield {"type": "effort", "level": "normal", "round": 0}
          logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
          convo.append(
-@@ -2429,6 +2642,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2429,6 +2644,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      # nothing changed. Doing one again is refused; a reply right after one is held
      # and checked once instead of being spoken as "Done".
      no_change: set[str] = set()
@@ -911,7 +1192,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      unverified = False
      stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
      # Picking the target on a page ("the first result") needs a moment of thought:
-@@ -2568,10 +2784,28 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2568,10 +2786,28 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                      f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
                      "something different, or tell the user what is blocking."
                  )
@@ -940,7 +1221,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
                  if fn.get("name") == "desktop_click":
                      stalled = stalled + 1 if _NO_CHANGE in result else 0
              changed_any = changed_any or "; the page changed" in result
-@@ -2594,6 +2828,16 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2594,6 +2830,16 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          if conv in _FINAL:
              yield (" " if shown else "") + _FINAL.pop(conv)
              return
@@ -957,7 +1238,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      msg = _chat(convo, tools=False)
      # Out of rounds: never show raw "<tool_call>" text to the user.
      text = re.sub(
-@@ -2903,8 +3147,10 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+@@ -2903,14 +3149,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
          "cloud_url": url,
          "cloud_model": model,
          "cloud_auth_set": bool(auth) and auth != "Bearer",
@@ -967,10 +1248,24 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
 +        "local_model": BRAIN_MODEL if local_ai.base() else LOCAL_MODEL,
 +        # The brain itself runs on this PC: the window's "Local only" can use it.
 +        "brain_on_pc": bool(local_ai.base()),
++        "mic": _chosen_mic(),  # the window opens the same one as the desktop listener
          "vision_model": os.environ.get("ULTRON_VISION_MODEL", "").strip() or None,
          "ollama_host_env": os.environ.get("OLLAMA_HOST"),
          "version": _ultron_version(),
-@@ -3141,6 +3387,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+     }
+ 
+ 
++def _chosen_mic() -> str:
++    """The microphone picked in the tray menu, or "" for the Windows default."""
++    from ultron import ultron_desktop
++
++    return str(ultron_desktop.load_settings().get("mic") or "")
++
++
+ def _ultron_version() -> str:
+     try:
+         from ultron import __version__
+@@ -3141,6 +3397,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
      state = route_state() if state is None else state
      local = state["local"]
      has_local = local is not None and has_model(local, LOCAL_MODEL)
@@ -983,6 +1278,17 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..c48f648f63c9b501f0d34984fa56c6a1
      if state["direct"]:
          return {
              "mode": "hybrid" if has_local else "cloud",
+@@ -3229,7 +3491,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
+     from ultron.server import sentinel_mode
+ 
+     presence = sentinel_mode.last_presence()
+-    if presence["age"] >= 120:
++    if hud_listening():  # the window has the mic; the desktop listener waits, silently
++        mic = {"status": "ok"}
++    elif presence["age"] >= 120:
+         mic = {"status": "unknown"}
+     elif presence["state"] == "error":
+         mic = {"status": "problem", "detail": "see desktop.log"}
 diff --git a/src/ultron/server/vision_mode.py b/src/ultron/server/vision_mode.py
 index 868a89308be3c18feb96da003aeb6e203e566cb2..eba353b9a72c6c79a9d61da0ecd867b936b11b03 100644
 --- a/src/ultron/server/vision_mode.py
@@ -1181,11 +1487,58 @@ index 0000000000000000000000000000000000000000..16d4984d3e8618d83cd0291a5252cc0d
 +    if playing:
 +        return _now(playing)
 +    return f"I opened {title} in YouTube Music, but it hasn't started. Press play there."
+diff --git a/src/ultron/speech/faster_whisper.py b/src/ultron/speech/faster_whisper.py
+index 03ef853bd77f71cfb9f39a19754bc33b44544702..a6c621feb5f54e502e0bf1d36ea095e0b2924c35 100644
+--- a/src/ultron/speech/faster_whisper.py
++++ b/src/ultron/speech/faster_whisper.py
+@@ -11,6 +11,7 @@ from typing import List, Optional
+ 
+ from ultron.core.registry import SpeechRegistry
+ from ultron.speech._stubs import Segment, SpeechBackend, TranscriptionResult
++from ultron.voice_id import NAME_EXAMPLE
+ 
+ try:
+     from faster_whisper import WhisperModel
+@@ -165,6 +166,8 @@ class FasterWhisperBackend(SpeechBackend):
+                 kwargs = {}
+                 if language:
+                     kwargs["language"] = language
++                if not language or language.startswith("en"):
++                    kwargs["initial_prompt"] = NAME_EXAMPLE
+                 if hotwords := os.environ.get("ULTRON_STT_HOTWORDS", "").strip():
+                     kwargs["hotwords"] = hotwords  # names Whisper mishears
+ 
 diff --git a/src/ultron/ultron_desktop.py b/src/ultron/ultron_desktop.py
-index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e32bc0c892 100644
+index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e64a753d3 100644
 --- a/src/ultron/ultron_desktop.py
 +++ b/src/ultron/ultron_desktop.py
-@@ -507,9 +507,12 @@ class Mouth:
+@@ -42,6 +42,7 @@ import numpy as np
+ from ultron import first_run, voice_id
+ from ultron.core.paths import get_config_dir
+ from ultron.server.browser_control import LINUX_BROWSERS
++from ultron.voice_id import NAME_EXAMPLE
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ HOME_DIR = get_config_dir()
+@@ -81,11 +82,13 @@ _STOP = re.compile(
+ )
+ # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
+ _ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|alltron|all tron|ul tron|ultra on|ultraon|old ron|ultrón)"
+-_WAKE_PREFIX = re.compile(r"^\W*(hey|hi|he|okay|ok)?\W*" + _ULTRON + r"\b\W*", re.I)
++_WAKE_PREFIX = re.compile(
++    r"^\W*(hey|hi|he|okay|ok)?\W*(" + _ULTRON + r"|tron)\b\W*", re.I
++)
+ _WAKE_ANY = re.compile(
+-    r"\b" + _ULTRON + r"\b", re.I
+-)  # detection: "Ultron" anywhere in the burst
+-_STT_HINTS = "Ultron, bug bounty, recon, scope, findings, Telegram, Gmail, calendar, reminder, YouTube, Chrome."
++    r"\b" + _ULTRON + r"\b|^\W*tron\b", re.I
++)  # detection: "Ultron" anywhere in the burst, or its end when the soft "Ul" is lost
++_STT_HINTS = f"{NAME_EXAMPLE} Bug bounty, recon, scope, findings, Telegram, Gmail, calendar, reminder, YouTube, Chrome."
+ _VIRTUAL = re.compile(
+     r"virtual|oculus|vad|stereo mix|sound mapper|hands-free|cable|voicemeeter", re.I
+ )
+@@ -507,9 +510,12 @@ class Mouth:
          self.last_spoke = 0.0
          self.said: collections.deque = collections.deque(maxlen=8)  # (time, sentence)
          self._sapi = None
@@ -1200,7 +1553,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e3
          threading.Thread(target=self._synth, daemon=True, name="ultron-voice").start()
          threading.Thread(target=self._loop, daemon=True, name="ultron-mouth").start()
  
-@@ -540,6 +543,14 @@ class Mouth:
+@@ -540,6 +546,14 @@ class Mouth:
      def _edge(self, text: str) -> np.ndarray | None:
          from ultron import ultron_voice
  
@@ -1215,7 +1568,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e3
          return ultron_voice.synth(text, self.s.get("voice") or None)
  
      def _local(self, text: str, gen: int) -> None:
-@@ -650,7 +661,7 @@ class Brain:
+@@ -650,7 +664,7 @@ class Brain:
          self.history.append({"role": "user", "content": text})
          messages = [
              {"role": "system", "content": self.system_prompt()},
@@ -1224,9 +1577,92 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e3
              {
                  "role": "assistant",
                  "content": "I am Ultron, sir, an Artificial Intelligence created by your creator.",
-@@ -860,7 +871,9 @@ class Ears:
+@@ -743,6 +757,12 @@ def list_mics() -> list[str]:
+ _LEARN = re.compile(r"\b(learn|train on|record|set up|remember) my voice\b", re.I)
+ 
+ 
++def speech_bar(noise: float) -> float:
++    """Loudness that counts as speech: 500, or down to 40 in a quiet room, where a
++    microphone that is far away or turned down gives a normal voice only 100 to 400."""
++    return min(500.0, max(40.0, noise * 8))
++
++
+ class Ears:
+     def __init__(self, app: UltronApp):
+         self.app = app
+@@ -751,15 +771,14 @@ class Ears:
+     def _models(self):
+         from faster_whisper import WhisperModel
+ 
+-        # No ready-made offline "Ultron" detector exists, so a tiny Whisper model checks the
+-        # first moment of every burst of speech (~0.3 s on an idle CPU), then base.en hears the rest.
+-        wake = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
+-        stt = WhisperModel(
+-            os.environ.get("ULTRON_DESKTOP_STT", "base.en"),
+-            device="cpu",
+-            compute_type="int8",
+-        )
+-        return wake, stt
++        # No ready-made offline "Ultron" detector exists, so Whisper checks the first moment
++        # of every burst of speech, then hears the rest. tiny.en missed the owner's "Ultron"
++        # two times out of three, so base.en does both.
++        name = os.environ.get("ULTRON_DESKTOP_STT", "base.en")
++        stt = WhisperModel(name, device="cpu", compute_type="int8")
++        if name == "base.en":
++            return stt, stt
++        return WhisperModel("base.en", device="cpu", compute_type="int8"), stt
+ 
+     @staticmethod
+     def burst_text(wake, audio: np.ndarray) -> str:
+@@ -767,7 +786,7 @@ class Ears:
+             audio,
+             language="en",
+             beam_size=1,
+-            hotwords="Ultron",
++            initial_prompt=NAME_EXAMPLE,
+             without_timestamps=True,
+         )
+         heard = " ".join(seg.text for seg in segs)
+@@ -832,21 +851,27 @@ class Ears:
+             # While Ultron talks (and for the room's echo just after) its own voice reaches the
+             # mic, so only a much louder voice counts.
+             echoing = mouth.speaking or time.time() - mouth.last_spoke < 0.6
+-            loud = level > max(noise * (6 if echoing else 3), 500)
++            loud = level > max(
++                noise * (6 if echoing else 3), 500 if echoing else speech_bar(noise)
++            )
+             if follow and loud:
+                 self.app.set_state("hearing")
+                 self._hear(stream, stt, [*pre, chunk], noise, wake_word=False)
+                 pre.clear()
+             elif loud:
+-                frames, quiet, peak = [chunk], 0, level
++                frames, quiet, peak, low = [chunk], 0, level, level
+                 # Up to 1.6 s, or until 0.48 s of silence. Staying in needs a lower bar than
+                 # getting in: a quiet laptop mic dips below the trigger level mid-word.
+                 while len(frames) < 20 and quiet < 6:
+                     c = stream.read(CHUNK)[0][:, 0]
+                     frames.append(c)
+                     lv = float(np.sqrt(np.mean(c.astype(np.float32) ** 2)))
+-                    peak = max(peak, lv)
+-                    quiet = quiet + 1 if lv < max(noise * 1.8, 250) else 0
++                    peak, low = max(peak, lv), min(low, lv)
++                    quiet = (
++                        quiet + 1
++                        if lv < max(noise * 1.8, speech_bar(noise) / 2)
++                        else 0
++                    )
+                 audio = np.concatenate([*pre, *frames]).astype(np.float32) / 32768.0
+                 audio = np.concatenate(
+                     [audio, np.zeros(SR // 4, np.float32)]
+@@ -859,8 +884,14 @@ class Ears:
+                 )
                  frames = [*pre, *frames]
                  pre.clear()
++                # A voice has gaps, a fan has none: a steady new noise lifts the noise level,
++                # or it would start this check again and again.
++                if not mouth.speaking:
++                    noise = max(noise, noise + (low - noise) * 0.3)
                  heard = self.burst_text(wake, audio)
 -                if _WAKE_ANY.search(heard) and voice_id.is_owner(audio):
 +                if mouth.echo(heard):  # its own "Ultron online." must not wake it
@@ -1235,6 +1671,15 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..0f34bf0bf53cae0e4b9407508dac01e3
                      mouth.stop()
                      self.app.set_state("hearing")
                      self._hear(stream, stt, frames, noise, wake_word=True)
+@@ -891,7 +922,7 @@ class Ears:
+             chunk = stream.read(CHUNK)[0][:, 0]
+             frames.append(chunk)
+             if float(np.sqrt(np.mean(chunk.astype(np.float32) ** 2))) > max(
+-                noise * 2.5, 400
++                noise * 2.5, speech_bar(noise) * 0.8
+             ):
+                 last_voice, voiced = time.time(), True
+             if voiced and time.time() - last_voice > s["pause_s"]:
 diff --git a/src/ultron/ultron_voice.py b/src/ultron/ultron_voice.py
 index 818194d298ea215a1f49df9d80ab312e69e3da43..92779f4703e718f8492ab04f1b26011ce6aa2782 100644
 --- a/src/ultron/ultron_voice.py
@@ -1271,6 +1716,36 @@ index 818194d298ea215a1f49df9d80ab312e69e3da43..92779f4703e718f8492ab04f1b26011c
      import edge_tts
      import soundfile as sf
  
+diff --git a/src/ultron/voice_id.py b/src/ultron/voice_id.py
+index 19df9b51d4e44cc8bb2be69b25a46c1044bf48b8..19cb449b0323dd23eb7b434fa3464baf396674c9 100644
+--- a/src/ultron/voice_id.py
++++ b/src/ultron/voice_id.py
+@@ -29,6 +29,10 @@ PRINT = DIR / "owner.npy"
+ THRESHOLD = float(os.environ.get("ULTRON_VOICE_ID", "0.3"))
+ MIN_SECONDS = 0.8  # shorter clips ("yes", "stop") can't be judged: let them through
+ SR = 16000
++# Said before every English clip, so Whisper expects the name. Without it the owner's
++# "Ultron" was written "Electron", "I'll try" or "Hold on" nine times out of nine; the
++# hotword "Ultron" alone fixed four. Keep it short: a long one leaks into silent clips.
++NAME_EXAMPLE = "Ultron, open YouTube. Ultron, read my email."
+ # Read-aloud lines for learning a voice, like phone assistants use.
+ LINES = [
+     "Ultron, what's the weather like today?",
+@@ -168,5 +172,13 @@ def is_owner(audio: np.ndarray) -> bool:
+         log.warning("Voice ID failed: %s", exc)
+         return True
+     if s is not None:
+-        log.info("Voice ID score %.2f (threshold %.2f)", s, THRESHOLD)
++        # A rejected owner only sees an Ultron that doesn't answer, so the log says why.
++        log.log(
++            logging.INFO if s >= THRESHOLD else logging.WARNING,
++            "Voice ID score %.2f (needs %.2f), %.1f s of voice, loudness %.0f",
++            s,
++            THRESHOLD,
++            _speech_seconds(audio),
++            float(np.sqrt(np.mean(np.square(audio, dtype=np.float64)))) * 32768,
++        )
+     return s is None or s >= THRESHOLD
 diff --git a/tests/server/test_brain_error_reporting.py b/tests/server/test_brain_error_reporting.py
 index 30818b9b2752ae86ae241538ebd93f65b91b92f6..d97793b48cf2079e075de7c335498a483cbe36c5 100644
 --- a/tests/server/test_brain_error_reporting.py
@@ -1300,6 +1775,153 @@ index 30818b9b2752ae86ae241538ebd93f65b91b92f6..d97793b48cf2079e075de7c335498a48
  def test_reply_stream_error_frame_carries_detail(
      monkeypatch: pytest.MonkeyPatch,
  ) -> None:
+diff --git a/tests/test_microphone.py b/tests/test_microphone.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f24ac1834f
+--- /dev/null
++++ b/tests/test_microphone.py
+@@ -0,0 +1,141 @@
++"""The desktop listener and the window share one microphone, and hear a quiet one."""
++
++from __future__ import annotations
++
++import threading
++import time
++import types
++from unittest.mock import MagicMock
++
++import numpy as np
++import pytest
++from fastapi import FastAPI
++from fastapi.testclient import TestClient
++
++from ultron import ultron_desktop as d
++from ultron.server import assistant_tools, sentinel_mode
++from ultron.server import ultron_brain as b
++from ultron.speech.faster_whisper import FasterWhisperBackend
++from ultron.voice_id import NAME_EXAMPLE
++
++
++def test_quiet_rooms_let_quiet_voices_in() -> None:
++    assert d.speech_bar(1) == 40  # a microphone turned down, in a silent room
++    assert d.speech_bar(30) == 240
++    assert d.speech_bar(300) == 500  # a normal room keeps the old limit
++
++
++def _listen(
++    monkeypatch: pytest.MonkeyPatch, loudness: float, length: int = 15, text: str = "Ultron"
++) -> tuple[list[bool], int]:
++    """Run the real loop: 25 s of silence, then sound this loud (15 chunks = 1.2 s)."""
++    heard: list[bool] = []
++    checks: list[int] = []
++    ears = d.Ears.__new__(d.Ears)
++    ears.restart = threading.Event()
++    mouth = types.SimpleNamespace(
++        speaking=False, last_spoke=0.0, said=[], stop=lambda: None, echo=lambda _t: False
++    )
++    ears.app = types.SimpleNamespace(
++        s=dict(d._DEFAULTS), mouth=mouth, hud_listening=False, conversing=False,
++        set_state=lambda _s: None,
++    )
++    t = np.arange(d.CHUNK)
++    sound = (np.sin(t * 0.3) * loudness * np.sqrt(2)).astype(np.int16)[:, None]
++    chunks = [np.ones((d.CHUNK, 1), np.int16)] * 312 + [sound] * length
++    chunks += [np.ones((d.CHUNK, 1), np.int16)] * 20
++
++    def read(_n):
++        if len(chunks) == 1:
++            ears.restart.set()
++        return (chunks.pop(0) if chunks else np.ones((d.CHUNK, 1), np.int16)), False
++
++    monkeypatch.setattr(
++        ears, "burst_text", lambda _w, _a: checks.append(1) or text, raising=False
++    )
++    monkeypatch.setattr(
++        ears, "_hear", lambda *_a, wake_word: heard.append(wake_word), raising=False
++    )
++    monkeypatch.setattr(d.voice_id, "is_owner", lambda _a: True)
++    ears._loop(types.SimpleNamespace(read=read), None, None)
++    return heard, len(checks)
++
++
++@pytest.mark.parametrize(("loudness", "want"), [(120, [True]), (900, [True]), (20, [])])
++def test_its_name_is_heard_from_a_quiet_microphone(
++    monkeypatch: pytest.MonkeyPatch, loudness: float, want: list[bool]
++) -> None:
++    assert _listen(monkeypatch, loudness)[0] == want
++
++
++def test_a_fan_is_not_checked_for_its_name_forever(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """A minute of steady noise used to be under the old limit; it must stay cheap."""
++    assert _listen(monkeypatch, 250, length=750, text="")[1] <= 3
++
++
++@pytest.mark.parametrize(
++    ("said", "question"),
++    [("Ultron, stop", "stop"), ("Tron, what time is it?", "what time is it?")],
++)
++def test_its_name_with_a_lost_start(said: str, question: str) -> None:
++    assert d._WAKE_ANY.search(said)
++    assert d._WAKE_PREFIX.sub("", said) == question
++    assert not d._WAKE_ANY.search("Have you seen Tron?")
++
++
++def test_both_listeners_expect_the_name() -> None:
++    model = MagicMock()
++    model.transcribe.return_value = ([], MagicMock(language="en", duration=1.0))
++    d.Ears.burst_text(model, np.zeros(16000, np.float32))
++    window = FasterWhisperBackend(device="cpu")
++    window._model = model
++    window.transcribe(b"RIFF", format="wav", language="en")
++    window.transcribe(b"RIFF", format="wav", language="hi")
++    prompts = [c.kwargs.get("initial_prompt") for c in model.transcribe.call_args_list]
++    assert prompts == [NAME_EXAMPLE, NAME_EXAMPLE, None]
++
++
++def test_the_window_is_told_which_microphone(monkeypatch: pytest.MonkeyPatch) -> None:
++    app = FastAPI()
++    app.include_router(b.ultron_router)
++    monkeypatch.setattr(d, "load_settings", lambda: {"mic": "Microphone (EDIFIER)"})
++    data = TestClient(app).get("/v1/ultron/diagnostics").json()
++    assert data["mic"] == "Microphone (EDIFIER)"
++
++
++@pytest.mark.parametrize(("window_listens", "want"), [(True, "ok"), (False, "unknown")])
++def test_mic_status_while_the_window_listens(
++    monkeypatch: pytest.MonkeyPatch, window_listens: bool, want: str
++) -> None:
++    monkeypatch.setattr(
++        sentinel_mode, "last_presence", lambda: {"age": 999, "state": "paused"}
++    )
++    at = time.time() if window_listens else 0.0
++    monkeypatch.setitem(assistant_tools._HUD_LISTENING, "at", at)
++    app = FastAPI()
++    app.include_router(b.ultron_router)
++    data = TestClient(app).get("/v1/ultron/health").json()
++    assert data["mic"]["status"] == want
++
++
++_SLEEP = (
++    "I'm about to sleep the PC. Unsaved work may be lost. Say yes to sleep, or cancel."
++)
++
++
++@pytest.mark.parametrize(
++    ("said", "yes"),
++    [
++        ("Yes, you can sleep it.", True),
++        ("Yes, sleep the PC.", True),
++        ("Yes, you can't sleep it.", False),
++        ("Yes, you cannot sleep it.", False),
++        ("Yes, but don't sleep it.", False),
++        ("Yes, you can restart it.", False),
++        ("You can sleep it.", False),
++    ],
++)
++def test_a_spoken_yes_counts_only_for_the_same_action(said: str, yes: bool) -> None:
++    assert b._restates(said, _SLEEP) is yes
 diff --git a/tests/test_unclear_word.py b/tests/test_unclear_word.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..701666f77a988e8cc74de912235c5fa6de0f3416

@@ -47,7 +47,6 @@ uv pip install --python .venv/Scripts/python.exe "https://github.com/explosion/s
 
 export HF_HUB_DISABLE_XET=1
 .venv/Scripts/hf.exe download hexgrad/Kokoro-82M config.json kokoro-v1_0.pth voices/bm_george.pt voices/hm_omega.pt
-.venv/Scripts/hf.exe download Systran/faster-whisper-tiny.en
 .venv/Scripts/hf.exe download Systran/faster-whisper-base.en
 
 cd frontend && npx -y npm@11.19.0 ci --ignore-scripts && cd ..
@@ -91,6 +90,13 @@ In `~/.openjarvis/config.toml`:
 
 Then add the shortcuts with `./"Start Ultron.cmd" --shortcut`.
 
+### Microphone
+
+1. Use a microphone close to the mouth. On `windows-2` that is the standing microphone MC001, at 80% in Windows. The one built into the EDIFIER MG250 speakers turns quiet sound into silence.
+2. Choose it by name in Ultron's tray menu. The window and the background listener then use the same one. Do not leave it on the Windows default: plugging in another device changes that default.
+3. If Windows shows the microphone but Ultron hears nothing, check the mute button and volume knob on the microphone itself.
+4. Type "learn my voice" in the window and read the three sentences on that microphone. Do it again after changing microphones: a voice learned on the EDIFIER scored only 0.30 on the MC001, and 0.30 is the pass mark.
+
 ## Daily use
 
 - Open **Ultron** from the desktop. It loads Qwen by itself; the Strata app can stay closed.
@@ -106,13 +112,17 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 3. `"What's the price of Bitcoin right now?"` gets the offer to search, and "yes" searches.
 4. `"News"` starts with "In Malaysia:".
 5. `"Play Yellow by Coldplay"` starts in YouTube Music.
-6. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
+6. "Ultron, what time is it?" by voice, with Hands-free on and then off, gets an answer.
+7. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py` and `tests/server/test_brain_error_reporting.py`.
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
-- Hardly tested with a real voice: almost all requests were sent as text, and the wake word was tested with generated speech.
+- Tested only a little with Bryan's real voice. On 2026-12-31 the window heard three spoken requests in a row, but wrote "PC" as "busy" once. The background listener (Hands-free off) has not been tested with his voice since the fix.
+- Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
+- If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
+- That log also holds the first words of what each tool returned, including emails. It stays on the PC, but do not share it.
 - The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Qwen loaded, 15 of the 16 GB of memory on `windows-2` is in use.
 - Weather needs a city. Say "remember I live in …" once.
 - Ultron can read the morning brief twice in one answer. Not fixed.
