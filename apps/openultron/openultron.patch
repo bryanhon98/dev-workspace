@@ -960,10 +960,10 @@ index 2ce847604dad6758c44281d3962b8ac38f1d0028..7c8f0d2a9261844fab85cf74c7fae191
              shown = _SHOWN[win.NativeWindowHandle] = _elements(win)
 diff --git a/src/ultron/server/flights.py b/src/ultron/server/flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7c9834e17
+index 0000000000000000000000000000000000000000..9603487355719e86cc2715e85727b6a8eabf4f50
 --- /dev/null
 +++ b/src/ultron/server/flights.py
-@@ -0,0 +1,173 @@
+@@ -0,0 +1,199 @@
 +"""Local patch: "find me the cheapest flight from Kuching to Kuala Lumpur in January".
 +
 +Steering a flight site by mouse never got past its first page. So Ultron opens the results
@@ -977,6 +977,7 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +import re
 +import time
 +import webbrowser
++from calendar import monthrange
 +from datetime import date, timedelta
 +from urllib.parse import quote_plus
 +
@@ -995,11 +996,13 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +_MONTH_DAY = re.compile(rf"\b{_MONTH} (?:the )?(?P<day>\d{{1,2}}){_NTH}\b", re.I)
 +_MONTH_ONLY = re.compile(rf"\b{_MONTH}\b", re.I)
 +
-+# The whole request. Not a question about a flight, not another vehicle, and no booking.
++# The whole request. Not a question about a flight, not another vehicle, no booking, and
++# not a reminder, a mail or a file that only mentions one.
 +ASKED = re.compile(
 +    r"(?=.*\b(?:flights?|fly|airfares?|(?:air|plane) ?tickets?)\b)"
 +    r"(?=.*\b(?:find|search|show|look|check|get|cheap\w*|price\w*|fares?|cost\w*|how much)\b)"
-+    r"(?!.*\b(?:book|don'?t|do not|never|cancel|status|how long|train|bus)\b)"
++    r"(?!.*\b(?:book|don'?t|do not|never|cancel|status|how long|train|bus|remind\w*|e-?mails?"
++    r"|mails?|inbox|calendar|send|messages?|notes?|files?|folders?|my (?:\w+ )?flights?)\b)"
 +    r".*?\bfrom (?P<a>[a-z][a-z .'-]*?) to (?P<b>[a-z][a-z .'-]*?)"
 +    r"(?=\s*[,.?!;]|\s*$| (?:on|in|for|at|during|this|next|one|return|round|with|around|by|"
 +    r"tomorrow|today|and|please|sir|cheap\w*|\d|jan|feb|mar|apr|june?|july?|aug|sep|oct|nov|dec))"
@@ -1057,16 +1060,34 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +    return following, False  # nothing said, and this month is nearly over
 +
 +
-+def _read(pattern: re.Pattern[str], enough) -> list[re.Match[str]]:  # noqa: ANN001
-+    """What the page in front of the user's browser shows of `pattern`, once it's there."""
++def _address() -> str:
++    """The address bar of the Chrome window in front, or "" when it can't be read."""
++    import uiautomation as auto
++
++    from ultron.server import desktop_control
++
++    with auto.UIAutomationInitializerInThread():
++        win = desktop_control._window("Chrome")
++        bar = win and win.EditControl(searchDepth=14, Name="Address and search bar")
++        return bar.GetValuePattern().Value if bar and bar.Exists(1) else ""
++
++
++def _read(pattern: re.Pattern[str], where: tuple[str, ...], enough) -> list[re.Match[str]]:  # noqa: ANN001
++    """What the page in Chrome shows of `pattern`, once it is there and complete.
++
++    Only on the page whose address has every part of `where`: an older tab can show
++    another route. `enough` judges the matches of this look and of the one before.
++    """
 +    from ultron.server import desktop_control, ultron_brain
 +
 +    if not ultron_brain.desktop_control_enabled():
 +        return []
-+    end = time.monotonic() + READ_S
++    end, before = time.monotonic() + READ_S, []
 +    while time.monotonic() < end:
 +        time.sleep(2.5)
 +        try:
++            if not all(part in _address().lower() for part in where):
++                continue
 +            seen = desktop_control.run("desktop_elements", {"app": "Chrome"}, "read the page")
 +        except Exception as exc:  # the window is still opening
 +            logger.info("Flight page not readable yet: %s", exc)
@@ -1075,8 +1096,10 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +        lines = page.get("elements", []) if isinstance(page, dict) else []
 +        # Prices come with no-break and zero-width spaces.
 +        text = re.sub(r"[\s\u200b]+", " ", "\n".join(map(str, lines)))
-+        if enough(found := list(pattern.finditer(text))):
++        found = list(pattern.finditer(text))
++        if found and enough([m[0] for m in found], before):
 +            return found
++        before = [m[0] for m in found]
 +    return []
 +
 +
@@ -1106,9 +1129,11 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +            f"?adultsv2=1&cabinclass=economy&rtn=0&oym={day:%y%m}"
 +        )
 +        prices: dict[int, int] = {}
-+        wanted = (f"{day:%B}", str(day.year))
-+        for m in _read(_DAY_PRICE, lambda f: sum(x.groups()[2:] == wanted for x in f) >= 3):
-+            if m.groups()[2:] == wanted:
++        last = monthrange(day.year, day.month)[1]
++        end = f", {last} {day:%B %Y}"  # its price loads last; or nothing more is coming
++        where = (f"/{codes[0]}/{codes[1]}/", f"oym={day:%y%m}")
++        for m in _read(_DAY_PRICE, where, lambda now, old: now[-1].endswith(end) or now == old):
++            if (m[3], m[4]) == (f"{day:%B}", str(day.year)):
 +                prices[int(m[2])] = int(m[1].replace(",", ""))
 +        if not prices:
 +            return (
@@ -1119,7 +1144,9 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +        best = [d for d in sorted(prices) if prices[d] == low]
 +        days = _spoken([f"{day.replace(day=d):%A} the {_nth(d)}" for d in best[:3]])
 +        more = " and other days" if len(best) > 3 else ""
-+        text = f"The cheapest one-way flight {trip} in {month} is RM {low}, on {days}{more}."
++        whole = "" if last in prices else "Of the days that show a price, "
++        text = f"{whole}The cheapest one-way flight {trip} in {month} is RM {low}, on {days}{more}."
++        text = text.replace("price, The", "price, the")
 +        if rest := sorted((p, d) for d, p in prices.items() if p > low)[:2]:
 +            others = [f"RM {p} on {day.replace(day=d):%A} the {_nth(d)}" for p, d in rest]
 +            text += f" Next is {_spoken(others)}."
@@ -1127,11 +1154,10 @@ index 0000000000000000000000000000000000000000..c6dad6d4f675c9198000ce323e9c6da7
 +
 +    on = f"on {day:%Y-%m-%d}" if exact else f"in {day:%B %Y}"
 +    way = "round trip" if both_ways else "one way"
-+    webbrowser.open(
-+        "https://www.google.com/travel/flights?hl=en&curr=MYR&q="
-+        + quote_plus(f"{way} flights {trip} {on}")
-+    )
-+    if exact and not both_ways and (found := _read(_FROM_PRICE, bool)):
++    query = quote_plus(f"{way} flights {trip} {on}")
++    webbrowser.open(f"https://www.google.com/travel/flights?hl=en&curr=MYR&q={query}")
++    where = ("google.com/travel/flights", query.lower())
++    if exact and not both_ways and (found := _read(_FROM_PRICE, where, lambda now, old: now == old)):
 +        return (
 +            f"The cheapest one-way flight {trip} on {day:%A}, {day.day} {month}, is "
 +            f"RM {found[0][1]}. The flights are open in your browser."
@@ -2619,10 +2645,10 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e
 +    assert _encoded("large-v3-turbo", 300) == 3000
 diff --git a/tests/test_flights.py b/tests/test_flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51f038a6b7
+index 0000000000000000000000000000000000000000..0bb92a62f32336183c3cbb44de3b23e3aabf70be
 --- /dev/null
 +++ b/tests/test_flights.py
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,159 @@
 +"""Flights open as a page of prices, and Ultron says the cheapest day.
 +
 +Asked for the cheapest flight, Ultron stopped at a flight site's first page, and once typed
@@ -2638,23 +2664,28 @@ index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51
 +
 +NYE = date(2026, 12, 31)
 +SAID = "find me the cheapest flight from Kuching to Kuala Lumpur on January. one way, with and without price"
++AT = "skyscanner.com.my/transport/flights/kch/kul/?adultsv2=1&cabinclass=economy&rtn=0&oym=2701&selectedoday=01"
 +MONTH = [
 +    "#4 ListItem English (UK)MalaysiaRM MYR",
 +    "#21 Button 1 RM\xa0\u200b216, Friday, 1 January 2027, Low price",
 +    "#24 Button 4 RM\xa0\u200b209, Monday, 4 January 2027, Low price",
 +    "#25 Button 5 RM\xa0\u200b207, Tuesday, 5 January 2027, Low price",
 +    "#26 Button 6 RM\xa0\u200b1,209, Wednesday, 6 January 2027",
++    "#26 Button 31 RM\xa0\u200b254, Sunday, 31 January 2027",
++]
++FEBRUARY = [
 +    "#27 Button 1 RM\xa0\u200b99, Monday, 1 February 2027",
 +]
 +
 +
 +@pytest.fixture
 +def page(monkeypatch):
-+    opened, shown = [], {"elements": MONTH}
++    opened, shown = [], {"elements": MONTH, "address": AT}
 +    monkeypatch.setattr(f.webbrowser, "open", opened.append)
 +    monkeypatch.setattr(f.time, "sleep", lambda _s: None)
 +    monkeypatch.setattr(f, "READ_S", 0.05)
 +    monkeypatch.setattr(b, "desktop_control_enabled", lambda: True)
++    monkeypatch.setattr(f, "_address", lambda: shown["address"] if opened else "")
 +    monkeypatch.setattr(desktop_control, "run", lambda *_a: {"page": shown})
 +    return opened, shown
 +
@@ -2682,6 +2713,10 @@ index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51
 +        "check the status of the flight from Kuching to KL",
 +        "find the file from Kuching to KL",
 +        "find me a cheap flight",
++        "remind me to check flights from Kuching to KL tomorrow",
++        "check my email for my flight from Kuching to KL",
++        "show my next flight from Kuching to KL",
++        "send a message with the flight price from Kuching to KL",
 +    ],
 +)
 +def test_other_requests_are_left_to_the_model(said):
@@ -2717,7 +2752,31 @@ index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51
 +        "The cheapest one-way flight from Kuching to Kuala Lumpur in January 2027 is RM 207, "
 +        "on Tuesday the 5th. Next is RM 209 on Monday the 4th and RM 216 on Friday the 1st."
 +    )
-+    assert "99" not in said  # that is February
++
++
++def test_half_a_calendar_is_not_called_the_whole_month(page):
++    _, shown = page
++    shown["elements"] = MONTH[1:3] + FEBRUARY  # it stays like this
++    said = f.find("Kuching", "KL", "flights in January", NYE)
++    assert said.startswith("Of the days that show a price, the cheapest") and "RM 209" in said
++    assert "RM 99" not in said  # that is February
++
++
++def test_it_waits_until_the_prices_are_all_there(page, monkeypatch):
++    looks = iter([MONTH[1:2], MONTH[1:4], MONTH])
++    monkeypatch.setattr(f, "READ_S", 5)
++    monkeypatch.setattr(desktop_control, "run", lambda *_a: {"page": {"elements": next(looks)}})
++    assert "RM 207" in f.find("Kuching", "KL", "flights in January", NYE)
++    assert next(looks, None) is None
++
++
++def test_another_page_in_front_is_not_read(page):
++    """The tab of an earlier request has prices too, for another route or month."""
++    _, shown = page
++    assert "RM" not in f.find("Kuching", "Singapore", "flights in January", NYE)
++    assert "RM" not in f.find("Kuching", "KL", "flights in March", NYE)
++    shown["elements"] = ["#31 TabItem Cheapest from 218 Malaysian ringgits"]
++    assert "RM" not in f.find("Kuching", "KL", "on 15 January", NYE)
 +
 +
 +def test_no_price_is_made_up(page):
@@ -2730,6 +2789,7 @@ index 0000000000000000000000000000000000000000..289c3553ad1e798208e1ec0c33a07b51
 +def test_one_day_and_unknown_places_go_to_google_flights(page):
 +    opened, shown = page
 +    shown["elements"] = ["#31 TabItem Cheapest from 218 Malaysian ringgits Learn more about rankin"]
++    shown["address"] = "google.com/travel/flights?hl=en&curr=MYR&q=one+way+flights+from+Kuching+to+KL+on+2027-01-15"
 +    assert "Friday, 15 January 2027, is RM 218" in f.find("Kuching", "KL", "on 15 January", NYE)
 +    assert "one+way+flights+from+Kuching+to+KL+on+2027-01-15" in opened[0]
 +    said = f.find("Kuching", "Osaka", "in March", NYE)
