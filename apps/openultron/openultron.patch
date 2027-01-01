@@ -1007,18 +1007,300 @@ index 2ce847604dad6758c44281d3962b8ac38f1d0028..7c8f0d2a9261844fab85cf74c7fae191
  
          if name == "desktop_elements":
              shown = _SHOWN[win.NativeWindowHandle] = _elements(win)
+diff --git a/src/ultron/server/flight_sellers.py b/src/ultron/server/flight_sellers.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..51950a0a8d72ae6190ee4984018cdd2151379c1d
+--- /dev/null
++++ b/src/ultron/server/flight_sellers.py
+@@ -0,0 +1,275 @@
++"""Local patch: is the cheapest flight still for sale?
++
++A price on a comparison site can be gone at its seller. So Ultron opens the seller's page of
++the cheapest flight and reads it. It presses two buttons at most, and only on
++comparison sites: the flight, then its cheapest seller. On the page that opens it reads and
++presses nothing, so it cannot book, hold a price, or accept anything.
++"""
++
++from __future__ import annotations
++
++import logging
++import re
++import time
++from dataclasses import dataclass
++from typing import Any
++from urllib.parse import urlsplit
++
++from ultron.server import flights
++
++logger = logging.getLogger(__name__)
++
++SELLER_S = 14  # a seller's page that says nothing useful after this long is left
++HOLD_S = 4  # a seller can show the price first and only then say that the seat is gone
++ALL_S = 90  # no new seller is asked after this long
++REST_S = 3600  # a site whose seller blocked Ultron is not asked again for an hour
++
++_COMPARES = re.compile(
++    r"(?:^|\.)(?:flightsfinder|cheapflightsfinder|momondo|kayak|skyscanner|cheapflights"
++    r"|skiplagged|jetradar|google)\."
++)
++_SOLD = re.compile(
++    r"last seats at this price (?:were|are|have been) (?:sold|taken)"  # Booking.com, US and UK
++    r"|\b(?:this|the|your|that) (?:flight|fare|price|offer|ticket|itinerary)\b[^.!?]{0,20}"
++    r"(?:isn.t|is not|.s not|(?:is )?no longer) available"
++    r"|\b(?:this|the|your|that) (?:flight|fare|offer|ticket)\b[^.!?]{0,20}\bsold out\b",
++    re.I,
++)
++_TOTAL = re.compile(
++    r"\bTotal(?: price| fare| amount)?(?: \(MYR\))?:? ?(?:RM|MYR)\s?(\d[\d,]*(?:\.\d+)?)", re.I
++)
++_NAMES = {
++    "booking.com": "Booking.com", "kiwi.com": "Kiwi.com", "traveloka.com": "Traveloka",
++    "batikair.com.my": "Batik Air", "batikair.com": "Batik Air", "airasia.com": "AirAsia",
++    "malaysiaairlines.com": "Malaysia Airlines", "trip.com": "Trip.com", "mytrip.com": "Mytrip",
++    "skiplagged.com": "Skiplagged",
++}  # fmt: skip
++
++# These say "not available" to Ultron's browser whatever it opens, so it proves nothing. On
++# 2027-01-01 Booking.com did so for every flight on four dates, and for a dearer offer too.
++_NO_TO_ALL = {"Booking.com"}
++
++# The buttons for a flight at this price that are really on top, numbered in the page, each
++# with the words of its row. The second time, the buttons of the sellers for that flight.
++_BUTTONS = r"""([price, second]) => {
++  const select = /^(?:.{0,40} )?(?:select|select ticket|view deals?)$/i;
++  // Cheapflights says "Select" for the sellers as well, on a screen of its own.
++  const words = second && !/choose where to book/i.test(document.body.innerText)
++    ? /^(?:.{0,40} )?(?:book|book now|buy|go to site)(?: (?:RM|MYR) ?[\d,.]+)?$/i
++    : second ? /^(?:.{0,40} )?(?:select|view deal|book|book now)$/i : select;
++  const up = n => n.parentElement || (n.getRootNode && n.getRootNode().host) || null;
++  const text = n => (n.innerText || '').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
++    .replace(/\s+/g, ' ').trim();
++  const prices = n => [...text(n).matchAll(/(?:RM|MYR)\s?([\d,]+)/g)]
++    .map(m => +m[1].replace(/,/g, ''));
++  const onTop = e => {
++    e.scrollIntoView({block: 'center', behavior: 'instant'});
++    const b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
++    let t = document.elementFromPoint(x, y);
++    for (let inner; t && t.shadowRoot && (inner = t.shadowRoot.elementFromPoint(x, y)) && inner !== t;)
++      t = inner;
++    for (; t; t = up(t)) if (t === e) return true;
++    return false;
++  };
++  const rows = [];
++  const walk = root => {
++    for (const e of root.querySelectorAll('*')) {
++      if (e.shadowRoot) walk(e.shadowRoot);
++      e.removeAttribute('data-ultron');
++      if (rows.length > 5) continue;
++      if (!/^(?:A|BUTTON)$/.test(e.tagName) && !/^(?:button|link)$/.test(e.getAttribute('role') || ''))
++        continue;
++      if (!words.test(text(e)) || !e.getClientRects().length) continue;
++      let n = e;
++      while (n && !prices(n).length) n = up(n);
++      if (!n || !prices(n).includes(price) || !onTop(e)) continue;
++      while (n && !/\d:\d\d/.test(text(n))) n = up(n);
++      const row = n ? text(n) : '';
++      rows.push([e, row.length < 600 ? row : '']);
++    }
++  };
++  walk(document);
++  rows.forEach(([e], i) => e.setAttribute('data-ultron', i));
++  return rows.map(r => r[1]);
++}"""
++
++
++@dataclass
++class Offer:
++    """What the seller's page said about one flight."""
++
++    state: str = "unknown"  # "open", "sold" or "unknown"
++    total: int = 0
++    seller: str = ""
++    flight: str = ""
++    why: str = ""  # for "unknown"
++    page: Any = None  # the seller's page, left open only when the flight is
++
++
++_SHUT: dict[str, float] = {}  # site: when its seller did not let Ultron look
++
++
++def _name(url: str) -> str:
++    host = re.sub(r"^www\.", "", urlsplit(url).netloc.lower())
++    return next((n for end, n in _NAMES.items() if f".{host}".endswith(f".{end}")), host)
++
++
++def _leaves(row: str) -> str:
++    """The departure time in a row of flights: the first time in it."""
++    at = flights._TIME.search(row)
++    return flights._clock(at) if at else ""
++
++
++def _asks(text: str) -> int:
++    """The lowest price in a list of sellers, or 0 when the page is no such list."""
++    _, here, sellers = text.partition("Choose where to book")
++    return min((int(p.replace(",", "")) for p in re.findall(flights._RM, sellers)), default=0) if here else 0
++
++
++def _verdict(look: Any, pause: Any, leaves: str, listed: int, anywhere: bool = False) -> Offer:
++    """Read the seller's page until it says something. `look` gives its (address, words).
++
++    Only the right departure time together with a price means that the flight is for sale. A
++    blank page, a robot check or anything else is "unknown": never sold, and never for sale.
++    """
++    start = since = time.monotonic()
++    offer, shown = Offer(why="the seller's page did not open"), 0
++    while (now := time.monotonic()) - start < SELLER_S + (HOLD_S + 2 if shown else 0):
++        pause()
++        try:
++            url, text = look()
++        except Exception as exc:  # it is still opening
++            logger.info("The seller is not readable yet: %s", str(exc)[:80])
++            continue
++        if not url.startswith("http") or (_COMPARES.search(urlsplit(url).netloc) and not anywhere):
++            continue  # still on its way
++        seller = _name(url)
++        if flights._CHECK.search(text):
++            offer = Offer(seller=seller, why="blocked")
++            if now - start > 6:  # some of these pages let a browser through by themselves
++                return offer
++            continue
++        if not text.strip():  # Traveloka does this to visits that it takes for automatic ones
++            offer = Offer(seller=seller, why="empty")
++            continue
++        offer = Offer(seller=seller, why=f"{seller} did not show me its price")
++        if _SOLD.search(text):
++            if seller in _NO_TO_ALL:
++                return Offer(seller=seller, why="no to all")
++            return Offer("sold", seller=seller)
++        if asks := _asks(text):  # Skiplagged: only a list of sellers, without their names
++            more = asks > listed
++            why = f"its sellers ask RM {asks:,} or more" if more else "it only lists other sellers"
++            return Offer(seller=seller, why=why)
++        if total := _TOTAL.search(text):
++            cost = round(float(total[1].replace(",", "")))
++        else:
++            cost = listed if re.search(rf"(?:RM|MYR)\s?(?:{listed}|{listed:,})(?![\d,])", text) else 0
++        times = {flights._clock(at) for at in flights._TIME.finditer(text)}
++        cost = cost if leaves in times and cost >= listed * 0.9 else 0
++        if cost != shown:
++            shown, since = cost, now
++        elif cost and now - since >= HOLD_S:
++            return Offer("open", cost, seller)
++    return offer
++
++
++def _buttons(at: Any, price: int, second: bool, pause: Any) -> list[str]:
++    for _ in range(7):
++        try:
++            if rows := at.evaluate(_BUTTONS, [price, second]):
++                return rows
++        except Exception as exc:  # the page is being replaced
++            logger.info("No buttons yet: %s", str(exc)[:80])
++        pause()
++    return []
++
++
++def _to_seller(w: Any, at: Any, pause: Any, price: int, leaves: str) -> tuple[Any, list[Any], str]:
++    """Press the flight, and then the cheapest seller if the site asks which one.
++
++    Gives the page to read, the new tabs, and the row that was pressed. These are the only
++    buttons that Ultron presses for a flight.
++    """
++    row = ""
++    for second in (False, True):
++        if not _COMPARES.search(urlsplit(at.url).netloc):  # already at a seller: only read
++            return at, [], row
++        rows = _buttons(at, price, second, pause)
++        if not rows:
++            return None, [], row
++        pick = next((i for i, r in enumerate(rows) if leaves and _leaves(r) == leaves), 0)
++        row = row or rows[pick]
++        before, was = list(w._ctx.pages), at.url.split("?")[0]
++        button = at.locator(f'[data-ultron="{pick}"]').first
++        try:
++            button.click(timeout=2500)  # waits until the page stops moving
++        except Exception:  # Jetradar's own panel "covers" it, though _BUTTONS found it on top
++            button.click(force=True, timeout=2500)
++        for _ in range(9 if second else 4):
++            pause()
++            if new := [p for p in w._ctx.pages if p not in before]:
++                return new[-1], new, row
++        if second and at.url.split("?")[0] != was:
++            return at, [], row
++    return None, [], row
++
++
++def ask(w: Any, page: Any, window: Any, tab: tuple[str, str], price: int, flight: str) -> Offer:
++    """Open the seller of the flight that `tab` lists at `price`, and read its page."""
++    site = tab[1]
++    if site in _SHUT and time.monotonic() - _SHUT[site] < REST_S:
++        return Offer(why="blocked before")
++    if window is None:
++        flights._press(w, page, tab)
++        page.wait_for_timeout(1500)
++        flights._no_cookies(page)  # its question can come late, and covers a corner
++    else:
++        window.bring_to_front()
++        flights._no_cookies(window)
++    at = window or flights._frame(page)
++    leaves = _leaves(flight)
++    target, new, row = _to_seller(w, at, lambda: at.wait_for_timeout(700), price, leaves)
++    if target is None:
++        return Offer(why=f"{site} did not open the seller")
++    try:
++        offer = _verdict(
++            lambda: (target.url, flights._words(target)),
++            lambda: target.wait_for_timeout(700),
++            _leaves(row) or leaves,
++            price,
++            anywhere=site == "Skiplagged",  # it sells on its own site
++        )
++    except Exception:
++        _close(new)
++        raise
++    if offer.why in ("blocked", "empty"):
++        _SHUT[site] = time.monotonic()
++    # Some rows leave out the airline, and the tab's own words had it.
++    offer.flight = flight if _leaves(row) in ("", leaves) else flights._airline_at(row)
++    if offer.state == "open" and new:
++        offer.page = new[-1]
++        new = new[:-1]
++    _close(new)
++    return offer
++
++
++def _close(pages: list[Any]) -> None:
++    for page in pages:
++        try:
++            page.close()
++        except Exception:  # the user closed it
++            continue
++
++
++def because(offer: Offer) -> str:
++    """Why a flight could not be checked, for the answer."""
++    if offer.why == "blocked":
++        return f"{offer.seller} blocked my check"
++    if offer.why == "no to all":
++        return f"{offer.seller} tells me it's not available for every flight I open"
++    if offer.why == "empty":
++        return f"{offer.seller} showed me an empty page"
++    if offer.why == "blocked before":
++        return "its seller did not let me look last time, so I am leaving it alone for an hour"
++    return offer.why or "I ran out of time"
 diff --git a/src/ultron/server/flights.py b/src/ultron/server/flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9fb77e5b0
+index 0000000000000000000000000000000000000000..89562e96346d0658cfaea35edc2385b19d9cb3fd
 --- /dev/null
 +++ b/src/ultron/server/flights.py
-@@ -0,0 +1,523 @@
+@@ -0,0 +1,595 @@
 +"""Local patch: "find me the cheapest flight from Kuching to Kuala Lumpur in January".
 +
 +Steering a flight site by mouse never got past its first page. So Ultron opens FlightsFinder
 +in its own browser window, presses each comparison tab there (Skyscanner, Kiwi, KAYAK, momondo,
 +Google Flights and the others) and reads the cheapest fare off every one. For a whole month,
-+FlightsFinder's price calendar picks the days to open. It never books anything.
++FlightsFinder's price calendar picks the days to open. The sellers of the cheapest flights
++are then asked whether they still have them (flight_sellers.py). It never books anything.
 +"""
 +
 +from __future__ import annotations
@@ -1089,7 +1371,7 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +)
 +_BUSY = re.compile(r"\d+% complete|\bSearching\b|Loading results|Fetching results", re.I)
 +_CHECK = re.compile(
-+    r"person or a robot|not a robot|are you (?:a )?human|verify(?:ing)? you are|unusual traffic"
++    r"person or a robot|not a robot|are you (?:a )?human|verify(?:ing)? you are|unusual (?:traffic|activity)|temporarily restricted"
 +    r"|security verification|press (?:&|and) hold|access denied|you have been blocked",
 +    re.I,
 +)
@@ -1165,6 +1447,20 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +    )
 +
 +
++def _clock(at: re.Match[str]) -> str:
++    """A _TIME as 24 hours: 7:40 pm is 19:40."""
++    hour = int(at[1]) % 12 + (12 if at[3].lower() == "p" else 0) if at[3] else int(at[1])
++    return f"{hour}:{at[2]}"
++
++
++def _airline_at(row: str) -> str:
++    """ "Batik Air at 10:00" from a row of flights, or "" if it has no time."""
++    if not (at := _TIME.search(row)):
++        return ""
++    name = next((n for pat, n in _AIRLINES.items() if re.search(pat, row, re.I)), "")
++    return f"{name or 'the flight'} at {_clock(at)}"
++
++
 +def _flight(text: str, price: int) -> str:
 +    """The airline and time in the row that has this price, or ""."""
 +    amount = rf"(?:RM|MYR)\s?(?:{price}|{price:,})(?![\d,])"
@@ -1178,12 +1474,10 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +            before = text[max(0, m.start() - 260) : m.start()]
 +            rows.append(re.split(r"(?:RM|MYR)\s?[\d,]+", before)[-1])
 +    for row in rows:
-+        at = _TIME.search(row)
-+        if not at or re.search(r"take-off|landing at|select all", row, re.I):
++        if re.search(r"take-off|landing at|select all", row, re.I):
 +            continue  # the filters have prices and times too
-+        name = next((n for pat, n in _AIRLINES.items() if re.search(pat, row, re.I)), "")
-+        hour = int(at[1]) % 12 + (12 if at[3].lower() == "p" else 0) if at[3] else int(at[1])
-+        return f"{name or 'the flight'} at {hour}:{at[2]}"
++        if flight := _airline_at(row):
++            return flight
 +    return ""
 +
 +
@@ -1266,9 +1560,11 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +
 +def _no_cookies(page: Any) -> None:
 +    """The cookie question covers part of the page: say no to it."""
-+    button = page.get_by_text("DECLINE ALL", exact=True)
-+    if button.count() and button.first.is_visible():
-+        button.first.click(timeout=2000)
++    for no in ("DECLINE ALL", "Reject all"):  # FlightsFinder's, and Cheapflights'
++        button = page.get_by_text(no, exact=True)
++        if button.count() and button.first.is_visible():
++            button.first.click(timeout=2000)
++            page.wait_for_timeout(500)
 +
 +
 +def _month_prices(page: Any, day: date) -> dict[int, int]:
@@ -1374,7 +1670,7 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +    a: str, b: str, codes: list[str], day: date, exact: bool, today: date
 +) -> Iterator[Any]:
 +    """Search FlightsFinder tab by tab. Gives status dicts on the way, then the answer."""
-+    from ultron.server import browser_control
++    from ultron.server import browser_control, flight_sellers as sellers
 +
 +    worker, end = browser_control._w(), time.monotonic() + SEARCH_S
 +    trip = f"from {a} to {b}"
@@ -1420,6 +1716,28 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +        found[on].append(fare)
 +        return {"type": "effort", "level": "normal", "round": len(found[on])}
 +
++    asked: list[tuple[Fare, Any]] = []  # each with its seller's Offer
++
++    def ask_sellers(on: date) -> Iterator[Any]:
++        """From the cheapest up, until one is for sale at no more than the next one's price."""
++        late = time.monotonic() + sellers.ALL_S
++        for fare in sorted((f for f in found[on] if f.price), key=lambda f: f.price):
++            if any(o.state == "open" and o.total <= fare.price for _, o in asked):
++                return
++            if time.monotonic() > late:
++                return
++            tab, window = next(t for t in tabs if t[1] == fare.site), windows.get(fare.site)
++            try:
++                offer = step(
++                    lambda w, v=window, t=tab, f=fare: sellers.ask(w, pages[on], v, t, f.price, f.flight)
++                )
++            except Exception as exc:
++                logger.warning("The seller on %s failed: %s", fare.site, str(exc)[:160])
++                offer = sellers.Offer(why=f"{fare.site} did not open the seller")
++            asked.append((fare, offer))
++            logger.warning("Seller for RM %s on %s: %s", fare.price, fare.site, offer)
++            yield {"type": "effort", "level": "normal", "round": len(found[on]) + len(asked)}
++
 +    def read(on: date, tabs: list[tuple[str, str]]) -> Iterator[Any]:
 +        for tab in tabs:
 +            site, window = tab[1], windows.get(tab[1])
@@ -1464,16 +1782,25 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +            step(lambda w: [p.close() for d, p in pages.items() if d != best] + [home_page.close()])
 +            yield from open_windows(best, outside)
 +        yield from read(best, [t for t in outside if t[1] in windows])
++        yield from ask_sellers(best)
 +    except GeneratorExit:  # "stop": don't leave a pile of half-read windows, and don't wait
 +        side = list(windows.values())
-+        threading.Thread(target=step, args=(lambda w: _close_old(side),), daemon=True).start()
++        kept = [o.page for _, o in asked if o.page]
++        job = lambda w: (_close_old(side), sellers._close(kept))  # noqa: E731
++        threading.Thread(target=step, args=(job,), daemon=True).start()
 +        raise
 +
-+    fares = sorted((f for f in found[best] if f.price), key=lambda f: f.price)
++    sold = {f.site: o.seller for f, o in asked if o.state == "sold"}
++    fares = sorted((f for f in found[best] if f.price and f.site not in sold), key=lambda f: f.price)
++    sale = min((x for x in asked if x[1].state == "open"), key=lambda x: x[1].total, default=None)
++    top = sale[0] if sale else fares[0] if fares else None
 +
 +    def tidy(w: Any) -> None:
-+        """Leave the best day open, with the cheapest site in front."""
-+        front = windows.get(fares[0].site) if fares else None
++        """Leave the best day open, with the cheapest flight's seller or else its site in front."""
++        front = windows.get(top.site) if top else None
++        if sale and sale[1].page:
++            front = sale[1].page  # not in _LEFT: the user may be typing there by the next search
++        sellers._close([o.page for _, o in asked if o.page and o.page is not front])
 +        for window in windows.values():
 +            if window is not front:
 +                window.close()
@@ -1483,25 +1810,51 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +    step(tidy)
 +    yield {"type": "tool", "name": "browser_flights", "phase": "end"}
 +    none = [f for f in found[best] if not f.price]
-+    if not fares:
++    if not top and not sold:
 +        yield f"I opened FlightsFinder {trip}, but no tab gave me a price.{_said(none)}"
 +        return
-+    top = fares[0]
 +    month = f"{day:%B}" if day.year == today.year else f"{day:%B %Y}"
 +    on = f"on {best:%A}, {best.day} {month}"
-+    text = f"The cheapest one-way flight {trip} I found listed {'' if exact else f'in {month} '}is "
-+    text += f"RM {top.price:,}, {on}"
-+    text += f": {top.flight}, on {top.site}." if top.flight else f", on {top.site}."
-+    text += _said([*fares[1:], *none])
++    gone = " ".join(
++        f"{seller} says it has sold out of "
++        + _spoken([f"RM {f.price:,} on {f.site}" for f, o in asked if sold.get(f.site) == seller])
++        + "."
++        for seller in dict.fromkeys(sold.values())
++    )
++    if not top:
++        yield (
++            f"Every flight {trip} that I found {on} is sold out. {gone}"
++            f"{_said(none)} The page is open in my browser window."
++        )
++        return
++    unsure = {f.site: o for f, o in asked if o.state == "unknown"}
++    lower = [f for f in fares if sale and f.site in unsure and f.price < sale[1].total]
++    text = f"The cheapest one-way flight {trip} I {'could confirm' if sale else 'found listed'} "
++    text += f"{'' if exact else f'in {month} '}is RM {sale[1].total if sale else top.price:,}, {on}"
++    flight = (sale[1].flight if sale else "") or top.flight
++    text += f": {flight}, on {top.site}." if flight else f", on {top.site}."
++    if sale:
++        text += f" {sale[1].seller} still has it"
++        text += "." if sale[1].total == top.price else f"; {top.site} listed it at RM {top.price:,}."
++    else:
++        why = sellers.because(unsure.get(top.site) or sellers.Offer())
++        text += f" It may be sold out: I could not check it with the seller, as {why}."
++    if gone:
++        text += f" {gone}"
++    if lower:
++        why = {f.site: sellers.because(unsure[f.site]) for f in lower}
++        text += " Listed lower, but I could not check: " + "; ".join(
++            _spoken([f"RM {f.price:,} on {f.site}" for f in lower if why[f.site] == w]) + f", as {w}"
++            for w in dict.fromkeys(why.values())
++        ) + "."
++    text += _said([*(f for f in fares if f is not top and f not in lower), *none])
 +    if loading := [f.site for f in fares if f.loading]:
 +        were = "was" if len(loading) == 1 else "were"
 +        text += f" {_spoken(loading)} {were} still searching, so a lower price can still show up."
 +    if others := [d for d in days if d != best and lowest(d) < 10**9]:
 +        text += " I also opened " + _spoken([f"the {_nth(d.day)}, from RM {lowest(d):,}" for d in others])
 +        text += ", on the first tabs only."
-+    # momondo's RM 205 was sold out at its seller on both days that were opened (2027-01-01)
-+    text += " I did not ask the seller: a listed price can be sold out already, or leave out bags."
-+    yield text + " It's open in my browser window."
++    yield text + " Bags can cost extra. I booked nothing; it's open in my browser window."
 +
 +
 +# Sites that FlightsFinder opens in a window of their own, not inside its page.
@@ -1522,7 +1875,7 @@ index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9
 +    trip = f"from {a} to {b}"
 +
 +    if all(codes) and not both_ways and ultron_brain.desktop_control_enabled():
-+        wait = "about a minute" if exact else "about two minutes"
++        wait = "about two minutes" if exact else "about three minutes"
 +        yield f"I'm checking every tab on FlightsFinder, sir. Give me {wait}. "
 +        try:
 +            yield from _search(a, b, codes, day, exact, today)
@@ -3019,12 +3372,287 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e
 +def test_large_models_keep_the_full_window():
 +    """They repeat themselves when the window is short."""
 +    assert _encoded("large-v3-turbo", 300) == 3000
+diff --git a/tests/test_flight_sellers.py b/tests/test_flight_sellers.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0d23f37e21d6291368cc3a70a689e5d368876a3f
+--- /dev/null
++++ b/tests/test_flight_sellers.py
+@@ -0,0 +1,269 @@
++"""Ultron asks the seller of the cheapest flight whether it still has it, and never books.
++
++momondo listed Kuching to Kuala Lumpur at RM 205 on every day, and Ultron called that the
++cheapest without asking its seller."""
++
++from __future__ import annotations
++
++import threading
++
++import pytest
++
++from tests.test_flights import NYE, Page, answer, clock, site  # noqa: F401
++from ultron.server import flight_sellers as sellers, flights as f
++from ultron.server.flight_sellers import Offer
++
++SOLD = Offer("sold", seller="Trip.com")
++BLOCKED = Offer(seller="Batik Air", why="blocked")
++BOOKING = "https://flights.booking.com/flights/KCH-KUL/abc"
++TRIP = "https://my.trip.com/flights/abc"
++KIWI = "https://www.kiwi.com/en/booking/?token=abc"
++# Kiwi.com's page, behind its cookie question: extras have prices too.
++KIWI_WORDS = (
++    "Trip summary Kuching \u2192 Kuala Lumpur 17:30 Tue 19 Jan 19:25 Travel insurance Liability + RM157.91 "
++    "No insurance RM0 Back Continue 1x Adult RM238.02 Saver fare Included Total (MYR) RM238.02 "
++    "Lock price for RM44.06"
++)
++
++
++def verdict(clock, *looks, leaves="17:30", listed=238, **more):  # noqa: F811
++    """What is made of a seller's page that shows `looks` one after another."""
++    left = list(looks)
++
++    def pause():
++        clock[0] += 1
++
++    return sellers._verdict(lambda: left.pop(0) if len(left) > 1 else left[0], pause, leaves, listed, **more)
++
++
++def test_a_flight_with_its_time_and_price_is_for_sale(clock):  # noqa: F811
++    assert verdict(clock, (KIWI, KIWI_WORDS)) == Offer("open", 238, "Kiwi.com")
++    # The seller's own total counts, not the price that was listed.
++    assert verdict(clock, (KIWI, KIWI_WORDS), listed=219).total == 238
++
++
++def test_a_price_that_does_not_last_is_not_called_for_sale(clock):  # noqa: F811
++    """A seller can show the price first, and only then look for the seat."""
++    early = (TRIP, "17:30 Total RM 238")
++    assert verdict(clock, early, early, (TRIP, "17:30 This flight is no longer available")) == SOLD
++    clock[0] = 0
++    assert verdict(clock, early, early, (TRIP, "17:30 Total RM 265")).total == 265
++    late = [(TRIP, "Loading")] * (sellers.SELLER_S - 1)
++    assert verdict(clock, *late, early).state == "open"  # it came late, and still gets its time
++
++
++def test_twelve_hour_times_match(clock):  # noqa: F811
++    words = "Kuching 07:40 pm Kuala Lumpur 09:30 pm Total: RM 219"
++    assert verdict(clock, (KIWI, words), leaves="19:40", listed=219).state == "open"
++
++
++def test_a_sold_flight_is_only_sold_by_the_sellers_own_words(clock):  # noqa: F811
++    words = "Leaving from KCH This flight isn\u2019t available The last seats at this price were sold \u2013 try again"
++    assert verdict(clock, (TRIP, "Loading"), (TRIP, words)) == SOLD
++    words = "This flight\u2019s not available Sorry, the last seats at this price were taken. Try searching again."
++    assert verdict(clock, (TRIP, words)) == SOLD
++    # Booking.com said so for every flight, also for a dearer offer: that proves nothing.
++    got = verdict(clock, (BOOKING, words))
++    assert got.state == "unknown" and "for every flight I open" in sellers.because(got)
++    kayak = ("https://my-kayak.flightsfinder.com/book/flight", "This flight is sold out")
++    assert verdict(clock, kayak).state == "unknown"  # not the seller's page yet
++    for words in ("Hacker Fare tickets are sold to a destination", "Online check-in is not available"):
++        assert verdict(clock, (BOOKING, words)).state == "unknown"
++
++
++@pytest.mark.parametrize(
++    ("url", "words"),
++    [
++        (BOOKING, ""),
++        ("about:blank", KIWI_WORDS),
++        (KIWI, KIWI_WORDS.replace("17:30", "10:00")),  # another flight
++        (KIWI, "Trip summary 17:30 Travel insurance RM157.91"),  # no price for the flight
++        (KIWI, "17:30 Total RM 0"),
++    ],
++)
++def test_anything_else_is_never_called_for_sale_or_sold(clock, url, words):  # noqa: F811
++    got = verdict(clock, (url, words))
++    assert got.state == "unknown" and got.why and clock[0] >= sellers.SELLER_S
++
++
++@pytest.mark.parametrize(
++    "words",
++    [
++        "www.batikair.com.my Performing security verification",
++        "Access is temporarily restricted We detected unusual activity from your device or network",
++    ],
++)
++def test_a_seller_that_blocks_is_left(clock, words):  # noqa: F811
++    got = verdict(clock, ("https://www.batikair.com.my/book", words + " 17:30 Total RM 238"))
++    assert (got.state, got.why) == ("unknown", "blocked") and clock[0] < sellers.SELLER_S
++
++
++def test_a_list_of_sellers_is_no_confirmation(clock):  # noqa: F811
++    """Skiplagged listed RM 203, and its own list of sellers started at RM 219."""
++    words = "Book this flight 10:00 am Choose where to book MYR 219 Book now MYR 221 Book now"
++    url = "https://skiplagged.com/flights/view/67c6"
++    got = verdict(clock, (url, words), leaves="10:00", listed=203, anywhere=True)
++    assert (got.state, got.why) == ("unknown", "its sellers ask RM 219 or more") and clock[0] == 1
++    got = verdict(clock, (url, words), leaves="10:00", listed=219, anywhere=True)
++    assert (got.state, got.why) == ("unknown", "it only lists other sellers")
++
++
++def test_a_sold_out_flight_is_skipped_and_said(site):  # noqa: F811
++    site.offers = {"momondo": SOLD}
++    said = answer("Kuching", "KL", "on 19 January")
++    assert site.asked == [("momondo", 205), ("Skyscanner", 209)]
++    assert "I could confirm is RM 209, on Tuesday, 19 January 2027: Batik Air at 10:00, on Skyscanner." in said
++    assert "still has it. Trip.com says it has sold out of RM 205 on momondo. The same day" in said
++    assert "The same day is RM 225 on KAYAK." in said
++
++
++def test_a_flight_that_could_not_be_checked_is_not_called_for_sale(site):  # noqa: F811
++    site.offers = {"momondo": SOLD, "Skyscanner": BLOCKED}
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "I could confirm is RM 225" in said and "on KAYAK. Booking.com still has it." in said
++    assert "Listed lower, but I could not check: RM 209 on Skyscanner, as Batik Air blocked my check." in said
++    site.offers["momondo"] = BLOCKED
++    assert "check: RM 205 on momondo and RM 209 on Skyscanner, as Batik" in answer("Kuching", "KL", "on 19 January")
++    site.offers |= {"momondo": SOLD, "KAYAK": BLOCKED}
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "I found listed is RM 209" in said and "could confirm" not in said and "still has" not in said
++    assert "It may be sold out: I could not check it with the seller, as Batik Air blocked my check." in said
++
++
++def test_a_seller_that_asks_more_is_compared_with_the_next_one(site):  # noqa: F811
++    site.offers = {"momondo": Offer("open", 260, "Booking.com"), "Skyscanner": Offer("open", 212, "AirAsia")}
++    said = answer("Kuching", "KL", "on 19 January")
++    assert site.asked == [("momondo", 205), ("Skyscanner", 209)]
++    assert "RM 212, on" in said and "AirAsia still has it; Skyscanner listed it at RM 209." in said
++
++
++def test_everything_sold_out_is_said(site):  # noqa: F811
++    site.offers = dict.fromkeys(site.fares, SOLD)
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "is sold out. Trip.com says it has sold out of RM 205 on momondo, RM 209 on Skyscanner and RM 225" in said
++
++
++def test_only_the_confirmed_sellers_page_stays_open(site):  # noqa: F811
++    dear, good = Page(), Page()
++    site.offers = {
++        "momondo": Offer("open", 260, "Booking.com", page=dear),
++        "Skyscanner": Offer("open", 212, "AirAsia", page=good),
++    }
++    answer("Kuching", "KL", "on 19 January")
++    assert dear.closed and not good.closed and good not in f._LEFT
++    assert [p.closed for p in site.pages] == [False, True, True]  # FlightsFinder stays too
++
++
++def test_no_new_seller_is_asked_after_a_while(site, clock, monkeypatch):  # noqa: F811
++    def slow(_w, _page, _window, tab, *_):
++        site.asked.append(tab[1])
++        clock[0] += 50
++        return Offer(why="its page did not open")
++
++    monkeypatch.setattr(sellers, "ask", slow)
++    assert "RM 205" in answer("Kuching", "KL", "on 19 January") and len(site.asked) == 2
++
++
++def test_stop_closes_the_sellers_page(site):  # noqa: F811
++    shop = Page()
++    site.offers = {"momondo": Offer("open", 260, "Booking.com", page=shop)}
++    steps = f.search("Kuching", "KL", "on 19 January", NYE)
++    while not site.asked:
++        next(steps)
++    steps.close()
++    for thread in threading.enumerate():
++        if thread.daemon and thread.name.startswith("Thread-"):
++            thread.join(1)
++    assert shop.closed and len(site.asked) == 1
++
++
++class Tab:
++    """A page that counts what is pressed on it."""
++
++    def __init__(self, url, rows=()):
++        self.url, self.rows, self.pressed, self.opens, self.closed = url, rows, [], None, False
++
++    def evaluate(self, _js, args):
++        return list(self.rows[args[1]]) if self.rows else []
++
++    def locator(self, which):
++        def click(**_):
++            self.pressed.append(which)
++            if self.opens:
++                self.opens()
++
++        button = type("Button", (), {"click": staticmethod(click)})
++        return type("Found", (), {"first": button})
++
++    def close(self):
++        self.closed = True
++
++
++def test_it_presses_the_flight_then_the_seller_and_nothing_after():
++    shop = Tab(BOOKING, rows=(["Select 10:00"], ["Book"]))
++    rows = (["AirAsia 7:00 am RM 228 Select", "Batik Air 10:00 am RM 228 Select"], ["RM 228 Traveloka Book"])
++    list_ = Tab("https://my-kayak.flightsfinder.com/flights", rows)
++    w = type("W", (), {"_ctx": type("C", (), {"pages": [list_]})})
++    list_.opens = lambda: len(list_.pressed) == 2 and w._ctx.pages.append(shop)
++    got = sellers._to_seller(w, list_, lambda: None, 228, "10:00")
++    assert got == (shop, [shop], "Batik Air 10:00 am RM 228 Select")  # the right flight, not the first
++    assert list_.pressed == ['[data-ultron="1"]', '[data-ultron="0"]'] and not shop.pressed
++
++
++def test_it_presses_nothing_on_a_sellers_page():
++    shop = Tab(KIWI, rows=(["Select"], ["Book"]))
++    w = type("W", (), {"_ctx": type("C", (), {"pages": [shop]})})
++    assert sellers._to_seller(w, shop, lambda: None, 238, "17:30")[0] is shop and not shop.pressed
++
++
++def test_a_site_whose_seller_blocked_it_gets_a_rest(clock, monkeypatch):  # noqa: F811
++    shop, window = Tab(BOOKING), Page()
++    window.wait_for_timeout = lambda _ms: None
++    monkeypatch.setattr(f, "_no_cookies", lambda _p: None)
++    shop.wait_for_timeout = lambda _ms: clock.__setitem__(0, clock[0] + 1)
++    went = []
++    monkeypatch.setattr(sellers, "_SHUT", {})
++    monkeypatch.setattr(sellers, "_to_seller", lambda *_a: went.append(1) or (shop, [shop], "Batik Air 10:00"))
++    monkeypatch.setattr(f, "_words", lambda _p: "We detected unusual activity" if len(went) < 3 else "")
++    ask = lambda: sellers.ask(None, None, window, ("clicker-52", "KAYAK"), 228, "")  # noqa: E731
++    assert ask().why == "blocked" and shop.closed
++    assert ask().why == "blocked before" and len(went) == 1
++    clock[0] += sellers.REST_S
++    assert ask().why == "blocked" and len(went) == 2
++    clock[0] += sellers.REST_S
++    assert ask().why == "empty" and ask().why == "blocked before" and len(went) == 3
++
++
++def test_the_buttons_that_count_on_a_real_page():
++    """In a real browser: the row's own button, not one behind a panel, and never "Continue"."""
++    sync_api = pytest.importorskip("playwright.sync_api")
++    row = "<div><p>{}</p><p>RM 228</p><div role=button>Select</div></div>"
++    page_ = (
++        "<div>Select all RM 228 <button>Select all</button></div>"
++        + row.format("7:00 am AirAsia") + row.format("10:00 am Batik Air")
++        + "<div><p>12:00 pm RM 300</p><button>Select</button></div>"
++        + "<div><p>RM 228</p><button>Continue</button><button>Lock price</button></div>"
++    )  # fmt: skip
++    panel = (
++        "<div style='position:fixed;inset:0;background:#fff'><div>RM 228 Traveloka <button>Book</button></div>"
++        "<div>RM 234 Mytrip <button>Book</button></div><button>BOOK NOW MYR 228</button></div>"
++    )
++    with sync_api.sync_playwright() as p:
++        try:
++            browser = p.chromium.launch(channel="msedge", headless=True)
++        except Exception:
++            pytest.skip("no Edge here")
++        page = browser.new_page()
++        page.set_content(page_)
++        rows = page.evaluate(sellers._BUTTONS, [228, False])
++        assert [sellers._leaves(r) for r in rows] == ["7:00", "10:00"]
++        assert page.evaluate(sellers._BUTTONS, [228, True]) == []
++        page.set_content(page_ + panel)
++        assert page.evaluate(sellers._BUTTONS, [228, False]) == []
++        assert len(page.evaluate(sellers._BUTTONS, [228, True])) == 2
++        assert page.locator('[data-ultron="0"]').inner_text() == "Book"
++        cheapflights = panel.replace("<button>Book<", "<button>Select<").replace("<div>RM 228", "Choose where to book <div>RM 228")
++        page.set_content(page_ + cheapflights)
++        assert len(page.evaluate(sellers._BUTTONS, [228, True])) == 1
++        assert page.locator('[data-ultron="0"]').inner_text() == "Select"
++        browser.close()
 diff --git a/tests/test_flights.py b/tests/test_flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a091de057
+index 0000000000000000000000000000000000000000..8613e47baa42cf858a772fb6d1903bb5897ebfa3
 --- /dev/null
 +++ b/tests/test_flights.py
-@@ -0,0 +1,399 @@
+@@ -0,0 +1,407 @@
 +"""Flights are searched on FlightsFinder, tab by tab, and Ultron says the cheapest it found.
 +
 +Asked for the cheapest flight, Ultron stopped at a flight site's first page, and once typed
@@ -3088,7 +3716,7 @@ index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a
 +@pytest.fixture
 +def site(monkeypatch, clock):
 +    """FlightsFinder without a browser: a month of prices and a fare for each tab and day."""
-+    from ultron.server import browser_control
++    from ultron.server import browser_control, flight_sellers
 +
 +    class Worker:
 +        def call(self, job, timeout=60):
@@ -3097,6 +3725,7 @@ index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a
 +    s = SimpleNamespace(
 +        month={5: 209, 6: 209, 7: 210, 19: 212, 1: 99}, opened=[], pressed=[], web=[], worker=Worker(),
 +        fares={"KAYAK": 225, "Skyscanner": 209, "momondo": 205, "Skiplagged": 0}, late={}, pages=[],
++        offers={}, asked=[],  # offers: what a site's seller says; without one, it still has the flight
 +    )  # fmt: skip
 +
 +    def opens(_w, url):
@@ -3117,6 +3746,13 @@ index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a
 +            return f.Fare(name, why="asked whether I'm a person")
 +        return f.Fare(name, price, "Batik Air at 10:00")
 +
++    def ask(_w, _page, _window, tab, price, flight):
++        s.asked.append((tab[1], price))
++        if offer := s.offers.get(tab[1]):
++            return offer
++        return flight_sellers.Offer("open", price, "Booking.com", flight)
++
++    monkeypatch.setattr(flight_sellers, "ask", ask)
 +    monkeypatch.setattr(f, "_LEFT", [])
 +    monkeypatch.setattr(browser_control, "_w", lambda: s.worker)
 +    monkeypatch.setattr(b, "desktop_control_enabled", lambda: True)
@@ -3287,8 +3923,8 @@ index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a
 +    site.late = {5: 20, 7: 30}
 +    said = answer("Kuching", "Kuala Lumpur", SAID)
 +    assert (
-+        "The cheapest one-way flight from Kuching to Kuala Lumpur I found listed in January 2027 is RM 205, on "
-+        "Wednesday, 6 January 2027: Batik Air at 10:00, on momondo. The same day is RM 209 on Skyscanner "
++        "The cheapest one-way flight from Kuching to Kuala Lumpur I could confirm in January 2027 is RM 205, on "
++        "Wednesday, 6 January 2027: Batik Air at 10:00, on momondo. Booking.com still has it. The same day is RM 209 on Skyscanner "
 +        "and RM 225 on KAYAK. Skiplagged asked whether I'm a person. I also opened the 5th, from RM 229 "
 +        "and the 7th, from RM 239, on the first tabs only."
 +    ) in said
@@ -3306,7 +3942,7 @@ index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a
 +    said = answer("Kuching", "KL", "on 19 January")
 +    assert len(site.opened) == 1 and "depart=19-01-2027" in site.opened[0]
 +    assert "from=Kuching+%28KCH%29&to=KL+%28KUL%29" in site.opened[0]
-+    assert "I found listed is RM 205, on Tuesday, 19 January 2027" in said and "also opened" not in said
++    assert "I could confirm is RM 205, on Tuesday, 19 January 2027" in said and "also opened" not in said
 +
 +
 +def test_no_price_is_made_up(site):

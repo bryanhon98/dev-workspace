@@ -20,7 +20,7 @@ This is the OpenUltron setup Bryan wants on every PC: a voice assistant that thi
 | "Pause", "louder", "quieter", "next", "previous", "mute", "lock" | Does it at once |
 | "Read my email" | Reads the start of the newest unread emails and leaves them unread; sends a draft only after a yes |
 | "Do I have any plans?" | Reads his calendar, read only |
-| "Find me the cheapest flight from Kuching to Kuala Lumpur in January" | Searches FlightsFinder in its own Edge window, presses every comparison tab and compares the listed prices, in one to two minutes. Several windows open on the screen meanwhile; books nothing |
+| "Find me the cheapest flight from Kuching to Kuala Lumpur in January" | Searches FlightsFinder in its own Edge window, presses every comparison tab, compares the listed prices, and then opens the sellers of the cheapest ones to see whether they still have the flight, in one to three minutes. Several windows open on the screen meanwhile; books nothing |
 | Yes to a step it asked about | Does the step and goes on with the request. The window also shows **Yes, do it** and **Cancel** buttons |
 | "Open the env file" | Opens its settings file, `cloud-keys.env`; never searches for that file, and never looks at the screen while it is showing |
 | "Ultron", and nothing else | Answers "Yes, sir?" and listens for 30 seconds without the name |
@@ -143,11 +143,11 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 6. "Ultron, what time is it?" by voice, with Hands-free on and then off, gets an answer.
 7. "Do I have any plans?" answers from the calendar.
 8. "Open the env file" opens the settings file. With it open, "What is on my screen?" is refused.
-9. "Find me the cheapest flight from Kuching to Kuala Lumpur in January" opens Ultron's own Edge window, goes through the FlightsFinder tabs and names the cheapest flight, its site and the other sites' prices.
+9. "Find me the cheapest flight from Kuching to Kuala Lumpur in January" opens Ultron's own Edge window, goes through the FlightsFinder tabs, skips what its seller has sold out, and names the cheapest flight that the seller still has, or says why it could not check.
 10. When Ultron asks before a step, the window shows **Yes, do it** and **Cancel**.
 11. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/test_flight_sellers.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
@@ -157,7 +157,10 @@ Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `te
 - A spoken "yes" alone is not accepted: it is too short for Voice ID to know who said it, and a yes can press Enter or send mail. Say "yes, please, Ultron", type it, or click **Yes, do it**. Until 2027-01-01 the window cut off everything before a closing "Ultron", so those words did not work.
 - Going on with a request after a yes was tested with made-up replies only. In the live test the step was cancelled, and flights no longer need a yes.
 - Flights: for a month, FlightsFinder's price calendar picks the three cheapest days. Those are estimates up to four days old, so another day can still be cheaper. The tabs inside its page (KAYAK, Skyscanner, Kiwi, Jetradar) are read for all three days; momondo, Google Flights, Cheapflights and Skiplagged only for the best one.
-- Flights: each price is the site's own "Cheapest" figure for the right route and day. Ultron does not ask the seller, so **a listed price can already be sold out**. On 2027-01-01 momondo listed Kuching to Kuala Lumpur at RM 205 on 15 and 19 January, and its seller, Booking.com, answered "The last seats at this price were sold" for both. Bags can cost extra. Economy, one adult, one way. A return trip, or a place outside its short airport list, only opens Google Flights.
+- Flights: each price is the site's own "Cheapest" figure for the right route and day. Economy, one adult, one way; bags can cost extra. A return trip, or a place outside its short airport list, only opens Google Flights.
+- Flights, the seller check: from the cheapest up, Ultron presses the flight, then the cheapest seller if the site asks which one, and only reads the page that opens. "Still has it" means that the seller's page showed the right departure time and a price for some seconds; it is no promise. "Sold out" needs the seller's own words. Anything else is said as "could not check". It starts no new check after 90 seconds, and it does not try a site's second seller for the same flight.
+- Flights, sellers that cannot be checked: Booking.com says "not available" for every flight that Ultron opened on four dates, also for a dearer offer, so that proves nothing. Batik Air's own site shows a robot check, and Traveloka shows an empty page. Ultron does not work around that; after the last two it leaves that comparison site's seller alone for an hour. Skiplagged only lists other sellers. On 2027-01-01 Traveloka restricted the network for a while after many test visits. Open those flights yourself to be sure.
+- Flights, an example from 2027-01-01 for 19 January: Skiplagged listed RM 203, but its own sellers started at RM 219. momondo's RM 205 and Cheapflights' RM 218 led to Booking.com, so they could not be checked. Kiwi.com's booking page showed RM 238.
 - Flights: Google Flights mostly answers Ultron's browser with "Something went wrong". Ultron presses its Reload button once, then says so and goes on. momondo and Cheapflights get up to 25 seconds to finish, because their prices still fall while they search; Ultron says which sites had not finished. A site that asks whether you are a person is skipped.
 - Pilot mode works in the window that is in front. Asked to search the web while the Claude app was in front, it typed the address there. It still asks before it presses Enter in a text box.
 - If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
