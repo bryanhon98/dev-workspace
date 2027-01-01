@@ -54,12 +54,12 @@ index c7d27ff09703a192caa361aaa604846135dfb3dc..b9898a5b3de04fb2a751db06a35f5dd1
        r.ondataavailable = (e) => e.data.size && parts.push(e.data);
 diff --git a/frontend/src/lib/mic.test.ts b/frontend/src/lib/mic.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..1d01e87a4d7d791768d00a1c75c5f5eadde76b97
+index 0000000000000000000000000000000000000000..0a0283354238b31b4c1a648f98455e1a0c9f083d
 --- /dev/null
 +++ b/frontend/src/lib/mic.test.ts
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,102 @@
 +import { afterEach, describe, expect, it, vi } from 'vitest';
-+import { floorAfter, learnFloor, openMic, speechBar, WAKE } from './mic';
++import { floorAfter, learnFloor, openMic, question, speechBar, WAKE } from './mic';
 +
 +const track = (deviceId: string) => ({ stop: vi.fn(), getSettings: () => ({ deviceId }) });
 +const streamOf = (t: ReturnType<typeof track>) => ({ getAudioTracks: () => [t], getTracks: () => [t] });
@@ -149,20 +149,23 @@ index 0000000000000000000000000000000000000000..1d01e87a4d7d791768d00a1c75c5f5ea
 +});
 +
 +describe('WAKE', () => {
-+  // What UltronPage does with a sentence that has the name in it.
-+  const question = (said: string) => said.replace(new RegExp(`^.*?${WAKE.source}[,.!?]?\\s*`, 'i'), '');
 +  it.each(['Ultron, what time is it?', 'Tron, what time is it?', 'Hey Ultron, what time is it?'])('hears its name in %s', (said) => {
 +    expect(WAKE.test(said)).toBe(true);
 +    expect(question(said)).toBe('what time is it?');
 +  });
++  // The window used to send "Yes?" to the AI as the user's own words.
++  it.each(['Ultron.', 'Ultron?', 'Hey, Ultron!', 'Ultron, Ultron.', 'Okay Ultron'])('hears only its name in %s', (said) => expect(question(said)).toBe(''));
++  it.each(['Yes, please, Ultron.', 'No, cancel that, Ultron', 'Pause the music, Ultron.', 'what time is it?'])('keeps %s whole', (said) =>
++    expect(question(said)).toBe(said));
++  it('keeps the name inside a question', () => expect(question('Ultron, tell me about Ultron.')).toBe('tell me about Ultron.'));
 +  it.each(['Oh, what time is it?', 'Have you seen Tron?', 'Turn it off.'])('does not hear it in %s', (said) => expect(WAKE.test(said)).toBe(false));
 +});
 diff --git a/frontend/src/lib/mic.ts b/frontend/src/lib/mic.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..344f23ac2921800c16357a3a3b6adbce9e59639f
+index 0000000000000000000000000000000000000000..89fd089534fdd9d2f9cd6e8cadd590d8c2620bce
 --- /dev/null
 +++ b/frontend/src/lib/mic.ts
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,66 @@
 +import { authHeaders } from './api';
 +import { hub, onPhone } from './phone';
 +
@@ -216,6 +219,19 @@ index 0000000000000000000000000000000000000000..344f23ac2921800c16357a3a3b6adbce
 +/** How speech-to-text tends to write "Ultron". Ponytail: a list; "Tron" counts only at the start,
 + *  where it is what is left when the microphone loses the soft "Ul". */
 +export const WAKE = /(?:\b(?:ultron|ultrons|ultran|altron|alltron|all tron|ul tron|ultra on)\b|^\W*tron\b)/i;
++
++/**
++ * What was asked, without the name: "Ultron, what time is it?" is "what time is it?".
++ * '' when only the name was called. Words before a closing name are the question
++ * themselves: "yes, please, Ultron" must arrive as that, or it can't approve anything.
++ */
++export function question(said: string): string {
++  const called = said.match(new RegExp(`^(.*?)${WAKE.source}[,.!?]?\\s*`, 'i'));
++  if (!called) return said;
++  const rest = said.slice(called[0].length);
++  if (/[\p{L}\p{N}]/u.test(rest.replace(new RegExp(WAKE.source, 'gi'), ''))) return rest;
++  return /^\W*(?:(?:hey|hi|hello|ok|okay|yo|oh|um|uh|so|and)\b\W*)*$/i.test(called[1]) ? '' : said;
++}
 diff --git a/frontend/src/lib/orbStates.test.ts b/frontend/src/lib/orbStates.test.ts
 index 5c2d675f71d791b29edf77e0fb68a1cf2d81fdc0..ba4802520e7d767663d5927860644670a8e299ce 100644
 --- a/frontend/src/lib/orbStates.test.ts
@@ -300,7 +316,7 @@ index 1698b43221d74ff560c20b129d3f4427289aee04..0238352b9cfe5fb8c88fc4feef86a250
  export async function checkLink(): Promise<boolean> {
    if (!onPhone()) return true;
 diff --git a/frontend/src/pages/UltronPage.tsx b/frontend/src/pages/UltronPage.tsx
-index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1916eb63d 100644
+index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..a38e12b96aada5a755b4d1967a9b027b92551e61 100644
 --- a/frontend/src/pages/UltronPage.tsx
 +++ b/frontend/src/pages/UltronPage.tsx
 @@ -3,13 +3,14 @@ import type React from 'react';
@@ -315,7 +331,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
  import { isHindi, replyIn, replyLanguage } from '../lib/language';
  import { isBargeIn, isPastEcho, shouldBargeIn, STOP_WORDS } from '../lib/echo';
  import { afterReply, backoff, BANNER, isDown, type Refusal } from '../lib/refusal';
-+import { floorAfter, learnFloor, openMic, speechBar, WAKE } from '../lib/mic';
++import { floorAfter, learnFloor, openMic, question, speechBar, WAKE } from '../lib/mic';
  import { checkNoAudio, checkOwnerPcm, ignoredNote, isIgnoredNote, type Verdict } from '../lib/voiceCheck';
  import { SupportBill } from '../components/SupportBill';
  import { tipDue, tipShown } from '../lib/supportStats';
@@ -400,7 +416,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
              else if (ev.type === 'tool') {
                o.tools = Math.max(0, o.tools + (ev.phase === 'start' ? 1 : -1));
                // Ultron is about to drive the PC: shrink the camera to a floating window.
-@@ -1508,8 +1520,6 @@ export function UltronPage() {
+@@ -1508,18 +1520,23 @@ export function UltronPage() {
        // Whisper hallucinates short filler on near-silence; ignore it.
        if (said.length < 2 || /^(thank you\.?|you\.?|bye\.?|\.+)$/i.test(said)) return ignore('sounded like noise');
        if (settingsRef.current.wakeWord) {
@@ -409,7 +425,26 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
          // Only the first question needs the wake word; follow-ups within
          // FOLLOW_UP_MS of Ultron finishing a reply are heard directly.
          const awake = Date.now() < awakeRef.current;
-@@ -1560,9 +1570,7 @@ export function UltronPage() {
+         if (!awake && !WAKE.test(said)) return ignore('no “Ultron” wake word — turn it off in Settings to talk freely');
+         if (!awake) orbBeat('wakeAt');
+-        said = said.replace(new RegExp(`^.*?${WAKE.source}[,.!?]?\\s*`, 'i'), '') || 'Yes?';
++        said = question(said);
++      }
++      // Only the name: Ultron answers it, and the next words need no name.
++      if (!question(said)) {
++        say({ role: 'user', text: raw.trim() });
++        awakeRef.current = Date.now() + FOLLOW_UP_MS;
++        setAwakeUntil(awakeRef.current);
++        return announce('Yes, sir?');
+       }
+       await respond(said, true);
+     },
+-    [interrupt, orbBeat, respond, resume],
++    [announce, interrupt, orbBeat, respond, resume, say],
+   );
+   heardRef.current = (said) => void handleHeard(said);
+   bargeRef.current = () => {
+@@ -1560,9 +1577,7 @@ export function UltronPage() {
    const startMic = useCallback(async () => {
      try {
        const old = wakeSound();
@@ -420,7 +455,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
        const ctx = await awake(old);
        if (ctx !== old) outAnalyserRef.current = null; // it belonged to the old one
        ctxRef.current = ctx;
-@@ -1658,6 +1666,7 @@ export function UltronPage() {
+@@ -1658,6 +1673,7 @@ export function UltronPage() {
        show(openChat().lines);
        replyRef.current = '';
        setErrorReport(null);
@@ -428,7 +463,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
        // The PC may have more of the main chat by now. Too late once you asked something.
        const run = runIdRef.current;
        if (openChat().id === MAIN && isSynced()) void pullChat().then((lines) => run === runIdRef.current && show(lines));
-@@ -1837,8 +1846,10 @@ export function UltronPage() {
+@@ -1837,8 +1853,10 @@ export function UltronPage() {
  
        if (p === 'listening' && earsOnRef.current) {
          const v = vadRef.current;
@@ -441,7 +476,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
          if (micLevel > thr) {
            v.belowSince = 0;
            draftRef.current = null; // still talking: that wasn't the end
-@@ -1846,6 +1857,7 @@ export function UltronPage() {
+@@ -1846,6 +1864,7 @@ export function UltronPage() {
            if (!v.speech && t - v.aboveSince > ONSET_MS) {
              const ring = pcmRef.current;
              v.speech = true;
@@ -449,7 +484,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
              v.speechStart = t;
              v.speechFrom = ring ? Math.max(0, ring.pos - ring.rate * PRE_ROLL_S) : 0;
            }
-@@ -1860,7 +1872,10 @@ export function UltronPage() {
+@@ -1860,7 +1879,10 @@ export function UltronPage() {
            const quiet = v.belowSince ? t - v.belowSince : 0;
            if (quiet > DRAFT_MS && !draftRef.current && !draftsRef.current.busy()) draftRef.current = transcribe();
            const done = quiet > (draftRef.current?.finished ? finishedPauseMs(pauseMs) : pauseMs);
@@ -461,7 +496,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
          }
        }
  
-@@ -2185,6 +2200,12 @@ export function UltronPage() {
+@@ -2185,6 +2207,12 @@ export function UltronPage() {
              <span className="jv-dot" />
              {statusText}
            </div>
@@ -474,7 +509,7 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..4d45fc850d9ae187d53c1e400a4de0b1
            <div className="jv-mode-pills">
              {!onPhone() && (
                <Tip text="Hands-free mode: start listening automatically without pressing Space.">
-@@ -2562,10 +2583,16 @@ export function UltronPage() {
+@@ -2562,10 +2590,16 @@ export function UltronPage() {
              <label>
                <span>Brain</span>
                <Tip text="Cloud first asks the free cloud router first and falls back to the local Ollama model. Local only never sends your prompt off this PC (slower).">
@@ -898,6 +933,20 @@ index 8ddaeddc1631e181e05e263cab6c690de832edaf..bde13e146b12520fb908632361e1ea09
          if not found:
              return "No matching files in the user's folders."
          return _untrusted(
+diff --git a/src/ultron/server/browser_control.py b/src/ultron/server/browser_control.py
+index 26bc1f8183ef414f1f2a0dffa9bd39a81dd1a74a..71bec9aa574d4c789aa595408972ff838b736252 100644
+--- a/src/ultron/server/browser_control.py
++++ b/src/ultron/server/browser_control.py
+@@ -201,6 +201,9 @@ class _Worker:
+         alive = False
+         if self._ctx is not None:
+             try:
++                # Local patch: ask the browser itself. `pages` still lists a window that
++                # was closed by hand, until Playwright talks to the browser again.
++                self._ctx.cookies("http://localhost")
+                 alive = bool(self._ctx.pages) or self._ctx.new_page() is not None
+             except Exception:
+                 alive = False
 diff --git a/src/ultron/server/desktop_control.py b/src/ultron/server/desktop_control.py
 index 2ce847604dad6758c44281d3962b8ac38f1d0028..7c8f0d2a9261844fab85cf74c7fae191f5619b6d 100644
 --- a/src/ultron/server/desktop_control.py
@@ -960,26 +1009,30 @@ index 2ce847604dad6758c44281d3962b8ac38f1d0028..7c8f0d2a9261844fab85cf74c7fae191
              shown = _SHOWN[win.NativeWindowHandle] = _elements(win)
 diff --git a/src/ultron/server/flights.py b/src/ultron/server/flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..9603487355719e86cc2715e85727b6a8eabf4f50
+index 0000000000000000000000000000000000000000..bf387aceafa791348180e20bd24b1cd9fb77e5b0
 --- /dev/null
 +++ b/src/ultron/server/flights.py
-@@ -0,0 +1,199 @@
+@@ -0,0 +1,523 @@
 +"""Local patch: "find me the cheapest flight from Kuching to Kuala Lumpur in January".
 +
-+Steering a flight site by mouse never got past its first page. So Ultron opens the results
-+in the user's own browser (Skyscanner's month of prices, or Google Flights for one day) and
-+reads the prices off that page. It never books anything.
++Steering a flight site by mouse never got past its first page. So Ultron opens FlightsFinder
++in its own browser window, presses each comparison tab there (Skyscanner, Kiwi, KAYAK, momondo,
++Google Flights and the others) and reads the cheapest fare off every one. For a whole month,
++FlightsFinder's price calendar picks the days to open. It never books anything.
 +"""
 +
 +from __future__ import annotations
 +
 +import logging
 +import re
++import threading
 +import time
 +import webbrowser
-+from calendar import monthrange
++from collections.abc import Iterator
++from dataclasses import dataclass
 +from datetime import date, timedelta
-+from urllib.parse import quote_plus
++from typing import Any
++from urllib.parse import quote_plus, unquote_plus, urlencode
 +
 +logger = logging.getLogger(__name__)
 +
@@ -1022,12 +1075,44 @@ index 0000000000000000000000000000000000000000..9603487355719e86cc2715e85727b6a8
 +    "brunei": "bwn", "pontianak": "pnk", "bali": "dps", "hong kong": "hkg", "phuket": "hkt",
 +}  # fmt: skip
 +
-+# "5 RM 207, Tuesday, 5 January 2027, Low price": one day in Skyscanner's calendar
-+_DAY_PRICE = re.compile(
-+    r"\bRM\s*([\d,]+), \w+day, (\d{1,2}) (\w+) (\d{4})\b",
++SITE = "https://www.flightsfinder.com/en-my/"
++TAB_S = 13  # a tab without a fare after this long is left
++SIDE_S = 25  # a site in a window of its own: its fare still falls while it says "50% complete"
++STEADY_S = 5  # inside FlightsFinder some sites never say they are done: a steady fare counts
++SEARCH_S = 150  # the whole search
++DAYS = 3  # days of a month that are opened
++
++_RM = r"(?:RM|MYR)\s?([\d,]+)"
++# The site's own "Cheapest" figure, or the price of the flight it marks with that word.
++_CHEAPEST = re.compile(
++    rf"\bCheapest (?:from )?(?:\d{{1,2}}:\d\d [ap]m (?:(?!RM|MYR).){{0,90}}?)?{_RM}", re.I
 +)
-+_FROM_PRICE = re.compile(r"\bCheapest from ([\d,]+) Malaysian ringgit", re.I)
-+READ_S = 24  # a slow page shows its prices within this time
++_BUSY = re.compile(r"\d+% complete|\bSearching\b|Loading results|Fetching results", re.I)
++_CHECK = re.compile(
++    r"person or a robot|not a robot|are you (?:a )?human|verify(?:ing)? you are|unusual traffic"
++    r"|security verification|press (?:&|and) hold|access denied|you have been blocked",
++    re.I,
++)
++_BROKEN = re.compile(r"connection has disappeared", re.I)
++_TIME = re.compile(r"\b(\d{1,2}):(\d\d)(?:\s?([ap])m\b)?", re.I)
++_AIRLINES = {
++    "batik ?air": "Batik Air", "air ?asia": "AirAsia", "malaysia airlines": "Malaysia Airlines",
++    "firefly": "Firefly", "air ?borneo": "AirBorneo", "maswings": "MASwings", "scoot": "Scoot",
++    "singapore airlines": "Singapore Airlines", "royal brunei": "Royal Brunei",
++    "cathay pacific": "Cathay Pacific", "garuda indonesia": "Garuda Indonesia",
++    "jetstar": "Jetstar", "thai airways": "Thai Airways", "vietjet": "Vietjet",
++}  # fmt: skip
++
++
++@dataclass
++class Fare:
++    """What one tab of FlightsFinder showed for one day."""
++
++    site: str
++    price: int = 0
++    flight: str = ""  # "Batik Air at 10:00"
++    why: str = ""  # without a price: why not
++    loading: bool = False  # the site had not finished, so it may still find a lower one
 +
 +
 +def when(said: str, today: date) -> tuple[date, bool]:
@@ -1060,47 +1145,211 @@ index 0000000000000000000000000000000000000000..9603487355719e86cc2715e85727b6a8
 +    return following, False  # nothing said, and this month is nearly over
 +
 +
-+def _address() -> str:
-+    """The address bar of the Chrome window in front, or "" when it can't be read."""
-+    import uiautomation as auto
-+
-+    from ultron.server import desktop_control
-+
-+    with auto.UIAutomationInitializerInThread():
-+        win = desktop_control._window("Chrome")
-+        bar = win and win.EditControl(searchDepth=14, Name="Address and search bar")
-+        return bar.GetValuePattern().Value if bar and bar.Exists(1) else ""
++def _plain(text: str) -> str:
++    """One line; prices come with no-break spaces and invisible marks."""
++    text = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", text)
++    return re.sub(r"\s+", " ", text)
 +
 +
-+def _read(pattern: re.Pattern[str], where: tuple[str, ...], enough) -> list[re.Match[str]]:  # noqa: ANN001
-+    """What the page in Chrome shows of `pattern`, once it is there and complete.
++def _shows(url: str, text: str, a: str, b: str, day: date) -> bool:
++    """The tab is for this route and this day. A site can read 05/01 as 1 May."""
++    url = unquote_plus(url).upper()
++    # An address with a route decides; Google's has none once its Cheapest tab is open.
++    where = url if a in url or b in url else text
++    if a not in where or b not in where:
++        return False
++    return (
++        f"{day:%Y-%m-%d}" in url
++        or f"{a}{day:%d%m}{b}" in url
++        or bool(re.search(rf"\b0?{day.day} {day:%b}|\b{day:%b}\w* 0?{day.day}\b", text, re.I))
++    )
 +
-+    Only on the page whose address has every part of `where`: an older tab can show
-+    another route. `enough` judges the matches of this look and of the one before.
++
++def _flight(text: str, price: int) -> str:
++    """The airline and time in the row that has this price, or ""."""
++    amount = rf"(?:RM|MYR)\s?(?:{price}|{price:,})(?![\d,])"
++    rows: list[str] = []
++    if "Select ticket" in text:  # Jetradar: the flight comes after its price
++        rows = re.findall(rf"Cheapest {amount} .{{0,40}}?Select ticket (.{{0,60}}?:\d\d(?: [ap]m)?)", text)
++    elif found := re.search(rf"(\d+:\d\d [AP]M) [A-Z]{{3}} \d[^$]{{0,60}}? {amount} Select (.{{0,24}})", text):
++        rows = [f"{found[1]} {found[2]}"]  # Skiplagged: the airline does
++    else:
++        for m in re.finditer(amount, text):
++            before = text[max(0, m.start() - 260) : m.start()]
++            rows.append(re.split(r"(?:RM|MYR)\s?[\d,]+", before)[-1])
++    for row in rows:
++        at = _TIME.search(row)
++        if not at or re.search(r"take-off|landing at|select all", row, re.I):
++            continue  # the filters have prices and times too
++        name = next((n for pat, n in _AIRLINES.items() if re.search(pat, row, re.I)), "")
++        hour = int(at[1]) % 12 + (12 if at[3].lower() == "p" else 0) if at[3] else int(at[1])
++        return f"{name or 'the flight'} at {hour}:{at[2]}"
++    return ""
++
++
++def _words(page: Any) -> str:
++    """The words on a page or frame, with its boxes' values and its web components."""
++    return _plain(
++        page.evaluate(
++            """() => {
++              const parts = [document.body ? document.body.innerText : ''];
++              for (const e of document.querySelectorAll('input')) parts.push(e.value);
++              for (const e of document.querySelectorAll('*'))
++                if (e.shadowRoot) for (const c of e.shadowRoot.children)
++                  if (c.tagName !== 'STYLE') parts.push(c.innerText || '');
++              return parts.join(' ');
++            }"""
++        )
++    )
++
++
++def _read(
++    look: Any, pause: Any, a: str, b: str, day: date, site: str, side: bool = False
++) -> Fare:
++    """The cheapest fare of a tab, once the site has finished or its fare stays the same.
++
++    `look` gives the tab's (address, words). The site's own "Cheapest" figure counts, never
++    the lowest number on the page: filters and adverts have prices too.
 +    """
-+    from ultron.server import desktop_control, ultron_brain
-+
-+    if not ultron_brain.desktop_control_enabled():
-+        return []
-+    end, before = time.monotonic() + READ_S, []
-+    while time.monotonic() < end:
-+        time.sleep(2.5)
++    start = since = time.monotonic()
++    price, text = 0, ""
++    while (now := time.monotonic()) - start < (SIDE_S if side else TAB_S):
++        pause()
 +        try:
-+            if not all(part in _address().lower() for part in where):
-+                continue
-+            seen = desktop_control.run("desktop_elements", {"app": "Chrome"}, "read the page")
-+        except Exception as exc:  # the window is still opening
-+            logger.info("Flight page not readable yet: %s", exc)
++            url, text = look()
++        except Exception as exc:  # it is still opening
++            logger.info("%s is not readable yet: %s", site, str(exc)[:80])
 +            continue
-+        page = seen.get("page") if isinstance(seen, dict) else None
-+        lines = page.get("elements", []) if isinstance(page, dict) else []
-+        # Prices come with no-break and zero-width spaces.
-+        text = re.sub(r"[\s\u200b]+", " ", "\n".join(map(str, lines)))
-+        found = list(pattern.finditer(text))
-+        if found and enough([m[0] for m in found], before):
-+            return found
-+        before = [m[0] for m in found]
++        if _CHECK.search(text):
++            return Fare(site, why="asked whether I'm a person")
++        if _BROKEN.search(text):
++            return Fare(site, why="had a connection problem")
++        m = _CHEAPEST.search(text)
++        new = int(m[1].replace(",", "")) if m and _shows(url, text, a, b, day) else 0
++        if new != price:
++            price, since = new, now
++        elif price and not _BUSY.search(text):
++            return Fare(site, price, _flight(text, price))
++        elif price and now - since >= STEADY_S and not side:
++            return Fare(site, price, _flight(text, price), loading=True)
++        elif now - start > 7 and "something went wrong" in text:
++            return Fare(site, why="answered with an error")
++    if price:
++        return Fare(site, price, _flight(text, price), loading=True)
++    return Fare(site, why="showed no price")
++
++
++# -- in Ultron's own browser window; these run on its thread ---------------------------
++
++
++def _open(w: Any, url: str) -> Any:
++    """`url` in a tab of its own, or in the empty tab of a new window."""
++    first = w._page()
++    page = first if first.url in ("about:blank", "") else w._ctx.new_page()
++    w._active = page
++    page.goto(url, timeout=25000, wait_until="domcontentloaded")
++    return page
++
++
++_LEFT: list[Any] = []  # the tabs of the last search
++
++
++def _close_old(old: list[Any]) -> None:
++    """Close what the last search left open, but not a seller's page the user went on to."""
++    for page in old:
++        try:
++            if re.match(r"https://[^/]*(?:flightsfinder|momondo|google|cheapflights|skiplagged)\.", page.url):
++                page.close()
++        except Exception:  # the user closed it, or the whole window
++            continue
++
++
++def _no_cookies(page: Any) -> None:
++    """The cookie question covers part of the page: say no to it."""
++    button = page.get_by_text("DECLINE ALL", exact=True)
++    if button.count() and button.first.is_visible():
++        button.first.click(timeout=2000)
++
++
++def _month_prices(page: Any, day: date) -> dict[int, int]:
++    """FlightsFinder's price for every day of the month; estimates, so only for choosing."""
++    before: list = []
++    for _ in range(14):
++        page.wait_for_timeout(1000)  # not time.sleep: that stops the page's events too
++        now = page.evaluate(
++            """() => [...document.querySelectorAll('.calendar-day')].map(e => [
++              (e.querySelector('.day-number') || {}).innerText,
++              (e.querySelector('[data-price]') || {dataset: {}}).dataset.price])"""
++        )
++        now = [(int(d), int(float(p))) for d, p in now if (d or "").strip().isdigit() and p]
++        if now and now == before and f"{day:%B %Y}" in _words(page):
++            return dict(now)
++        before = now
++    return {}
++
++
++def _tabs(page: Any) -> list[tuple[str, str]]:
++    """(element id, site) of each comparison tab, in the page's order."""
++    for _ in range(10):
++        found = page.evaluate(
++            """() => [...document.querySelectorAll('[id^="clicker-"]')].map(
++              e => [e.id, (e.querySelector('img') || {}).alt || ''])"""
++        )
++        if tabs := [(i, re.sub(r"\s+one way\b.*", "", n, flags=re.I)) for i, n in found if n]:
++            return [(i, "Cheapflights" if n == "CheapFlights" else n) for i, n in tabs]
++        page.wait_for_timeout(1000)
 +    return []
++
++
++def _frame(page: Any) -> Any:
++    """The comparison site shown inside FlightsFinder's page."""
++    for frame in page.frames:
++        if frame.parent_frame is not page.main_frame or not frame.url.startswith("http"):
++            continue
++        try:
++            box = frame.frame_element().bounding_box()
++        except Exception:  # it was just replaced
++            continue
++        if box and box["height"] > 200 and box["width"] > 400:
++            return frame
++    raise LookupError("no site in the page yet")
++
++
++def _press(w: Any, page: Any, tab: tuple[str, str]) -> Any:
++    """Press a tab. Gives the window it opens, or None when the site is inside the page."""
++    page.bring_to_front()
++    _no_cookies(page)
++    button = page.locator(f"#{tab[0]}")
++    if tab[1].split()[0].lower() not in _OWN_WINDOW:
++        button.click(timeout=5000)
++        return None
++    with w._ctx.expect_page(timeout=8000) as opened:
++        button.click(timeout=5000)
++    return opened.value
++
++
++def _fare(page: Any, window: Any, site: str, a: str, b: str, day: date) -> Fare:
++    """Read the site that is open in `window`, or else in FlightsFinder's `page`."""
++    (window or page).bring_to_front()
++    reloaded: list = []
++
++    def look() -> tuple[str, str]:
++        at = window or _frame(page)
++        text = _words(at)
++        if window and "google." in at.url:
++            text = text.replace("Loading results", "")  # its page always says that
++            again = at.get_by_role("button", name="Reload", exact=True)
++            if "something went wrong" in text and not reloaded and again.count():
++                reloaded.append(True)
++                again.first.click(timeout=2000)
++            # Its first list is "Best", which can leave out the lowest fare.
++            cheapest = at.get_by_role("tab", name=re.compile("^Cheapest"))
++            if cheapest.count() and cheapest.first.get_attribute("aria-selected") != "true":
++                cheapest.first.click(timeout=2000)
++        return at.url, text
++
++    pause = lambda: (window or page).wait_for_timeout(700)  # noqa: E731
++    return _read(look, pause, a, b, day, site, side=window is not None)
 +
 +
 +def _nth(day: int) -> str:
@@ -1112,57 +1361,181 @@ index 0000000000000000000000000000000000000000..9603487355719e86cc2715e85727b6a8
 +    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 +
 +
-+def find(a: str, b: str, said: str, today: date | None = None) -> str:
-+    """Open the flights and say the cheapest price the page shows."""
++def _said(fares: list[Fare]) -> str:
++    """The other tabs: their prices, then those without one and why."""
++    priced = [f"RM {f.price:,} on {f.site}" for f in fares if f.price]
++    text = f" The same day is {_spoken(priced)}." if priced else ""
++    for why in dict.fromkeys(f.why for f in fares if not f.price):
++        text += f" {_spoken([f.site for f in fares if not f.price and f.why == why])} {why}."
++    return text
++
++
++def _search(
++    a: str, b: str, codes: list[str], day: date, exact: bool, today: date
++) -> Iterator[Any]:
++    """Search FlightsFinder tab by tab. Gives status dicts on the way, then the answer."""
++    from ultron.server import browser_control
++
++    worker, end = browser_control._w(), time.monotonic() + SEARCH_S
++    trip = f"from {a} to {b}"
++
++    def url(page: str, on: date, **more: str) -> str:
++        d = f"{on:%d-%m-%Y}"
++        ask = {"flighttype": "one-way", "adults": 1, "children": 0, "infants": 0, "class": "economy"}
++        ask |= {"from": f"{a} ({codes[0]})", "to": f"{b} ({codes[1]})"}
++        ask |= {"ow_depart": d, "depart": d, "depart1": d, "searchtype": "flights", "return": ""}
++        return f"{SITE}{page}?{urlencode(ask | more)}"
++
++    def step(job: Any) -> Any:
++        return worker.call(job, SIDE_S + 45)
++
++    yield {"type": "tool", "name": "browser_flights", "phase": "start"}
++    old = _LEFT[:]
++    _LEFT.clear()
++    days, calendar = [day], {}
++    if not exact:
++        home = url("find-the-cheapest-flights-one-way-now", day, **{"opt-flex-dates": "on"})
++        home_page = step(lambda w: _open(w, home))
++        _LEFT.append(home_page)
++        calendar = step(lambda w: _month_prices(home_page, day))
++        ahead = {d: p for d, p in calendar.items() if day.replace(day=d) > today}
++        days = [day.replace(day=d) for d in sorted(ahead, key=lambda d: (ahead[d], d))[:DAYS]]
++        if not days:
++            yield {"type": "tool", "name": "browser_flights", "phase": "end"}
++            yield (
++                f"FlightsFinder shows no prices {trip} in {day:%B %Y}. "
++                "Its page is open in my browser window."
++            )
++            return
++
++    found: dict[date, list[Fare]] = {d: [] for d in days}
++    pages: dict[date, Any] = {}
++    windows: dict[str, Any] = {}
++
++    def lowest(on: date) -> int:
++        return min((f.price for f in found[on] if f.price), default=10**9)
++
++    def note(on: date, fare: Fare) -> dict[str, Any]:
++        logger.warning("Flights %s: %s", on, fare)  # this log leaves out info lines
++        found[on].append(fare)
++        return {"type": "effort", "level": "normal", "round": len(found[on])}
++
++    def read(on: date, tabs: list[tuple[str, str]]) -> Iterator[Any]:
++        for tab in tabs:
++            site, window = tab[1], windows.get(tab[1])
++            if time.monotonic() > end:
++                yield note(on, Fare(site, why="had to be left out, as the search took too long"))
++                continue
++            try:
++                if window is None:
++                    step(lambda w, t=tab: _press(w, pages[on], t))
++                fare = step(lambda w, v=window, n=site: _fare(pages[on], v, n, *codes, on))
++            except Exception as exc:
++                logger.warning("FlightsFinder's %s tab failed: %s", site, str(exc)[:160])
++                fare = Fare(site, why="did not open")
++            yield note(on, fare)
++
++    def open_windows(on: date, tabs: list[tuple[str, str]]) -> Iterator[Any]:
++        """All first, so the slow sites load while another one is read."""
++        for tab in tabs:
++            try:
++                windows[tab[1]] = step(lambda w, t=tab: _press(w, pages[on], t))
++                _LEFT.append(windows[tab[1]])
++            except Exception as exc:
++                logger.warning("FlightsFinder's %s tab failed: %s", tab[1], str(exc)[:160])
++                yield note(on, Fare(tab[1], why="did not open"))
++
++    for on in days:  # all first, for the same reason
++        u = url("search", on, sitespreload="skyscanner_kiwi")
++        pages[on] = step(lambda w, u=u: _open(w, u))
++        _LEFT.append(pages[on])
++        yield {"type": "effort", "level": "normal", "round": 1}
++    step(lambda w: _close_old(old))  # not before: without a tab the window closes
++    tabs = step(lambda w: _tabs(pages[days[0]]))
++    inside = [t for t in tabs if t[1].split()[0].lower() not in _OWN_WINDOW]
++    outside = [t for t in tabs if t not in inside]
++    try:
++        if exact:
++            yield from open_windows(day, outside)
++        for on in days:
++            yield from read(on, inside)
++        best = min(days, key=lambda d: (lowest(d), d))
++        if not exact:  # the other days are done: make room
++            step(lambda w: [p.close() for d, p in pages.items() if d != best] + [home_page.close()])
++            yield from open_windows(best, outside)
++        yield from read(best, [t for t in outside if t[1] in windows])
++    except GeneratorExit:  # "stop": don't leave a pile of half-read windows, and don't wait
++        side = list(windows.values())
++        threading.Thread(target=step, args=(lambda w: _close_old(side),), daemon=True).start()
++        raise
++
++    fares = sorted((f for f in found[best] if f.price), key=lambda f: f.price)
++
++    def tidy(w: Any) -> None:
++        """Leave the best day open, with the cheapest site in front."""
++        front = windows.get(fares[0].site) if fares else None
++        for window in windows.values():
++            if window is not front:
++                window.close()
++        w._active = front or pages[best]
++        w._active.bring_to_front()
++
++    step(tidy)
++    yield {"type": "tool", "name": "browser_flights", "phase": "end"}
++    none = [f for f in found[best] if not f.price]
++    if not fares:
++        yield f"I opened FlightsFinder {trip}, but no tab gave me a price.{_said(none)}"
++        return
++    top = fares[0]
++    month = f"{day:%B}" if day.year == today.year else f"{day:%B %Y}"
++    on = f"on {best:%A}, {best.day} {month}"
++    text = f"The cheapest one-way flight {trip} I found listed {'' if exact else f'in {month} '}is "
++    text += f"RM {top.price:,}, {on}"
++    text += f": {top.flight}, on {top.site}." if top.flight else f", on {top.site}."
++    text += _said([*fares[1:], *none])
++    if loading := [f.site for f in fares if f.loading]:
++        were = "was" if len(loading) == 1 else "were"
++        text += f" {_spoken(loading)} {were} still searching, so a lower price can still show up."
++    if others := [d for d in days if d != best and lowest(d) < 10**9]:
++        text += " I also opened " + _spoken([f"the {_nth(d.day)}, from RM {lowest(d):,}" for d in others])
++        text += ", on the first tabs only."
++    # momondo's RM 205 was sold out at its seller on both days that were opened (2027-01-01)
++    text += " I did not ask the seller: a listed price can be sold out already, or leave out bags."
++    yield text + " It's open in my browser window."
++
++
++# Sites that FlightsFinder opens in a window of their own, not inside its page.
++_OWN_WINDOW = {"momondo", "google", "cheapflights", "skiplagged"}
++
++
++def search(a: str, b: str, said: str, today: date | None = None) -> Iterator[Any]:
++    """Answer a flight request: text as str, and status dicts while it is working."""
++    from ultron.server import ultron_brain
++
 +    today = today or date.today()
 +    a, b = (re.sub(r"\s+", " ", x).strip(" .'-") for x in (a, b))
 +    day, exact = when(said, today)
-+    codes = [_AIRPORTS.get(x.lower().replace(".", "")) for x in (a, b)]
++    codes = [_AIRPORTS.get(x.lower().replace(".", ""), "").upper() for x in (a, b)]
 +    both_ways = bool(re.search(r"\b(?:return|round[- ]?trip|two[- ]way|both ways)\b", said, re.I))
 +    a, b = (x.upper() if len(x) < 3 else x.title() for x in (a, b))
 +    month = f"{day:%B}" if day.year == today.year else f"{day:%B %Y}"
 +    trip = f"from {a} to {b}"
 +
-+    if all(codes) and not exact and not both_ways:
-+        webbrowser.open(
-+            f"https://www.skyscanner.com.my/transport/flights/{codes[0]}/{codes[1]}/"
-+            f"?adultsv2=1&cabinclass=economy&rtn=0&oym={day:%y%m}"
-+        )
-+        prices: dict[int, int] = {}
-+        last = monthrange(day.year, day.month)[1]
-+        end = f", {last} {day:%B %Y}"  # its price loads last; or nothing more is coming
-+        where = (f"/{codes[0]}/{codes[1]}/", f"oym={day:%y%m}")
-+        for m in _read(_DAY_PRICE, where, lambda now, old: now[-1].endswith(end) or now == old):
-+            if (m[3], m[4]) == (f"{day:%B}", str(day.year)):
-+                prices[int(m[2])] = int(m[1].replace(",", ""))
-+        if not prices:
-+            return (
-+                f"I've opened Skyscanner's prices for one-way flights {trip} in {month}, "
-+                "but I can't read them yet. If it asks whether you're a person, answer it there."
-+            )
-+        low = min(prices.values())
-+        best = [d for d in sorted(prices) if prices[d] == low]
-+        days = _spoken([f"{day.replace(day=d):%A} the {_nth(d)}" for d in best[:3]])
-+        more = " and other days" if len(best) > 3 else ""
-+        whole = "" if last in prices else "Of the days that show a price, "
-+        text = f"{whole}The cheapest one-way flight {trip} in {month} is RM {low}, on {days}{more}."
-+        text = text.replace("price, The", "price, the")
-+        if rest := sorted((p, d) for d, p in prices.items() if p > low)[:2]:
-+            others = [f"RM {p} on {day.replace(day=d):%A} the {_nth(d)}" for p, d in rest]
-+            text += f" Next is {_spoken(others)}."
-+        return text + " Skyscanner's prices can change; the calendar is open in your browser."
++    if all(codes) and not both_ways and ultron_brain.desktop_control_enabled():
++        wait = "about a minute" if exact else "about two minutes"
++        yield f"I'm checking every tab on FlightsFinder, sir. Give me {wait}. "
++        try:
++            yield from _search(a, b, codes, day, exact, today)
++            return
++        except Exception as exc:
++            logger.warning("The FlightsFinder search stopped: %s", exc)
++            yield "That search stopped halfway. "
 +
 +    on = f"on {day:%Y-%m-%d}" if exact else f"in {day:%B %Y}"
 +    way = "round trip" if both_ways else "one way"
 +    query = quote_plus(f"{way} flights {trip} {on}")
 +    webbrowser.open(f"https://www.google.com/travel/flights?hl=en&curr=MYR&q={query}")
-+    where = ("google.com/travel/flights", query.lower())
-+    if exact and not both_ways and (found := _read(_FROM_PRICE, where, lambda now, old: now == old)):
-+        return (
-+            f"The cheapest one-way flight {trip} on {day:%A}, {day.day} {month}, is "
-+            f"RM {found[0][1]}. The flights are open in your browser."
-+        )
-+    return f"I've opened Google Flights {trip}, {way}, for {f'{day.day} ' if exact else ''}{month}."
++    yield f"I've opened Google Flights {trip}, {way}, for {f'{day.day} ' if exact else ''}{month}."
 diff --git a/src/ultron/server/pc_control.py b/src/ultron/server/pc_control.py
 index b605b0a43201692b16d32347d0569ac341c3e9bf..b0d9ab2e55bb78891e3f46319a40048056e0a121 100644
 --- a/src/ultron/server/pc_control.py
@@ -1295,7 +1668,7 @@ index 3cffbecd119bf4c652b808779133b414de32b9ce..928115c56301071b578d92df69b81747
                  if cmd in _CHANGES:
                      opened = _opened_name(a["text"])
 diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
-index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a9ccff948 100644
+index 1732a108520aaebd907378d591799b3d30cfe6db..41e2a4315c86466b03c9a1ded1e5f8c4530337f3 100644
 --- a/src/ultron/server/ultron_brain.py
 +++ b/src/ultron/server/ultron_brain.py
 @@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
@@ -1511,7 +1884,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
  def _forget_voice() -> str:
      from ultron import voice_id
  
-@@ -1741,7 +1822,87 @@ def _pilot(on: bool) -> str:
+@@ -1741,7 +1822,85 @@ def _pilot(on: bool) -> str:
      return pilot_mode.set_on(on)
  
  
@@ -1539,8 +1912,6 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
 +
 +
  _INSTANT: list[tuple[re.Pattern[str], Any]] = [
-+    # Local patch: opens the prices and reads them, in Pilot mode too.
-+    (flights.ASKED, lambda m: flights.find(m["a"], m["b"], m[0])),
 +    # Local patch: with only the word "stop" the model searched window after window.
 +    (
 +        re.compile(
@@ -1599,7 +1970,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      (
          re.compile(
              r"(please )?(exit|close|stop|end|leave|turn off|switch off|quit) "
-@@ -1774,6 +1935,15 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1774,6 +1933,15 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          ),
          lambda m: _vision(True),
      ),
@@ -1615,7 +1986,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      (
          re.compile(r"(please )?(forget|delete|reset) my voice( please)?[.!]?", re.I),
          lambda m: _forget_voice(),
-@@ -1907,6 +2077,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
+@@ -1907,6 +2075,16 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
          re.compile(r"(un)?mute( the)?( sound| audio| volume)?", re.I),
          lambda m: ("media_control", {"action": "mute"}),
      ),
@@ -1632,7 +2003,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      (
          # The media key also pauses a web video with sound (YouTube, a Facebook reel).
          re.compile(
-@@ -2055,6 +2235,14 @@ _HEARD_FIXES = [
+@@ -2055,6 +2233,14 @@ _HEARD_FIXES = [
          re.compile(r"\b(?:sentinal|centinel|centennial|sentinel's)\b(?=\s+mode)", re.I),
          "sentinel",
      ),
@@ -1647,7 +2018,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      # A spoken file name: the recognizer writes "config dot ts" or "config period ts",
      # and no tool can act on either (#237).
      (
-@@ -2196,6 +2384,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+@@ -2196,6 +2382,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
          if place:
              return _run_tool(conv, "get_weather", {"location": place}, said)
      if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
@@ -1656,7 +2027,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
          return _run_tool(conv, "web_search", {"query": ask}, said)
      return None
  
-@@ -2291,6 +2481,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+@@ -2291,6 +2479,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
              yield item
  
  
@@ -1718,7 +2089,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
  def reply_events(conv: str, messages: list[dict[str, Any]]):
      """Like reply_stream, but also yields small status dicts for the HUD orb.
  
-@@ -2318,25 +2563,94 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2318,25 +2561,99 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          logger.info("Ignored the desktop mic: the HUD page is listening: %s", last[:80])
          return
      draft = _DRAFTS.pop(conv, None)
@@ -1750,7 +2121,8 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
 +                "Don't do that step again. Look at the screen and do what is left of the request. "
 +                "If nothing is left, tell the user the result."
 +            )
-+
+ 
+-    quick = _instant(conv, last)
 +    talk = [
 +        m
 +        for m in messages
@@ -1784,8 +2156,12 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
 +                last = m["content"]
 +                messages = [*messages[:-1], {"role": "user", "content": last}]
 +                break
- 
--    quick = _instant(conv, last)
++
++    # Local patch: FlightsFinder tab by tab, in Pilot mode too. It takes a minute or two, so
++    # it reports on the way and a "stop" ends it between two tabs.
++    if not went_on and (fly := flights.ASKED.fullmatch(_FILLER.sub("", last.strip()))):
++        yield from flights.search(fly["a"], fly["b"], fly[0])
++        return
 +    quick = None if went_on else _instant(conv, last)
      if quick is not None:
          yield quick
@@ -1817,7 +2193,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
          and desktop_control_enabled()
          and pilot_mode.is_a_request(last) is not False
      ):
-@@ -2395,7 +2709,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2395,7 +2712,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      except Exception:  # live data is a bonus; never block the answer
          logger.exception("ultron prefetch failed")
          live = None
@@ -1828,7 +2204,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
          yield {"type": "effort", "level": "normal", "round": 0}
          logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
          convo.append(
-@@ -2423,12 +2739,19 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2423,12 +2742,19 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
              + "); never say it's done without a tool doing it.",
          }
      )
@@ -1848,7 +2224,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      unverified = False
      stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
      # Picking the target on a page ("the first result") needs a moment of thought:
-@@ -2471,6 +2794,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2471,6 +2797,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  head
                  and not (unverified and not checked)
                  and not head.startswith("<")
@@ -1856,7 +2232,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
                  and len(head.strip()) >= 3
                  and not (
                      word
-@@ -2482,6 +2806,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2482,6 +2809,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  yield (" " if shown else "") + buf.lstrip()
                  shown = True
          content = _thought_out(msg.get("content") or "")
@@ -1865,7 +2241,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
          calls = (
              msg.get("tool_calls") or _text_tool_calls(content) or _bare_call(content)
          )
-@@ -2501,7 +2827,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2501,7 +2830,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  continue
              # 'desktop_click {"id": 15} Done.': never speak a call written as text.
              text = re.sub(r"\b[a-z]+_[a-z_]+\s*\{[^{}]*\}\s*", "", text).strip()
@@ -1874,7 +2250,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
                  yield (" " if shown else "") + text
                  shown = True
              # The model sometimes only *announces* an action ("Opening GitHub now",
-@@ -2568,10 +2894,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2568,10 +2897,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                      f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
                      "something different, or tell the user what is blocking."
                  )
@@ -1908,7 +2284,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
                  if fn.get("name") == "desktop_click":
                      stalled = stalled + 1 if _NO_CHANGE in result else 0
              changed_any = changed_any or "; the page changed" in result
-@@ -2587,6 +2936,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2587,6 +2939,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  {"role": "tool", "tool_call_id": call.get("id", ""), "content": result}
              )
          if conv in _DRAFTS:
@@ -1917,7 +2293,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
              # Read the draft back from code, not the model: what the user
              # approves is exactly what would be sent (no paraphrased recipient).
              yield (" " if shown else "") + _announce(_DRAFTS[conv])
-@@ -2594,14 +2945,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2594,14 +2948,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          if conv in _FINAL:
              yield (" " if shown else "") + _FINAL.pop(conv)
              return
@@ -1956,7 +2332,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
  
  
  def reply(conv: str, messages: list[dict[str, Any]]) -> tuple[str, bool]:
-@@ -2731,6 +3103,8 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+@@ -2731,6 +3106,8 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
          said = ""  # each sentence is remembered as soon as it's complete
          if _unverified_spoken_reply(req.conversation_id, req.spoken, req.messages):
              yield _UNVERIFIED
@@ -1965,7 +2341,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
              return
          try:
              messages = req.messages
-@@ -2764,6 +3138,9 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+@@ -2764,6 +3141,9 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
                      yield item
                  elif req.events:
                      yield event_frame(item)
@@ -1975,7 +2351,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
          except Exception as exc:
              logger.warning("Ultron stream failed: %s", exc)
              detail = _explain_brain_error(exc)
-@@ -2903,14 +3280,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+@@ -2903,14 +3283,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
          "cloud_url": url,
          "cloud_model": model,
          "cloud_auth_set": bool(auth) and auth != "Bearer",
@@ -2002,7 +2378,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
  def _ultron_version() -> str:
      try:
          from ultron import __version__
-@@ -3141,6 +3528,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+@@ -3141,6 +3531,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
      state = route_state() if state is None else state
      local = state["local"]
      has_local = local is not None and has_model(local, LOCAL_MODEL)
@@ -2015,7 +2391,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..54b4c7f5c1490ff1fdcca763c3baa14a
      if state["direct"]:
          return {
              "mode": "hybrid" if has_local else "cloud",
-@@ -3229,7 +3622,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
+@@ -3229,7 +3625,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
      from ultron.server import sentinel_mode
  
      presence = sentinel_mode.last_presence()
@@ -2645,49 +3021,116 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e
 +    assert _encoded("large-v3-turbo", 300) == 3000
 diff --git a/tests/test_flights.py b/tests/test_flights.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..0bb92a62f32336183c3cbb44de3b23e3aabf70be
+index 0000000000000000000000000000000000000000..108041e8257c852e158a4160f6fa772a091de057
 --- /dev/null
 +++ b/tests/test_flights.py
-@@ -0,0 +1,159 @@
-+"""Flights open as a page of prices, and Ultron says the cheapest day.
+@@ -0,0 +1,399 @@
++"""Flights are searched on FlightsFinder, tab by tab, and Ultron says the cheapest it found.
 +
 +Asked for the cheapest flight, Ultron stopped at a flight site's first page, and once typed
 +the site's address into the chat window that happened to be in front."""
 +
 +from __future__ import annotations
 +
++import threading
 +from datetime import date
++from types import SimpleNamespace
 +
 +import pytest
 +
-+from ultron.server import desktop_control, flights as f, pilot_mode, ultron_brain as b
++from ultron.server import flights as f, pilot_mode, ultron_brain as b
 +
 +NYE = date(2026, 12, 31)
 +SAID = "find me the cheapest flight from Kuching to Kuala Lumpur on January. one way, with and without price"
-+AT = "skyscanner.com.my/transport/flights/kch/kul/?adultsv2=1&cabinclass=economy&rtn=0&oym=2701&selectedoday=01"
-+MONTH = [
-+    "#4 ListItem English (UK)MalaysiaRM MYR",
-+    "#21 Button 1 RM\xa0\u200b216, Friday, 1 January 2027, Low price",
-+    "#24 Button 4 RM\xa0\u200b209, Monday, 4 January 2027, Low price",
-+    "#25 Button 5 RM\xa0\u200b207, Tuesday, 5 January 2027, Low price",
-+    "#26 Button 6 RM\xa0\u200b1,209, Wednesday, 6 January 2027",
-+    "#26 Button 31 RM\xa0\u200b254, Sunday, 31 January 2027",
-+]
-+FEBRUARY = [
-+    "#27 Button 1 RM\xa0\u200b99, Monday, 1 February 2027",
-+]
++KL19 = ("KCH", "KUL", date(2027, 1, 19))
++MOMONDO = "https://www.momondo.com/flight-search/KCH-KUL/2027-01-19//1adults?sort=bestflight_a"
++# What momondo shows: filters and an advert with lower prices, then the flights.
++WORDS = (
++    "Results ready. Stops Nonstop RM 205 Times Take-off from KCH Tue 1:30 AM 11:30 PM Airlines "
++    "Select all AirAsia RM 245 Batik Air RM 205 Save RM 50 with our card Best RM 205 Cheapest "
++    "RM 205 Quickest RM 245 Compare 7:40 pm \u2013 9:30 pm Batik Air nonstop 1h 50m KCH - KUL 1 0 "
++    "RM 205 Super Saver Select Compare 7:00 am \u2013 8:50 am AirAsia nonstop KCH - KUL RM 245"
++)
++TABS = [("clicker-52", "KAYAK"), ("clicker-131", "Skyscanner"), ("clicker-51", "momondo"), ("clicker-243", "Skiplagged")]
 +
 +
 +@pytest.fixture
-+def page(monkeypatch):
-+    opened, shown = [], {"elements": MONTH, "address": AT}
-+    monkeypatch.setattr(f.webbrowser, "open", opened.append)
-+    monkeypatch.setattr(f.time, "sleep", lambda _s: None)
-+    monkeypatch.setattr(f, "READ_S", 0.05)
++def clock(monkeypatch):
++    now = [0.0]
++    monkeypatch.setattr(f.time, "monotonic", lambda: now[0])
++    return now
++
++
++def read(clock, *looks, url=MOMONDO, side=False):
++    """_read() on a tab that shows `looks` one after another, then keeps the last."""
++    left = list(looks)
++
++    def pause():
++        clock[0] += 1
++
++    return f._read(lambda: (url, left.pop(0) if len(left) > 1 else left[0]), pause, *KL19, "momondo", side)
++
++
++class Page:
++    closed = False
++    url = f.SITE
++
++    def is_closed(self):
++        return self.closed
++
++    def close(self):
++        self.closed = True
++
++    def bring_to_front(self):
++        pass
++
++
++@pytest.fixture
++def site(monkeypatch, clock):
++    """FlightsFinder without a browser: a month of prices and a fare for each tab and day."""
++    from ultron.server import browser_control
++
++    class Worker:
++        def call(self, job, timeout=60):
++            return job(self)
++
++    s = SimpleNamespace(
++        month={5: 209, 6: 209, 7: 210, 19: 212, 1: 99}, opened=[], pressed=[], web=[], worker=Worker(),
++        fares={"KAYAK": 225, "Skyscanner": 209, "momondo": 205, "Skiplagged": 0}, late={}, pages=[],
++    )  # fmt: skip
++
++    def opens(_w, url):
++        s.opened.append(url)
++        s.pages.append(Page())
++        return s.pages[-1]
++
++    def press(_w, _page, tab):
++        s.pressed.append(tab[1])
++        if tab[1].lower() not in f._OWN_WINDOW:
++            return None
++        s.pages.append(Page())
++        return s.pages[-1]
++
++    def fare(_page, _window, name, _a, _b, day):
++        price = s.fares[name] + s.late.get(day.day, 0)
++        if not s.fares[name]:
++            return f.Fare(name, why="asked whether I'm a person")
++        return f.Fare(name, price, "Batik Air at 10:00")
++
++    monkeypatch.setattr(f, "_LEFT", [])
++    monkeypatch.setattr(browser_control, "_w", lambda: s.worker)
 +    monkeypatch.setattr(b, "desktop_control_enabled", lambda: True)
-+    monkeypatch.setattr(f, "_address", lambda: shown["address"] if opened else "")
-+    monkeypatch.setattr(desktop_control, "run", lambda *_a: {"page": shown})
-+    return opened, shown
++    monkeypatch.setattr(f.webbrowser, "open", s.web.append)
++    monkeypatch.setattr(f, "_open", opens)
++    monkeypatch.setattr(f, "_month_prices", lambda _p, _d: s.month)
++    monkeypatch.setattr(f, "_tabs", lambda _p: TABS)
++    monkeypatch.setattr(f, "_press", press)
++    monkeypatch.setattr(f, "_fare", fare)
++    return s
++
++
++def answer(a, to, said, today=NYE):
++    return "".join(x for x in f.search(a, to, said, today) if isinstance(x, str))
 +
 +
 +@pytest.mark.parametrize(
@@ -2742,63 +3185,198 @@ index 0000000000000000000000000000000000000000..0bb92a62f32336183c3cbb44de3b23e3
 +    assert f.when(said, NYE) == day
 +
 +
-+def test_the_cheapest_day_is_read_off_the_page(page):
-+    opened, _ = page
-+    said = f.find("Kuching", "Kuala Lumpur", SAID, NYE)
-+    assert opened == [
-+        "https://www.skyscanner.com.my/transport/flights/kch/kul/?adultsv2=1&cabinclass=economy&rtn=0&oym=2701"
-+    ]
-+    assert said.startswith(
-+        "The cheapest one-way flight from Kuching to Kuala Lumpur in January 2027 is RM 207, "
-+        "on Tuesday the 5th. Next is RM 209 on Monday the 4th and RM 216 on Friday the 1st."
++def test_the_sites_own_cheapest_is_read_with_its_flight(clock):
++    assert read(clock, WORDS) == f.Fare("momondo", 205, "Batik Air at 19:40")
++
++
++def test_sites_that_write_the_airline_after_the_price(clock):
++    jetradar = (
++        "Direct flights AirAsia RM 241 07:00 am Batik Air Malaysia RM 244 10:00 am More Optimal RM 244 "
++        "Select ticket Batik Air Malaysia 05:30 pm Cheapest \u2068RM\u2069 \u202a241\u202c Baggage +RM 67 "
++        "Select ticket AirAsia 07:55 pm Kuching Tue, Jan 19 Morning departure RM 241"
 +    )
++    url = "https://jetradmy.cheapflightsfinder.com/?flightSearch=KCH1901KULY100"
++    assert read(clock, f._plain(jetradar), url=url) == f.Fare("momondo", 241, "AirAsia at 19:55")
++    skiplagged = (
++        "Nonstop flights from MYR 237 Price MYR 237 - MYR 2,108+ Airlines Select All AirAsia Cheapest Fastest "
++        "Best Cheapest 3:45 PM KCH 5:35 PM KUL Nonstop 1h 50 min MYR 237 Select Batik Air Malaysia 7:00 AM KCH "
++        "8:50 AM KUL Nonstop 1h 50 min MYR 237 Select AirAsia"
++    )
++    url = "https://skiplagged.com/flights/KCH/KUL/2027-01-19?adults=1&children=0"
++    assert read(clock, skiplagged, url=url) == f.Fare("momondo", 237, "Batik Air at 15:45")
 +
 +
-+def test_half_a_calendar_is_not_called_the_whole_month(page):
-+    _, shown = page
-+    shown["elements"] = MONTH[1:3] + FEBRUARY  # it stays like this
-+    said = f.find("Kuching", "KL", "flights in January", NYE)
-+    assert said.startswith("Of the days that show a price, the cheapest") and "RM 209" in said
-+    assert "RM 99" not in said  # that is February
++def test_an_error_page_is_left_sooner(clock):
++    got = read(clock, "No results returned. Oops, something went wrong. Reload")
++    assert got.why == "answered with an error" and clock[0] < f.TAB_S
 +
 +
-+def test_it_waits_until_the_prices_are_all_there(page, monkeypatch):
-+    looks = iter([MONTH[1:2], MONTH[1:4], MONTH])
-+    monkeypatch.setattr(f, "READ_S", 5)
-+    monkeypatch.setattr(desktop_control, "run", lambda *_a: {"page": {"elements": next(looks)}})
-+    assert "RM 207" in f.find("Kuching", "KL", "flights in January", NYE)
-+    assert next(looks, None) is None
++def test_a_site_that_is_still_searching_is_waited_for(clock):
++    early = "25% complete Cheapest RM 230 Quickest RM 245"
++    assert read(clock, "", early, early, WORDS).price == 205
++    clock[0] = 0
++    never_ready = read(clock, early)  # it stays at 25%: the price counts, with that said
++    assert (never_ready.price, never_ready.loading) == (230, True) and clock[0] < f.TAB_S
 +
 +
-+def test_another_page_in_front_is_not_read(page):
-+    """The tab of an earlier request has prices too, for another route or month."""
-+    _, shown = page
-+    assert "RM" not in f.find("Kuching", "Singapore", "flights in January", NYE)
-+    assert "RM" not in f.find("Kuching", "KL", "flights in March", NYE)
-+    shown["elements"] = ["#31 TabItem Cheapest from 218 Malaysian ringgits"]
-+    assert "RM" not in f.find("Kuching", "KL", "on 15 January", NYE)
++def test_a_site_in_its_own_window_gets_time_to_finish(clock):
++    """momondo was once read at 25%: RM 230, while it ended at RM 205."""
++    early = ["25% complete Cheapest RM 230 Quickest RM 245"] * 15
++    assert read(clock, *early, WORDS, side=True) == f.Fare("momondo", 205, "Batik Air at 19:40")
++    clock[0] = 0
++    late = read(clock, early[0], side=True)
++    assert (late.price, late.loading) == (230, True) and clock[0] >= f.SIDE_S
 +
 +
-+def test_no_price_is_made_up(page):
-+    _, shown = page
-+    shown["elements"] = ["#1 Button Press & hold to prove you're a person"]
-+    said = f.find("Kuching", "KL", "flights in January", NYE)
-+    assert "can't read them yet" in said and "RM" not in said
++def test_a_price_that_comes_at_the_last_moment_is_not_lost(clock):
++    got = read(clock, *["Loading results"] * (f.TAB_S - 2), "25% complete Cheapest RM 230")
++    assert (got.price, got.loading) == (230, True)
 +
 +
-+def test_one_day_and_unknown_places_go_to_google_flights(page):
-+    opened, shown = page
-+    shown["elements"] = ["#31 TabItem Cheapest from 218 Malaysian ringgits Learn more about rankin"]
-+    shown["address"] = "google.com/travel/flights?hl=en&curr=MYR&q=one+way+flights+from+Kuching+to+KL+on+2027-01-15"
-+    assert "Friday, 15 January 2027, is RM 218" in f.find("Kuching", "KL", "on 15 January", NYE)
-+    assert "one+way+flights+from+Kuching+to+KL+on+2027-01-15" in opened[0]
-+    said = f.find("Kuching", "Osaka", "in March", NYE)
++@pytest.mark.parametrize("slow", ["momondo", "KAYAK"])
++def test_the_answer_says_which_sites_had_not_finished(site, monkeypatch, slow):
++    whole = f._fare
++
++    def unfinished(*args):
++        got = whole(*args)
++        got.loading = got.site == slow
++        return got
++
++    assert "still searching" not in answer("Kuching", "KL", "on 19 January")
++    monkeypatch.setattr(f, "_fare", unfinished)
++    said = answer("Kuching", "KL", "on 19 January")
++    assert f"{slow} was still searching, so a lower price can still show up." in said
++
++
++@pytest.mark.parametrize(
++    "url",
++    [
++        MOMONDO.replace("01-19", "01-20"),
++        MOMONDO.replace("KCH-KUL", "KCH-SIN"),
++        "https://www.flightsfinder.com/portal/kiwi?originplace=KCH&destinationplace=KUL&outbounddate=01/05/2027",
++    ],
++)
++def test_another_day_or_route_is_not_read(clock, url):
++    assert read(clock, WORDS, url=url) == f.Fare("momondo", why="showed no price")
++
++
++def test_the_day_is_understood_however_a_site_writes_it():
++    portal = "https://x/portal/kiwi?originplace=KCH&destinationplace=KUL&outbounddate=19%2F01%2F2027"
++    for text in ("KCH - KUL 19 JAN 1 traveller", "Tue, Jan 19"):
++        assert f._shows(portal, text, *KL19)
++    assert not f._shows(portal, "KCH - KUL 1 JAN", *KL19)
++    assert not f._shows(portal, "KCH - KUL 19 JUN", *KL19)
++
++
++def test_a_robot_check_is_left_alone(clock):
++    got = read(clock, "Performing security verification. Cheapest RM 1")
++    assert got == f.Fare("momondo", why="asked whether I'm a person") and clock[0] == 1
++
++
++def test_a_month_opens_its_cheapest_days_and_every_tab_of_the_best(site):
++    site.late = {5: 20, 7: 30}  # the calendar is an estimate: the 6th turns out cheapest
++    said = answer("Kuching", "Kuala Lumpur", SAID)
++    assert site.opened[0].startswith(f.SITE + "find-the-cheapest-flights-one-way-now?")
++    assert [u.split("&depart=")[1][:10] for u in site.opened[1:]] == ["01-01-2027", "05-01-2027", "06-01-2027"]
++    assert site.pressed == ["KAYAK", "Skyscanner"] * 3 + ["momondo", "Skiplagged"]
++    assert "RM 99" not in said
++
++
++def test_the_answer_names_the_price_the_site_and_what_was_not_read(site):
++    site.month = {5: 209, 6: 209, 7: 210}
++    site.late = {5: 20, 7: 30}
++    said = answer("Kuching", "Kuala Lumpur", SAID)
++    assert (
++        "The cheapest one-way flight from Kuching to Kuala Lumpur I found listed in January 2027 is RM 205, on "
++        "Wednesday, 6 January 2027: Batik Air at 10:00, on momondo. The same day is RM 209 on Skyscanner "
++        "and RM 225 on KAYAK. Skiplagged asked whether I'm a person. I also opened the 5th, from RM 229 "
++        "and the 7th, from RM 239, on the first tabs only."
++    ) in said
++    # Left open: the best day, and the site with the lowest fare.
++    assert [p.closed for p in site.pages] == [True, True, False, True, False, True]
++    assert not site.web
++
++
++def test_today_and_the_days_before_it_are_not_offered(site):
++    answer("Kuching", "KL", "flights in January", date(2027, 1, 6))
++    assert [u.split("&depart=")[1][:2] for u in site.opened[1:]] == ["07", "19"]
++
++
++def test_one_day_goes_straight_to_its_tabs(site):
++    said = answer("Kuching", "KL", "on 19 January")
++    assert len(site.opened) == 1 and "depart=19-01-2027" in site.opened[0]
++    assert "from=Kuching+%28KCH%29&to=KL+%28KUL%29" in site.opened[0]
++    assert "I found listed is RM 205, on Tuesday, 19 January 2027" in said and "also opened" not in said
++
++
++def test_no_price_is_made_up(site):
++    site.fares = dict.fromkeys(site.fares, 0)
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "no tab gave me a price" in said and "RM" not in said
++    site.month = {}
++    assert "shows no prices" in answer("Kuching", "KL", "flights in January")
++
++
++def test_a_broken_tab_does_not_end_the_search(site, monkeypatch):
++    whole = f._fare
++
++    def breaks(*args):
++        if args[2] == "KAYAK":
++            raise RuntimeError("Page crashed")
++        return whole(*args)
++
++    monkeypatch.setattr(f, "_fare", breaks)
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "RM 205" in said and "KAYAK did not open" in said
++
++
++def test_it_ends_in_time(site, clock, monkeypatch):
++    def slow(*args):
++        clock[0] += 60
++        return f.Fare(args[2], 300)
++
++    monkeypatch.setattr(f, "_fare", slow)
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "RM 300" in said and "Skiplagged had to be left out" in said
++
++
++def test_stop_ends_it_between_two_tabs(site):
++    steps = f.search("Kuching", "KL", "on 19 January", NYE)
++    while "KAYAK" not in site.pressed:
++        next(steps)
++    side = site.pages[1:]
++    assert len(side) == 2 and not any(p.closed for p in side)
++    steps.close()  # what the server does when the window hangs up
++    for thread in threading.enumerate():
++        if thread.daemon and thread.name.startswith("Thread-"):
++            thread.join(1)
++    assert "Skyscanner" not in site.pressed
++    assert all(p.closed for p in side) and not site.pages[0].closed
++
++
++def test_the_next_search_closes_the_tabs_of_the_last_one(site):
++    answer("Kuching", "KL", "on 19 January")
++    before = [p for p in site.pages if not p.closed]
++    assert len(before) == 2
++    before[1].url = "https://www.batikair.com.my/booking"  # the user went on to the seller
++    answer("Kuching", "KL", "on 20 January")
++    assert [p.closed for p in before] == [True, False]
++
++
++def test_return_trips_and_unknown_places_go_to_google_flights(site):
++    said = answer("Kuching", "Osaka", "in March")
 +    assert said == "I've opened Google Flights from Kuching to Osaka, one way, for March 2027."
-+    assert "round+trip" in (f.find("Kuching", "KL", "return, in March", NYE) and opened[-1])
++    assert "round+trip" in (answer("Kuching", "KL", "return, in March") and site.web[-1])
++    assert not site.opened
 +
 +
-+def test_it_works_in_pilot_mode_without_the_mouse(page, monkeypatch):
-+    opened, _ = page
++def test_without_a_browser_it_falls_back(site, monkeypatch):
++    monkeypatch.setattr(f, "_open", lambda *_a: (_ for _ in ()).throw(RuntimeError("no Edge")))
++    said = answer("Kuching", "KL", "on 19 January")
++    assert "stopped halfway" in said and len(site.web) == 1
++
++
++def test_it_works_in_pilot_mode_without_the_mouse(site, monkeypatch):
 +    monkeypatch.setattr(b, "log_action", lambda *_a: None)
 +    monkeypatch.setattr(pilot_mode, "run", lambda *_a, **_k: pytest.fail("drove the mouse"))
 +    b._DRAFTS.clear()
@@ -2807,7 +3385,45 @@ index 0000000000000000000000000000000000000000..0bb92a62f32336183c3cbb44de3b23e3
 +        said = "".join(b.reply_stream("fly", [{"role": "user", "content": SAID}]))
 +    finally:
 +        pilot_mode.set_on(False)
-+    assert len(opened) == 1 and "flight" in said
++    assert "RM 205" in said
++
++
++def test_a_window_closed_by_hand_is_opened_again(monkeypatch):
++    """`pages` still listed the closed window, so the next search found no browser."""
++    import playwright.sync_api
++
++    from ultron.server import browser_control
++
++    class Context:
++        def __init__(self, closed=False):
++            self.closed, self.pages = closed, [Page()]
++
++        def cookies(self, *_):
++            if self.closed:
++                raise RuntimeError("Target page, context or browser has been closed")
++            return []
++
++        def close(self):
++            self.closed = True
++
++        def on(self, *_):
++            pass
++
++    started = []
++
++    def launch(*_args, **_kwargs):
++        started.append(Context())
++        return started[-1]
++
++    worker = object.__new__(browser_control._Worker)
++    worker._ctx, worker._devtools, worker._active = Context(closed=True), False, None
++    worker._pw = SimpleNamespace(chromium=SimpleNamespace(launch_persistent_context=launch))
++    monkeypatch.setattr(browser_control, "_browser_binary", lambda: {"channel": "msedge"})
++    monkeypatch.setattr(playwright.sync_api, "sync_playwright", lambda: None)
++    worker._page()
++    assert len(started) == 1 and worker._ctx is started[0]
++    worker._page()
++    assert len(started) == 1
 diff --git a/tests/test_microphone.py b/tests/test_microphone.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..f6b19e030a77087f963f7b895c43c2f24ac1834f
