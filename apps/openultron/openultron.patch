@@ -31,6 +31,57 @@ index 0000000000000000000000000000000000000000..30c2204bc6f0ef112053d7e38056d256
 +rem Unloads the Qwen 4 that Ultron uses and frees its graphics memory.
 +call "%LOCALAPPDATA%\Programs\Strata\control\bin\strata.cmd" runtime stop --profile ultron
 +timeout /t 4 >nul
+diff --git a/Toggle Ultron.cmd b/Toggle Ultron.cmd
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f8d9691d12478cc15aec247c552f39f38748eef
+--- /dev/null
++++ b/Toggle Ultron.cmd	
+@@ -0,0 +1,45 @@
++@echo off
++setlocal
++rem Turns Ultron and its Qwen 4 on, or both off if either one is running.
++title Ultron on/off
++cd /d "%~dp0"
++set "PY=.venv\Scripts\python.exe"
++set "STRATA=%LOCALAPPDATA%\Programs\Strata\control\bin\strata.cmd"
++set "ULTRON="
++set "QWEN="
++
++"%PY%" -c "import sys; from ultron import launcher as l; sys.exit(10 if l.desktop_processes() else 11)"
++if errorlevel 12 goto failed
++if not errorlevel 10 goto failed
++if not errorlevel 11 set "ULTRON=1"
++curl.exe -s -o nul -m 5 http://127.0.0.1:8080/health
++if not errorlevel 1 set "QWEN=1"
++if defined ULTRON goto off
++if defined QWEN goto off
++
++echo Ultron is off. Turning it on...
++call "%~dp0Start Ultron.cmd"
++exit /b %errorlevel%
++
++:off
++echo Turning Ultron off...
++if not defined ULTRON goto qwen
++"%PY%" -c "import sys; from ultron import launcher as l; l.stop(l.desktop_processes()); sys.exit(1 if l.desktop_processes() else 0)"
++if errorlevel 1 goto failed
++:qwen
++if not defined QWEN goto done
++echo Unloading Qwen 4...
++call "%STRATA%" runtime stop --profile ultron
++curl.exe -s -o nul -m 5 http://127.0.0.1:8080/health
++if not errorlevel 1 goto failed
++:done
++echo.
++echo Ultron and Qwen 4 are off. Open this again to turn them on.
++timeout /t 4 >nul
++exit /b 0
++
++:failed
++echo.
++echo [X] That did not work. The message above says why.
++pause
++exit /b 1
 diff --git a/frontend/src/components/UltronTour.tsx b/frontend/src/components/UltronTour.tsx
 index c7d27ff09703a192caa361aaa604846135dfb3dc..b9898a5b3de04fb2a751db06a35f5dd1a5a2c627 100644
 --- a/frontend/src/components/UltronTour.tsx

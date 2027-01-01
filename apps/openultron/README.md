@@ -128,6 +128,7 @@ Bryan chose to test five models on 2026-12-31. The window now uses Whisper `smal
 ## Daily use
 
 - Open **Ultron** from the desktop. It loads Qwen by itself; the Strata app can stay closed.
+- `Toggle Ultron.cmd` in the OpenUltron folder turns Ultron and Qwen 4 on, or both off if either one is running. Closing the Ultron window stops neither. For a Desktop icon, make a shortcut to this file.
 - `Stop Qwen.cmd` in the OpenUltron folder frees the graphics memory, for example before a game.
 - A Strata app update closes the Qwen that Ultron uses. Unload any model in the Strata app, then open Ultron again.
 
