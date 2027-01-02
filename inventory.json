@@ -2633,9 +2633,9 @@
       "sha256": {
         "agents/openai.yaml": "21d39db24ccf49cabdbba4e0215af9cddcfa2d58d7fa0523603bbb9607cdcd28",
         "assets/Flight-search.html": "a227b90d415929abe3657ee496e89c56fb269ffb3d939ffc644745504be2ebfb",
-        "scripts/fares.py": "bc0381cff61f6278a83f2d3043ecfe429d18601ec6181d3d7c115188435c2951",
-        "scripts/readers.js": "7de7b10d26d513a6b321b4d24ae0ea8d904fd541fecceeb9117ef1290e612c26",
-        "SKILL.md": "138aca6c2b565b20c2554f96127e9e752c6792f5d9d8c9074011254e48dffdc5"
+        "scripts/fares.py": "2663bed4191126825ee6bd5cbbd149d0602625c79dde5159426f914a8693bee2",
+        "scripts/readers.js": "544e519086409ee90fe0531432bf5c5a1e3a16bfc62b310a4b7c8528cb100354",
+        "SKILL.md": "f3435ff2124a3cd05f96023516c5020df29ed6b926914b2475d5694d08c6532f"
       }
     },
     {

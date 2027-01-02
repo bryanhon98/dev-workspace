@@ -1,6 +1,6 @@
 {
   "id": "2027-01-02-flight-finder-every-day",
-  "recorded_at": "2027-01-02T01:10:26Z",
+  "recorded_at": "2027-01-02T01:20:35Z",
   "task": "Make flight-finder find the cheapest flight that can really be bought, one way or return, with or without luggage in the ticket, with the total in MYR as the site shows it.",
   "constraints": [
     "Luggage means check-in luggage already in the ticket price, not an add-on. MYR as the site shows it, never converted.",
@@ -23,7 +23,7 @@
       "official_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "skill_path": "skills/custom/flight-finder",
       "upstream_revision": null,
-      "checked_at": "2027-01-02T01:10:26Z"
+      "checked_at": "2027-01-02T01:20:35Z"
     }
   ],
   "coverage": {
@@ -42,8 +42,8 @@
       },
       {
         "job": "Use the other sites",
-        "chosen": "momondo, Cheapflights and Google's Business list for the three best days. In a longer search Trip.com for the ten best days.",
-        "reason": "They read one day per page. Trip.com joins every day of a short search only, because it showed a robot check after about 30 searches in 17 minutes."
+        "chosen": "momondo, Cheapflights and Google's Business list for the three best days. With luggage, the cheapest day on a site that prints the luggage is always one of them or added as a fourth. In a longer search Trip.com for the ten best days.",
+        "reason": "They read one day per page. Trip.com joins every day of a short search only, because it showed a robot check after about 30 searches in 17 minutes. On equal prices the day on which the other sites are cheap too comes first: on the Kota Kinabalu trip Google listed RM 310 on ten days, and only two of them were cheap with printed luggage elsewhere."
       },
       {
         "job": "Tell whether luggage is in the ticket",
@@ -58,7 +58,7 @@
       {
         "job": "Prove the price",
         "chosen": "The agency's own page before the passenger form, in MYR with taxes, for any payment method. A lower price for payment by FPX, which is Malaysian online banking, is named beside it.",
-        "reason": "Listed prices changed or vanished within minutes. Agencies can be cheaper on their own page than in a comparison site. Trip.com's list showed the FPX price, about 2% less than any other payment: RM 399 against 407 and RM 352 against 359."
+        "reason": "Listed prices changed or vanished within minutes. Agencies can be cheaper on their own page than in a comparison site. Trip.com's list showed the FPX price, about 2% less than any other payment: RM 399 against 407 and RM 352 against 359. momondo's link cannot ask for a currency, so its reading script reports when the page is not in MYR."
       },
       {
         "job": "Stop at the right moment",
@@ -86,7 +86,9 @@
       "Kuching to Kuala Lumpur, 12 May 2027, for one and for two adults: Google listed RM 206 and 411, so its price is for everybody. Traveloka, Trip.com, Skyscanner, momondo and Cheapflights listed the price for one person (201 to 211 for two adults). The Skyscanner script mixed both kinds and was corrected. fares.py multiplies the prices per person.",
       "Kuching to Kuala Lumpur and back, leave 3 to 9 May 2027, 3 or 4 nights, no luggage. A clean agent read all 14 date pairs on four sites without a robot check and answered after 12.7 minutes: RM 407.00 at Trip.com with any payment method, RM 399 with FPX, AirAsia, 3 to 6 May. It answered although fares.py had said twice that 9 pages and 2 lower prices were left. The assistant then read momondo for three date pairs and Cheapflights for two and found nothing below RM 422.",
       "The same Kuala Lumpur return again half an hour later, after fares.py had learned to choose the days itself. A new clean agent gave it all 14 date pairs of all four sites, followed its status twice (read 9 pages, then open the lowest offer) and answered only at FINISHED, after 14.1 minutes, with the same result: RM 407.00 at Trip.com with any payment method, RM 399 with FPX. Its log was checked, not only its report. One Traveloka page did not finish loading, and the agent said so. On another date pair Trip.com also asked RM 399 with FPX and RM 407 with any other payment.",
-      "Small changes after that test: clearer wording, and each reading script now stores itself in the tab. The assistant ran this on momondo, Cheapflights and Google's Business list. Google and momondo refuse the stored script after a pause inside the same call, and accept it as the first command."
+      "Changes after that test: clearer wording, a better choice of days with equal prices, a warning when momondo is not in MYR, and each reading script now stores itself in the tab. The assistant ran the scripts on momondo, Cheapflights and Google's Business list. Google and momondo refuse the stored script after a pause inside the same call, and accept it as the first command.",
+      "The final fares.py with the real prices of two earlier trips, as a replay without opening pages. Kuching to Kota Kinabalu, one way with luggage: it chose 13, 20 and 16 May and ended with RM 353.00 at Royal Brunei, RM 352 with FPX at Trip.com, and RM 309.38 by the airline's rule at Jettzy. Kuala Lumpur to Hong Kong and back with luggage: it chose the three date pairs at RM 990 and ended with RM 989.76.",
+      "All test agents ran on Claude Haiku 5.5, a smaller model than the one that wrote the skill."
     ],
     "sources": [
       "tests/test_hybrid_fares.py",
@@ -105,7 +107,7 @@
       "https://www.ana.co.jp/en/us/travel-information/baggage-information/checked-baggage/",
       "https://www.vietnamairlines.com/ph/en/travel-information/DOT"
     ],
-    "unperformed": "A clean test after those last small changes. Full searches for two or more adults or with children. A large return of more than 62 date pairs from start to finish on live pages: only its logic was tested, with made-up prices. A comparison with 4.0.1 on the same trip. A search in Codex. Installation on a host. The ten-route check in docs/FLIGHT-FINDER-BLIND-CHECK.md."
+    "unperformed": "The final version has had one clean live search, a return without luggage. One way and luggage ran live with earlier versions only, and with the final fares.py as a replay. Full searches for two or more adults or with children. A large return of more than 62 date pairs from start to finish on live pages: only its logic was tested, with made-up prices. momondo really set to another currency: the warning was tested on a page with changed text. A comparison with 4.0.1 on the same trip. A search in Codex. Installation on a host. The ten-route check in docs/FLIGHT-FINDER-BLIND-CHECK.md."
   },
   "feedback": {
     "user_reported": [

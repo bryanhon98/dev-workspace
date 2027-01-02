@@ -48,6 +48,7 @@ One line is one day: time read, date, `finished`, the lowest price and the cheap
 
 - **`links` instead of `link`:** this site needs one page for each day. Trip.com has no next-day arrow, and Traveloka's arrow forgets the luggage on the way back. Paste the section on the first page. On the other pages `window.ff=eval(sessionStorage.ff);ff(1);await ffWait()` is enough, with the `run` of that page. When two sites have `links`, take one of each in the same call: open both, wait 5 seconds, start both, then wait for both. That takes about 16 seconds. Put three or four such rounds in one call. Google and Skyscanner go on reading meanwhile.
 - **`NOT FINISHED`, `STOPPED BY AN ERROR`, `NO BUTTON FOR THE NEXT DAY` or a missing day:** open the link of that day in a new tab and read on from there. Chrome puts old tabs to sleep, and then their buttons do not work.
+- **`NOT IN MYR`:** momondo's link cannot ask for a currency, so the page uses the one that was chosen last. Choose MYR in the menu at the top right of the page and read it again. Never convert a price yourself.
 - **A robot check:** leave that site alone for the rest of the search and go on with the others. Do not solve it or try to get around it. Say so in the answer. Trip.com showed one after about 30 searches in 17 minutes. So fares.py leaves it out of this step when it would need more than 21 pages. If a site stops halfway, keep what it has read. Skyscanner showed one after many searches in one night.
 - **Pop-ups:** close sign-in prompts and adverts. Never sign in.
 - **Not usable:** flights marked `SELF-TRANSFER`, because a missed connection is then the traveller's own loss, and student, youth, senior or group fares. A `Discounted fare` on Trip.com or Skyscanner is usable if the agency's page names no condition for the buyer.
@@ -89,7 +90,7 @@ Put `read` next to `query`: for each site the lowest usable price of **every** d
 The output starts with `status`, which says what to do next. Do it, add the new prices, and run fares.py again, until it says `FINISHED`.
 
 - `pages`: only for a large return. The other lengths of stay for the five best departure days. Read them as in step 2.
-- `missing`: links that are not read yet: momondo, Cheapflights and `google business`, which is Google's Business list, for the three best days, and Trip.com for the ten best days when step 2 left it out. Read them as in step 2, in one tab per site, with `ff(1)` or `ff(1,10)`. momondo and Cheapflights share one section, and `google business` uses the section of Google. Three pages on each site take about one minute.
+- `missing`: links that are not read yet: momondo, Cheapflights and `google business`, which is Google's Business list, for the three best days, with luggage sometimes four, and Trip.com for the ten best days when step 2 left it out. Read them as in step 2, in one tab per site, with `ff(1)` or `ff(1,10)`. momondo and Cheapflights share one section, and `google business` uses the section of Google. Three pages on each site take about one minute.
 - `open_next`: listed prices that can still beat what you have confirmed, as totals for everybody, lowest first. Open them as in step 4.
 
 ## 4. Confirm at the agency

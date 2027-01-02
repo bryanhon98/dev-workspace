@@ -240,24 +240,47 @@ class HybridTests(unittest.TestCase):
 
     def test_best_days_add_business(self):
         q = dict(self.q,nights=[5,6])
-        found = fares.best_days(q, ["2028-03-03/2028-03-08"])
+        prices = {"google":{"2028-03-03/2028-03-08":300}}
+        found = fares.best_days(q, prices)
         self.assertEqual(list(found), ["2028-03-03/2028-03-08"])
         self.assertEqual(set(found["2028-03-03/2028-03-08"]), {"google","skyscanner","trip.com","momondo","cheapflights",
                                                                "traveloka","google business"})
         self.assertIn("9=3", google(found["2028-03-03/2028-03-08"]["google business"]))
         self.assertIn("3.2=2028-03-08", google(found["2028-03-03/2028-03-08"]["google business"]))
-        self.assertNotIn("google business", fares.best_days(dict(q,cabin="Business"), ["2028-03-03/2028-03-08"])["2028-03-03/2028-03-08"])
+        self.assertNotIn("google business", fares.best_days(dict(q,cabin="Business"), prices)["2028-03-03/2028-03-08"])
 
     def test_more_than_three_best_days_go_to_trip_com_only(self):
         q = dict(self.q,dates=["2028-03-01","2028-03-31"])
-        found = fares.best_days(q, ["2028-03-20","2028-03-02","2028-03-09","2028-03-28","2028-03-05"])
+        def cheapest_first(keys):
+            return {"google":{key:300+i for i,key in enumerate(keys)}}
+        found = fares.best_days(q, cheapest_first(["2028-03-20","2028-03-02","2028-03-09","2028-03-28","2028-03-05"]))
         self.assertEqual([(day,len(sites)) for day,sites in found.items()],
                          [("2028-03-20",7),("2028-03-02",7),("2028-03-09",7),("2028-03-28",1),("2028-03-05",1)])
         self.assertEqual(list(found["2028-03-28"]), ["trip.com"])
         # Each cabin has its own best days.
         keys = ["2028-03-20 Economy","2028-03-02 Economy","2028-03-09 Economy","2028-03-28 Economy","2028-03-05 Business"]
-        found = fares.best_days(dict(q,cabin=["Economy","Business"]), keys)
+        found = fares.best_days(dict(q,cabin=["Economy","Business"]), cheapest_first(keys))
         self.assertEqual([(key,len(sites)) for key,sites in found.items()], list(zip(keys,(6,6,6,1,6))))
+
+    def test_equal_prices_are_decided_by_the_other_sites(self):
+        # Kuching to Kota Kinabalu, 2 January 2027: Google listed Royal Brunei at RM 310 on ten days. On two of them
+        # Skyscanner listed it at 350 with luggage. Those two days come first, also when prices are opened.
+        days = ["2027-05-04","2027-05-06","2027-05-08","2027-05-13","2027-05-20"]
+        q = dict(self.q,route=["KCH","BKI"],dates=["2027-05-04","2027-05-20"],kg=10)
+        prices = {"google":dict.fromkeys(days,310),"skyscanner":{**dict.fromkeys(days,551),days[3]:350,days[4]:350},
+                  "traveloka":dict.fromkeys(days,559)}
+        self.assertEqual(fares.ranking(q,prices), days[3:]+days[:3])
+        self.assertEqual(list(fares.best_days(q,prices)), days[3:]+days[:1])
+        todo = self.finish_check(prices)
+        self.assertEqual([(x["price"],x["day"]) for x in todo["open_next"][:2]], [("310",days[3]),("310",days[4])])
+
+    def test_the_cheapest_day_with_printed_luggage_is_always_checked(self):
+        days = ["2027-05-04","2027-05-06","2027-05-08","2027-05-13"]
+        prices = {"google":{**dict.fromkeys(days,300),days[3]:400},"skyscanner":{**dict.fromkeys(days,551),days[3]:350}}
+        q = dict(self.q,route=["KCH","BKI"],dates=["2027-05-04","2027-05-20"],kg=10)
+        self.assertEqual(list(fares.best_days(q,prices)), days)
+        self.assertEqual(len(fares.best_days(q,prices)[days[3]]), 7)
+        self.assertEqual(list(fares.best_days(dict(q,kg=0),prices)), days[:3])
 
     def test_luggage_by_the_airlines_rule_gets_its_own_line(self):
         # Kuching to Kota Kinabalu, read on 2 January 2027. Trip.com prints 25 kg. Jettzy prints nothing about luggage.
@@ -397,11 +420,11 @@ class HybridTests(unittest.TestCase):
         todo = check()
         self.assertEqual({(x["site"],x["covers"][:24]) for x in todo["pages"]},
                          {(site,f"2028-03-{days}") for site in ("google","skyscanner") for days in
-                          ("05 to 2028-03-07","09 to 2028-03-09","20 to 2028-03-20")})
+                          ("05 to 2028-03-06","08 to 2028-03-09","20 to 2028-03-20")})
         self.assertEqual(sum(int(x["run"][3:].split(",")[0]) for x in todo["pages"]), 2*5*6)
         # Google then reads the other lengths of stay. Skyscanner gives up, which must not stop the search.
         for key in every:
-            if key[8:10] in ("05","06","07","09","20") and key not in first:
+            if key[8:10] in ("05","06","08","09","20") and key not in first:
                 read["google"][key] = 990
         read["skyscanner"]["other days"] = "robot check"
         # One forgotten date pair gets its link before the best days are chosen.

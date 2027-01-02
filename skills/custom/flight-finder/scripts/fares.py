@@ -311,23 +311,29 @@ def add_up(q, one_way):
 
 
 def ranking(q, prices):
-    """Every search with a usable price, cheapest first, from the sites that read every day."""
-    lowest = {}
+    """Every search with a usable price, cheapest first, from the sites that read every day.
+
+    When the lowest price is equal, the day on which the next site is cheaper too comes first."""
+    listed = {}
     for site in daily(q):
         for key, price in prices.get(site, {}).items():
             if price is not None:
-                each = number(price) / (q["adults"] if site == "google" else 1)
-                lowest[key] = min(each, lowest.get(key, each))
-    return sorted(lowest, key=lambda key: (lowest[key], key))
+                listed.setdefault(key, []).append(number(price) / (q["adults"] if site == "google" else 1))
+    return sorted(listed, key=lambda key: (sorted(listed[key]) + [Decimal("Infinity")], key))
 
 
-def best_days(q, ranked):
-    """Links for the cheapest days of each cabin. An Economy search also gets Google's Business list."""
+def best_days(q, prices):
+    """Links for the cheapest days of each cabin. An Economy search also gets Google's Business list.
+
+    With luggage, the cheapest day of the sites that show the luggage always belongs to them. Google shows none, and its
+    price by the airline's rule can be low on many days."""
     searches, found, seen = plan(q), {}, {}
-    for key in ranked:
+    shown = ranking(q, {site: x for site, x in prices.items() if site in SHOW_LUGGAGE}) if q.get("kg") else []
+    first = {cabin_of(q, key): key for key in reversed(shown)}
+    for key in ranking(q, prices):
         cabin = cabin_of(q, key)
         seen[cabin] = seen.get(cabin, 0) + 1
-        if seen[cabin] <= BEST:
+        if seen[cabin] <= BEST or key == first.get(cabin):
             found[key] = dict(searches[key])
             if q["cabin"] == "Economy":
                 found[key]["google business"] = google(q, *(key.split("/") + [None])[:2], "Business")
@@ -479,7 +485,7 @@ def still_to_do(q, data, found):
                     **overview(q, more, sites)}
     if missing:
         return {"status": todo + "read the links in missing first and add their prices to read", "missing": missing}
-    for key, sites in best_days(q, ranked).items():
+    for key, sites in best_days(q, prices).items():
         for site, link in sites.items():
             if gaps(read.get(site, {}), [key]):
                 missing.setdefault(key, {})[site] = link
@@ -502,6 +508,8 @@ def still_to_do(q, data, found):
             people = 1 if site == "google" else q["adults"]
             if limit is None or (number(price) + 1)*people <= limit:
                 lower.append((number(price)*people, key, site))
+    # Equal prices: the best day first.
+    lower.sort(key=lambda x: (x[0], ranked.index(x[1]) if x[1] in ranked else len(ranked), x[2]))
     unopened, steps = [site for sites in missing.values() for site in sites], []
     if unopened:
         minutes = -(-max(map(unopened.count, unopened))*SECONDS // 60)
@@ -511,7 +519,7 @@ def still_to_do(q, data, found):
     done = "FINISHED, answer now" + (f" and name the {len(lower)} lower prices that were not opened" if lower else "")
     return {"status": todo + "; then ".join(steps) if steps else done, "missing": missing,
             "open_next": [{"price": str(price), "day": key, "site": site, "link": searches[key][site]}
-                          for price, key, site in sorted(lower)[:5]],
+                          for price, key, site in lower[:5]],
             "lower_prices_left": len(lower), **({"not_read": not_read} if not_read else {})}
 
 
