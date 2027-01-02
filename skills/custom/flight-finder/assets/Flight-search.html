@@ -105,7 +105,7 @@ footer{margin:18px 2px 0;color:var(--muted);font-size:13px}
 <label>Adults<input id="adults" type="number" value="1" min="1" max="99" step="1" required></label>
 <label>Cabin<select id="cabin"><option selected>Economy and Business</option><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
 <label>Cabin bag per adult<select id="hand"><option>Personal item only</option><option selected>7 kg</option><option>8 kg</option><option>10 kg</option><option>12 kg</option></select></label>
-<label>Checked bag<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
+<label>Checked bag in the fare<select id="bag"><option selected>None</option><option>10 kg</option><option>15 kg</option><option>20 kg</option><option>23 kg</option><option>25 kg</option><option>30 kg</option><option>32 kg</option></select></label>
 <label>Checked bag allocation<select id="allocation"><option>Per adult</option><option>One bag for the party</option></select></label>
 <label>Flight stops<select id="stops"><option>Nonstop only</option><option>Up to 1 stop</option><option selected>Any number</option></select></label>
 <label>Compare prices in<select id="currency"><option>MYR</option><option>SGD</option><option>USD</option><option>JPY</option><option>KRW</option><option>THB</option><option>IDR</option><option>EUR</option><option>GBP</option><option>AUD</option><option>HKD</option><option>CNY</option><option>INR</option></select></label>
@@ -180,14 +180,14 @@ const notes=[
 ];
 function getTrip(){
  const people=Number(val('adults')),hand=val('hand')==='Personal item only'?'personal item only':'one '+val('hand')+' cabin bag';
- const bag=val('bag')==='None'?'no checked bag required':'one '+val('bag')+' checked bag';
+ const bag=val('bag')==='None'?'no checked bag required':'one '+val('bag')+' checked bag already included in the fare';
  const dates='Depart '+range('start','end')+(round?'. Return '+range('back','last'):'')+'.';
  const stop=val('stops')==='Any number'?'Any number of stops allowed':val('stops')+' each way';
  return [
  'Find the cheapest '+(round?'return':'one-way')+' flights from '+val('from')+' to '+val('to')+'. '+dates,
  people+' adult'+(people===1?'':'s')+', '+val('cabin')+(val('cabin')==='Economy and Business'?', compared separately':'')+'. Per adult on every leg, '+hand+(val('allocation')==='Per adult'?' and '+bag+'.':'. For the entire party on every leg, '+bag+'.'),
  stop+'. '+(el('separate').checked?'Show self-transfers separately with risks.':'Exclude self-transfers and unprotected separate tickets.'),
- 'Use Malaysia as the sales market. Compare the total for everyone in '+val('currency')+'. '+(el('wide').checked?'Run a wider search.':'Run a standard search.'),
+ 'Use Malaysia as the sales market. Compare the total for everyone in '+val('currency')+' as the seller shows it, never converted. '+(el('wide').checked?'Run a wider search.':'Run a standard search.'),
  val('extra')?'Other preferences — '+val('extra'):'',
  'Search only. Use public pages. No account access or purchases.'
  ].filter(Boolean).join(' ');
@@ -204,30 +204,18 @@ function dayList(a,b){
  for(let d=val(a);d<=val(b);d=ahead(d,1))list.push(d);
  return list;
 }
-function weekPages(cabin){
- // Each page shows the flights 3 days either side of its date, so one page covers 7 dates.
- const starts=(a,b)=>dayList(a,b).filter((d,i)=>i%7===0),near=d=>ahead(d,3)+'-flexible-3days/';
- const path={'Premium economy':'premium/',Business:'business/',First:'first/'}[cabin]||'';
- const weeks=starts('start','end').flatMap(out=>round?starts('back','last').filter(back=>ahead(back,6)>=out).map(back=>[out,back<out?out:back]):[[out]]);
- return weeks.map(legs=>legs.map(d=>dateText(d)+' to '+dateText(ahead(d,6))).join(', return ')
-  +': https://www.cheapflights.com.my/flight-search/'+(val('from')+'-'+val('to')).toUpperCase()+'/'+legs.map(near).join('')+path+val('adults')+'adults?sort=price_a');
-}
 function tasks(){
- // Week pages first. Then one Google page for each date, because Google's price calendar can leave out airlines.
+ // One Google page for each date, because price calendars and 7-day pages show old prices or leave out airlines.
  const most=31,end=' Do not sign in, select a flight or book.',people=val('adults')+' adult'+(val('adults')==='1'?'':'s');
  const cut=(rows,kind)=>rows.slice(0,most).join('\n')+(rows.length>most?'\nOnly the first '+most+' of '+rows.length+' '+kind+' are listed. Choose shorter date ranges for the rest.':'');
  const trip=cabin=>'check that it shows '+val('from')+' to '+val('to')+', '+(round?'round trip':'one way')+', '+people+', '+cabin+'. ';
  const what='airline, departure time, airports, stops, cabin and price.'+end;
  const pairs=dayList('start','end').flatMap(out=>round?dayList('back','last').filter(back=>back>=out).map(back=>[out,back]):[[out,'']]);
  const cabins=val('cabin')==='Economy and Business'?['Economy','Business']:[val('cabin')];
- const weekly=pairs.length>1&&['from','to'].every(id=>/^[a-z]{3}$/i.test(val(id)));
- const list=weekly?cabins.map(cabin=>cabin+' by week. Each page shows 7 departure dates'+(round?' and 7 return dates':'')+'. Open each page and repeat the task.\n'
-  +cut(weekPages(cabin),'week pages')
-  +'\nTask: On the open page, '+trip(cabin)+'Report the lowest price for each departure date in the Flexible dates table. Then report the 5 lowest fares with date, '+what):[];
- list.push(...cabins.map(cabin=>cabin+' on Google Flights. '+(weekly?'Open only the cheapest dates from the week pages':'Open each page')+' and repeat the task.\n'
+ const list=cabins.map(cabin=>cabin+' on Google Flights. Open each page and repeat the task.\n'
   +cut(pairs.map(([out,back])=>dateText(out)+(back?' to '+dateText(back):'')+': '+pageLink(cabin,out,back)),'date pairs')
   +'\nTask: On the open Google Flights page, '+(cabin==='Premium economy'?'set the cabin to Premium economy. Then ':'')+trip(cabin)
-  +'Click Cheapest and wait until a flight shows the price on that tab. Report the date and the 5 lowest fares with '+what));
+  +'Click Cheapest and wait until a flight shows the price on that tab. Report the date and the 5 lowest fares with '+what);
  list.push('Best fare at the seller. Open the page of the best flight at the airline or seller, before any passenger details.\nTask: On the open page, report the seller, flight number, date, times, airports, cabin, total price, fees, cabin bag and checked bag allowance. Say "not shown" for missing details.'+end);
  return list.map((text,i)=>(i+1)+'. '+text).join('\n\n')+'\n\nThen give the replies to Claude or Codex to compare. Trip: '+getTrip();
 }

@@ -1,0 +1,128 @@
+{
+  "id": "2027-01-02-flight-finder-every-day",
+  "recorded_at": "2027-01-02T01:10:26Z",
+  "task": "Make flight-finder find the cheapest flight that can really be bought, one way or return, with or without luggage in the ticket, with the total in MYR as the site shows it.",
+  "constraints": [
+    "Luggage means check-in luggage already in the ticket price, not an add-on. MYR as the site shows it, never converted.",
+    "The owner's four search engines: Google Flights, Skyscanner, momondo and Cheapflights. KAYAK is out.",
+    "Public pages only. No sign-in, personal details, reservation or payment. Robot checks are left alone.",
+    "Test trips chosen by the assistant. The Chrome profile was already signed in to Google."
+  ],
+  "device_alias": "windows-2",
+  "candidates": [
+    {
+      "identity": "flight-finder",
+      "version": "5.0.0",
+      "observed_revision": null,
+      "review_depth": "Rewritten and tested in live searches by agents without earlier context.",
+      "fit": "Reads every day in the real result lists of Google Flights, Skyscanner and Traveloka, and of Trip.com when that takes no more than 21 pages. Checks the best days on the other sites and proves the price on the agency's own page.",
+      "overlap": "Replaces 4.0.1. OpenUltron has its own flight search by voice.",
+      "prerequisites": "A browser tool that opens pages and runs JavaScript in them. Python 3.10+.",
+      "costs": "No money. One search took a test agent 10 to 21 minutes and 210,000 to 340,000 tokens.",
+      "uncertainties": "Sites change their pages, and then a reading script can stop working. Prices for two or more adults, children and special fares need a check by hand.",
+      "official_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
+      "skill_path": "skills/custom/flight-finder",
+      "upstream_revision": null,
+      "checked_at": "2027-01-02T01:10:26Z"
+    }
+  ],
+  "coverage": {
+    "scope": "Six public flight sites and the agencies that they lead to. No new skill search.",
+    "queries": [
+      "cheapest flight",
+      "price calendar",
+      "luggage included",
+      "return fare"
+    ],
+    "jobs": [
+      {
+        "job": "Find the cheapest days",
+        "chosen": "Read every day in the result lists of Google Flights, Skyscanner and Traveloka at the same time, about 16 seconds a day. Trip.com joins them when that takes no more than 21 pages.",
+        "reason": "Calendars show the last price somebody saw. For Kuching to Singapore in March 2027 three calendars each named a wrong cheapest day. On every test trip the cheapest day came from the first three sites, and no single site found it every time. On the Hong Kong trip Trip.com listed the lowest price with luggage for 9 of 14 date pairs, by up to RM 197, while Skyscanner could not be read. Its list can show the price for payment by FPX, about 2% less, and two of the nine were lower by only RM 4 and RM 12. The winner stayed the same."
+      },
+      {
+        "job": "Use the other sites",
+        "chosen": "momondo, Cheapflights and Google's Business list for the three best days. In a longer search Trip.com for the ten best days.",
+        "reason": "They read one day per page. Trip.com joins every day of a short search only, because it showed a robot check after about 30 searches in 17 minutes."
+      },
+      {
+        "job": "Tell whether luggage is in the ticket",
+        "chosen": "The weight printed on the ticket. Google and Cheapflights print none, so there only airlines that include luggage in every Economy ticket are read.",
+        "reason": "The owner's idea holds for these airlines: on their own pages Malaysia Airlines, Royal Brunei, Singapore Airlines, Cathay Pacific, China Airlines, EVA Air, STARLUX, Korean Air and Japan Airlines gave at least 20 kg with the cheapest Economy ticket within Asia, and Firefly 10 kg. It does not hold for others: Batik Air sells the same seat without luggage and with 20 kg, and China Eastern, ANA and Vietnam Airlines have tickets without luggage on some routes. Google's own line about bags was wrong for Malaysia Airlines. A ticket whose agency prints no luggage gets its own line and cannot be the winner. AirAsia and similar airlines sold with paid luggage are shown apart as a bundle."
+      },
+      {
+        "job": "Price a return",
+        "chosen": "Read each date pair as a return. Add up one-way prices only for large searches, then read the best days again",
+        "reason": "Some airlines sell a return for much less than two one-way tickets."
+      },
+      {
+        "job": "Prove the price",
+        "chosen": "The agency's own page before the passenger form, in MYR with taxes, for any payment method. A lower price for payment by FPX, which is Malaysian online banking, is named beside it.",
+        "reason": "Listed prices changed or vanished within minutes. Agencies can be cheaper on their own page than in a comparison site. Trip.com's list showed the FPX price, about 2% less than any other payment: RM 399 against 407 and RM 352 against 359."
+      },
+      {
+        "job": "Stop at the right moment",
+        "chosen": "fares.py wants the price of every day on every site, chooses the best days itself and prints a status: what is left to read or open, or FINISHED. The search ends when nothing is left, or after 12 opened offers.",
+        "reason": "Two test agents stopped early. The second one ignored \"finished\": false and had given the script only 3 of 14 date pairs, so it could not warn about the lower prices of the others."
+      }
+    ]
+  },
+  "decision": {
+    "proposed": "Install 5.0.0 after the owner agrees.",
+    "completed": "Version 5.0.0 is saved in this repository with its unit tests. It is not installed on any host, and nothing was booked. The old scripts/flight_search.py, which opened its own browser, was removed together with its test. Git history keeps both."
+  },
+  "evidence": {
+    "tests": [
+      "Calendars, Kuching to Singapore, March 2027: Skyscanner named 16 March at RM 115, really 163. Traveloka named 22 March at 113, really 139. Google named 19 March at 133, really 153. The real cheapest days were 23 March at 101, 1 March at 104 and 13 March at 110. The RM 101 ticket was gone 15 minutes later.",
+      "Kuala Lumpur to Bangkok, one way, any day in April 2027, no luggage. An agent with a first draft read all 30 days on three sites in 18.7 minutes but confirmed nothing. The assistant then confirmed RM 247.48 with taxes at LY.com, opened from Google: AirAsia, 24 April, 16:55. Traveloka asked RM 250.21 for the same flight. All sites were within RM 4 on the cheap days.",
+      "Kuala Lumpur to Taipei and back, leave 3 to 12 May 2027, 5 to 7 nights, luggage in the ticket. An agent with the same draft needed 20.8 minutes and confirmed RM 1,167.98 on Traveloka's passenger page: Batik Air, 6 to 11 May, 20 kg both ways. The assistant read all 30 date pairs again in the same hour and found nothing lower. Only Traveloka led straight to this winner.",
+      "A list price that was not real: Skyscanner showed Batik Air with luggage at RM 1,140 for 6 to 11 May. Its own list of agencies asked RM 1,207.",
+      "Returns against two one-way tickets with luggage on Traveloka, from Kuala Lumpur: Hong Kong 1,248 against 1,427, Tokyo 1,719 against 2,063, Taipei 1,241 against 1,425, Seoul 1,263 against 1,263. So returns are read as returns.",
+      "Traveloka's next-day button forgets the luggage on the way back: it showed 1,171 for 7 to 12 May, and the link of that date pair showed 1,241. So each date pair with luggage gets its own link.",
+      "Trip.com showed its robot check twice, after about 55 searches in 16 minutes and after about 31 in 17 minutes. Skyscanner showed one once, after several test runs in one night. Pages opened by the assistant counted too.",
+      "SkillSpector, static scan: a first version was HIGH (79), because the scanner read the currency sign RM as the delete command and JavaScript template quotes as shell commands. Rewritten in a plain form, the result is LOW (0), SAFE, with full coverage. The reading script stores its own text in the browser tab and runs it again on the next page of the same site.",
+      "Kuching to Kota Kinabalu, one way, 3 to 23 May 2027, luggage in the ticket. A clean agent read all 21 days on three sites in about 6 minutes and answered after 10.5 minutes: RM 352.00 at Trip.com, Royal Brunei via Brunei, 13 May, 25 kg printed. Its screenshot shows that this was the price for payment by FPX. The normal price was RM 359, so for everybody else the airline's own page was the lowest: RM 353.00 for the same flights with 25 kg. The agency Jettzy, found through Google, asked RM 309.38 but printed no luggage. The agent had read the other sites for only one of its four best days and had left a listed RM 350 unopened. fares.py now reports such gaps, and a unit test holds this case.",
+      "Kuala Lumpur to Hong Kong and back, leave 10 to 16 May 2027, 6 or 7 nights, luggage in the ticket. A clean agent with the finish check answered after 11.4 minutes: RM 990 at Traveloka, opened from Google, Royal Brunei via Brunei, 12 to 19 May, 25 kg both ways. Skyscanner showed its robot check on the first page and was left out. Ten minutes later the assistant reached the passenger page: RM 989.76, 25 kg. It read momondo and Trip.com for all 14 date pairs and found nothing lower with luggage. Traveloka's own list asked RM 1,007 for the same ticket, so the answer must carry the link that leads to the lower price.",
+      "Kuching to Kuala Lumpur, 12 May 2027, for one and for two adults: Google listed RM 206 and 411, so its price is for everybody. Traveloka, Trip.com, Skyscanner, momondo and Cheapflights listed the price for one person (201 to 211 for two adults). The Skyscanner script mixed both kinds and was corrected. fares.py multiplies the prices per person.",
+      "Kuching to Kuala Lumpur and back, leave 3 to 9 May 2027, 3 or 4 nights, no luggage. A clean agent read all 14 date pairs on four sites without a robot check and answered after 12.7 minutes: RM 407.00 at Trip.com with any payment method, RM 399 with FPX, AirAsia, 3 to 6 May. It answered although fares.py had said twice that 9 pages and 2 lower prices were left. The assistant then read momondo for three date pairs and Cheapflights for two and found nothing below RM 422.",
+      "The same Kuala Lumpur return again half an hour later, after fares.py had learned to choose the days itself. A new clean agent gave it all 14 date pairs of all four sites, followed its status twice (read 9 pages, then open the lowest offer) and answered only at FINISHED, after 14.1 minutes, with the same result: RM 407.00 at Trip.com with any payment method, RM 399 with FPX. Its log was checked, not only its report. One Traveloka page did not finish loading, and the agent said so. On another date pair Trip.com also asked RM 399 with FPX and RM 407 with any other payment.",
+      "Small changes after that test: clearer wording, and each reading script now stores itself in the tab. The assistant ran this on momondo, Cheapflights and Google's Business list. Google and momondo refuse the stored script after a pause inside the same call, and accept it as the first command."
+    ],
+    "sources": [
+      "tests/test_hybrid_fares.py",
+      "tests/test_flight_finder_form.py",
+      "https://www.askmh.malaysiaairlines.com/faq/s/article/How-much-is-my-free-baggage-allowance",
+      "https://www.flyroyalbrunei.com/brunei/en/information/checked-baggage/",
+      "https://www.singaporeair.com/en_UK/my/travel-info/baggage/checked-baggage/",
+      "https://flights.cathaypacific.com/en_US/fare-classes.html",
+      "https://www.china-airlines.com/us/en/prepare-for-the-fly/information/baggage/checked-baggage",
+      "https://www.evaair.com/en-global/fly-prepare/baggage/free-baggage/checked-baggage/",
+      "https://www.starlux-airlines.com/en-US/booking/product/fare-product",
+      "https://www.koreanair.com/contents/plan-your-travel/baggage/checked-baggage/free-baggage",
+      "https://www.jal.co.jp/jp/en/inter/baggage/checked/",
+      "https://www.fireflyz.com.my/my/en/plan-a-trip/travel-information.html",
+      "https://www.ceair.com/global/en_USD/Announcement/BaggageService/FreeBaggageAllowanceandSpecifications/",
+      "https://www.ana.co.jp/en/us/travel-information/baggage-information/checked-baggage/",
+      "https://www.vietnamairlines.com/ph/en/travel-information/DOT"
+    ],
+    "unperformed": "A clean test after those last small changes. Full searches for two or more adults or with children. A large return of more than 62 date pairs from start to finish on live pages: only its logic was tested, with made-up prices. A comparison with 4.0.1 on the same trip. A search in Codex. Installation on a host. The ten-route check in docs/FLIGHT-FINDER-BLIND-CHECK.md."
+  },
+  "feedback": {
+    "user_reported": [
+      "With luggage means like Malaysia Airlines: already in the ticket, not added on.",
+      "Prices must be in MYR as the site shows them, not converted by the assistant.",
+      "Wants one answer that needs no second check at other sites."
+    ],
+    "observed": [],
+    "inferred": []
+  },
+  "revisit_when": [
+    "When a site changes its page and a reading script stops working",
+    "When an airline changes the luggage of its cheapest ticket",
+    "When Trip.com shows its robot check in normal use",
+    "After the ten-route blind check"
+  ],
+  "supersedes": [
+    "2026-12-24-flight-finder-live-check"
+  ]
+}

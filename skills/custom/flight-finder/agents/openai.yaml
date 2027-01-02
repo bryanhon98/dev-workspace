@@ -1,4 +1,4 @@
 interface:
   display_name: "Flight Finder"
-  short_description: "Compare flights, checked bags and seller totals"
-  default_prompt: "Use $flight-finder to compare live Economy and Business fares or write short Freefall tasks for open flight pages."
+  short_description: "Find the cheapest flight and prove the total in MYR"
+  default_prompt: "Use $flight-finder to find the cheapest flight for my trip and confirm the total in MYR on the agency's own page."
