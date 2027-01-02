@@ -3074,10 +3074,26 @@ index 03ef853bd77f71cfb9f39a19754bc33b44544702..de7a7688e07a4c06555ed6f6bf2b247f
                  try:
                      segments_iter, info = model.transcribe(tmp.name, **kwargs)
 diff --git a/src/ultron/ultron_desktop.py b/src/ultron/ultron_desktop.py
-index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e64a753d3 100644
+index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..c6745c5318460b47fdbb37c82fe6ec974bf18135 100644
 --- a/src/ultron/ultron_desktop.py
 +++ b/src/ultron/ultron_desktop.py
-@@ -42,6 +42,7 @@ import numpy as np
+@@ -21,6 +21,7 @@ from __future__ import annotations
+ 
+ import collections
+ import ctypes
++import io
+ import json
+ import logging
+ import os
+@@ -32,6 +33,7 @@ import subprocess
+ import sys
+ import threading
+ import time
++import wave
+ import webbrowser
+ from pathlib import Path
+ from urllib.parse import urlparse
+@@ -42,6 +44,7 @@ import numpy as np
  from ultron import first_run, voice_id
  from ultron.core.paths import get_config_dir
  from ultron.server.browser_control import LINUX_BROWSERS
@@ -3085,7 +3101,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
  
  ROOT = Path(__file__).resolve().parents[2]
  HOME_DIR = get_config_dir()
-@@ -81,11 +82,13 @@ _STOP = re.compile(
+@@ -81,11 +84,13 @@ _STOP = re.compile(
  )
  # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
  _ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|alltron|all tron|ul tron|ultra on|ultraon|old ron|ultrón)"
@@ -3103,7 +3119,45 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
  _VIRTUAL = re.compile(
      r"virtual|oculus|vad|stereo mix|sound mapper|hands-free|cable|voicemeeter", re.I
  )
-@@ -507,9 +510,12 @@ class Mouth:
+@@ -471,6 +476,37 @@ def owner_voice(audio: np.ndarray) -> bool:
+         return voice_id.is_owner(audio)
+ 
+ 
++def server_text(audio: np.ndarray) -> tuple[str, bool] | None:
++    """What the window's speech model hears, and whether Voice ID let it through.
++
++    On the owner's recordings base.en got twice as many words wrong as the window's small.en.
++    The server loads that one at start for the window, so this needs no second copy, but each
++    request takes about 1.4 s instead of 0.65. None: it did not answer.
++    ULTRON_DESKTOP_STT=base.en keeps everything in this process, as before."""
++    if os.environ.get("ULTRON_DESKTOP_STT"):
++        return None
++    clip = io.BytesIO()
++    with wave.open(clip, "wb") as w:
++        w.setnchannels(1)
++        w.setsampwidth(2)
++        w.setframerate(SR)
++        w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
++    language = _stt_language()
++    try:
++        r = httpx.post(
++            f"{API}/v1/speech/transcribe",
++            files={"file": ("speech.wav", clip.getvalue(), "audio/wav")},
++            data={"language": language} if language else {},
++            timeout=30,
++        )
++        r.raise_for_status()
++        said = r.json()
++        return said["text"], not said.get("ignored")
++    except Exception as exc:
++        log.warning("The server did not transcribe this, using base.en: %s", exc)
++        return None
++
++
+ # -- voice out ------------------------------------------------------------------------
+ 
+ # PortAudio is reset after a mic error; playback must not run while that happens.
+@@ -507,9 +543,12 @@ class Mouth:
          self.last_spoke = 0.0
          self.said: collections.deque = collections.deque(maxlen=8)  # (time, sentence)
          self._sapi = None
@@ -3118,7 +3172,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
          threading.Thread(target=self._synth, daemon=True, name="ultron-voice").start()
          threading.Thread(target=self._loop, daemon=True, name="ultron-mouth").start()
  
-@@ -540,6 +546,14 @@ class Mouth:
+@@ -540,6 +579,14 @@ class Mouth:
      def _edge(self, text: str) -> np.ndarray | None:
          from ultron import ultron_voice
  
@@ -3133,7 +3187,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
          return ultron_voice.synth(text, self.s.get("voice") or None)
  
      def _local(self, text: str, gen: int) -> None:
-@@ -650,7 +664,7 @@ class Brain:
+@@ -650,7 +697,7 @@ class Brain:
          self.history.append({"role": "user", "content": text})
          messages = [
              {"role": "system", "content": self.system_prompt()},
@@ -3142,7 +3196,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
              {
                  "role": "assistant",
                  "content": "I am Ultron, sir, an Artificial Intelligence created by your creator.",
-@@ -743,6 +757,12 @@ def list_mics() -> list[str]:
+@@ -743,6 +790,12 @@ def list_mics() -> list[str]:
  _LEARN = re.compile(r"\b(learn|train on|record|set up|remember) my voice\b", re.I)
  
  
@@ -3155,7 +3209,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
  class Ears:
      def __init__(self, app: UltronApp):
          self.app = app
-@@ -751,15 +771,14 @@ class Ears:
+@@ -751,15 +804,14 @@ class Ears:
      def _models(self):
          from faster_whisper import WhisperModel
  
@@ -3179,7 +3233,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
  
      @staticmethod
      def burst_text(wake, audio: np.ndarray) -> str:
-@@ -767,7 +786,7 @@ class Ears:
+@@ -767,7 +819,7 @@ class Ears:
              audio,
              language="en",
              beam_size=1,
@@ -3188,7 +3242,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
              without_timestamps=True,
          )
          heard = " ".join(seg.text for seg in segs)
-@@ -832,21 +851,27 @@ class Ears:
+@@ -832,21 +884,27 @@ class Ears:
              # While Ultron talks (and for the room's echo just after) its own voice reaches the
              # mic, so only a much louder voice counts.
              echoing = mouth.speaking or time.time() - mouth.last_spoke < 0.6
@@ -3220,7 +3274,7 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
                  audio = np.concatenate([*pre, *frames]).astype(np.float32) / 32768.0
                  audio = np.concatenate(
                      [audio, np.zeros(SR // 4, np.float32)]
-@@ -859,8 +884,14 @@ class Ears:
+@@ -859,8 +917,14 @@ class Ears:
                  )
                  frames = [*pre, *frames]
                  pre.clear()
@@ -3236,7 +3290,28 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
                      mouth.stop()
                      self.app.set_state("hearing")
                      self._hear(stream, stt, frames, noise, wake_word=True)
-@@ -891,7 +922,7 @@ class Ears:
+@@ -883,6 +947,20 @@ class Ears:
+                     "speaking" if mouth.speaking else "follow" if follow else "idle"
+                 )
+ 
++    @staticmethod
++    def _local_text(stt, audio: np.ndarray) -> str:
++        # beam 5 + the words Ultron hears most: as fast as greedy here, fewer mishearings
++        # ("bug boundary"). For more accuracy set ULTRON_DESKTOP_STT=small (about 4x slower on CPU).
++        segs, _ = stt.transcribe(
++            audio,
++            language=_stt_language(),
++            beam_size=5,
++            vad_filter=True,
++            initial_prompt=_STT_HINTS,
++            hotwords=os.environ.get("ULTRON_STT_HOTWORDS", "").strip() or None,
++        )
++        return " ".join(seg.text for seg in segs).strip()
++
+     def _hear(self, stream, stt, frames, noise, wake_word: bool) -> None:
+         s = self.app.s
+         start = last_voice = time.time()
+@@ -891,7 +969,7 @@ class Ears:
              chunk = stream.read(CHUNK)[0][:, 0]
              frames.append(chunk)
              if float(np.sqrt(np.mean(chunk.astype(np.float32) ** 2))) > max(
@@ -3245,6 +3320,31 @@ index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..12ad5945824f8166226e54d6bd1b627e
              ):
                  last_voice, voiced = time.time(), True
              if voiced and time.time() - last_voice > s["pause_s"]:
+@@ -904,17 +982,13 @@ class Ears:
+                 return
+         audio = np.concatenate(frames).astype(np.float32) / 32768.0
+         self.app.set_state("thinking")
+-        # beam 5 + the words Ultron hears most: as fast as greedy here, fewer mishearings
+-        # ("bug boundary"). For more accuracy set ULTRON_DESKTOP_STT=small (about 4x slower on CPU).
+-        segs, _ = stt.transcribe(
+-            audio,
+-            language=_stt_language(),
+-            beam_size=5,
+-            vad_filter=True,
+-            initial_prompt=_STT_HINTS,
+-            hotwords=os.environ.get("ULTRON_STT_HOTWORDS", "").strip() or None,
+-        )
+-        text = " ".join(seg.text for seg in segs).strip()
++        if heard := server_text(audio):
++            text, owner = heard
++            if not owner:
++                log.info("Ignored: not the owner's voice")
++                return
++        else:
++            text = self._local_text(stt, audio)
+         text = _WAKE_PREFIX.sub("", text).strip()
+         log.info("Heard: %s", text[:200])
+         if not text or _HALLUCINATION.match(text):
 diff --git a/src/ultron/ultron_voice.py b/src/ultron/ultron_voice.py
 index 818194d298ea215a1f49df9d80ab312e69e3da43..92779f4703e718f8492ab04f1b26011ce6aa2782 100644
 --- a/src/ultron/ultron_voice.py
@@ -3423,6 +3523,94 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e
 +def test_large_models_keep_the_full_window():
 +    """They repeat themselves when the window is short."""
 +    assert _encoded("large-v3-turbo", 300) == 3000
+diff --git a/tests/test_desktop_hearing.py b/tests/test_desktop_hearing.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b6cb6237a3f7d712a2aa912b553c95f02a8ffb2
+--- /dev/null
++++ b/tests/test_desktop_hearing.py
+@@ -0,0 +1,82 @@
++"""Hands-free off: after "Ultron", the window's better speech model hears the request.
++
++On the owner's recordings base.en made "play some Siti Nurhaliza" into "please, I'm Siti
++Nurhaliza"; the window's small.en got it right.
++"""
++
++from __future__ import annotations
++
++import io
++import threading
++import types
++import wave
++
++import httpx
++import numpy as np
++import pytest
++
++from ultron import ultron_desktop as d
++
++
++@pytest.fixture
++def hear(monkeypatch: pytest.MonkeyPatch):
++    """Say something after the wake word; returns what the brain is asked, or None."""
++    monkeypatch.delenv("ULTRON_DESKTOP_STT", raising=False)
++    monkeypatch.setattr(d, "owner_voice", lambda _audio: True)
++
++    def run(reply, local: str = "first carbohydrate"):
++        sent: list[dict] = []
++
++        def post(url, **kw):
++            sent.append({"url": url, **kw})
++            if isinstance(reply, Exception):
++                raise reply
++            return httpx.Response(200, json=reply, request=httpx.Request("POST", url))
++
++        monkeypatch.setattr(d.httpx, "post", post)
++        asked, said, done = [], [], threading.Event()
++        app = types.SimpleNamespace(
++            s={"pause_s": -1},
++            set_state=lambda _s: None,
++            mouth=types.SimpleNamespace(echo=lambda _t: False, say=said.append),
++            brain=types.SimpleNamespace(ask=lambda t: (asked.append(t), done.set())),
++            conversing=False,
++        )
++        quiet = types.SimpleNamespace(read=lambda n: (np.zeros((n, 1), np.int16), False))
++        stt = types.SimpleNamespace(
++            transcribe=lambda *_a, **_k: ([types.SimpleNamespace(text=local)], None)
++        )
++        d.Ears(app)._hear(quiet, stt, [np.full(16000, 300, np.int16)], 0.0, True)
++        done.wait(1 if app.conversing and not said else 0)
++        return (asked[0] if asked else None), said, sent
++
++    return run
++
++
++def test_the_windows_model_hears_the_request(hear) -> None:
++    asked, _, sent = hear({"text": "Ultron, close the calculator."})
++    assert asked == "close the calculator."
++    assert sent[0]["url"].endswith("/v1/speech/transcribe")
++    with wave.open(io.BytesIO(sent[0]["files"]["file"][1])) as clip:
++        assert clip.getframerate() == d.SR and clip.getnframes() > 16000
++        assert abs(np.frombuffer(clip.readframes(100), np.int16)[0] - 300) <= 1
++
++
++def test_someone_elses_voice_is_dropped_without_a_reply(hear) -> None:
++    asked, said, _ = hear({"text": "", "ignored": "not the owner's voice"})
++    assert asked is None and said == []
++
++
++def test_no_words_after_the_name_gets_yes_sir(hear) -> None:
++    asked, said, _ = hear({"text": ""})
++    assert asked is None and said == ["Yes, sir?"]
++
++
++def test_base_en_still_hears_it_when_the_server_does_not_answer(hear) -> None:
++    assert hear(httpx.ConnectError("off"), local="Ultron, stop the music")[0] == "stop the music"
++
++
++def test_the_old_way_can_be_switched_back_on(hear, monkeypatch) -> None:
++    monkeypatch.setenv("ULTRON_DESKTOP_STT", "base.en")
++    asked, _, sent = hear({"text": "from the server"}, local="what time is it?")
++    assert asked == "what time is it?" and sent == []
 diff --git a/tests/test_flight_sellers.py b/tests/test_flight_sellers.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..0d23f37e21d6291368cc3a70a689e5d368876a3f
@@ -4555,6 +4743,18 @@ index 0000000000000000000000000000000000000000..701666f77a988e8cc74de912235c5fa6
 +    monkeypatch.setattr(pilot_mode, "active", lambda: True)
 +    monkeypatch.setattr(pilot_mode, "run", lambda *a, **k: pytest.fail("Pilot acted"))
 +    assert say("Online.") == b.WHAT_NEXT
+diff --git a/tests/test_voice_id.py b/tests/test_voice_id.py
+index 0e67ed686108fe340751881d7605a91bfe8bd5ab..d39a06a9e0125e7deca3ec1c5073b375f5ebffc2 100644
+--- a/tests/test_voice_id.py
++++ b/tests/test_voice_id.py
+@@ -338,6 +338,7 @@ def test_desktop_drops_a_heard_command_that_is_not_the_owners(monkeypatch):
+         transcribe=lambda *_a, **_k: ([SimpleNamespace(text="send it")], None)
+     )
+     ears = ultron_desktop.Ears(app)
++    monkeypatch.setattr(ultron_desktop, "server_text", lambda _audio: None)
+ 
+     def hear(owner):
+         monkeypatch.setattr(ultron_desktop, "owner_voice", lambda _audio: owner)
 diff --git a/tests/test_web_search_ask.py b/tests/test_web_search_ask.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..ec15be54c69ff8f3ed74dc294accfd3a0cf727c5

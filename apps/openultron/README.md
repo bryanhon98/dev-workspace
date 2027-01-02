@@ -102,7 +102,7 @@ Then add the shortcuts with `./"Start Ultron.cmd" --shortcut`.
 
 ### Speech model
 
-Bryan chose to test five models on 2026-12-31. The window now uses Whisper `small.en`. Its `model.bin` has SHA-256 `62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a`. The background listener keeps `base.en`, because two larger models do not fit in the memory.
+Bryan chose to test five models on 2026-12-31. The window now uses Whisper `small.en`. Its `model.bin` has SHA-256 `62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a`. The background listener (Hands-free off) uses `base.en` for the wake word only, and sends the request to the same `small.en`. `ULTRON_DESKTOP_STT=base.en` in `cloud-keys.env` and a restart bring the old way back.
 
 70 generated sentences were used, 28 of them fast and noisy. Nobody in them has a Malaysian accent, so this is not proof for Bryan's own voice.
 
@@ -115,6 +115,18 @@ Bryan chose to test five models on 2026-12-31. The window now uses Whisper `smal
 | Malaysian Whisper large-v3-turbo v3 | 25 of 40 | 1.7 or more | Sometimes turned English into Malay |
 | Whisper `base.en`, used before | 20 of 40 | 0.75 | |
 
+On 2027-01-03 Bryan read 20 sentences for a test. The recordings stayed on his PC.
+
+| Model | Exactly right | Words wrong | Seconds a sentence (Ultron off) | Listed names | Other names |
+|---|---|---|---|---|---|
+| Whisper `small.en` | 10 of 20 | 15% | 0.7 | 7 of 9 | 1 of 6 |
+| Whisper large-v3-turbo | 12 of 20 | 12% | 6.7 | 8 of 9 | 2 of 6 |
+| Whisper `base.en` | 7 of 20 | 30% | 0.7 | 5 of 9 | 1 of 6 |
+| Parakeet TDT 0.6B v2 (int8) | 3 of 20 | 28% | 0.2 | 2 of 9 | 1 of 6 |
+
+- With Qwen loaded, a request with Hands-free off takes about 1.4 seconds to hear instead of 0.65.
+- distil-large-v3.5 was not downloaded. Its encoder is as large as turbo's, so it should also take several seconds on this processor. That is an estimate.
+- Six more names on the list made five of those six right, but one sentence then repeated itself and took 43 seconds. So the list stayed as it was.
 - `ULTRON_STT_HOTWORDS` is the names list. Add names that Ultron keeps getting wrong. A name that is not on it is often wrong: 0 of 10 in the test.
 - Larger models need the full 30-second window, or they repeat themselves. That is why only the `.en` models listen to the clip alone.
 
@@ -148,13 +160,13 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 10. When Ultron asks before a step, the window shows **Yes, do it** and **Cancel**.
 11. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/test_flight_sellers.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
+Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_desktop_hearing.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/test_flight_sellers.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
 - Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
-- The new speech model has not been tested with his real voice yet.
+- Hearing was tested with his recordings played through the real code, not with live speech since the change. His voice reaches the microphone very quietly, and making it louder in software did not help.
 - A spoken "yes" alone is not accepted: it is too short for Voice ID to know who said it, and a yes can press Enter or send mail. Say "yes, please, Ultron", type it, or click **Yes, do it**. Until 2027-01-01 the window cut off everything before a closing "Ultron", so those words did not work.
 - Going on with a request after a yes was tested with made-up replies only. In the live test the step was cancelled, and flights no longer need a yes.
 - Flights: for a month, FlightsFinder's price calendar picks the three cheapest days. Those are estimates up to four days old, so another day can still be cheaper. The tabs inside its page (KAYAK, Skyscanner, Kiwi, Jetradar) are read for all three days; momondo, Google Flights, Cheapflights and Skiplagged only for the best one.
