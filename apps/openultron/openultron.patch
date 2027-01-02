@@ -581,6 +581,19 @@ index 52c62dbd397abce3f127fa7ed15c4e095aa1d189..a38e12b96aada5a755b4d1967a9b027b
                </Tip>
              </label>
  
+diff --git a/src/ultron/core/config.py b/src/ultron/core/config.py
+index 8c39a1514c8970925d2434407d85882820d0adae..b8f251f9f70b6ae2d5b6d7c1b987e84bbc1f91a2 100644
+--- a/src/ultron/core/config.py
++++ b/src/ultron/core/config.py
+@@ -1626,7 +1626,7 @@ class OperatorsConfig:
+ class SpeechConfig:
+     """Speech-to-text settings."""
+ 
+-    backend: str = "auto"  # "auto", "faster-whisper", "openai", "deepgram"
++    backend: str = "auto"  # "auto", "faster-whisper", "qwen-asr", "openai", "deepgram"
+     model: str = "base"  # Whisper model size: tiny, base, small, medium, large-v3
+     language: str = ""  # Empty = auto-detect
+     device: str = "auto"  # "auto", "cpu", "cuda"
 diff --git a/src/ultron/launcher.py b/src/ultron/launcher.py
 index 8d701bd53f4ca518c34885edcdaa88691ed5124d..e192ed491439045e92ecad04f1909e7311027907 100644
 --- a/src/ultron/launcher.py
@@ -779,6 +792,19 @@ index 4232dc1beddef8d0809a730dfc382333db60e6d7..a712903382ed8277f1c175582c0272ce
      return {
          "text": result.text,
          "language": result.language,
+diff --git a/src/ultron/server/app.py b/src/ultron/server/app.py
+index 183ac949479795a5c3d4f351e3e722b517da01ed..c3f968db59315c386658d50ef516dfac2c5f65ff 100644
+--- a/src/ultron/server/app.py
++++ b/src/ultron/server/app.py
+@@ -488,6 +488,8 @@ def create_app(
+ 
+     app.include_router(ultron_router)
+     ultron_voice.warm()  # first spoken reply otherwise waits on scipy's import
++    if hasattr(speech_backend, "warm"):
++        speech_backend.warm()
+     app_tracker.start()  # Windows app-usage sampler (app names only, local DB)
+     assistant_tools.start()  # reminders + daily morning brief
+     include_all_routes(app)
 diff --git a/src/ultron/server/assistant_tools.py b/src/ultron/server/assistant_tools.py
 index 8ddaeddc1631e181e05e263cab6c690de832edaf..bde13e146b12520fb908632361e1ea09e05bd031 100644
 --- a/src/ultron/server/assistant_tools.py
@@ -2072,7 +2098,7 @@ index 3cffbecd119bf4c652b808779133b414de32b9ce..928115c56301071b578d92df69b81747
                  if cmd in _CHANGES:
                      opened = _opened_name(a["text"])
 diff --git a/src/ultron/server/ultron_brain.py b/src/ultron/server/ultron_brain.py
-index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085dfb6373a8 100644
+index 1732a108520aaebd907378d591799b3d30cfe6db..5f1a2d6c0ff7a1822bf81a509865138582dc1092 100644
 --- a/src/ultron/server/ultron_brain.py
 +++ b/src/ultron/server/ultron_brain.py
 @@ -32,7 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
@@ -2431,16 +2457,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
      # A spoken file name: the recognizer writes "config dot ts" or "config period ts",
      # and no tool can act on either (#237).
      (
-@@ -2066,6 +2254,8 @@ _HEARD_FIXES = [
-         ),
-         r"\1.\2",
-     ),
-+    # "Open my calculator" came out as these two.
-+    (re.compile(r"\b(?:cochlear?\s+tin|kaba\s+ita)\b", re.I), "calculator"),
- ]
- 
- 
-@@ -2196,6 +2386,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
+@@ -2196,6 +2384,8 @@ def _prefetch(conv: str, said: str, recent: str = "") -> str | None:
          if place:
              return _run_tool(conv, "get_weather", {"location": place}, said)
      if len(ask.split()) >= 2 and _LIVE_Q.search(ask) and not _PERSONAL.search(ask):
@@ -2449,7 +2466,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
          return _run_tool(conv, "web_search", {"query": ask}, said)
      return None
  
-@@ -2291,6 +2483,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
+@@ -2291,6 +2481,61 @@ def reply_stream(conv: str, messages: list[dict[str, Any]]):
              yield item
  
  
@@ -2511,7 +2528,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
  def reply_events(conv: str, messages: list[dict[str, Any]]):
      """Like reply_stream, but also yields small status dicts for the HUD orb.
  
-@@ -2318,25 +2565,99 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2318,25 +2563,99 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          logger.info("Ignored the desktop mic: the HUD page is listening: %s", last[:80])
          return
      draft = _DRAFTS.pop(conv, None)
@@ -2615,7 +2632,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
          and desktop_control_enabled()
          and pilot_mode.is_a_request(last) is not False
      ):
-@@ -2395,7 +2716,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2395,7 +2714,9 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
      except Exception:  # live data is a bonus; never block the answer
          logger.exception("ultron prefetch failed")
          live = None
@@ -2626,7 +2643,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
          yield {"type": "effort", "level": "normal", "round": 0}
          logger.warning("ultron prefetch -> %s", live[:160].replace("\n", " "))
          convo.append(
-@@ -2423,12 +2746,19 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2423,12 +2744,19 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
              + "); never say it's done without a tool doing it.",
          }
      )
@@ -2646,7 +2663,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
      unverified = False
      stalled = 0  # clicks in a row that changed nothing: after 2, stop and say so
      # Picking the target on a page ("the first result") needs a moment of thought:
-@@ -2471,6 +2801,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2471,6 +2799,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  head
                  and not (unverified and not checked)
                  and not head.startswith("<")
@@ -2654,7 +2671,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
                  and len(head.strip()) >= 3
                  and not (
                      word
-@@ -2482,6 +2813,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2482,6 +2811,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  yield (" " if shown else "") + buf.lstrip()
                  shown = True
          content = _thought_out(msg.get("content") or "")
@@ -2663,7 +2680,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
          calls = (
              msg.get("tool_calls") or _text_tool_calls(content) or _bare_call(content)
          )
-@@ -2501,7 +2834,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2501,7 +2832,7 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  continue
              # 'desktop_click {"id": 15} Done.': never speak a call written as text.
              text = re.sub(r"\b[a-z]+_[a-z_]+\s*\{[^{}]*\}\s*", "", text).strip()
@@ -2672,7 +2689,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
                  yield (" " if shown else "") + text
                  shown = True
              # The model sometimes only *announces* an action ("Opening GitHub now",
-@@ -2568,10 +2901,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2568,10 +2899,33 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                      f"Skipped: you already did exactly this and {_NO_CHANGE}. Do "
                      "something different, or tell the user what is blocking."
                  )
@@ -2706,7 +2723,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
                  if fn.get("name") == "desktop_click":
                      stalled = stalled + 1 if _NO_CHANGE in result else 0
              changed_any = changed_any or "; the page changed" in result
-@@ -2587,6 +2943,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2587,6 +2941,8 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
                  {"role": "tool", "tool_call_id": call.get("id", ""), "content": result}
              )
          if conv in _DRAFTS:
@@ -2715,7 +2732,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
              # Read the draft back from code, not the model: what the user
              # approves is exactly what would be sent (no paraphrased recipient).
              yield (" " if shown else "") + _announce(_DRAFTS[conv])
-@@ -2594,14 +2952,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
+@@ -2594,14 +2950,35 @@ def reply_events(conv: str, messages: list[dict[str, Any]]):
          if conv in _FINAL:
              yield (" " if shown else "") + _FINAL.pop(conv)
              return
@@ -2754,7 +2771,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
  
  
  def reply(conv: str, messages: list[dict[str, Any]]) -> tuple[str, bool]:
-@@ -2731,6 +3110,8 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+@@ -2731,6 +3108,8 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
          said = ""  # each sentence is remembered as soon as it's complete
          if _unverified_spoken_reply(req.conversation_id, req.spoken, req.messages):
              yield _UNVERIFIED
@@ -2763,7 +2780,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
              return
          try:
              messages = req.messages
-@@ -2764,6 +3145,9 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
+@@ -2764,6 +3143,9 @@ def ultron_reply_stream(req: _ReplyRequest, request: Request) -> StreamingRespon
                      yield item
                  elif req.events:
                      yield event_frame(item)
@@ -2773,7 +2790,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
          except Exception as exc:
              logger.warning("Ultron stream failed: %s", exc)
              detail = _explain_brain_error(exc)
-@@ -2903,14 +3287,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
+@@ -2903,14 +3285,24 @@ def ultron_diagnostics(request: Request) -> dict[str, Any]:
          "cloud_url": url,
          "cloud_model": model,
          "cloud_auth_set": bool(auth) and auth != "Bearer",
@@ -2800,7 +2817,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
  def _ultron_version() -> str:
      try:
          from ultron import __version__
-@@ -3141,6 +3535,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
+@@ -3141,6 +3533,12 @@ def brain_mode(state: dict[str, Any] | None = None) -> dict[str, Any]:
      state = route_state() if state is None else state
      local = state["local"]
      has_local = local is not None and has_model(local, LOCAL_MODEL)
@@ -2813,7 +2830,7 @@ index 1732a108520aaebd907378d591799b3d30cfe6db..7d77f0bbd184d3db932e76ea3ff7085d
      if state["direct"]:
          return {
              "mode": "hybrid" if has_local else "cloud",
-@@ -3229,7 +3629,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
+@@ -3229,7 +3627,9 @@ def dependency_health(request: Request) -> dict[str, Any]:
      from ultron.server import sentinel_mode
  
      presence = sentinel_mode.last_presence()
@@ -3022,6 +3039,32 @@ index 0000000000000000000000000000000000000000..16d4984d3e8618d83cd0291a5252cc0d
 +    if playing:
 +        return _now(playing)
 +    return f"I opened {title} in YouTube Music, but it hasn't started. Press play there."
+diff --git a/src/ultron/speech/__init__.py b/src/ultron/speech/__init__.py
+index b400accbf847caba35f9613e8b61122cfc149566..627d325accffc6cb80ddc895ffccfb9ff53888e9 100644
+--- a/src/ultron/speech/__init__.py
++++ b/src/ultron/speech/__init__.py
+@@ -8,7 +8,7 @@ import logging
+ logger = logging.getLogger(__name__)
+ 
+ # Optional STT backends — each registers itself via @SpeechRegistry.register()
+-for _mod in ("faster_whisper", "openai_whisper", "deepgram"):
++for _mod in ("faster_whisper", "openai_whisper", "deepgram", "qwen_asr"):
+     try:
+         importlib.import_module(f".{_mod}", __name__)
+     except ImportError as _exc:
+diff --git a/src/ultron/speech/_discovery.py b/src/ultron/speech/_discovery.py
+index ef688e14a2af97857451f1e4e101a2af89447abd..85e7ee86e142cfa67de339968df1461370715544 100644
+--- a/src/ultron/speech/_discovery.py
++++ b/src/ultron/speech/_discovery.py
+@@ -36,6 +36,8 @@ def _create_backend(
+                 device=config.speech.device,
+                 compute_type=config.speech.compute_type,
+             )
++        elif key == "qwen-asr":  # only when chosen: it needs its own files
++            return backend_cls(fallback=_create_backend("faster-whisper", config))
+         elif key == "openai":
+             api_key = os.environ.get("OPENAI_API_KEY", "")
+             if not api_key:
 diff --git a/src/ultron/speech/faster_whisper.py b/src/ultron/speech/faster_whisper.py
 index 03ef853bd77f71cfb9f39a19754bc33b44544702..e10a29c59ddef19b7ae1b1f8c5267af8e179bf54 100644
 --- a/src/ultron/speech/faster_whisper.py
@@ -3095,6 +3138,252 @@ index 03ef853bd77f71cfb9f39a19754bc33b44544702..e10a29c59ddef19b7ae1b1f8c5267af8
  
                  try:
                      segments_iter, info = model.transcribe(tmp.name, **kwargs)
+diff --git a/src/ultron/speech/qwen_asr.py b/src/ultron/speech/qwen_asr.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6c4738d4c87a086402eb2aabbd8b17f9e45cc31
+--- /dev/null
++++ b/src/ultron/speech/qwen_asr.py
+@@ -0,0 +1,240 @@
++"""Qwen3-ASR speech-to-text: a local llama.cpp engine on the graphics card.
++
++It understands accented English much better than a Whisper that is small enough to run
++beside Ultron's own model. The engine is a child of this process, answers only this PC,
++and is shared by every backend object. If it fails, Whisper hears the clip instead.
++"""
++
++from __future__ import annotations
++
++import atexit
++import base64
++import io
++import logging
++import os
++import secrets
++import socket
++import subprocess
++import threading
++import time
++import wave
++from pathlib import Path
++from typing import List, Optional
++
++import httpx
++
++from ultron.core.registry import SpeechRegistry
++from ultron.speech._stubs import SpeechBackend, TranscriptionResult
++
++logger = logging.getLogger(__name__)
++
++RATE = 16000
++MAX_SECONDS = 60  # what fits the engine's context; the window stops at 20
++# One line of context is enough for "Ultron" to be heard as a name.
++CONTEXT = "Ultron is a voice assistant on a PC in Malaysia."
++
++
++def folder() -> Path:
++    """Where engine/llama-server.exe and the two .gguf files are."""
++    own = os.environ.get("ULTRON_QWEN_ASR_DIR", "").strip()
++    return Path(own) if own else Path.home() / ".openjarvis" / "qwen-asr"
++
++
++def _files() -> tuple[Path, Path, Path] | None:
++    """(engine, model, audio part), or None when something is missing."""
++    here = folder()
++    name = "llama-server.exe" if os.name == "nt" else "llama-server"
++    exe = next(here.glob(f"engine/**/{name}"), None)
++    sound = next(here.glob("mmproj*.gguf"), None)
++    model = next((m for m in here.glob("*.gguf") if m != sound), None)
++    return (exe, model, sound) if exe and model and sound else None
++
++
++class _Engine:
++    """The one llama-server of this process, started on first use."""
++
++    def __init__(self) -> None:
++        self._lock = threading.Lock()
++        self._proc: Optional[subprocess.Popen] = None
++        self._retry_at = 0.0
++        self.url = ""
++        self.key = ""
++
++    def ensure(self) -> None:
++        """Start the engine unless it runs. Raises when it can't; then waits a minute
++        before the next try, so a broken engine doesn't slow every sentence."""
++        with self._lock:
++            if self._proc is not None and self._proc.poll() is None:
++                return
++            if time.monotonic() < self._retry_at:
++                raise RuntimeError("the engine failed a moment ago")
++            self._retry_at = time.monotonic() + 60
++            files = _files()
++            if files is None:
++                raise FileNotFoundError(f"engine or model missing in {folder()}")
++            self._start(*files)
++
++    def _start(self, exe: Path, model: Path, sound: Path) -> None:
++        _stop_orphans(exe)
++        with socket.socket() as s:
++            s.bind(("127.0.0.1", 0))
++            port = s.getsockname()[1]
++        self.url, self.key = f"http://127.0.0.1:{port}", secrets.token_hex(16)
++        cmd = [str(exe), "-m", str(model), "--mmproj", str(sound)]
++        cmd += ["--host", "127.0.0.1", "--port", str(port), "--offline"]
++        cmd += ["-ngl", "99", "-np", "1", "-c", "1536", "-b", "256", "-ub", "128"]
++        cmd += ["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"]
++        # The sound part runs on the processor: 0.3 s slower, but it leaves 1 GB more
++        # graphics memory to Ultron's own model, which needs it to read long prompts.
++        cmd += ["--no-mmproj-offload"]
++        # No second copy of the model in RAM, which is short beside Ultron's own model.
++        cmd += ["--load-mode", "dio", "--cache-ram", "0", "--ctx-checkpoints", "0"]
++        cmd += ["--fit", "off"]
++        with open(folder() / "engine.log", "wb") as out:
++            proc = subprocess.Popen(  # nosemgrep
++                cmd,
++                stdin=subprocess.DEVNULL,
++                stdout=out,
++                stderr=out,
++                env={**os.environ, "LLAMA_API_KEY": self.key},  # no other app or web page
++                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
++            )
++        self._proc = proc
++        give_up = time.monotonic() + 60
++        while time.monotonic() < give_up and proc.poll() is None:
++            try:
++                if httpx.get(f"{self.url}/health", timeout=2).status_code == 200:
++                    logger.info("Qwen3-ASR is ready")
++                    return
++            except httpx.HTTPError:
++                pass
++            time.sleep(0.2)
++        self._end()
++        raise RuntimeError("the engine didn't start; see engine.log")
++
++    def _end(self) -> None:
++        if self._proc is not None and self._proc.poll() is None:
++            self._proc.terminate()
++        self._proc = None
++
++    def stop(self) -> None:
++        with self._lock:
++            self._end()
++
++
++def _stop_orphans(exe: Path) -> None:
++    """End engines of ours whose Ultron is gone: they still hold graphics memory."""
++    import psutil
++
++    for p in psutil.process_iter(["exe"]):
++        try:
++            if p.info["exe"] and Path(p.info["exe"]) == exe and p.parent() is None:
++                p.terminate()
++        except psutil.Error:
++            pass
++
++
++_ENGINE = _Engine()
++atexit.register(_ENGINE.stop)
++
++
++def _wav(clip) -> bytes:  # noqa: ANN001 -- a float array at 16 kHz
++    out = io.BytesIO()
++    with wave.open(out, "wb") as w:
++        w.setnchannels(1)
++        w.setsampwidth(2)
++        w.setframerate(RATE)
++        w.writeframes((clip.clip(-1, 1) * 32767).astype("<i2").tobytes())
++    return out.getvalue()
++
++
++@SpeechRegistry.register("qwen-asr")
++class QwenASRBackend(SpeechBackend):
++    """Qwen3-ASR, with another backend to fall back to."""
++
++    backend_id = "qwen-asr"
++
++    def __init__(self, fallback: Optional[SpeechBackend] = None) -> None:
++        self._fallback = fallback
++
++    def warm(self) -> None:
++        """Load it in the background: the first clips otherwise take seconds."""
++        threading.Thread(target=self._warm, name="qwen-asr-warm", daemon=True).start()
++
++    def _warm(self) -> None:
++        import numpy as np
++
++        try:
++            for seconds in (2, 5, 10):
++                self._hear(np.zeros(RATE * seconds, dtype="float32"), "en")
++        except Exception as exc:
++            logger.warning("Qwen3-ASR isn't available (%s)", exc)
++
++    def _hear(self, clip, language: Optional[str]) -> str:  # noqa: ANN001
++        _ENGINE.ensure()
++        names = os.environ.get("ULTRON_STT_HOTWORDS", "").strip()
++        sound = base64.b64encode(_wav(clip)).decode()
++        messages = [
++            {"role": "system", "content": f"{CONTEXT} {names}".strip()},
++            {
++                "role": "user",
++                "content": [
++                    {
++                        "type": "input_audio",
++                        "input_audio": {"data": sound, "format": "wav"},
++                    }
++                ],
++            },
++        ]
++        spoken = language or os.environ.get("ULTRON_STT_LANGUAGE", "").strip() or "en"
++        if spoken.lower().startswith("en"):
++            # Or an unclear sentence can come out in Malay or Portuguese.
++            messages.append(
++                {"role": "assistant", "content": "language English<asr_text>"}
++            )
++        reply = httpx.post(
++            f"{_ENGINE.url}/v1/chat/completions",
++            headers={"Authorization": f"Bearer {_ENGINE.key}"},
++            json={"messages": messages, "temperature": 0, "max_tokens": 400},
++            timeout=15,
++        )
++        reply.raise_for_status()
++        text = reply.json()["choices"][0]["message"]["content"] or ""
++        return text.split("<asr_text>")[-1].strip()
++
++    def transcribe(
++        self,
++        audio: bytes,
++        *,
++        format: str = "wav",
++        language: Optional[str] = None,
++    ) -> TranscriptionResult:
++        """Transcribe audio of any format that FFmpeg reads."""
++        from faster_whisper.audio import decode_audio
++
++        try:
++            clip = decode_audio(io.BytesIO(audio), sampling_rate=RATE)
++            seconds = len(clip) / RATE
++            if seconds > MAX_SECONDS:
++                raise ValueError(f"{seconds:.0f} s is too long for it")
++            text = self._hear(clip, language)
++        except Exception as exc:
++            if self._fallback is None:
++                raise
++            logger.warning("Qwen3-ASR didn't answer (%s); using Whisper", exc)
++            return self._fallback.transcribe(audio, format=format, language=language)
++        return TranscriptionResult(
++            text=text, language=language, duration_seconds=seconds
++        )
++
++    def health(self) -> bool:
++        """Can it work? Never starts the engine."""
++        if _files() is not None:
++            return True
++        return self._fallback is not None and self._fallback.health()
++
++    def supported_formats(self) -> List[str]:
++        return ["wav", "mp3", "m4a", "ogg", "flac", "webm"]
++
++
++__all__ = ["QwenASRBackend"]
 diff --git a/src/ultron/ultron_desktop.py b/src/ultron/ultron_desktop.py
 index 0fd1ff9aa5242e5e3cc5bd785a9de6d36da49628..c6745c5318460b47fdbb37c82fe6ec974bf18135 100644
 --- a/src/ultron/ultron_desktop.py
@@ -3555,6 +3844,173 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..88491d812fd48b833b4e9b74bca1ddd2
 +def test_large_models_keep_the_full_window():
 +    """They repeat themselves when the window is short."""
 +    assert _encoded("large-v3-turbo", 300) == 3000
+diff --git a/tests/speech/test_qwen_asr.py b/tests/speech/test_qwen_asr.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..12ae43c95b031cf3f195805de152ed95519fa819
+--- /dev/null
++++ b/tests/speech/test_qwen_asr.py
+@@ -0,0 +1,161 @@
++"""Qwen3-ASR: one shared local engine, and Whisper when it can't answer."""
++
++import base64
++import io
++import wave
++from unittest.mock import MagicMock
++
++import numpy as np
++import pytest
++
++from ultron.core.config import UltronConfig
++from ultron.core.registry import SpeechRegistry
++from ultron.speech import qwen_asr as q
++from ultron.speech._discovery import DISCOVERY_ORDER, _create_backend
++from ultron.speech._stubs import TranscriptionResult
++from ultron.speech.faster_whisper import FasterWhisperBackend
++
++
++def clip(seconds=1.0, rate=48000):
++    out = io.BytesIO()
++    with wave.open(out, "wb") as w:
++        w.setnchannels(1)
++        w.setsampwidth(2)
++        w.setframerate(rate)
++        w.writeframes(np.zeros(int(rate * seconds), "<i2").tobytes())
++    return out.getvalue()
++
++
++@pytest.fixture
++def engine(monkeypatch):
++    """A ready engine that answers, and what was sent to it."""
++    sent = []
++
++    def post(url, headers, json, timeout):
++        sent.append((url, headers, json))
++        reply = MagicMock()
++        reply.json.return_value = {
++            "choices": [{"message": {"content": "language English<asr_text> Hello. "}}]
++        }
++        return reply
++
++    fake = MagicMock(url="http://127.0.0.1:9", key="secret")
++    monkeypatch.setattr(q, "_ENGINE", fake)
++    monkeypatch.setattr(q.httpx, "post", post)
++    monkeypatch.setenv("ULTRON_STT_HOTWORDS", "Kuching, Ipoh")
++    monkeypatch.delenv("ULTRON_STT_LANGUAGE", raising=False)
++    return fake, sent
++
++
++def whisper():
++    backend = MagicMock()
++    backend.transcribe.return_value = TranscriptionResult(text="from whisper")
++    return backend
++
++
++def test_sends_a_16_khz_clip_with_the_names_and_asks_for_english(engine):
++    _, sent = engine
++    result = q.QwenASRBackend().transcribe(clip(2))
++    assert result.text == "Hello."
++    assert result.duration_seconds == pytest.approx(2, abs=0.05)
++    url, headers, body = sent[0]
++    assert url.startswith("http://127.0.0.1:")
++    assert headers["Authorization"] == "Bearer secret"
++    system, user, start = body["messages"]
++    assert system["content"] == q.CONTEXT + " Kuching, Ipoh"
++    assert start == {"role": "assistant", "content": "language English<asr_text>"}
++    sound = base64.b64decode(user["content"][0]["input_audio"]["data"])
++    with wave.open(io.BytesIO(sound)) as w:
++        assert (w.getframerate(), w.getnchannels()) == (16000, 1)
++
++
++def test_another_language_is_not_forced_into_english(engine):
++    _, sent = engine
++    q.QwenASRBackend().transcribe(clip(), language="ms")
++    assert [m["role"] for m in sent[0][2]["messages"]] == ["system", "user"]
++
++
++def test_whisper_hears_it_when_the_engine_fails(engine):
++    fake, _ = engine
++    fake.ensure.side_effect = RuntimeError("no graphics memory")
++    fallback, audio = whisper(), clip()
++    result = q.QwenASRBackend(fallback).transcribe(audio, language="en")
++    assert result.text == "from whisper"
++    fallback.transcribe.assert_called_once_with(audio, format="wav", language="en")
++    with pytest.raises(RuntimeError):
++        q.QwenASRBackend().transcribe(audio)
++
++
++def test_a_clip_too_long_for_the_engine_goes_to_whisper(engine):
++    _, sent = engine
++    result = q.QwenASRBackend(whisper()).transcribe(clip(q.MAX_SECONDS + 1, 8000))
++    assert result.text == "from whisper"
++    assert not sent
++
++
++@pytest.fixture
++def files(monkeypatch, tmp_path):
++    monkeypatch.setenv("ULTRON_QWEN_ASR_DIR", str(tmp_path))
++    (tmp_path / "engine").mkdir()
++    for name in ("llama-server.exe", "llama-server", "llama-server-impl.dll"):
++        (tmp_path / "engine" / name).touch()
++    (tmp_path / "model.gguf").touch()
++    (tmp_path / "mmproj-model.gguf").touch()
++    return tmp_path
++
++
++def test_the_engine_starts_once_and_only_for_this_pc(monkeypatch, files):
++    started = []
++
++    def popen(cmd, **kw):
++        started.append((cmd, kw))
++        return MagicMock(**{"poll.return_value": None})
++
++    monkeypatch.setattr(q.subprocess, "Popen", popen)
++    monkeypatch.setattr(q, "_stop_orphans", lambda exe: None)
++    monkeypatch.setattr(q.httpx, "get", lambda *a, **k: MagicMock(status_code=200))
++    engine = q._Engine()
++    engine.ensure()
++    engine.ensure()
++    assert len(started) == 1
++    cmd, kw = started[0]
++    assert cmd[cmd.index("--host") + 1] == "127.0.0.1"
++    assert cmd[cmd.index("-m") + 1].endswith("model.gguf")
++    assert "mmproj" not in cmd[cmd.index("-m") + 1]
++    assert "--no-mmproj-offload" in cmd  # or Ultron's own model gets slow
++    assert engine.key and engine.key not in " ".join(cmd)
++    assert kw["env"]["LLAMA_API_KEY"] == engine.key
++
++
++def test_a_broken_engine_is_not_tried_for_every_sentence(monkeypatch, files):
++    tries = []
++    monkeypatch.setattr(q._Engine, "_start", lambda self, *a: tries.append(a))
++    engine = q._Engine()
++    for _ in range(3):
++        try:
++            engine.ensure()
++        except RuntimeError:
++            pass
++    assert len(tries) == 1
++
++
++def test_health_never_starts_the_engine(monkeypatch, files):
++    monkeypatch.setattr(q.subprocess, "Popen", MagicMock(side_effect=AssertionError))
++    assert q.QwenASRBackend().health()
++    (files / "model.gguf").unlink()
++    assert not q.QwenASRBackend().health()
++    assert q.QwenASRBackend(MagicMock(**{"health.return_value": True})).health()
++
++
++def test_it_is_used_only_when_chosen():
++    assert "qwen-asr" not in DISCOVERY_ORDER
++    # The suite empties the registry between tests.
++    for key, backend in (
++        ("qwen-asr", q.QwenASRBackend),
++        ("faster-whisper", FasterWhisperBackend),
++    ):
++        if not SpeechRegistry.contains(key):
++            SpeechRegistry.register_value(key, backend)
++    backend = _create_backend("qwen-asr", UltronConfig())
++    assert backend.backend_id == "qwen-asr"
++    assert backend._fallback.backend_id == "faster-whisper"
 diff --git a/tests/test_desktop_hearing.py b/tests/test_desktop_hearing.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..4b6cb6237a3f7d712a2aa912b553c95f02a8ffb2
@@ -4657,7 +5113,7 @@ index 0000000000000000000000000000000000000000..3e362c3a79c0f56bbb71fba441511eca
 +    assert err.value.__suppress_context__
 diff --git a/tests/test_unclear_word.py b/tests/test_unclear_word.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..ef96a1bb19c0e35019ccd8f385a86a9364fc06e6
+index 0000000000000000000000000000000000000000..af53f4c77e3cf64d5d050e6370dbf71300ba4e0e
 --- /dev/null
 +++ b/tests/test_unclear_word.py
 @@ -0,0 +1,134 @@
@@ -4779,7 +5235,7 @@ index 0000000000000000000000000000000000000000..ef96a1bb19c0e35019ccd8f385a86a93
 +
 +@pytest.mark.parametrize(
 +    "said",
-+    ["Open calculator.", "open my calculator", "Open the calculator.", "Open my cochlea tin.",
++    ["Open calculator.", "open my calculator", "Open the calculator.",
 +     "Ultron, open my calculator."],
 +)
 +def test_open_my_calculator_opens_it_at_once(fakes, said):

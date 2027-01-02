@@ -33,7 +33,7 @@ It must also stay reachable from this PC only, need no online AI account, and no
 
 ## What it needs
 
-Windows 11, an NVIDIA card with 12 GB (Qwen uses about 10 GB while loaded), a microphone, uv, Node.js 22 or newer, Git, [Strata](https://github.com/Niko1221/Strata) with `qwen4-35b-a3b-ad-uncensored-iq2_xxs` already working, and YouTube Music installed as an app from Chrome.
+Windows 11, an NVIDIA card with 12 GB (Qwen and the speech engine together use about 11 GB), a microphone, uv, Node.js 22 or newer, Git, [Strata](https://github.com/Niko1221/Strata) with `qwen4-35b-a3b-ad-uncensored-iq2_xxs` already working, and YouTube Music installed as an app from Chrome.
 
 Ask Bryan before each program install, as the global rules say. Versions that worked: Rust 1.89.0 (MSVC, through rustup 1.29.3), Windows SDK 10.0.26100 with only its C++ parts, Python 3.12.16. The Rust build also needs the Visual Studio C++ build tools.
 
@@ -70,6 +70,24 @@ Copy the working run configuration of the Qwen model to `~/.openjarvis/strata-ul
 "$LOCALAPPDATA/Programs/Strata/control/bin/strata.cmd" profile create ultron --from-config "$USERPROFILE/.openjarvis/strata-ultron.json"
 ```
 
+Qwen must leave room for the speech engine. In all three lists of that file (`args`, `args_written`, `args_derived`), set `--expert-cache` to `5100` and `--vram-reserve-mib` to `1400`, and add `--conversation-cache-mib 384`. The engine then makes about 5,500 slots, and 1.2 GB or more of graphics memory stays free with everything working. `--expert-cache auto` is not good here: it measures while it loads and then takes about 1 GB too little, which makes Qwen slow on long prompts.
+
+### Speech engine
+
+Qwen3-ASR 1.7B runs in llama.cpp on the graphics card. Put it in `~/.openjarvis/qwen-asr/`:
+
+1. Unpack `llama-b13918-bin-win-vulkan-x64.zip` from the [llama.cpp release b13918](https://github.com/ggml-org/llama.cpp/releases/tag/b13918) into `engine/`. SHA-256 `dc5e93ecd7edcd336acbe928159e751d36d0cfa7ccac6e27a80f2379618faebd`.
+2. Download `mmproj-Qwen3-ASR-1.7B-Q8_0.gguf` and `Qwen3-ASR-1.7B-Q8_0.gguf` from [ggml-org/Qwen3-ASR-1.7B-GGUF](https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF) (Apache 2.0), revision `3b2c29585c2180452ccb14d3b6b58127f352400d`. SHA-256 `24eaf9a96fa94fe36ed0c1de68d44cccdb3f2229ee614e5b1b5bab951bc37883` and `cd5f5ce9d7c9c03ff47d54d7f2726e63a39e61e3001640c5d08b6e4d3aed1e6d`.
+3. Make the smaller model that Ultron uses. Nobody offers this file for download:
+
+```sh
+engine/llama-quantize.exe --allow-requantize Qwen3-ASR-1.7B-Q8_0.gguf Qwen3-ASR-1.7B-Q4_K_M.gguf Q4_K_M 10
+```
+
+Keep only the `Q4_K_M` model and the `mmproj` file in that folder: Ultron takes the models it finds there. On `windows-2` the `Q4_K_M` file has SHA-256 `98586dbed4354a8ccd70536eae44acc55dbe23ed22a418a08a3a21a683a2672d`.
+
+Ultron's server starts this engine and stops it again. It listens on `127.0.0.1` only, on a free port, with a new random key each time. Its log is `engine.log` in the same folder.
+
 ### Settings
 
 `~/.openjarvis/cloud-keys.env`. There is no real key in it; Ultron only wants the line to exist:
@@ -85,7 +103,7 @@ ULTRON_FX=0
 ULTRON_STT_LANGUAGE=en
 HF_HUB_OFFLINE=1
 ULTRON_WEB_SEARCH=ask
-ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file, Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara, calculator, Chrome, Notepad, Settings, File Explorer, YouTube Music, volume, screenshot
+ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file, Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara
 ```
 
 Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
@@ -96,49 +114,61 @@ In `~/.openjarvis/config.toml`:
 
 - `[tools] enabled = ["code_interpreter", "file_read", "shell_exec"]`, without `web_search`, so the plain chat page cannot search by itself.
 - `[analytics] enabled = false`.
-- `[speech]`: `backend = "faster-whisper"`, `model` = the full path of `~/.openjarvis/models/faster-whisper-small.en` with forward slashes, `device = "cpu"`, `compute_type = "int8"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`.
+- `[speech]`: `backend = "qwen-asr"`, `model` = the full path of `~/.openjarvis/models/faster-whisper-small.en` with forward slashes, `device = "cpu"`, `compute_type = "int8"`, `tts_backend = "kokoro"`, `voice_id = "bm_george"`. The model and device lines are for Whisper, which hears a sentence when Qwen3-ASR cannot.
 
 Then add the shortcuts with `./"Start Ultron.cmd" --shortcut`.
 
 ### Speech model
 
-Bryan chose to test five models on 2026-12-31. The window now uses Whisper `small.en`. Its `model.bin` has SHA-256 `62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a`. The background listener (Hands-free off) uses `base.en` for the wake word only, and sends the request to the same `small.en`. `ULTRON_DESKTOP_STT=base.en` in `cloud-keys.env` and a restart bring the old way back.
+Since 2027-01-03 Ultron hears with Qwen3-ASR 1.7B, a speech model made from a language model, on the graphics card. Whisper `small.en` takes over by itself when the engine fails or a clip is longer than 60 seconds. With Hands-free off, Whisper `base.en` still listens for the wake word and the request then goes to the same Qwen3-ASR.
 
-70 generated sentences were used, 28 of them fast and noisy. Nobody in them has a Malaysian accent, so this is not proof for Bryan's own voice.
+The reason: "open my calculator" came out as something else, and adding every missed word to a list is no cure. The real cause was a speech model that was too small for his accent. The bigger Whisper needed 6.5 seconds on the processor.
 
-| Model | Exactly right | Seconds a sentence | Note |
-|---|---|---|---|
-| Whisper `small.en` with the names list | 55 of 70 | 0.5 | In use. In its final form 65 of 67, with every tested name on the list |
-| Whisper `small.en` | 47 of 70 | 0.7 | |
-| Parakeet TDT 0.6B v2 (int8) | 41 of 70 | 0.13 | Fastest, but takes no names list |
-| Whisper large-v3-turbo | 26 of 40 | 1.6 or more | 2.2 GB of memory; the other models had 20 to 29 of the same 40 |
-| Malaysian Whisper large-v3-turbo v3 | 25 of 40 | 1.7 or more | Sometimes turned English into Malay |
-| Whisper `base.en`, used before | 20 of 40 | 0.75 | |
+Bryan read the same 20 sentences on two microphones. The recordings stayed on his PC.
 
-On 2027-01-03 Bryan read 20 sentences for a test, on the MC001. The recordings stayed on his PC.
+| Model | Logitech, no list | Logitech, names list | MC001, names list | Seconds a sentence |
+|---|---|---|---|---|
+| Qwen3-ASR 1.7B `Q4_K_M`, in use | 17 of 20 | 20 of 20 | 18 of 20 | 0.4 |
+| Qwen3-ASR 0.6B `Q8_0` | 11 of 20 | 16 of 20 | | 0.11 |
+| Whisper large-v3-turbo, on the processor | 13 of 20 | | | 6.5 |
+| Whisper `small.en`, used before | 10 of 20 | 16 of 20 | 11 of 20 | 0.7 |
+| Parakeet TDT 0.6B v2 (int8), on the processor | 7 of 20 | takes no list | | 0.2 |
 
-| Model | Exactly right | Words wrong | Seconds a sentence (Ultron off) | Listed names | Other names |
-|---|---|---|---|---|---|
-| Whisper `small.en` | 10 of 20 | 15% | 0.7 | 7 of 9 | 1 of 6 |
-| Whisper large-v3-turbo | 12 of 20 | 12% | 6.7 | 8 of 9 | 2 of 6 |
-| Whisper `base.en` | 7 of 20 | 30% | 0.7 | 5 of 9 | 1 of 6 |
-| Parakeet TDT 0.6B v2 (int8) | 3 of 20 | 28% | 0.2 | 2 of 9 | 1 of 6 |
+The names list includes names from these same sentences, so "no list" is the fair comparison. New sentences will have mistakes too.
 
-- With Qwen loaded, a request with Hands-free off takes about 1.4 seconds to hear instead of 0.65.
-- distil-large-v3.5 was not downloaded. Its encoder is as large as turbo's, so it should also take several seconds on this processor. That is an estimate.
-- He then read the same sentences on the Logitech C270 webcam's microphone, about ten times as loud. `small.en` got 12 of 20 (11% of the words wrong), and 16 of 20 (4%) with six more names on the list: Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara. Those names came from the test itself, so this shows what a listed name gains, not what to expect from new sentences.
-- On the MC001 that longer list once made it repeat itself for 43 seconds. With a names list, Ultron now forbids repeats and tries only once.
-- `ULTRON_STT_HOTWORDS` is the names list. Add names that Ultron keeps getting wrong. A name that is not on it is often wrong: 0 of 10 in the test.
-- On 2027-01-03 "open my calculator", said live, was misheard. Eight PC words were added to the list. On his 40 recorded sentences the total did not change (27 of 40), but the one failed "calculator" came out right. Ultron also opens "my calculator" at once now, without asking the model.
-- Two ways to repair a misheard app name from the text were tested and dropped: matching by spelling and sound could not tell "calendar" from "calculator", and Qwen answered "none" for the real failures.
-- Larger models need the full 30-second window, or they repeat themselves. That is why only the `.en` models listen to the clip alone.
+Through the running Ultron, with Voice ID and Qwen loaded:
+
+| | Before | Now |
+|---|---|---|
+| Logitech, right of those Voice ID let through | 15 of 19 | 19 of 19 |
+| The same after Edge's audio clean-up | 14 of 18 | 18 of 18 |
+| MC001 | 11 of 20 | 18 of 20 |
+| Seconds to hear a sentence | 1.5 to 1.7 | 0.7 to 1.0 |
+| Hands-free off: woke for "Ultron", woke by mistake | | 7 of 7, 0 of 13 |
+| From the end of a sentence to the first word, later questions in a chat (9) | 3.0 s | 2.4 s |
+| The same, first question in a chat (3, very uneven) | 4.2 s | 5.0 s |
+| First word after a new prompt of 7,000 tokens | 7.3 s | 3.4 s |
+| Lowest free graphics memory | 1.5 GB | 1.2 GB |
+| Lowest free RAM | 0.4 GB | 0.2 GB |
+
+These times change from run to run. Read them as "about as fast as before", not as a speed-up of Qwen.
+
+- The sound part of the speech model runs on the processor. On the graphics card it takes 0.14 seconds instead of 0.4, but it needs 1 GB more there. With that, Qwen needed 19 seconds for the first word of a 7,000-token prompt.
+
+- Voice ID refused 1 of 20 on the Logitech and 2 of 20 after Edge's clean-up. That is separate from the speech model and has not changed.
+- Silence and noise give no words. 31 seconds of speech came out complete. A 62-second clip went to Whisper. When the engine was killed on purpose, the next sentence took 4 to 5 seconds and the engine was back.
+- `ULTRON_STT_HOTWORDS` is for names of people and places only. Everyday words do not need to be on it.
+- To go back: set `backend = "faster-whisper"` in `config.toml`, copy `~/.openjarvis/qwen-asr/strata-ultron.before-asr.json` over `~/.openjarvis/strata-ultron.json`, and turn Ultron off and on.
+- Tested earlier and not used: distil-large-v3.5 (not downloaded; as slow as turbo on this processor, by estimate), Malaysian Whisper large-v3-turbo v3 (sometimes turned English into Malay), and repairing misheard words from the text by spelling, by sound or with Qwen.
+- Ultron also opens "my calculator" at once, without asking the model.
+- For Whisper: `small.en`'s `model.bin` has SHA-256 `62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a`. With a names list it forbids repeats and tries only once, because a long list once made it repeat itself for 43 seconds. Larger Whisper models need the full 30-second window.
 
 ### Microphone
 
 1. Use a microphone that hears you loudly. On `windows-2` that is the Logitech C270 webcam, at 100% in Windows, with camera access switched off in Windows. The standing microphone MC001 was ten times as quiet, and the one built into the EDIFIER MG250 speakers turns quiet sound into silence.
 2. Choose it by name in Ultron's tray menu. The window and the background listener then use the same one. Do not leave it on the Windows default: plugging in another device changes that default.
 3. If Windows shows the microphone but Ultron hears nothing, check the mute button and volume knob on the microphone itself.
-4. Type "learn my voice" in the window and read the three sentences on that microphone. Do it again after changing microphones, or Voice ID can refuse short answers such as "yes, go ahead". On the Logitech this still has to be done.
+4. Type "learn my voice" in the window and read the three sentences on that microphone. Do it again after changing microphones, or Voice ID can refuse short answers such as "yes, go ahead". On the Logitech this was done on 2027-01-03.
 
 ## Daily use
 
@@ -163,13 +193,13 @@ Do this in the Ultron window itself, by voice or typed. Asking the server direct
 10. When Ultron asks before a step, the window shows **Yes, do it** and **Cancel**.
 11. Ports 8000, 8080 and 5173 listen on `127.0.0.1` only.
 
-Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_desktop_hearing.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/test_flight_sellers.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
+Related tests: `tests/speech/test_qwen_asr.py`, `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `tests/test_youtube_music.py`, `tests/test_microphone.py`, `tests/test_desktop_hearing.py`, `tests/test_out_of_steps.py`, `tests/test_yes_goes_on.py`, `tests/test_flights.py`, `tests/test_flight_sellers.py`, `tests/speech/test_faster_whisper.py`, `tests/server/test_brain_error_reporting.py` and `frontend/src/lib/mic.test.ts`.
 
 ## Known limits
 
-- Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
+- Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". That was with Whisper.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
-- Hearing was tested with his recordings played through the real code, not with live speech since the change.
+- Qwen3-ASR was tested with his recordings played through the running Ultron, not yet with live speech.
 - A spoken "yes" alone is not accepted: it is too short for Voice ID to know who said it, and a yes can press Enter or send mail. Say "yes, please, Ultron", type it, or click **Yes, do it**. Until 2027-01-01 the window cut off everything before a closing "Ultron", so those words did not work.
 - Going on with a request after a yes was tested with made-up replies only. In the live test the step was cancelled, and flights no longer need a yes.
 - Flights: for a month, FlightsFinder's price calendar picks the three cheapest days. Those are estimates up to four days old, so another day can still be cheaper. The tabs inside its page (KAYAK, Skyscanner, Kiwi, Jetradar) are read for all three days; momondo, Google Flights, Cheapflights and Skiplagged only for the best one.
@@ -181,7 +211,7 @@ Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `te
 - Pilot mode works in the window that is in front. Asked to search the web while the Claude app was in front, it typed the address there. It still asks before it presses Enter in a text box.
 - If Ultron does not react, look in `~/.openjarvis/desktop-services.log` for "Voice ID score" (it did not accept the voice) or "No words" (it heard only noise).
 - That log also holds the first words of what each tool returned, including emails and calendar entries. It stays on the PC, but do not share it.
-- The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Qwen loaded, 15 of the 16 GB of memory on `windows-2` is in use.
+- The first answer after a start can take more than 9 seconds. Later ones start in about 1 to 3 seconds. With Ultron on, nearly all of the 16 GB of memory on `windows-2` is in use. Closing other programs helps.
 - Weather needs a city. Say "remember I live in …" once.
 - Ultron can read the morning brief twice in one answer. Not fixed.
 - A hard request can still end unfinished. Ultron then says what stopped it, and "continue" tries again.
