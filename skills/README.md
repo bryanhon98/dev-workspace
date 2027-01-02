@@ -10,7 +10,7 @@ A skill is a folder of instructions that Claude Code or Codex loads for one kind
 | [workspace-setup](custom/workspace-setup) | Sets up Claude Code or Codex on a device from this repository |
 | [skill-install-review](custom/skill-install-review) | Scans and reviews a skill before it is installed or updated |
 | [workspace-sync](custom/workspace-sync) | Backs up changes to this repository and keeps its records correct |
-| [flight-finder](custom/flight-finder) | Finds the cheapest flight on six sites, with or without luggage in the ticket, and confirms the total in MYR at the agency. Never books or pays. |
+| [flight-finder](custom/flight-finder) | Finds the cheapest flight on six sites, with or without luggage (free or paid), also as separate bookings, and confirms the total in MYR at the agency. Never books or pays. |
 | [human-writer](custom/human-writer) | Writing rules that make a text sound like Bryan |
 | [humanizer](custom/humanizer) | Rewrites AI-sounding text without changing what it says (his edited copy of blader/humanizer) |
 | [reel-knowledge-extractor](custom/reel-knowledge-extractor) | Turns saved reels into a reusable library |

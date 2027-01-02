@@ -2620,11 +2620,11 @@
       ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
-      "version": "5.0.0",
+      "version": "5.1.0",
       "scope": "user",
-      "purpose": "Find the cheapest flight that can really be bought, one way or return, with or without check-in luggage already in the ticket. Reads every day on Google Flights, Skyscanner and Traveloka, for short searches on Trip.com too, checks the best days on momondo and Cheapflights, and confirms the total in MYR on the agency's own page. Also writes short Freefall screen-agent tasks.",
+      "purpose": "Find the cheapest flight that can really be bought, one way or return, with or without check-in luggage, free or paid. Luggage can differ for each way and traveller, and departure hours can be set. Reads every day on Google Flights, Skyscanner and Traveloka, for short searches on Trip.com too, checks the best days on momondo and Cheapflights, compares one booking with separate bookings and one-way tickets, and confirms the total in MYR on the agency's own page. Also writes short Freefall screen-agent tasks.",
       "audit_status": "reviewed-clean",
-      "audit_detail": "SkillSpector LOW/SAFE for 5.0.0 before installation. All five files covered, no findings or gaps.",
+      "audit_detail": "SkillSpector LOW/SAFE for 5.1.0 before installation. All five files covered, no findings or gaps.",
       "restorable": true,
       "restore_method": "saved-custom-source",
       "bundle": "skills/custom/flight-finder",
@@ -2636,9 +2636,9 @@
       "sha256": {
         "agents/openai.yaml": "21d39db24ccf49cabdbba4e0215af9cddcfa2d58d7fa0523603bbb9607cdcd28",
         "assets/Flight-search.html": "a227b90d415929abe3657ee496e89c56fb269ffb3d939ffc644745504be2ebfb",
-        "scripts/fares.py": "2663bed4191126825ee6bd5cbbd149d0602625c79dde5159426f914a8693bee2",
-        "scripts/readers.js": "544e519086409ee90fe0531432bf5c5a1e3a16bfc62b310a4b7c8528cb100354",
-        "SKILL.md": "f3435ff2124a3cd05f96023516c5020df29ed6b926914b2475d5694d08c6532f"
+        "scripts/fares.py": "2e48639871df0293083ce7f53b4f5f6d71e0601d70ef3d2658eef02ae070e71e",
+        "scripts/readers.js": "6136f6436848afde59f6ee8bb552d274a086a93efbee050147f9fbb862602a8e",
+        "SKILL.md": "8aaa66127a86327656dd876bd0dc6156609f009341e81fd3dfecf0c714929a5b"
       }
     },
     {

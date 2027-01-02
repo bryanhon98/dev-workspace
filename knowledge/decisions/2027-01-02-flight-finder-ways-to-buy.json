@@ -1,0 +1,101 @@
+{
+  "id": "2027-01-02-flight-finder-ways-to-buy",
+  "recorded_at": "2027-01-02T07:29:27Z",
+  "task": "Put the lessons of a real trip into flight-finder: Kuching to Kuala Lumpur and back, 24 to 28 April 2027, two adults. The luggage and the hours changed during the search.",
+  "constraints": [
+    "Free and paid luggage count equally, by total price (owner, 2027-01-02). This replaces the older rule that paid luggage does not count.",
+    "MYR as the site shows it, never converted.",
+    "The owner's four search engines: Google Flights, Skyscanner, momondo and Cheapflights. KAYAK is out.",
+    "Public pages only. No sign-in, personal details, reservation or payment. Robot checks are left alone."
+  ],
+  "device_alias": "windows-2",
+  "candidates": [
+    {
+      "identity": "flight-finder",
+      "version": "5.1.0",
+      "observed_revision": null,
+      "review_depth": "Changed after one real trip that was searched four times on one day. Unit tests use its prices.",
+      "fit": "Everything of 5.0.0, plus luggage for each way and traveller, free and paid luggage by total price, departure hours, and a comparison of one booking, one booking for each person and two one-way tickets.",
+      "overlap": "Replaces 5.0.0. OpenUltron has its own flight search by voice.",
+      "prerequisites": "A browser tool that opens pages and runs JavaScript in them. Python 3.10+.",
+      "costs": "No money. The new comparison reads up to 40 more pages for a return for two adults with uneven luggage on fixed dates, and more with flexible dates. Its time was not measured.",
+      "uncertainties": "No search from start to finish has run with 5.1.0. Sites change their pages, and then a reading script can stop working. Children and special fares need a check by hand.",
+      "official_source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
+      "skill_path": "skills/custom/flight-finder",
+      "upstream_revision": null,
+      "checked_at": "2027-01-02T07:29:27Z"
+    }
+  ],
+  "coverage": {
+    "scope": "Google Flights, momondo, Cheapflights, Trip.com, Traveloka and the agencies behind them. Skyscanner showed a robot check. No new skill search.",
+    "queries": [
+      "luggage each way",
+      "paid luggage",
+      "departure hours",
+      "separate bookings"
+    ],
+    "jobs": [
+      {
+        "job": "Count paid luggage",
+        "chosen": "Read lists without luggage too, then take the price of the ticket with luggage at the agency.",
+        "reason": "Traveloka's list with luggage left out AirAsia at RM 249 with 10 kg and showed only Malaysia Airlines from RM 318."
+      },
+      {
+        "job": "Luggage for some travellers or one way",
+        "chosen": "Compare the days without luggage, then find the cheapest set of tickets that carries every bag.",
+        "reason": "5.0.0 had one weight for the whole trip, so the trip had to be split by hand."
+      },
+      {
+        "job": "Compare the forms of buying",
+        "chosen": "fares.py does not finish before one booking for each person and two one-way tickets are read, and the lower ones opened.",
+        "reason": "The cheapest form changed during the day: two one-way tickets, then one return booking, then two bookings of one person."
+      },
+      {
+        "job": "Departure hours",
+        "chosen": "In the links of Google, momondo and Cheapflights. The reading scripts check them on Traveloka and Trip.com.",
+        "reason": "Traveloka has only blocks of six hours, and no such link is known for Trip.com."
+      }
+    ]
+  },
+  "decision": {
+    "proposed": "Install 5.1.0, as the owner asked for the update.",
+    "completed": "Version 5.1.0 is saved in this repository with its unit tests. Nothing was booked."
+  },
+  "evidence": {
+    "tests": [
+      "Cheapflights read on all five days of the trip, both ways: never cheaper than the other sites, equal once. So the choice of days stays as it is. This is one route on one day.",
+      "The same agency with two prices: Traveloka asked RM 856 for two when opened from Cheapflights and about RM 908 in its own list.",
+      "One booking RM 970.36 with 10 kg each both ways. Two bookings of one person RM 504.57 (10 and 15 kg) and RM 428.25 (10 and 0 kg), together RM 932.82. With 10 kg each coming back about RM 920 by the ticket prices, not confirmed.",
+      "Prices that changed on the way: hutchgo.com RM 406.38 became RM 432.42 after the next button. Jettzy RM 443.72 became RM 500 within seven minutes. Mytrip RM 475 was for a VISA credit card only, and other payments cost RM 23 more.",
+      "Traveloka listed 10 kg for a return at RM 846, and the ticket itself said 0 kg. Adding a bag on its passenger page cost from RM 134.99, the ticket with 15 kg RM 76 more.",
+      "Live on 2 January 2027, 15:20: the new Google link kept both departure windows after the next-day button. The Traveloka and Trip.com scripts showed only flights between 09:00 and 12:00. The Google script opened the button for more flights when no airline with luggage by rule was visible; this was forced with a narrower rule.",
+      "The prices of this trip, replayed through the command line, end with RM 932.82. A review by a second model found two faults before release: a failed ticket closed its search, and an uneven trip could end with a total without luggage. Both are fixed and tested.",
+      "SkillSpector first reported two missing file references. They were the words trip.com in an example and ways_to_buy.cheapest. After rewording: LOW, SAFE, no findings or gaps."
+    ],
+    "sources": [
+      "tests/test_hybrid_fares.py",
+      "tests/test_flight_finder_form.py"
+    ],
+    "unperformed": "A search from start to finish with 5.1.0. The departure hours in Skyscanner's link, because of its robot check. Children. Seat prices. A search in Codex. The ten-route check in docs/FLIGHT-FINDER-BLIND-CHECK.md."
+  },
+  "feedback": {
+    "user_reported": [
+      "Included or paid luggage, whichever is cheaper.",
+      "One 10 kg bag going and one 15 kg bag coming back.",
+      "Leave around 9 am to 12 pm, come back around 8 pm.",
+      "Asked whether two bookings sit together."
+    ],
+    "observed": [],
+    "inferred": []
+  },
+  "revisit_when": [
+    "When a site changes its page and a reading script stops working",
+    "When an airline changes the luggage of its cheapest ticket",
+    "When Trip.com shows its robot check in normal use",
+    "After the ten-route blind check",
+    "After the first full search with 5.1.0"
+  ],
+  "supersedes": [
+    "2027-01-02-flight-finder-every-day"
+  ]
+}

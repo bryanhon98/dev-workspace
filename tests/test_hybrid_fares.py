@@ -72,7 +72,8 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(len(result["rejected"]),len(changes))
 
     def test_uncertain(self):
-        # Another currency is never converted. Luggage that costs extra is not "included".
+        # Another currency is never converted. Here the traveller wants free luggage only.
+        self.q["free_bags_only"] = True
         changes = [dict(conditional=True),dict(kg_each_leg=[None]),dict(kg_each_leg=[7]),
                    dict(bag_cost=None),dict(bag_cost=65),dict(fees=None),dict(currency="USD"),
                    dict(seller_confirmed=False),dict(conditions_met=False)]
@@ -80,14 +81,15 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(len(result["not_confirmed"]),len(changes))
         self.assertFalse(result["confirmed"])
 
-    def test_paid_luggage_counts_only_on_request(self):
+    def test_free_and_paid_luggage_count_equally_unless_asked(self):
+        free = dict(self.q,free_bags_only=True)
         row = dict(self.row,fees=0,bag_cost=65)
-        self.assertFalse(fares.compare(self.q,[row])["confirmed"])
-        self.assertEqual(fares.compare(dict(self.q,paid_bags=True),[row])["confirmed"][0]["total"],"280")
-        # An airline that never includes luggage, sold in one price with paid luggage, cannot win either.
+        self.assertEqual(fares.compare(self.q,[row])["confirmed"][0]["total"],"280")
+        self.assertFalse(fares.compare(free,[row])["confirmed"])
+        # An airline that never includes luggage, sold in one price with paid luggage.
         row = dict(self.row,luggage_bundle=True)
-        self.assertEqual(fares.compare(self.q,[row])["not_confirmed"][0]["issues"],["luggage_bundle"])
-        self.assertTrue(fares.compare(dict(self.q,paid_bags=True),[row])["confirmed"])
+        self.assertTrue(fares.compare(self.q,[row])["confirmed"])
+        self.assertEqual(fares.compare(free,[row])["not_confirmed"][0]["issues"],["luggage_bundle"])
 
     def test_return_and_party(self):
         self.q.update(adults=2)
@@ -147,10 +149,12 @@ class HybridTests(unittest.TestCase):
         def airlines(**change):
             seen = google(next(iter(fares.plan(dict(self.q,**change)).values()))["google"])
             return {x for x in seen if x.startswith(("3.6=","3.7="))}
+        # Paid luggage counts too, so Google must show the cheap days of those airlines.
+        self.assertEqual(airlines(), set())
+        self.q["free_bags_only"] = True
         self.assertIn("3.7=AK", airlines())
         self.assertNotIn("3.7=MH", airlines())
         self.assertEqual(airlines(kg=0), set())
-        self.assertEqual(airlines(paid_bags=True), set())
         self.assertEqual(airlines(airlines=["MH","FY"]), {"3.6=MH","3.6=FY"})
 
     def test_links_ask_for_luggage_and_direct_flights(self):
@@ -293,8 +297,8 @@ class HybridTests(unittest.TestCase):
         self.assertNotIn("lowest_by_airline_rule", fares.compare(self.q,[printed,dict(by_rule,expired=True)]))
 
     def finish_check(self, read, offers=(), adults=1, last="2027-05-23", **more):
-        """Kuching to Kota Kinabalu from 3 May 2027. Days that are not given cost 900 on the sites that read every day."""
-        q = dict(self.q,route=["KCH","BKI"],dates=["2027-05-03",last],max_stops=None,adults=adults)
+        """Kuching to Kota Kinabalu from 3 May 2027, free luggage only. Days that are not given cost 900 on the sites that read every day."""
+        q = dict(self.q,route=["KCH","BKI"],dates=["2027-05-03",last],max_stops=None,adults=adults,free_bags_only=True)
         every = {site:dict.fromkeys(fares.plan(q),900) for site in fares.daily(q)}
         read = {**every, **{site:{**every.get(site,{}),**x} if isinstance(x,dict) else x for site,x in read.items()}}
         offers = [dict(self.row,route=q["route"],date="2027-05-13",stops=1,fees=0,adults=adults,**x) for x in offers]
@@ -343,7 +347,22 @@ class HybridTests(unittest.TestCase):
         offer["return"] = "2027-05-06"
         for site, price in (("momondo",427),("cheapflights",422),("google business",2000)):
             read[site] = dict.fromkeys(best,price)
-        self.assertEqual(check(read,[offer])["status"], "FINISHED, answer now")
+        # A return can be cheaper as two one-way tickets, so those come before the end.
+        todo = check(read,[offer])
+        self.assertIn("read the 10 links in ways_missing for 2027-05-03/2027-05-06", todo["status"])
+        self.assertEqual(list(todo["ways_missing"]), ["way out for 1","way back for 1"])
+        def end(out, back, tickets=()):
+            ways = {"way out for 1":dict.fromkeys(fares.WAY_SITES,out),"way back for 1":dict.fromkeys(fares.WAY_SITES,back)}
+            return fares.still_to_do(q,{"read":read,"ways":ways,"offers":[offer],"tickets":tickets},fares.compare(q,[offer]))
+        todo = end(205,210)
+        self.assertEqual((todo["status"],todo["ways_to_buy"]["cheapest"]["total"]), ("FINISHED, answer now","407"))
+        todo = end(195,200)
+        self.assertEqual(set(todo["ways_open"]), {"way out for 1","way back for 1"})
+        tickets = [dict(self.row,route=["KCH","KUL"],date="2027-05-03",kg_each_leg=[0],fees=0,fare=196,way="way out for 1"),
+                   dict(self.row,route=["KUL","KCH"],date="2027-05-06",kg_each_leg=[0],fees=0,fare=201,way="way back for 1")]
+        todo = end(195,200,tickets)
+        self.assertEqual((todo["status"],todo["ways_to_buy"]["cheapest"]["total"]), ("FINISHED, answer now","397"))
+        self.assertEqual(todo["ways_to_buy"]["one_booking"]["total"], "407")
 
     def test_finish_check_ends(self):
         days = ("2027-05-04","2027-05-13","2027-05-20")
@@ -468,6 +487,169 @@ class HybridTests(unittest.TestCase):
                          [("406",days[2],"traveloka"),("408",days[1],"traveloka")])
         self.assertEqual(set(todo["missing"]), set(days))
 
+    def real_trip(self, **change):
+        """Kuching to Kuala Lumpur and back for two, 10 kg going and 15 kg coming back. Read on 2 January 2027."""
+        q = dict(route=["KCH","KUL,SZB"],dates=["2027-04-24"]*2,adults=2,cabin="Economy",currency="MYR",
+                 bags=[[10],[15]],times=[["09:00","12:00"],["18:00","22:00"]])
+        q["return"] = ["2027-04-28"]*2
+        return {**q,**change}
+
+    def real_tickets(self):
+        row = dict(self.row,route=["KCH","KUL"],date="2027-04-24",time="11:00",return_time="19:55",fees=0,basis="party")
+        row["return"] = "2027-04-28"
+        return [dict(row,adults=2,fare="970.36",kg_each_leg=[10,10]),
+                dict(row,adults=1,fare="504.57",kg_each_leg=[10,15]),
+                dict(row,adults=1,fare="428.25",kg_each_leg=[10,0]),
+                dict(row,adults=1,fare="530.33",kg_each_leg=[10,15])]
+
+    def test_one_booking_for_each_person_can_be_cheapest(self):
+        q, rows = self.real_trip(), self.real_tickets()
+        found = fares.ways_to_buy(q,rows)
+        self.assertEqual((found["cheapest"]["total"],found["cheapest"]["bookings"]), ("932.82",2))
+        self.assertEqual([x["kg_each_leg"] for x in found["cheapest"]["tickets"]], [[10,15],[10,0]])
+        # One booking has 10 kg each on the way back. That does not carry one bag of 15 kg.
+        self.assertIsNone(found["one_booking"])
+        self.assertEqual(fares.ways_to_buy(self.real_trip(bags=[[10],[10]]),rows)["one_booking"]["total"], "970.36")
+        # Two bags of 15 kg need the first ticket twice.
+        both = fares.ways_to_buy(self.real_trip(bags=[[10],[15,15]]),rows)["cheapest"]
+        self.assertEqual((both["total"],[x["buy"] for x in both["tickets"]]), ("1009.14",[2]))
+        # Nobody wants luggage: the cheap ticket twice.
+        self.assertEqual(fares.ways_to_buy(self.real_trip(bags=[[],[]]),rows)["cheapest"]["total"], "856.50")
+        # A bag that no ticket carries, and a ticket that cannot be trusted.
+        self.assertIsNone(fares.ways_to_buy(self.real_trip(bags=[[10],[20]]),rows)["cheapest"])
+        bad = fares.ways_to_buy(q,[dict(rows[1],price_changed=True),dict(rows[1],time="14:40"),dict(rows[1],bag_cost=None),
+                                   dict(rows[1],kg_from="airline"),dict(rows[1],currency="USD"),dict(rows[1],date="2027-04-25"),rows[2]])
+        self.assertIsNone(bad["cheapest"])
+        self.assertEqual([x["issues"] for x in bad["not_confirmed"]],
+                         [["price_changed"],["time outside the wanted hours"],["bag charge"],[fares.BY_RULE],["other currency"]])
+        self.assertEqual(len(bad["rejected"]), 1)
+
+    def test_two_one_way_tickets_and_mixed_sets(self):
+        q = self.real_trip(bags=[[],[10,10]])
+        out = dict(self.row,route=["KCH","KUL"],date="2027-04-24",time="09:25",adults=2,fare="409.98",fees=0,kg_each_leg=[0])
+        back = dict(self.row,route=["KUL","KCH"],date="2027-04-28",time="19:55",adults=2,fare="498.76",fees=0,kg_each_leg=[10])
+        found = fares.ways_to_buy(q,[out,back,*self.real_tickets()])
+        self.assertEqual((found["cheapest"]["total"],found["one_booking"]["total"]), ("908.74","970.36"))
+        # The time window of the way back counts for a ticket of the way back.
+        self.assertEqual(fares.ways_to_buy(q,[out,dict(back,time="09:25")])["not_confirmed"][0]["issues"],
+                         ["time outside the wanted hours"])
+        # One person returns, the other buys two one-way tickets.
+        one = [dict(out,adults=1,fare=100),dict(back,adults=1,fare=120),self.real_tickets()[1]]
+        self.assertEqual(fares.ways_to_buy(self.real_trip(bags=[[],[15]]),one)["cheapest"]["total"], "724.57")
+
+    def test_uneven_luggage_is_read_without_it_first(self):
+        q = self.real_trip()
+        self.assertTrue(fares.uneven(q))
+        self.assertTrue(all("10" not in x["run"].split("'")[0] for x in fares.pages(q)))
+        self.assertIn("lowest_confirmed leaves out the luggage", fares.compare(q,[])["note"])
+        links = fares.way_links(fares.way_searches(q,"2027-04-24/2027-04-28"))
+        self.assertEqual(list(links), ["return for 1 without luggage","return for 1 with luggage","way out for 2 without luggage",
+                                 "way out for 1 without luggage","way out for 1 with luggage","way back for 2 without luggage",
+                                 "way back for 1 without luggage","way back for 1 with luggage"])
+        back = links["way back for 1 with luggage"]
+        self.assertEqual(back["traveloka"]["run"], "ff(1,15,'1800-2200')")
+        self.assertIn("ap=XKLA.KCH&dt=28-4-2027.NA&ps=1.0.0&sc=ECONOMY&ffc=baggage", back["traveloka"]["link"])
+        # The same weight for everybody can differ between the two ways.
+        same = self.real_trip(kg=[10,15])
+        del same["bags"]
+        self.assertFalse(fares.uneven(same))
+        self.assertEqual({x["run"] for x in fares.pages(same)}, {"ff(1,10)","ff(1,10,'0900-1200')"})
+        row = dict(self.real_tickets()[0],fare=900)
+        self.assertEqual(fares.compare(same,[row])["not_confirmed"][0]["issues"], ["checked weight"])
+        self.assertTrue(fares.compare(same,[dict(row,kg_each_leg=[10,15])])["confirmed"])
+        # One adult, one way: only a ticket with paid luggage is left to compare.
+        self.assertEqual(list(fares.other_ways(self.q,"2028-03-01")), ["one way for 1 without luggage"])
+        for change in (dict(kg=0),dict(free_bags_only=True)):
+            self.assertEqual(fares.other_ways(dict(self.q,**change),"2028-03-01"), {})
+        for wrong in (dict(bags=[[10]]),dict(bags=[[10,10,10],[]]),dict(bags=[[0],[15]])):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                fares.plan(self.real_trip(**wrong))
+
+    def test_the_search_ends_only_after_the_other_ways_to_buy(self):
+        q, rows, key = self.real_trip(), self.real_tickets(), "2027-04-24/2027-04-28"
+        sites = ("google","skyscanner","traveloka","trip.com","momondo","cheapflights","google business")
+        read = {site:{key:{"google":908}.get(site,454)} for site in sites}
+        read["skyscanner"] = "robot check"
+        offer = dict(rows[0],fare=856,kg_each_leg=[10,0])
+        def check(**more):
+            return fares.still_to_do(q,{"read":read,"offers":[offer],**more},fares.compare(q,[offer]))
+        todo = check()
+        self.assertIn("read the 40 links in ways_missing", todo["status"])
+        ways = {name:dict.fromkeys(fares.WAY_SITES) for name in todo["ways_missing"]}
+        ways["return for 1 without luggage"]["cheapflights"] = 429
+        ways["return for 1 with luggage"]["traveloka"] = 485
+        todo = check(ways=ways)
+        self.assertEqual(set(todo["ways_open"]), {"return for 1 without luggage","return for 1 with luggage"})
+        self.assertIn("1adults", todo["ways_open"]["return for 1 without luggage"]["links"]["cheapflights"])
+        rows = [dict(row,way="return for 1 with"+("out" if not row["kg_each_leg"][1] else "")+" luggage") for row in rows]
+        todo = check(ways=ways,tickets=rows[1:])
+        self.assertEqual((todo["status"],todo["ways_to_buy"]["cheapest"]["total"]), ("FINISHED, answer now","932.82"))
+        with self.assertRaises(ValueError):
+            check(ways={"return for 1 with luggage":{"expedia":1}})
+        # A failed ticket does not close its search while a list still shows a lower price.
+        gone = dict(rows[2],expired=True)
+        self.assertIn("return for 1 without luggage", check(ways=ways,tickets=[rows[1],gone])["ways_open"])
+        ways["return for 1 without luggage"]["cheapflights"] = None
+        todo = check(ways=ways,tickets=[rows[1],gone])
+        self.assertEqual((todo["status"],todo["ways_to_buy"]["cheapest"]["total"]), ("FINISHED, answer now","1009.14"))
+        # When every ticket failed, the total without luggage must not become the answer.
+        empty = {name:dict.fromkeys(fares.WAY_SITES) for name in ways}
+        todo = check(ways=empty,tickets=[gone])
+        self.assertIsNone(todo["ways_to_buy"]["cheapest"])
+        self.assertIn("do not give it as the answer", todo["nothing_confirmed"])
+        # 10 kg for each of the two was cheaper than one bag of 15 kg.
+        light = dict(rows[1],fare="460",kg_each_leg=[10,10])
+        todo = check(ways=ways,tickets=[*rows[1:],light])
+        self.assertEqual((todo["ways_to_buy"]["cheapest"]["total"],todo["with_10_kg_each"]["total"]), ("932.82","920"))
+
+    def test_paid_luggage_is_looked_up_even_when_no_list_shows_it(self):
+        # Kuala Lumpur to Kuching, 28 April 2027, evening. Traveloka's list with luggage showed only Malaysia Airlines at
+        # RM 318. Its list without luggage showed AirAsia at RM 210, and the ticket with 10 kg cost RM 249.38.
+        d, other = "2027-04-28", "2027-04-27"
+        q = dict(self.q,route=["KUL","KCH"],dates=[other,d],max_stops=None)
+        sites = (*fares.daily(q),"momondo","cheapflights","google business")
+        read = {site:{d:318,other:330} for site in sites}
+        row = dict(self.row,route=q["route"],date=d,fees=0,fare="317.79",kg_each_leg=[20])
+        def check(**more):
+            return fares.still_to_do(q,{"read":read,"offers":[row],**more},fares.compare(q,[row]))
+        self.assertIn("Days not given: 2", check()["status"])
+        # The day before is cheaper without luggage, so it is compared too.
+        no_bag = {d:210,other:205}
+        names = ["one way for 1 without luggage","one way for 1 without luggage on "+other]
+        todo = check(no_bag=no_bag)
+        self.assertEqual(list(todo["ways_missing"]), names)
+        self.assertNotIn("ffc=baggage", todo["ways_missing"][names[0]]["traveloka"]["link"])
+        ways = {name:{**dict.fromkeys(fares.WAY_SITES),"traveloka":price} for name,price in zip(names,(210,205))}
+        self.assertEqual(list(check(no_bag=no_bag,ways=ways)["ways_open"]), names[::-1])
+        tickets = [dict(row,fare="249.38",kg_each_leg=[10],luggage_bundle=True,way=names[0]),
+                   dict(row,date=other,fare="260",kg_each_leg=[10],luggage_bundle=True,way=names[1])]
+        todo = check(no_bag=no_bag,ways=ways,tickets=tickets)
+        self.assertEqual((todo["status"],todo["ways_to_buy"]["cheapest"]["total"]), ("FINISHED, answer now","249.38"))
+        self.assertEqual(fares.still_to_do(dict(q,free_bags_only=True),{"read":read,"offers":[row]},
+                                           fares.compare(q,[row]))["status"], "FINISHED, answer now")
+
+    def test_departure_hours_in_the_links(self):
+        q = self.real_trip(bags=[[],[]])
+        link, = fares.plan(q).values()
+        # Google's own filter for 9 AM to 12 PM wrote 8=9, 9=11, 10=0 and 11=23 into its address on 2 January 2027.
+        seen = google(link["google"])
+        for part in ("3.8=9","3.9=11","3.10=0","3.11=23","3.8=18","3.9=21"):
+            self.assertIn(part, seen)
+        for site in ("momondo","cheapflights"):
+            self.assertTrue(link[site].endswith("&fs=takeoff=0900,1200__1800,2200"))
+        self.assertTrue(link["skyscanner"].endswith("&departure-times=540-720,1080-1320"))
+        self.assertIn("&fs=takeoff=0000,2400__1800,2200", next(iter(fares.plan(dict(q,times=[None,["18:00","22:00"]])).values()))["momondo"])
+        self.assertEqual({x["site"]:x["run"] for x in fares.pages(q)},
+                         {"google":"ff(1)","skyscanner":"ff(1)","traveloka":"ff(1,0,'0900-1200')","trip.com":"ff(1,0,'0900-1200')"})
+        row = dict(self.real_tickets()[0],kg_each_leg=[0,0])
+        self.assertTrue(fares.compare(q,[row])["confirmed"])
+        for change, issue in ((dict(time="08:35"),"time outside the wanted hours"),(dict(return_time="08:30"),"return_time outside the wanted hours"),
+                              (dict(return_time=None),"return_time unknown")):
+            self.assertEqual(fares.compare(q,[dict(row,**change)])["not_confirmed"][0]["issues"], [issue])
+        for wrong in ([["9am","12pm"],None],[["12:00","09:00"],None],[["09:00","12:00"]]):
+            with self.subTest(times=wrong), self.assertRaises(ValueError):
+                fares.plan(dict(q,times=wrong))
+
     def test_bad_trips_are_refused(self):
         for change in (dict(route=["KUL","KUL"]),dict(route=["kul","BKK"]),dict(dates=["2028-03-02","2028-03-01"]),
                        dict(nights=[7,5]),dict(adults=0),dict(currency="RM"),
@@ -482,7 +664,8 @@ class HybridTests(unittest.TestCase):
                          ["Google Flights","Skyscanner","momondo and Cheapflights","Trip.com","Traveloka"])
         for name, code in parts.items():
             with self.subTest(site=name):
-                for needed in ("window.ff=async(days=1", "window.ffWait=", "STOPPED BY AN ERROR", "'END'"):
+                for needed in ("window.ff=async(days=1", "window.ffWait=", "STOPPED BY AN ERROR", "'END'",
+                               *(["hours=''","inside("] if name.startswith(("Trip.com","Traveloka")) else [])):
                     self.assertIn(needed, code)
                 self.assertTrue(code.strip().endswith("};\nsessionStorage.ff=ff.toString();"))
 
