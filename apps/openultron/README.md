@@ -85,7 +85,7 @@ ULTRON_FX=0
 ULTRON_STT_LANGUAGE=en
 HF_HUB_OFFLINE=1
 ULTRON_WEB_SEARCH=ask
-ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file, Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara
+ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file, Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara, calculator, Chrome, Notepad, Settings, File Explorer, YouTube Music, volume, screenshot
 ```
 
 Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
@@ -129,6 +129,8 @@ On 2027-01-03 Bryan read 20 sentences for a test, on the MC001. The recordings s
 - He then read the same sentences on the Logitech C270 webcam's microphone, about ten times as loud. `small.en` got 12 of 20 (11% of the words wrong), and 16 of 20 (4%) with six more names on the list: Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara. Those names came from the test itself, so this shows what a listed name gains, not what to expect from new sentences.
 - On the MC001 that longer list once made it repeat itself for 43 seconds. With a names list, Ultron now forbids repeats and tries only once.
 - `ULTRON_STT_HOTWORDS` is the names list. Add names that Ultron keeps getting wrong. A name that is not on it is often wrong: 0 of 10 in the test.
+- On 2027-01-03 "open my calculator", said live, was misheard. Eight PC words were added to the list. On his 40 recorded sentences the total did not change (27 of 40), but the one failed "calculator" came out right. Ultron also opens "my calculator" at once now, without asking the model.
+- Two ways to repair a misheard app name from the text were tested and dropped: matching by spelling and sound could not tell "calendar" from "calculator", and Qwen answered "none" for the real failures.
 - Larger models need the full 30-second window, or they repeat themselves. That is why only the `.en` models listen to the clip alone.
 
 ### Microphone
