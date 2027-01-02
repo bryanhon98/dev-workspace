@@ -148,6 +148,8 @@ Through the running Ultron, with Voice ID and Qwen loaded:
 | From the end of a sentence to the first word, later questions in a chat (9) | 3.0 s | 2.4 s |
 | The same, first question in a chat (3, very uneven) | 4.2 s | 5.0 s |
 | First word after a new prompt of 7,000 tokens | 7.3 s | 3.4 s |
+| How fast Qwen writes, in a normal exchange | 99 pieces a second | 78 pieces a second |
+| The same, while it also hears and speaks | 30 to 33 | 14 to 20 |
 | Lowest free graphics memory | 1.5 GB | 1.2 GB |
 | Lowest free RAM | 0.4 GB | 0.2 GB |
 
@@ -156,7 +158,7 @@ These times change from run to run. Read them as "about as fast as before", not 
 - The sound part of the speech model runs on the processor. On the graphics card it takes 0.14 seconds instead of 0.4, but it needs 1 GB more there. With that, Qwen needed 19 seconds for the first word of a 7,000-token prompt.
 
 - Voice ID refused 1 of 20 on the Logitech and 2 of 20 after Edge's clean-up. That is separate from the speech model and has not changed.
-- Silence and noise give no words. 31 seconds of speech came out complete. A 62-second clip went to Whisper. When the engine was killed on purpose, the next sentence took 4 to 5 seconds and the engine was back.
+- Silence and noise give no words. 55 seconds of speech came out complete. A 62-second clip went to Whisper. When the engine was killed on purpose, the next sentence took 4 to 5 seconds and the engine was back.
 - `ULTRON_STT_HOTWORDS` is for names of people and places only. Everyday words do not need to be on it.
 - To go back: set `backend = "faster-whisper"` in `config.toml`, copy `~/.openjarvis/qwen-asr/strata-ultron.before-asr.json` over `~/.openjarvis/strata-ultron.json`, and turn Ultron off and on.
 - Tested earlier and not used: distil-large-v3.5 (not downloaded; as slow as turbo on this processor, by estimate), Malaysian Whisper large-v3-turbo v3 (sometimes turned English into Malay), and repairing misheard words from the text by spelling, by sound or with Qwen.
@@ -174,8 +176,8 @@ These times change from run to run. Read them as "about as fast as before", not 
 
 - Open **Ultron** from the desktop. It loads Qwen by itself; the Strata app can stay closed.
 - `Toggle Ultron.cmd` in the OpenUltron folder turns Ultron and Qwen 4 on, or both off if either one is running. Closing the Ultron window stops neither. For a Desktop icon, make a shortcut to this file.
-- `Stop Qwen.cmd` in the OpenUltron folder frees the graphics memory, for example before a game.
-- A Strata app update closes the Qwen that Ultron uses. Unload any model in the Strata app, then open Ultron again.
+- Before a game, use `Toggle Ultron.cmd`: it frees all the graphics memory. `Stop Qwen.cmd` frees only the part that Qwen uses; the speech engine keeps about 1.2 GB while Ultron is on.
+- A Strata app update closes the Qwen that Ultron uses. Unload any model in the Strata app, then turn Ultron off and on with the toggle. Qwen must load before the speech engine, or it can take too little graphics memory.
 
 ## Check it
 

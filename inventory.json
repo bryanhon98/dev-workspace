@@ -3005,7 +3005,8 @@
         "npm",
         "Rust 1.89.0 (MSVC)",
         "Windows SDK 10.0.26100 (C++ parts)",
-        "Strata"
+        "Strata",
+        "llama.cpp b13918 (Windows Vulkan) with the Qwen3-ASR 1.7B speech model"
       ],
       "device_observations": {
         "windows-local": {
