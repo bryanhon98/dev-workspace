@@ -3005,7 +3005,7 @@ index 0000000000000000000000000000000000000000..16d4984d3e8618d83cd0291a5252cc0d
 +        return _now(playing)
 +    return f"I opened {title} in YouTube Music, but it hasn't started. Press play there."
 diff --git a/src/ultron/speech/faster_whisper.py b/src/ultron/speech/faster_whisper.py
-index 03ef853bd77f71cfb9f39a19754bc33b44544702..de7a7688e07a4c06555ed6f6bf2b247f0248a62f 100644
+index 03ef853bd77f71cfb9f39a19754bc33b44544702..e10a29c59ddef19b7ae1b1f8c5267af8e179bf54 100644
 --- a/src/ultron/speech/faster_whisper.py
 +++ b/src/ultron/speech/faster_whisper.py
 @@ -9,8 +9,11 @@ import sys
@@ -3061,7 +3061,7 @@ index 03ef853bd77f71cfb9f39a19754bc33b44544702..de7a7688e07a4c06555ed6f6bf2b247f
  
      def _ensure_model(self) -> WhisperModel:
          """Lazy-load the Whisper model on first use.
-@@ -165,8 +189,11 @@ class FasterWhisperBackend(SpeechBackend):
+@@ -165,8 +189,15 @@ class FasterWhisperBackend(SpeechBackend):
                  kwargs = {}
                  if language:
                      kwargs["language"] = language
@@ -3070,6 +3070,10 @@ index 03ef853bd77f71cfb9f39a19754bc33b44544702..de7a7688e07a4c06555ed6f6bf2b247f
                  if hotwords := os.environ.get("ULTRON_STT_HOTWORDS", "").strip():
                      kwargs["hotwords"] = hotwords  # names Whisper mishears
 +                    kwargs["vad_filter"] = True  # or it hears those names in noise
++                    # A long list once made it write "book a table" five times, and it
++                    # then tried again for 43 seconds. So: no repeats, and one try.
++                    kwargs["no_repeat_ngram_size"] = 4
++                    kwargs["temperature"] = 0
  
                  try:
                      segments_iter, info = model.transcribe(tmp.name, **kwargs)
@@ -3469,7 +3473,7 @@ index 8c9b0d2ff604ec7d6b5502da553211e4cd6d0d0b..e9d442d2c519a07c6d59c088a6ebac33
  def screen(monkeypatch):
      """Fake screen grab and vision model; records what was captured and sent."""
 diff --git a/tests/speech/test_faster_whisper.py b/tests/speech/test_faster_whisper.py
-index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e930e42f7 100644
+index 36240ba48850e3eba748c635f98d7e8ed412f7fc..88491d812fd48b833b4e9b74bca1ddd23b22418a 100644
 --- a/tests/speech/test_faster_whisper.py
 +++ b/tests/speech/test_faster_whisper.py
 @@ -2,6 +2,7 @@
@@ -3480,16 +3484,26 @@ index 36240ba48850e3eba748c635f98d7e8ed412f7fc..2d89950b772083cfcdfaef3ec1576c4e
  import pytest
  
  from ultron.core.registry import SpeechRegistry
-@@ -212,6 +213,8 @@ def test_hotwords_reach_the_model_only_when_set(monkeypatch):
+@@ -206,12 +207,18 @@ def test_hotwords_reach_the_model_only_when_set(monkeypatch):
+         monkeypatch.delenv("ULTRON_STT_HOTWORDS", raising=False)
+         backend.transcribe(b"x")
+         assert "hotwords" not in mock_model.transcribe.call_args.kwargs
++        assert "temperature" not in mock_model.transcribe.call_args.kwargs
+         monkeypatch.setenv("ULTRON_STT_HOTWORDS", " OpenUltron, OmniRoute ")
+         backend.transcribe(b"x")
+         assert (
              mock_model.transcribe.call_args.kwargs["hotwords"]
              == "OpenUltron, OmniRoute"
          )
++        # A long list made it repeat itself: no repeats, and one try only.
++        assert mock_model.transcribe.call_args.kwargs["no_repeat_ngram_size"] == 4
++        assert mock_model.transcribe.call_args.kwargs["temperature"] == 0
 +        # With names to look for, noise must be dropped first, or it comes out as a name.
 +        assert mock_model.transcribe.call_args.kwargs["vad_filter"] is True
  
  
  def test_faster_whisper_falls_back_to_cpu_when_gpu_load_fails():
-@@ -309,3 +312,33 @@ def test_faster_whisper_does_not_retry_on_cpu_when_already_on_cpu():
+@@ -309,3 +316,33 @@ def test_faster_whisper_does_not_retry_on_cpu_when_already_on_cpu():
              backend.transcribe(b"fake audio bytes")
  
      assert mock_model.transcribe.call_count == 1

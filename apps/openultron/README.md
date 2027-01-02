@@ -85,7 +85,7 @@ ULTRON_FX=0
 ULTRON_STT_LANGUAGE=en
 HF_HUB_OFFLINE=1
 ULTRON_WEB_SEARCH=ask
-ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file
+ULTRON_STT_HOTWORDS=Kuching, Sarawak, Miri, Sibu, Bintulu, KL, Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Seremban, Melaka, Johor Bahru, Penang, Ipoh, Kota Kinabalu, Langkawi, AirAsia, Maybank, Siti Nurhaliza, nasi lemak, ENV file, Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara
 ```
 
 Gmail is optional; `windows-2` has it. Add `GMAIL_ADDRESS=` and `GMAIL_APP_PASSWORD=` to the same file. Bryan creates the [Google app password](https://myaccount.google.com/apppasswords) and pastes it in himself. From then on the file holds a real password, so never copy or save it anywhere. Restart Ultron afterwards.
@@ -115,7 +115,7 @@ Bryan chose to test five models on 2026-12-31. The window now uses Whisper `smal
 | Malaysian Whisper large-v3-turbo v3 | 25 of 40 | 1.7 or more | Sometimes turned English into Malay |
 | Whisper `base.en`, used before | 20 of 40 | 0.75 | |
 
-On 2027-01-03 Bryan read 20 sentences for a test. The recordings stayed on his PC.
+On 2027-01-03 Bryan read 20 sentences for a test, on the MC001. The recordings stayed on his PC.
 
 | Model | Exactly right | Words wrong | Seconds a sentence (Ultron off) | Listed names | Other names |
 |---|---|---|---|---|---|
@@ -126,16 +126,17 @@ On 2027-01-03 Bryan read 20 sentences for a test. The recordings stayed on his P
 
 - With Qwen loaded, a request with Hands-free off takes about 1.4 seconds to hear instead of 0.65.
 - distil-large-v3.5 was not downloaded. Its encoder is as large as turbo's, so it should also take several seconds on this processor. That is an estimate.
-- Six more names on the list made five of those six right, but one sentence then repeated itself and took 43 seconds. So the list stayed as it was.
+- He then read the same sentences on the Logitech C270 webcam's microphone, about ten times as loud. `small.en` got 12 of 20 (11% of the words wrong), and 16 of 20 (4%) with six more names on the list: Genting Highlands, Bukit Bintang, Batik Air, Claude, Touch and Go, Damansara. Those names came from the test itself, so this shows what a listed name gains, not what to expect from new sentences.
+- On the MC001 that longer list once made it repeat itself for 43 seconds. With a names list, Ultron now forbids repeats and tries only once.
 - `ULTRON_STT_HOTWORDS` is the names list. Add names that Ultron keeps getting wrong. A name that is not on it is often wrong: 0 of 10 in the test.
 - Larger models need the full 30-second window, or they repeat themselves. That is why only the `.en` models listen to the clip alone.
 
 ### Microphone
 
-1. Use a microphone close to the mouth. On `windows-2` that is the standing microphone MC001, at 80% in Windows. The one built into the EDIFIER MG250 speakers turns quiet sound into silence.
+1. Use a microphone that hears you loudly. On `windows-2` that is the Logitech C270 webcam, at 100% in Windows, with camera access switched off in Windows. The standing microphone MC001 was ten times as quiet, and the one built into the EDIFIER MG250 speakers turns quiet sound into silence.
 2. Choose it by name in Ultron's tray menu. The window and the background listener then use the same one. Do not leave it on the Windows default: plugging in another device changes that default.
 3. If Windows shows the microphone but Ultron hears nothing, check the mute button and volume knob on the microphone itself.
-4. Type "learn my voice" in the window and read the three sentences on that microphone. Do it again after changing microphones: a voice learned on the EDIFIER scored only 0.30 on the MC001, and 0.30 is the pass mark.
+4. Type "learn my voice" in the window and read the three sentences on that microphone. Do it again after changing microphones, or Voice ID can refuse short answers such as "yes, go ahead". On the Logitech this still has to be done.
 
 ## Daily use
 
@@ -166,7 +167,7 @@ Related tests: `tests/test_unclear_word.py`, `tests/test_web_search_ask.py`, `te
 
 - Tested only a little with Bryan's real voice. On 2026-12-31 the window answered six spoken requests in a row, including the time. It misheard some words: "PC to sleep" became "PC to stop" and "busy to sleep". The background listener (Hands-free off) has not been tested with his voice since the fix.
 - Whisper wrote his "Ultron" as "Electron", "I'll try" or "Hold on" nine times out of nine. Both listeners now get an example sentence with the name first. With such an example it was right nine times out of nine, but that example held the very sentence he said. In generated speech, "Electron" can now be heard as "Ultron".
-- Hearing was tested with his recordings played through the real code, not with live speech since the change. His voice reaches the microphone very quietly, and making it louder in software did not help.
+- Hearing was tested with his recordings played through the real code, not with live speech since the change.
 - A spoken "yes" alone is not accepted: it is too short for Voice ID to know who said it, and a yes can press Enter or send mail. Say "yes, please, Ultron", type it, or click **Yes, do it**. Until 2027-01-01 the window cut off everything before a closing "Ultron", so those words did not work.
 - Going on with a request after a yes was tested with made-up replies only. In the live test the step was cancelled, and flights no longer need a yes.
 - Flights: for a month, FlightsFinder's price calendar picks the three cheapest days. Those are estimates up to four days old, so another day can still be cheaper. The tabs inside its page (KAYAK, Skyscanner, Kiwi, Jetradar) are read for all three days; momondo, Google Flights, Cheapflights and Skiplagged only for the best one.
