@@ -2615,6 +2615,9 @@
     {
       "name": "flight-finder",
       "kind": "skill",
+      "usual_setup": [
+        "claude"
+      ],
       "source": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "github_url": "https://github.com/bryanhon98/dev-workspace/tree/main/skills/custom/flight-finder",
       "version": "5.0.0",
